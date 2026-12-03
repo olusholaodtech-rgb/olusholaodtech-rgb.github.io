@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang='en'>
+<head>
+<meta charset='utf-8'>
+<meta name='viewport' content='width=device-width, initial-scale=1'>
+<meta name='description' content='Build data-inbox and the KeyStone strong box, two real systems on one 24-week spine.'>
+<title>Data Engineering · TechClout</title>
+<style>
+:root{--bg:#0a1626;--panel:#0f2033;--ink:#f4fbff;--muted:#9dbdd4;--faint:#6d93ab;--cyan:#2cc3ea;--cyan2:#7fdcf5;--line:rgba(124,220,245,.16);--on:#0b1b31}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font-family:Tahoma,'Segoe UI',Verdana,sans-serif;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+.topnav{position:sticky;top:0;z-index:10;background:rgba(10,22,38,.94);border-bottom:1px solid rgba(124,220,245,.12)}
+.topnav .in{max-width:1080px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;padding:18px 24px}
+.brand{font-weight:800;font-size:17px;color:var(--ink);text-decoration:none;letter-spacing:.02em}
+.brand i{display:inline-block;width:10px;height:10px;border-radius:3px;background:var(--cyan);margin-right:9px}
+.topnav nav a{color:var(--muted);font-size:14px;font-weight:600;text-decoration:none;margin-left:24px}
+.topnav nav a:hover{color:var(--cyan2)}
+a:focus-visible{outline:2px solid var(--cyan2);outline-offset:3px;border-radius:6px}
+.hero{padding:92px 0 68px}
+.k{font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--cyan)}
+h1{font-size:clamp(36px,6vw,56px);line-height:1.08;font-weight:800;letter-spacing:-.02em;margin:16px 0 18px;max-width:780px}
+.sub{font-size:19px;color:var(--muted);line-height:1.55;max-width:660px}
+.cta-row{display:flex;gap:14px;margin-top:36px;flex-wrap:wrap}
+.btn{font-size:15px;font-weight:800;color:var(--on);background:var(--cyan);padding:14px 26px;border-radius:12px;text-decoration:none}
+.btn:hover{background:var(--cyan2)}
+.btn.ghost{background:#12263f;color:var(--cyan2);border:1px solid rgba(124,220,245,.28)}
+.shelf{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin:26px 0 8px}
+.card{display:flex;flex-direction:column;gap:9px;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:28px 26px;text-decoration:none;color:var(--ink);transition:border-color .15s ease,transform .15s ease}
+.card:hover{border-color:rgba(124,220,245,.45);transform:translateY(-2px)}
+.card .t{font-size:18px;font-weight:700;line-height:1.3}
+.card .d{font-size:14.5px;color:var(--muted);line-height:1.55}
+.card .go{margin-top:auto;padding-top:10px;font-size:13px;font-weight:800;color:var(--cyan);letter-spacing:.02em}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.lesson{display:flex;gap:12px;align-items:baseline;background:var(--panel);border:1px solid rgba(124,220,245,.14);border-radius:12px;padding:16px 18px;text-decoration:none;color:var(--ink)}
+.lesson:hover{border-color:rgba(124,220,245,.45)}
+.lesson .n{font-size:12px;font-weight:800;color:var(--cyan);min-width:24px}
+.lesson .t{font-size:15px;font-weight:600;line-height:1.4}
+.lesson .go{margin-left:auto;font-size:12.5px;font-weight:800;color:var(--cyan2);white-space:nowrap}
+h2.sec{font-size:26px;font-weight:800;letter-spacing:-.01em;margin:64px 0 8px}
+.psec{color:var(--muted);font-size:15.5px;margin:0 0 24px;line-height:1.6;max-width:680px}
+.note{font-size:14px;color:var(--faint);margin-top:26px}
+footer{border-top:1px solid rgba(124,220,245,.12);margin-top:92px;padding:30px 0 52px;color:var(--faint);font-size:13.5px}
+footer a{color:#8fb3c9;text-decoration:none;margin-right:20px}
+footer a:hover{color:var(--cyan2)}
+@media(max-width:560px){.hero{padding:64px 0 48px}.topnav nav a{margin-left:14px;font-size:13px}}
+/* earn strip (3 Nov 2026) */
+
+
+h2{font-size:26px;font-weight:800;letter-spacing:-.01em;margin:0 0 8px}
+.lede{font-size:15.5px;color:var(--muted);line-height:1.65;max-width:760px}
+.section{margin:46px 0}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:30px 28px}
+.panel .t{font-size:19px;font-weight:700;margin-bottom:10px}
+.panel .d{font-size:14.5px;color:var(--muted);line-height:1.65}
+.panel ul{margin:14px 0 0;padding-left:20px;display:flex;flex-direction:column;gap:8px}
+.panel ul li{font-size:14.5px;color:var(--muted);line-height:1.55}
+.panel ul li b{color:var(--ink)}
+.phases{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:14px;margin-top:22px}
+.phase{background:var(--panel);border:1px solid rgba(124,220,245,.14);border-radius:14px;padding:22px 20px;display:flex;flex-direction:column;gap:10px}
+.phase:hover{border-color:rgba(124,220,245,.4)}
+.phase .w{font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--cyan)}
+.phase .t{font-size:16.5px;font-weight:700;line-height:1.35}
+.phase .d{font-size:14px;color:var(--muted);line-height:1.6}
+.phase .ks{font-size:13.5px;color:var(--muted);line-height:1.55;border-left:2px solid rgba(124,220,245,.35);padding-left:12px}
+.phase .ks b{color:var(--cyan2);font-weight:800}
+.phase .g{font-size:13px;color:var(--muted);background:rgba(44,195,234,.08);border:1px solid rgba(124,220,245,.18);border-radius:10px;padding:11px 13px;line-height:1.55;margin-top:auto}
+.phase .g b{color:var(--cyan2);font-weight:800}
+</style>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+</head>
+<div class='topnav'><div class='in'><a class='brand' href='/index.html'><img class='brandlogo' src='/img/logo_dark_header.png' alt='TechClout' style='height:min(30px,6vw);width:auto;display:block'></a><nav><a href='courses.html'>Courses</a><a href='jobs.html'>Jobs</a><a href='library.html'>Library</a><a href='community.html'>Community</a><a href='pathway.html'>Pathway</a></nav></div></div>
+
+<div class='wrap'><div class='hero' style='padding-bottom:36px'>
+<div class='k'>Course</div>
+<h1 style='font-size:clamp(30px,5vw,44px)'>Data Engineering</h1>
+<p class='sub'>You build two working systems on one spine. data-inbox: one inbox where you see, day by day, what government departments and companies have done with your personal data. KeyStone Digital Vestry: the strong box that holds a real small business together. Every skill is learned twice, once in each world.</p>
+<p class='sub' style='margin-top:12px'>The lessons are still being built. What stands here now is the spine they will grow on: sixteen build phases, one piece of each project, and every phase ends with a gate you run, not a paragraph you read.</p>
+</div>
+
+<div class='section'>
+<h2>The two projects you build</h2>
+<p class='lede' style='margin-top:8px'>Two projects, one spine. Both are real systems with real users, and both are built with the same skills in the same weeks. That is the point: by the end, no skill is a party trick you used once.</p>
+<div class='panel' style='margin-top:18px'>
+<div class='t'>data-inbox, the personal-data inbox</div>
+<div class='d'>A Gmail for personal data usage in the UK. Under UK data protection law you already have the right to be told what is done with your data and to ask for a copy of it. What nobody is obliged to give you is a running, day-by-day record. That gap is the product:</div>
+<ul>
+<li><b>Request automation.</b> Templates per sector, send, track, and parse the responses into the ledger.</li>
+<li><b>Public register watchers.</b> The regulator's breach notices, open government data, council data portals, procurement notices.</li>
+<li><b>One normalised event ledger.</b> A single, public schema for every kind of "your data was touched" event.</li>
+<li><b>The daily 8am digest.</b> A plain inbox per person, opt-in per person and per source.</li>
+<li><b>The doorbell.</b> Organisations ask permission with a short card; the person taps yes or no and both sides keep a signed receipt. Withdrawal is a second tap.</li>
+<li><b>The courier.</b> An agent, working for the person with their permission, that keeps the inbox filled and drafts the requests on a calendar, so the wait already happened quietly last year.</li>
+</ul>
+<div class='d' style='margin-top:14px'>One rule the course never breaks: it runs on 100 synthetic people. Real personal data enters the system once, in week 7, as your own single request, into a sealed, encrypted bucket that never becomes course material.</div>
+</div>
+<div class='panel' style='margin-top:16px'>
+<div class='t'>KeyStone Digital Vestry, the strong box</div>
+<div class='d'>A small business keeps its whole operation in one place. The strong box is a secure, schema-first store for customers, bookings, staff hours and money. Around it:</div>
+<ul>
+<li><b>An intake engine</b> that brings the work in: bookings, documents, enquiries.</li>
+<li><b>The money pipeline.</b> Profit per job and staff cost, visible the week it happens.</li>
+<li><b>KPI prediction.</b> What next week looks like, from the record.</li>
+<li><b>The agent swarm.</b> Atlas researches, Relay communicates, Sentinel verifies: three agents, one guarded door, a human approving every send.</li>
+<li><b>Website regrowth.</b> The business website rebuilds itself from the strong box, so the site is never a separate thing that drifts out of date.</li>
+<li><b>The tutoring workflow.</b> The school's own lesson scheduling, data requests and parent communications on the same rails.</li>
+</ul>
+<div class='d' style='margin-top:14px'>Built for a real client, with code review as a first-class deliverable: every structural change carries a review, and nothing launches without a sign-off.</div>
+<video src='/lessons/keystone_film.mp4' controls preload='metadata' playsinline poster='/lessons/keystone_poster.jpg' aria-label='Film of the KeyStone strong box project: the village hall office and the Riverside Events dashboard' style='width:100%;border-radius:16px;margin-top:14px;display:block;background:#000;border:1px solid rgba(124,220,245,.18)'></video>
+</div>
+</div>
+
+<div class='section'>
+<h2>How this course works</h2>
+<div class='panel' style='margin-top:18px'>
+<div class='d'>Seven rules, and every lesson obeys them:</div>
+<ul>
+<li><b>Two projects, one spine.</b> Each phase adds one piece of data-inbox and the matching piece of KeyStone, so every skill lands twice.</li>
+<li><b>Contract first.</b> Before any data moves, the shape of the data is written down and versioned. The schemas come in week 1, not week 20.</li>
+<li><b>Gates are scripts.</b> Every check-yourself step is a test you run. A phase is finished when its gate is green.</li>
+<li><b>Saved examples, not live calls, in tests.</b> Every data source ships with a saved real response; tests run offline against it.</li>
+<li><b>Quality moves first.</b> Row counts, missing-value checks and freshness arrive with the first fetcher in week 3, not as an afterthought.</li>
+<li><b>One decision record per phase.</b> What was chosen, what was rejected, why. Sixteen of them by the end are the "defend every choice" interview, already written.</li>
+<li><b>Code review from week 0.</b> Students review each other's work; the habit is the course's own gate.</li>
+</ul>
+</div>
+</div>
+
+<div class='section'>
+<h2>The 24-week spine</h2>
+<p class='lede' style='margin-top:8px'>Sixteen phases across 24 weeks of evenings. Each row shows what you learn, the piece of data-inbox you build, the matching KeyStone piece, and the gate that ends the phase.</p>
+<div class='phases'>
+<div class='phase'><div class='w'>Week 0 &middot; Phase 1 of 16</div><div class='t'>The developer standard kit</div><div class='d'>The repository is born properly: a handbook, task folders, a gate folder, a pull-request template, automatic code checks, and a private backup remote so six months of work can never sit on one laptop.</div><div class='ks'><b>KeyStone:</b> born from the same kit, with its first code reviews on the calendar from day one.</div><div class='g'><b>The gate.</b> the empty repos pass their own checks, and a push to the private backup remote succeeds.</div></div>
+<div class='phase'><div class='w'>Weeks 1-2 &middot; Phase 2 of 16</div><div class='t'>The event contract</div><div class='d'>Docker, Postgres, SQL foundations, event sourcing, data contracts, pseudonymisation. The shape of a data-use event is written first as a versioned schema file, then the ledger that stores it, and the person and key tables.</div><div class='ks'><b>KeyStone:</b> the strong box foundation: schema first, one secure store for customers, services, staff, sessions and money, then the first stories on the weekly revenue report.</div><div class='g'><b>The gate.</b> restart the whole stack and lose nothing; a bad event is rejected by the validator and by the database.</div></div>
+<div class='phase'><div class='w'>Week 3 &middot; Phase 3 of 16</div><div class='t'>The first fetchers</div><div class='d'>Batch and API ingestion, idempotency, retries. A common interface every data source follows, the first two fetchers, a deterministic event id, and the watermark that remembers where each run got to.</div><div class='ks'><b>KeyStone:</b> the intake engine's first fetchers pull bookings and documents in through the same interface, with the same saved-response discipline.</div><div class='g'><b>The gate.</b> cut the network mid-fetch, rerun, and prove zero duplicates and zero gaps.</div></div>
+<div class='phase'><div class='w'>Week 4 &middot; Phase 4 of 16</div><div class='t'>The warehouse</div><div class='d'>Raw, staging and mart layers; append-only thinking; corrections. A correction is a new row that points at the row it replaces, so history is never erased. Plus the query: everything about me this week.</div><div class='ks'><b>KeyStone:</b> the money pipeline: profit per job and staff cost, built on the same raw-staging-mart layers.</div><div class='g'><b>The gate.</b> the query plan shows partition pruning; a correction hides its original in the view while both rows stay in the ledger.</div></div>
+<div class='phase'><div class='w'>Week 5 &middot; Phase 5 of 16</div><div class='t'>Analytics engineering with dbt</div><div class='d'>Tested, documented, versioned queries over the ledger: staging models, mart models, schema tests, source freshness and generated documentation.</div><div class='ks'><b>KeyStone:</b> the weekly reports become tested, documented models the owner can trust.</div><div class='g'><b>The gate.</b> plant a bad row and the test fails naming it; stall a source and freshness goes red.</div></div>
+<div class='phase'><div class='w'>Week 6 &middot; Phase 6 of 16</div><div class='t'>Orchestration with Airflow</div><div class='d'>The daily 6am run: fetch, normalise, load, alert. Interval-aware tasks that read and write the watermark, so a failed day can be replayed cleanly.</div><div class='ks'><b>KeyStone:</b> the vestry's daily run joins the same schedule, same replay rules.</div><div class='g'><b>The gate.</b> kill the run mid-flight, backfill the interval, and prove no duplicates and a correct watermark.</div></div>
+<div class='phase'><div class='w'>Week 7 &middot; Phase 7 of 16</div><div class='t'>The request engine</div><div class='d'>Batch processing, unstructured documents, handling real personal data. Templates for Subject Access Requests, a per-organisation calendar, draft-then-tap approval, the one-month clock with extensions, chasing, and response parsing.</div><div class='ks'><b>KeyStone:</b> the tutoring school's own data requests run on the same engine, draft before send, approval every time.</div><div class='g'><b>The gate.</b> a synthetic request runs end to end; nothing is ever sent without an approval row; the one real bucket is encrypted and absent from fixtures and git.</div></div>
+<div class='phase'><div class='w'>Week 8 &middot; Phase 8 of 16</div><div class='t'>Streaming with Kafka</div><div class='d'>Topics, partitions, consumers and the outbox pattern: the stream is written in the same transaction as the ledger, so the topic can be deleted and rebuilt from the record at any time.</div><div class='ks'><b>KeyStone:</b> live updates across the strong box: every screen sees the change in seconds.</div><div class='g'><b>The gate.</b> publish a burst and the inbox updates in seconds; delete the topic, rebuild it from the ledger, identical contents.</div></div>
+<div class='phase'><div class='w'>Week 9 &middot; Phase 9 of 16</div><div class='t'>The inbox and the doorbell</div><div class='d'>APIs, pagination, auth, email templating, erasure. The FastAPI inbox, the daily 8am digest, the delete-me endpoint, and the sender API: verified senders, one-door addresses, consent requests, signed receipts.</div><div class='ks'><b>KeyStone:</b> the owner-facing dashboard and consent screens: the business sees itself in one place.</div><div class='g'><b>The gate.</b> a non-technical person uses the inbox; a consent request is answered and its receipt signature verifies; delete a person and the ledger row count does not move.</div></div>
+<div class='phase'><div class='w'>Weeks 10-11 &middot; Phase 10 of 16</div><div class='t'>Scale-up</div><div class='d'>One hundred synthetic persons, every registered data source live, and the README rewritten so a hiring manager can run it. Plus the decision records catch-up.</div><div class='ks'><b>KeyStone:</b> the agent swarm arrives: Atlas researches, Relay communicates, Sentinel verifies.</div><div class='g'><b>The gate.</b> every source passes the conformance test; the daily run completes for 100 persons inside a time budget.</div></div>
+<div class='phase'><div class='w'>Weeks 12-13 &middot; Phase 11 of 16</div><div class='t'>The courier</div><div class='d'>Agents over a governed interface, classification, unstructured documents. An agent with its own scoped token reads your email, scanned post and official feeds, decides what each item is, and writes through the door with one plain sentence. Unsure items go to a review tray.</div><div class='ks'><b>KeyStone:</b> the swarm works through one guarded door, with a human approving every send and every spend.</div><div class='g'><b>The gate.</b> the courier files a fixture mailbox correctly; low-confidence items land in the tray, never the ledger; an out-of-scope request is refused and logged.</div></div>
+<div class='phase'><div class='w'>Week 14 &middot; Phase 12 of 16</div><div class='t'>PySpark: rebuild from raw</div><div class='d'>Distributed processing. One job reprocesses every raw payload in object storage into ledger rows, which is also the proof that raw storage alone is enough to rebuild the whole system.</div><div class='ks'><b>KeyStone:</b> KPI prediction retrained at scale on the same distributed job.</div><div class='g'><b>The gate.</b> the rebuild matches the live ledger, row for row.</div></div>
+<div class='phase'><div class='w'>Weeks 15-16 &middot; Phase 13 of 16</div><div class='t'>The capstone</div><div class='d'>Deployment, monitoring, documentation. Structured logging, a metrics dashboard, the demo video, and the Stage 2 specification published straight from the schema file the code has validated against since week 1.</div><div class='ks'><b>KeyStone:</b> website regrowth: the whole site rebuilds itself from the strong box, section by section.</div><div class='g'><b>The gate.</b> wipe every outward surface and rebuild everything from the ledger alone; the API output must not change.</div></div>
+<div class='phase'><div class='w'>Weeks 17-19 &middot; Phase 14 of 16</div><div class='t'>Cloud and Terraform</div><div class='d'>One cloud platform, every resource written as code, with a monthly cost estimate committed next to it.</div><div class='ks'><b>KeyStone:</b> the vestry goes live in the cloud for its real client.</div><div class='g'><b>The gate.</b> tear it all down, rebuild it, prove no data lost and no duplicate loads.</div></div>
+<div class='phase'><div class='w'>Weeks 20-21 &middot; Phase 15 of 16</div><div class='t'>Quality, lineage, governance</div><div class='d'>Alerts that reach a person, lineage from source to inbox, access control, the governance note and the data protection impact assessment draft.</div><div class='ks'><b>KeyStone:</b> code review sign-off as a first-class deliverable: every structural change carries a senior review.</div><div class='g'><b>The gate.</b> sabotage a source and show which check catches it, who is told, and the lineage path from source to inbox.</div></div>
+<div class='phase'><div class='w'>Weeks 22-24 &middot; Phase 16 of 16</div><div class='t'>Careers and public release</div><div class='d'>The portfolio README, interview packs built from the project's own tables, CV and LinkedIn, one certification shortlist. Then the finished project goes to public GitHub.</div><div class='ks'><b>KeyStone:</b> handover to the client, and the public release.</div><div class='g'><b>The gate.</b> a stranger clones the public repo and gets every gate green.</div></div>
+</div>
+</div>
+
+<div class='section'>
+<h2>The skills you finish with</h2>
+<div class='phases'>
+<div class='phase'><div class='t'>SQL</div><div class='d'>The language you ask a database questions in. The most tested skill in data interviews.</div></div>
+<div class='phase'><div class='t'>Python</div><div class='d'>The working language: fetching, parsing, testing, packaging.</div></div>
+<div class='phase'><div class='t'>Git and code review</div><div class='d'>Clean history and readable changes, assumed everywhere.</div></div>
+<div class='phase'><div class='t'>Docker</div><div class='d'>A way to package a program with everything it needs, so it runs the same on any machine.</div></div>
+<div class='phase'><div class='t'>Postgres and warehousing</div><div class='d'>Where the record lives: an append-only ledger, partitioned, indexed, never rewritten.</div></div>
+<div class='phase'><div class='t'>dbt</div><div class='d'>A tool for writing queries as tested, documented models instead of loose scripts.</div></div>
+<div class='phase'><div class='t'>Airflow</div><div class='d'>A scheduler that runs your pipelines on time and replays them cleanly after a failure.</div></div>
+<div class='phase'><div class='t'>Kafka</div><div class='d'>A pipe that moves events as they happen, so the inbox updates in seconds.</div></div>
+<div class='phase'><div class='t'>PySpark</div><div class='d'>The same data work, spread across many machines, when one is not enough.</div></div>
+<div class='phase'><div class='t'>One cloud platform and Terraform</div><div class='d'>Your whole cloud setup written as code, so you can tear it down and rebuild it exactly.</div></div>
+</div>
+</div>
+
+<div class='section'>
+<h2>What it pays</h2>
+<div class='panel' style='margin-top:18px'>
+<div class='d'>From a 2026 study of 943 UK data engineer job postings and live postings data (IT Jobs Watch), gathered in the project's own market research:</div>
+<ul>
+<li><b>The floor.</b> SQL appears in 69 to 94 percent of postings and Python in 70 to 94 percent. Docker is assumed; git hygiene is assumed.</li>
+<li><b>The differentiators.</b> dbt in 61 percent of postings, Airflow in 58 percent, Spark in 39 percent with the highest pay premium, Kafka in 24 percent. This course covers every one of them.</li>
+<li><b>The money.</b> Median around £65,000 to £70,000. Junior £32,000 to £45,000, mid £55,000 to £72,000, senior £75,000 to £95,000, lead £90,000 to £115,000.</li>
+<li><b>Portfolio beats credentials.</b> 26 percent of postings name no degree requirement at all. Two projects you can defend line by line are the evidence.</li>
+</ul>
+</div>
+</div>
+
+<p class='note'>Lessons open as each phase is built. Every lesson will link its full lecture note and its exam, and every phase ends at its gate.</p>
+</div>
+
+<div class='wrap'><footer><div><a href='courses.html'>Courses</a><a href='jobs.html'>Jobs</a><a href='library.html'>Library</a><a href='community.html'>Community</a><a href='pathway.html'>Pathway</a><a href='news.html'>News</a><a href='repos.html'>Repos</a></div><div style='margin-top:10px'>&copy; 2026 TechClout &middot; Birmingham, United Kingdom</div></footer></div>
+<script>
+/* tutor dashboard door (3 Nov 2026) */
+(function(){var n=document.querySelector('.topnav nav');if(!n)return;fetch('/api/me',{cache:'no-store'}).then(function(r){return r.json()}).then(function(m){if(m&&m.ok&&m.is_admin&&!n.querySelector('.dashlink')){var a=document.createElement('a');a.href='/admin';a.className='dashlink';a.textContent='Dashboard';n.appendChild(a)}}).catch(function(){})})();
+</script></body>
+</html>

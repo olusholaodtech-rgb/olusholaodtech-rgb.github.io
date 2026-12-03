@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang='en'>
+<head>
+<meta charset='utf-8'>
+<meta name='viewport' content='width=device-width, initial-scale=1'>
+<meta name='description' content='TechClout is a learning community teaching young people AI, cloud and data engineering by building. Our mission, vision and what joining gives you.'>
+<title>Community · TechClout</title>
+<style>
+:root{--bg:#0a1626;--panel:#0f2033;--ink:#f4fbff;--muted:#9dbdd4;--faint:#6d93ab;--cyan:#2cc3ea;--cyan2:#7fdcf5;--line:rgba(124,220,245,.16);--on:#0b1b31}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font-family:Tahoma,'Segoe UI',Verdana,sans-serif;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+.topnav{position:sticky;top:0;z-index:10;background:rgba(10,22,38,.94);border-bottom:1px solid rgba(124,220,245,.12)}
+.topnav .in{max-width:1080px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;padding:18px 24px}
+.brand{font-weight:800;font-size:17px;color:var(--ink);text-decoration:none;letter-spacing:.02em}
+.brand i{display:inline-block;width:10px;height:10px;border-radius:3px;background:var(--cyan);margin-right:9px}
+.topnav nav a{color:var(--muted);font-size:14px;font-weight:600;text-decoration:none;margin-left:24px}
+.topnav nav a:hover{color:var(--cyan2)}
+a:focus-visible{outline:2px solid var(--cyan2);outline-offset:3px;border-radius:6px}
+.hero{padding:92px 0 68px}
+.k{font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--cyan)}
+h1{font-size:clamp(36px,6vw,56px);line-height:1.08;font-weight:800;letter-spacing:-.02em;margin:16px 0 18px;max-width:780px}
+.sub{font-size:19px;color:var(--muted);line-height:1.55;max-width:660px}
+.cta-row{display:flex;gap:14px;margin-top:36px;flex-wrap:wrap}
+.btn{font-size:15px;font-weight:800;color:var(--on);background:var(--cyan);padding:14px 26px;border-radius:12px;text-decoration:none}
+.btn:hover{background:var(--cyan2)}
+.btn.ghost{background:#12263f;color:var(--cyan2);border:1px solid rgba(124,220,245,.28)}
+.shelf{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin:26px 0 8px}
+.card{display:flex;flex-direction:column;gap:9px;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:28px 26px;text-decoration:none;color:var(--ink);transition:border-color .15s ease,transform .15s ease}
+.card:hover{border-color:rgba(124,220,245,.45);transform:translateY(-2px)}
+.card .t{font-size:18px;font-weight:700;line-height:1.3}
+.card .d{font-size:14.5px;color:var(--muted);line-height:1.55}
+.card .go{margin-top:auto;padding-top:10px;font-size:13px;font-weight:800;color:var(--cyan);letter-spacing:.02em}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.lesson{display:flex;gap:12px;align-items:baseline;background:var(--panel);border:1px solid rgba(124,220,245,.14);border-radius:12px;padding:16px 18px;text-decoration:none;color:var(--ink)}
+.lesson:hover{border-color:rgba(124,220,245,.45)}
+.lesson .n{font-size:12px;font-weight:800;color:var(--cyan);min-width:24px}
+.lesson .t{font-size:15px;font-weight:600;line-height:1.4}
+.lesson .go{margin-left:auto;font-size:12.5px;font-weight:800;color:var(--cyan2);white-space:nowrap}
+h2.sec{font-size:26px;font-weight:800;letter-spacing:-.01em;margin:64px 0 8px}
+.psec{color:var(--muted);font-size:15.5px;margin:0 0 24px;line-height:1.6;max-width:680px}
+.note{font-size:14px;color:var(--faint);margin-top:26px}
+footer{border-top:1px solid rgba(124,220,245,.12);margin-top:92px;padding:30px 0 52px;color:var(--faint);font-size:13.5px}
+footer a{color:#8fb3c9;text-decoration:none;margin-right:20px}
+footer a:hover{color:var(--cyan2)}
+@media(max-width:560px){.hero{padding:64px 0 48px}.topnav nav a{margin-left:14px;font-size:13px}}
+
+.panel{display:flex;flex-direction:column;gap:9px;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:26px 24px}
+.panel .t{font-size:17px;font-weight:700;line-height:1.35}
+.panel .d{font-size:14.5px;color:var(--muted);line-height:1.6}
+.panel .n{font-size:12px;font-weight:800;color:var(--cyan);letter-spacing:.08em}
+.payrow{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px 20px;font-size:14.5px;color:var(--muted);line-height:1.6}
+.payrow .who{color:var(--ink);font-weight:700}
+.payrow .amt{color:var(--cyan2);font-weight:800}
+
+/* burger menu (3 Nov 2026) */
+.burger{display:none;cursor:pointer;padding:8px 6px;border:1px solid rgba(124,220,245,.25);border-radius:8px;flex:none}
+.burger span{display:block;width:20px;height:2px;background:var(--cyan2);margin:3px 0;border-radius:2px}
+#nv{display:none}
+@media(max-width:560px){
+.topnav .in{flex-wrap:wrap}
+.burger{display:block}
+.topnav nav{display:none;flex-direction:column;align-items:stretch;width:100%;margin-top:12px;padding:6px;background:var(--panel);border:1px solid var(--line);border-radius:10px}
+.topnav nav a{display:block;margin:0;padding:10px 12px;border-radius:8px;font-size:15px}
+.topnav nav a:hover{background:var(--on)}
+#nv:checked ~ nav{display:flex}
+}
+
+.backbtn{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border:1px solid rgba(124,220,245,.25);border-radius:8px;color:var(--cyan2);font-size:16px;text-decoration:none;flex:none}.backbtn:hover{background:rgba(124,220,245,.08)}.burger{display:none;cursor:pointer;padding:8px 6px;border:1px solid rgba(124,220,245,.25);border-radius:8px;flex:none}.burger span{display:block;width:20px;height:2px;background:var(--cyan2);margin:3px 0;border-radius:2px}#nv{display:none}@media(max-width:560px){.topnav .in{flex-wrap:wrap}.burger{display:block}.topnav nav{display:none;flex-direction:column;align-items:stretch;width:100%;margin-top:12px;padding:6px;background:var(--panel);border:1px solid var(--line);border-radius:10px}.topnav nav a{display:block;margin:0;padding:10px 12px;border-radius:8px;font-size:15px}}#nv:checked ~ nav{display:flex}</style>
+<style>
+/* register door (3 Nov 2026) */
+.authin{display:flex;align-items:center;gap:16px;flex:none;margin-left:26px}
+.authin .signin{color:#c3dcec;font-size:14px;font-weight:700}
+.authin .signin:hover{color:#7fdcf5}
+.authin .reg{background:linear-gradient(135deg,#f5b82e,#facc4b);color:#0b1b31;font-weight:800;font-size:13px;padding:9px 18px;border-radius:999px;box-shadow:0 6px 18px rgba(245,184,46,.25);letter-spacing:.02em}
+@media(max-width:560px){.authin{margin-left:10px;gap:10px}.authin .signin{display:none}.authin .reg{padding:8px 14px;font-size:12px}}
+</style><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon.ico" sizes="32x32"><link rel="apple-touch-icon" href="/apple-touch-icon.png"></head>
+<body>
+<div class='topnav'><div class='in'><a class='backbtn' href='#' aria-label='Go back' onclick='if(document.referrer&&document.referrer.indexOf("techclout")>-1){history.back()}else{location.href="index.html"};return false'>&larr;</a><a class='brand' href='/index.html'><img class='brandlogo' src='/img/logo_dark_header.png' alt='TechClout' style='height:min(30px,6vw);width:auto;display:block'></a><input type='checkbox' id='nv'><label class='burger' for='nv' aria-label='Open menu'><span></span><span></span><span></span><span></span></label><nav><a href='courses.html'>Courses</a><a href='jobs.html'>Jobs</a><a href='library.html'>Library</a><a href='community.html'>Community</a><a href='pathway.html'>Pathway</a><a href='news.html'>News</a><a href='repos.html'>Repos</a></nav><span class='authin'><a class='signin' href='login.html'>Sign in</a><a class='reg' href='register.html'>Register</a></span></div></div>
+
+
+<div class='wrap'><div class='hero' style='padding-bottom:40px'>
+<div class='k'>The Community</div>
+<h1 style='font-size:clamp(30px,5vw,44px)'>A place where young people become the few.</h1>
+<p class='sub'>We teach the skills the world struggles to find, and we teach them by building.</p>
+</div>
+
+<h2 class='sec'>Who we are</h2><p class='psec'>TechClout is a learning community. We teach young people the technology that runs the world by having them build it with their own hands.</p><h2 class='sec'>Our mission</h2><p class='psec'>To take any young person, whatever they start with, and walk them, one small step at a time, into the real skills of the modern world: AI engineering, cloud engineering and data engineering. Every step ends with something built. Nobody is left behind because a lesson moved too fast.</p><h2 class='sec'>Our vision</h2><p class='psec'>A future where a young person's career is a matter of choice, not a skills deficit. Where any teenager who wants to work in technology can see the whole path in front of them, first lesson to first project to first certificate to first job, and walk it.</p><h2 class='sec'>How we teach</h2><p class='psec'>The first ladder of learning here is the film. Your lesson notes are turned into movie-style videos: real pictures, real motion, the lesson playing out in front of your eyes like a story. Watching a thing happen builds a strong picture of it in your mind, and that strong picture is what removes the abstractness and the theory. You are not memorising ideas. You are imagining the real work before you do it yourself.</p><p class='psec'>We keep the rest simple on purpose. Plain words. Pictures before paragraphs. One idea per lesson. Every lesson ends with a build step, a real piece of a real project the learner adds with their own hands. By the end of a course, a learner is not holding notes. They are holding work.</p><h2 class='sec'>What joining gives you</h2><div class='shelf'>
+<div class='panel'><span class='n'>01</span><span class='t'>Rare skills</span><span class='d'>AI, cloud and data engineering are the skills companies struggle hardest to find. Few people hold them, and the world pays and respects the few who do. Learn what most people cannot do, and you become one of the few people everyone is looking for.</span></div>
+<div class='panel'><span class='n'>02</span><span class='t'>Proof you can show</span><span class='d'>Real certifications, a public GitHub portfolio, and real projects with your name on them.</span></div>
+<div class='panel'><span class='n'>03</span><span class='t'>Real work, real reward</span><span class='d'>When our community builds and ships a project for a client, the members who built it are rewarded for that work. When the work earns, the builders earn with it.</span></div>
+<div class='panel'><span class='n'>04</span><span class='t'>A route to the top</span><span class='d'>The pathway goes all the way to forward deployed engineer, one of the best paid AI jobs in the world today.</span></div>
+</div><div class='cta-row'><a class='btn' href='/register'>Join TechClout</a><a class='btn ghost' href='pathway.html'>See the pathway</a><a class='btn ghost' href='courses.html'>Browse the courses</a></div>
+<div class='wrap'><footer><div><a href='courses.html'>Courses</a><a href='jobs.html'>Jobs</a><a href='library.html'>Library</a><a href='community.html'>Community</a><a href='pathway.html'>Pathway</a><a href='news.html'>News</a><a href='repos.html'>Repos</a></div><div style='margin-top:10px'>&copy; 2026 TechClout &middot; Birmingham, United Kingdom</div></footer></div>
+<script>
+/* tutor dashboard door (3 Nov 2026) */
+(function(){var n=document.querySelector('.topnav nav');if(!n)return;fetch('/api/me',{cache:'no-store'}).then(function(r){return r.json()}).then(function(m){if(m&&m.ok&&m.is_admin&&!n.querySelector('.dashlink')){var a=document.createElement('a');a.href='/admin';a.className='dashlink';a.textContent='Dashboard';n.appendChild(a)}}).catch(function(){})})();
+</script></body>
+</html>

@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang='en'>
+<head>
+<meta charset='utf-8'>
+<meta name='viewport' content='width=device-width, initial-scale=1'>
+<meta name='description' content='From first lesson to a career: certifications, a GitHub portfolio, real client work, and the road to forward deployed engineer. Real 2026 pay numbers included.'>
+<title>The Pathway · TechClout</title>
+<style>
+:root{--bg:#0a1626;--panel:#0f2033;--ink:#f4fbff;--muted:#9dbdd4;--faint:#6d93ab;--cyan:#2cc3ea;--cyan2:#7fdcf5;--line:rgba(124,220,245,.16);--on:#0b1b31}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font-family:Tahoma,'Segoe UI',Verdana,sans-serif;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+.topnav{position:sticky;top:0;z-index:10;background:rgba(10,22,38,.94);border-bottom:1px solid rgba(124,220,245,.12)}
+.topnav .in{max-width:1080px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;padding:18px 24px}
+.brand{font-weight:800;font-size:17px;color:var(--ink);text-decoration:none;letter-spacing:.02em}
+.brand i{display:inline-block;width:10px;height:10px;border-radius:3px;background:var(--cyan);margin-right:9px}
+.topnav nav a{color:var(--muted);font-size:14px;font-weight:600;text-decoration:none;margin-left:24px}
+.topnav nav a:hover{color:var(--cyan2)}
+a:focus-visible{outline:2px solid var(--cyan2);outline-offset:3px;border-radius:6px}
+.hero{padding:92px 0 68px}
+.k{font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--cyan)}
+h1{font-size:clamp(36px,6vw,56px);line-height:1.08;font-weight:800;letter-spacing:-.02em;margin:16px 0 18px;max-width:780px}
+.sub{font-size:19px;color:var(--muted);line-height:1.55;max-width:660px}
+.cta-row{display:flex;gap:14px;margin-top:36px;flex-wrap:wrap}
+.btn{font-size:15px;font-weight:800;color:var(--on);background:var(--cyan);padding:14px 26px;border-radius:12px;text-decoration:none}
+.btn:hover{background:var(--cyan2)}
+.btn.ghost{background:#12263f;color:var(--cyan2);border:1px solid rgba(124,220,245,.28)}
+.shelf{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin:26px 0 8px}
+.card{display:flex;flex-direction:column;gap:9px;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:28px 26px;text-decoration:none;color:var(--ink);transition:border-color .15s ease,transform .15s ease}
+.card:hover{border-color:rgba(124,220,245,.45);transform:translateY(-2px)}
+.card .t{font-size:18px;font-weight:700;line-height:1.3}
+.card .d{font-size:14.5px;color:var(--muted);line-height:1.55}
+.card .go{margin-top:auto;padding-top:10px;font-size:13px;font-weight:800;color:var(--cyan);letter-spacing:.02em}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.lesson{display:flex;gap:12px;align-items:baseline;background:var(--panel);border:1px solid rgba(124,220,245,.14);border-radius:12px;padding:16px 18px;text-decoration:none;color:var(--ink)}
+.lesson:hover{border-color:rgba(124,220,245,.45)}
+.lesson .n{font-size:12px;font-weight:800;color:var(--cyan);min-width:24px}
+.lesson .t{font-size:15px;font-weight:600;line-height:1.4}
+.lesson .go{margin-left:auto;font-size:12.5px;font-weight:800;color:var(--cyan2);white-space:nowrap}
+h2.sec{font-size:26px;font-weight:800;letter-spacing:-.01em;margin:64px 0 8px}
+.psec{color:var(--muted);font-size:15.5px;margin:0 0 24px;line-height:1.6;max-width:680px}
+.note{font-size:14px;color:var(--faint);margin-top:26px}
+footer{border-top:1px solid rgba(124,220,245,.12);margin-top:92px;padding:30px 0 52px;color:var(--faint);font-size:13.5px}
+footer a{color:#8fb3c9;text-decoration:none;margin-right:20px}
+footer a:hover{color:var(--cyan2)}
+@media(max-width:560px){.hero{padding:64px 0 48px}.topnav nav a{margin-left:14px;font-size:13px}}
+
+.panel{display:flex;flex-direction:column;gap:9px;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:26px 24px}
+.panel .t{font-size:17px;font-weight:700;line-height:1.35}
+.panel .d{font-size:14.5px;color:var(--muted);line-height:1.6}
+.panel .n{font-size:12px;font-weight:800;color:var(--cyan);letter-spacing:.08em}
+.payrow{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px 20px;font-size:14.5px;color:var(--muted);line-height:1.6}
+.payrow .who{color:var(--ink);font-weight:700}
+.payrow .amt{color:var(--cyan2);font-weight:800}
+
+/* burger menu (3 Nov 2026) */
+.burger{display:none;cursor:pointer;padding:8px 6px;border:1px solid rgba(124,220,245,.25);border-radius:8px;flex:none}
+.burger span{display:block;width:20px;height:2px;background:var(--cyan2);margin:3px 0;border-radius:2px}
+#nv{display:none}
+@media(max-width:560px){
+.topnav .in{flex-wrap:wrap}
+.burger{display:block}
+.topnav nav{display:none;flex-direction:column;align-items:stretch;width:100%;margin-top:12px;padding:6px;background:var(--panel);border:1px solid var(--line);border-radius:10px}
+.topnav nav a{display:block;margin:0;padding:10px 12px;border-radius:8px;font-size:15px}
+.topnav nav a:hover{background:var(--on)}
+#nv:checked ~ nav{display:flex}
+}
+
+.backbtn{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border:1px solid rgba(124,220,245,.25);border-radius:8px;color:var(--cyan2);font-size:16px;text-decoration:none;flex:none}.backbtn:hover{background:rgba(124,220,245,.08)}.burger{display:none;cursor:pointer;padding:8px 6px;border:1px solid rgba(124,220,245,.25);border-radius:8px;flex:none}.burger span{display:block;width:20px;height:2px;background:var(--cyan2);margin:3px 0;border-radius:2px}#nv{display:none}@media(max-width:560px){.topnav .in{flex-wrap:wrap}.burger{display:block}.topnav nav{display:none;flex-direction:column;align-items:stretch;width:100%;margin-top:12px;padding:6px;background:var(--panel);border:1px solid var(--line);border-radius:10px}.topnav nav a{display:block;margin:0;padding:10px 12px;border-radius:8px;font-size:15px}}#nv:checked ~ nav{display:flex}</style>
+<style>
+/* register door (3 Nov 2026) */
+.authin{display:flex;align-items:center;gap:16px;flex:none;margin-left:26px}
+.authin .signin{color:#c3dcec;font-size:14px;font-weight:700}
+.authin .signin:hover{color:#7fdcf5}
+.authin .reg{background:linear-gradient(135deg,#f5b82e,#facc4b);color:#0b1b31;font-weight:800;font-size:13px;padding:9px 18px;border-radius:999px;box-shadow:0 6px 18px rgba(245,184,46,.25);letter-spacing:.02em}
+@media(max-width:560px){.authin{margin-left:10px;gap:10px}.authin .signin{display:none}.authin .reg{padding:8px 14px;font-size:12px}}
+</style><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon.ico" sizes="32x32"><link rel="apple-touch-icon" href="/apple-touch-icon.png"></head>
+<body>
+<div class='topnav'><div class='in'><a class='backbtn' href='#' aria-label='Go back' onclick='if(document.referrer&&document.referrer.indexOf("techclout")>-1){history.back()}else{location.href="index.html"};return false'>&larr;</a><a class='brand' href='/index.html'><img class='brandlogo' src='/img/logo_dark_header.png' alt='TechClout' style='height:min(30px,6vw);width:auto;display:block'></a><input type='checkbox' id='nv'><label class='burger' for='nv' aria-label='Open menu'><span></span><span></span><span></span><span></span></label><nav><a href='courses.html'>Courses</a><a href='jobs.html'>Jobs</a><a href='library.html'>Library</a><a href='community.html'>Community</a><a href='pathway.html'>Pathway</a><a href='news.html'>News</a><a href='repos.html'>Repos</a></nav><span class='authin'><a class='signin' href='login.html'>Sign in</a><a class='reg' href='register.html'>Register</a></span></div></div>
+
+
+<div class='wrap'><div class='hero' style='padding-bottom:40px'>
+<div class='k'>The Pathway</div>
+<h1 style='font-size:clamp(30px,5vw,44px)'>From first lesson to a career.</h1>
+<p class='sub'>The skills employers find hardest to hire for, taught as one connected skill set, all the way to the top of the industry.</p>
+</div>
+
+<h2 class='sec'>The skills</h2><p class='psec'>We teach the three skills employers find hardest to hire for: AI engineering, cloud engineering and data engineering. We teach them as one connected skill set, not three separate courses. What you learn in one feeds what you build in the next.</p><p class='psec'>These are the difficult skills. That is the point. While most people learn surface tools, you learn the machinery underneath, and that is what makes you stand out.</p><h2 class='sec'>How the learning works</h2><p class='psec'>You learn by building. And the first ladder of that learning: every lesson note becomes a movie-style video, so you watch the lesson happen like a film before you touch it yourself. Seeing the work done builds a strong imagination for it, and a strong imagination removes the abstractness and the theory. You are no longer learning about a subject. You are picturing the real work, then doing it with your own hands, one small step at a time. No step assumes you already know. Nothing is a wall of theory.</p><h2 class='sec'>Where it leads</h2><div class='shelf'>
+<div class='panel'><span class='n'>01</span><span class='t'>Certifications</span><span class='d'>Our courses prepare you for real industry certification exams, step by step, with practice mocks before the real thing.</span></div>
+<div class='panel'><span class='n'>02</span><span class='t'>A portfolio on GitHub</span><span class='d'>Every project you build is saved to your own GitHub page. That page is public proof of your work. Employers can open it and see what you can do, not just what a certificate says.</span></div>
+<div class='panel'><span class='n'>03</span><span class='t'>Career opportunities</span><span class='d'>A credential, plus a portfolio, plus real project experience. That combination is what gets young people hired.</span></div>
+<div class='panel'><span class='n'>04</span><span class='t'>The top of the path: the forward deployed engineer</span><span class='d'>An engineer who goes into a real company, learns how the work actually runs, and builds AI that fits it. It is one of the best paid AI roles today, and our pathway is built to carry a learner from first lesson to that level.</span></div>
+</div><h2 class='sec'>The money</h2><p class='psec'>The role at the top of this pathway is one of the best paid jobs in AI. Real 2026 numbers, not promises:</p><div style='display:flex;flex-direction:column;gap:10px;max-width:720px'>
+<div class='payrow'><span class='who'>Anthropic</span>, the company behind Claude, pays its forward deployed engineers a base salary of <span class='amt'>$280,000 to $320,000 a year</span>, before shares. That is roughly a quarter of a million pounds.</div>
+<div class='payrow'><span class='who'>OpenAI</span>, the makers of ChatGPT, advertise <span class='amt'>$185,000 to $300,000 a year</span>, plus shares.</div>
+<div class='payrow'><span class='who'>Palantir</span>, the company that made this role famous, typically pays its forward deployed engineers <span class='amt'>around $215,000</span>, with experienced ones on $205,000 to $300,000.</div>
+<div class='payrow'>Across the industry, a mid-level forward deployed engineer's total pay averages <span class='amt'>$385,000 a year</span>. Senior levels pass <span class='amt'>$610,000</span>, and the top level passes <span class='amt'>$1 million</span>.</div>
+</div>
+<p class='psec' style='margin-top:18px'>People are paid like this because very few people can do this work. That is the opportunity sitting in front of you: become one of the few.</p><h2 class='sec'>Work as a consultant</h2><p class='psec'>The path does not end at a job offer. Members who reach the top can work as forward deployed engineer consultants: going into real companies, learning how their work runs, and leading the development of the AI they need. You can lead projects, run them as paid engagements, and build a name as the person companies call when they need this done.</p><h2 class='sec'>Get rewarded for what you build</h2><p class='psec'>When the community builds and ships a project for a client, the members who built and shipped it are rewarded for that work. You are not paid once and forgotten. As the project keeps earning for the community, the people who built it keep earning credit and reward for it. Your first paid client work can come while you are still learning.</p><h2 class='sec'>The promise</h2><p class='psec'>A future where a young person's career path is a matter of choice, not a skills deficit. Any young person who wants one of these careers should be able to look at the path, start on it, and finish it.</p><div class='cta-row'><a class='btn' href='courses.html'>Start the first ladder</a><a class='btn ghost' href='professional-pathway.html'>The professional pathway, rung by rung</a><a class='btn ghost' href='community.html'>About the community</a><a class='btn ghost' href='prospectus.html'>The prospectus</a></div>
+<div class='wrap'><footer><div><a href='courses.html'>Courses</a><a href='jobs.html'>Jobs</a><a href='library.html'>Library</a><a href='community.html'>Community</a><a href='pathway.html'>Pathway</a><a href='news.html'>News</a><a href='repos.html'>Repos</a></div><div style='margin-top:10px'>&copy; 2026 TechClout &middot; Birmingham, United Kingdom</div></footer></div>
+<script>
+/* tutor dashboard door (3 Nov 2026) */
+(function(){var n=document.querySelector('.topnav nav');if(!n)return;fetch('/api/me',{cache:'no-store'}).then(function(r){return r.json()}).then(function(m){if(m&&m.ok&&m.is_admin&&!n.querySelector('.dashlink')){var a=document.createElement('a');a.href='/admin';a.className='dashlink';a.textContent='Dashboard';n.appendChild(a)}}).catch(function(){})})();
+</script></body>
+</html>

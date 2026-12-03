@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang='en-GB'><head>
+<meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'>
+<title>The professional pathway · TechClout</title>
+<meta name='description' content='From first lesson to Forward Deployed Engineer in four climbs. Every rung shows the same three lines: learn, build, prove.'>
+<style>
+:root{--bg:#0a1626;--panel:#0f2033;--ink:#f4fbff;--muted:#9dbdd4;--faint:#6d93ab;--cyan:#2cc3ea;--cyan2:#7fdcf5;--line:rgba(124,220,245,.16);--on:#0b1b31}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font-family:Tahoma,'Segoe UI',Verdana,sans-serif;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+.topnav{position:sticky;top:0;z-index:10;background:rgba(10,22,38,.94);border-bottom:1px solid rgba(124,220,245,.12)}
+.topnav .in{max-width:1080px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;padding:18px 24px}
+.brand{font-weight:800;font-size:17px;color:var(--ink);text-decoration:none;letter-spacing:.02em}
+.brand i{display:inline-block;width:10px;height:10px;border-radius:3px;background:var(--cyan);margin-right:9px}
+.topnav nav a{color:var(--muted);font-size:14px;font-weight:600;text-decoration:none;margin-left:24px}
+.topnav nav a:hover{color:var(--cyan2)}
+a:focus-visible{outline:2px solid var(--cyan2);outline-offset:3px;border-radius:6px}
+.hero{padding:92px 0 68px}
+.k{font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--cyan)}
+h1{font-size:clamp(36px,6vw,56px);line-height:1.08;font-weight:800;letter-spacing:-.02em;margin:16px 0 18px;max-width:780px}
+.sub{font-size:19px;color:var(--muted);line-height:1.55;max-width:660px}
+.cta-row{display:flex;gap:14px;margin-top:36px;flex-wrap:wrap}
+.btn{font-size:15px;font-weight:800;color:var(--on);background:var(--cyan);padding:14px 26px;border-radius:12px;text-decoration:none}
+.btn:hover{background:var(--cyan2)}
+.btn.ghost{background:#12263f;color:var(--cyan2);border:1px solid rgba(124,220,245,.28)}
+.shelf{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin:26px 0 8px}
+.card{display:flex;flex-direction:column;gap:9px;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:28px 26px;text-decoration:none;color:var(--ink);transition:border-color .15s ease,transform .15s ease}
+.card:hover{border-color:rgba(124,220,245,.45);transform:translateY(-2px)}
+.card .t{font-size:18px;font-weight:700;line-height:1.3}
+.card .d{font-size:14.5px;color:var(--muted);line-height:1.55}
+.card .go{margin-top:auto;padding-top:10px;font-size:13px;font-weight:800;color:var(--cyan);letter-spacing:.02em}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.lesson{display:flex;gap:12px;align-items:baseline;background:var(--panel);border:1px solid rgba(124,220,245,.14);border-radius:12px;padding:16px 18px;text-decoration:none;color:var(--ink)}
+.lesson:hover{border-color:rgba(124,220,245,.45)}
+.lesson .n{font-size:12px;font-weight:800;color:var(--cyan);min-width:24px}
+.lesson .t{font-size:15px;font-weight:600;line-height:1.4}
+.lesson .go{margin-left:auto;font-size:12.5px;font-weight:800;color:var(--cyan2);white-space:nowrap}
+h2.sec{font-size:26px;font-weight:800;letter-spacing:-.01em;margin:64px 0 8px}
+.psec{color:var(--muted);font-size:15.5px;margin:0 0 24px;line-height:1.6;max-width:680px}
+.note{font-size:14px;color:var(--faint);margin-top:26px}
+footer{border-top:1px solid rgba(124,220,245,.12);margin-top:92px;padding:30px 0 52px;color:var(--faint);font-size:13.5px}
+footer a{color:#8fb3c9;text-decoration:none;margin-right:20px}
+footer a:hover{color:var(--cyan2)}
+@media(max-width:560px){.hero{padding:64px 0 48px}.topnav nav a{margin-left:14px;font-size:13px}}
+@media(max-width:640px){
+  .topnav .in{flex-wrap:wrap;row-gap:4px;padding-top:14px;padding-bottom:14px}
+  .topnav nav{display:flex;flex-wrap:wrap;row-gap:6px}
+}
+/* ---- professional pathway page ---- */
+.howto{background:var(--panel);border:1px solid rgba(124,220,245,.18);border-radius:16px;padding:22px 24px;margin:26px 0}
+.howto .kt{font-size:12px;font-weight:800;letter-spacing:.14em;color:var(--cyan);text-transform:uppercase}
+.howto p{margin:10px 0 0;color:var(--muted);line-height:1.65;font-size:15.5px}
+.legend{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.legend span{background:rgba(124,220,245,.08);border:1px solid rgba(124,220,245,.22);color:var(--ink);border-radius:999px;padding:7px 14px;font-size:13px;font-weight:700}
+.climb{background:var(--panel);border:1px solid rgba(124,220,245,.14);border-radius:18px;padding:26px 26px 18px;margin:24px 0}
+.climb .head{display:flex;flex-wrap:wrap;align-items:baseline;gap:10px 14px}
+.climb .cnum{font-size:12px;font-weight:800;letter-spacing:.14em;color:var(--cyan2);text-transform:uppercase}
+.climb h2{margin:0;font-size:clamp(21px,3.4vw,26px)}
+.chip{margin-left:auto;font-size:11.5px;font-weight:800;letter-spacing:.08em;border-radius:999px;padding:6px 12px;white-space:nowrap}
+.chip.live{background:rgba(46,204,113,.14);border:1px solid rgba(46,204,113,.5);color:#7ce8a8}
+.chip.gate{background:rgba(212,160,23,.14);border:1px solid rgba(212,160,23,.45);color:var(--gold)}
+.chip.written{background:rgba(124,220,245,.1);border:1px solid rgba(124,220,245,.35);color:var(--cyan)}
+.climb .csub{color:var(--muted);font-size:15px;line-height:1.65;margin:10px 0 4px}
+.rung{border-top:1px solid rgba(124,220,245,.1);padding:14px 0 4px}
+.rung .rt{font-weight:800;font-size:15.5px;color:var(--ink)}
+.rung .rn{color:var(--cyan);font-weight:800;margin-right:8px;font-size:13px}
+.rung .meta{color:var(--muted);font-size:12.5px;font-weight:600;margin-left:8px}
+.lp{margin:6px 0 0;font-size:14.5px;line-height:1.6;color:var(--muted)}
+.lp b{color:var(--cyan);font-size:11.5px;letter-spacing:.1em;font-weight:800;margin-right:8px}
+.flag{background:linear-gradient(0deg,rgba(124,220,245,.05),rgba(124,220,245,.05)),var(--panel);border:1px solid rgba(124,220,245,.35);border-radius:18px;padding:26px;margin:24px 0}
+.flag .kt{font-size:12px;font-weight:800;letter-spacing:.14em;color:var(--cyan);text-transform:uppercase}
+.flag h2{margin:8px 0 0;font-size:clamp(21px,3.4vw,26px)}
+.flag p{color:var(--muted);font-size:15px;line-height:1.65}
+.tbl{width:100%;border-collapse:collapse;margin-top:14px;font-size:14px}
+.tbl th{text-align:left;color:var(--cyan);font-size:12px;letter-spacing:.08em;text-transform:uppercase;border-bottom:1px solid rgba(124,220,245,.25);padding:8px 10px}
+.tbl td{border-bottom:1px solid rgba(124,220,245,.09);padding:9px 10px;color:var(--muted);vertical-align:top;line-height:1.5}
+.tbl td:first-child{color:var(--ink);font-weight:700;white-space:nowrap}
+.arrive{background:var(--panel);border:1px solid rgba(212,160,23,.4);border-radius:18px;padding:26px;margin:24px 0}
+.arrive h2{margin:0 0 8px;font-size:clamp(21px,3.4vw,26px)}
+.arrive p{color:var(--muted);font-size:15.5px;line-height:1.7;margin:0}
+.cta{display:inline-block;margin-top:16px;background:var(--cyan);color:#04121d;font-weight:800;border-radius:10px;padding:11px 18px;text-decoration:none;font-size:14px}
+.compart{margin:18px 0 0;font-size:12px;font-weight:800;letter-spacing:.12em;color:var(--cyan2);text-transform:uppercase}
+
+/* burger menu (3 Nov 2026) */
+.burger{display:none;cursor:pointer;padding:8px 6px;border:1px solid rgba(124,220,245,.25);border-radius:8px;flex:none}
+.burger span{display:block;width:20px;height:2px;background:var(--cyan2);margin:3px 0;border-radius:2px}
+#nv{display:none}
+@media(max-width:560px){
+.topnav .in{flex-wrap:wrap}
+.burger{display:block}
+.topnav nav{display:none;flex-direction:column;align-items:stretch;width:100%;margin-top:12px;padding:6px;background:var(--panel);border:1px solid var(--line);border-radius:10px}
+.topnav nav a{display:block;margin:0;padding:10px 12px;border-radius:8px;font-size:15px}
+.topnav nav a:hover{background:var(--on)}
+#nv:checked ~ nav{display:flex}
+}
+
+.backbtn{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border:1px solid rgba(124,220,245,.25);border-radius:8px;color:var(--cyan2);font-size:16px;text-decoration:none;flex:none}.backbtn:hover{background:rgba(124,220,245,.08)}.burger{display:none;cursor:pointer;padding:8px 6px;border:1px solid rgba(124,220,245,.25);border-radius:8px;flex:none}.burger span{display:block;width:20px;height:2px;background:var(--cyan2);margin:3px 0;border-radius:2px}#nv{display:none}@media(max-width:560px){.topnav .in{flex-wrap:wrap}.burger{display:block}.topnav nav{display:none;flex-direction:column;align-items:stretch;width:100%;margin-top:12px;padding:6px;background:var(--panel);border:1px solid var(--line);border-radius:10px}.topnav nav a{display:block;margin:0;padding:10px 12px;border-radius:8px;font-size:15px}}#nv:checked ~ nav{display:flex}</style><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon.ico" sizes="32x32"><link rel="apple-touch-icon" href="/apple-touch-icon.png"></head>
+<body>
+<div class='topnav'><div class='in'><a class='backbtn' href='#' aria-label='Go back' onclick='if(document.referrer&&document.referrer.indexOf("techclout")>-1){history.back()}else{location.href="index.html"};return false'>&larr;</a><a class='brand' href='/index.html'><img class='brandlogo' src='/img/logo_dark_header.png' alt='TechClout' style='height:min(30px,6vw);width:auto;display:block'></a><input type='checkbox' id='nv'><label class='burger' for='nv' aria-label='Open menu'><span></span><span></span><span></span><span></span></label><nav><a href='courses.html'>Courses</a><a href='jobs.html'>Jobs</a><a href='library.html'>Library</a><a href='community.html'>Community</a><a href='pathway.html'>Pathway</a><a href='news.html'>News</a><a href='repos.html'>Repos</a></nav></div></div>
+
+
+<div class='wrap'>
+<div class='hero' style='padding-bottom:28px'>
+<div class='k'>The pathway</div>
+<h1 style='font-size:clamp(30px,5vw,44px)'>The professional pathway</h1>
+<p class='sub'>From your first lesson to Forward Deployed Engineer, in four climbs. Every rung of every climb shows the same three lines, so a beginner can read the whole pathway on one page.</p>
+</div>
+
+<div class='howto'>
+<div class='kt'>How to read this page</div>
+<p>Every rung carries the same three lines. <strong>LEARN</strong> is the baby step taught. <strong>BUILD</strong> is the piece it adds to the running project. <strong>PROVE</strong> is the done-when, or the exam. Nothing here is theory for its own sake: each line is something you can point at a screen and show.</p>
+<div class='legend'><span>LEARN · the baby step</span><span>BUILD · the project step</span><span>PROVE · done-when or exam</span></div>
+</div>
+
+<div class='climb'>
+<div class='head'><span class='cnum'>Climb 1</span><h2>Professional Certification Path</h2><span class='chip live'>LIVE NOW</span></div>
+<p class='csub'>20 lessons, one running project: FixMyHome, a housing assistant that lives entirely in your own machine. Two compartments, the way certification runs. Proof at the end: two timed mocks in a row over 800, sat a day apart, then the $125 CCAR-F exam.</p>
+<div class='compart'>Foundations · Lessons 1–12</div>
+<div class='rung'><div class='rt'><span class='rn'>1</span>The brain in the room<span class='meta'></span></div><p class='lp'><b>LEARN</b>what a language model is and how it answers.</p><p class='lp'><b>BUILD</b>a real open model answering in your own workspace, on a free GPU.</p><p class='lp'><b>PROVE</b>one exam-style question, answered in your own words, into the error log.</p></div><div class='rung'><div class='rt'><span class='rn'>2</span>The brain comes home<span class='meta'></span></div><p class='lp'><b>LEARN</b>quantisation: why a big model shrinks.</p><p class='lp'><b>BUILD</b>the model quantised and running on your own machine.</p><p class='lp'><b>PROVE</b>checkpoint question into the error log.</p></div><div class='rung'><div class='rt'><span class='rn'>3</span>Make the brain fit the room<span class='meta'></span></div><p class='lp'><b>LEARN</b>context windows and memory.</p><p class='lp'><b>BUILD</b>the model tuned to fit the home's hardware.</p><p class='lp'><b>PROVE</b>checkpoint question into the error log.</p></div><div class='rung'><div class='rt'><span class='rn'>4</span>Give FixMyHome its voice<span class='meta'></span></div><p class='lp'><b>LEARN</b>how software talks to a model.</p><p class='lp'><b>BUILD</b>FixMyHome answers its first tenant question.</p><p class='lp'><b>PROVE</b>checkpoint question into the error log.</p></div><div class='rung'><div class='rt'><span class='rn'>5</span>FixMyHome gets a bookshelf<span class='meta'></span></div><p class='lp'><b>LEARN</b>embeddings: meaning turned into numbers.</p><p class='lp'><b>BUILD</b>a private document shelf built from the home's own papers.</p><p class='lp'><b>PROVE</b>checkpoint question into the error log.</p></div><div class='rung'><div class='rt'><span class='rn'>6</span>The vector store on disk<span class='meta'></span></div><p class='lp'><b>LEARN</b>how a vector store finds the nearest meaning.</p><p class='lp'><b>BUILD</b>the shelf made searchable on disk.</p><p class='lp'><b>PROVE</b>checkpoint question into the error log.</p></div><div class='rung'><div class='rt'><span class='rn'>7</span>The answer gets its sources<span class='meta'></span></div><p class='lp'><b>LEARN</b>retrieval-augmented generation.</p><p class='lp'><b>BUILD</b>answers that quote the exact document they came from.</p><p class='lp'><b>PROVE</b>checkpoint question into the error log.</p></div><div class='rung'><div class='rt'><span class='rn'>8</span>When the shelf picks wrong<span class='meta'></span></div><p class='lp'><b>LEARN</b>why retrieval fails, and how to see it.</p><p class='lp'><b>BUILD</b>the retrieval measured and tuned.</p><p class='lp'><b>PROVE</b>checkpoint question into the error log.</p></div><div class='rung'><div class='rt'><span class='rn'>9</span>The wall<span class='meta'></span></div><p class='lp'><b>LEARN</b>why private data must never reach a model it shouldn't.</p><p class='lp'><b>BUILD</b>the PII gateway: a wall between the home's records and the model.</p><p class='lp'><b>PROVE</b>checkpoint question into the error log.</p></div><div class='rung'><div class='rt'><span class='rn'>10</span>Every crossing written down<span class='meta'></span></div><p class='lp'><b>LEARN</b>audit trails: who saw what, and when.</p><p class='lp'><b>BUILD</b>the audit log: every crossing recorded.</p><p class='lp'><b>PROVE</b>checkpoint question into the error log.</p></div><div class='rung'><div class='rt'><span class='rn'>11</span>Who may ask what<span class='meta'></span></div><p class='lp'><b>LEARN</b>access rules and least privilege.</p><p class='lp'><b>BUILD</b>access rules: who may ask what of the system.</p><p class='lp'><b>PROVE</b>checkpoint question into the error log.</p></div><div class='rung'><div class='rt'><span class='rn'>12</span>The mid-drill<span class='meta'></span></div><p class='lp'><b>LEARN</b>everything Foundations taught, under exam conditions.</p><p class='lp'><b>BUILD</b>nothing new: the first twelve rungs stand as one system.</p><p class='lp'><b>PROVE</b>the Foundations gate.</p></div>
+<div class='compart'>Professional · Lessons 13–20</div>
+<div class='rung'><div class='rt'><span class='rn'>13</span>The brief that carries nothing<span class='meta'></span></div><p class='lp'><b>LEARN</b>what an agent may and may not carry.</p><p class='lp'><b>BUILD</b>the de-identified brief: the agent leaves with nothing personal.</p><p class='lp'><b>PROVE</b>checkpoint question into the error log.</p></div><div class='rung'><div class='rt'><span class='rn'>14</span>The agent goes out<span class='meta'></span></div><p class='lp'><b>LEARN</b>how an agent searches and uses tools.</p><p class='lp'><b>BUILD</b>the research agent goes to the web and comes back.</p><p class='lp'><b>PROVE</b>checkpoint question into the error log.</p></div><div class='rung'><div class='rt'><span class='rn'>15</span>What came home<span class='meta'></span></div><p class='lp'><b>LEARN</b>judging what an agent brings back.</p><p class='lp'><b>BUILD</b>found facts joined back onto the home's record.</p><p class='lp'><b>PROVE</b>checkpoint question into the error log.</p></div><div class='rung'><div class='rt'><span class='rn'>16</span>The human click<span class='meta'></span></div><p class='lp'><b>LEARN</b>human-in-the-loop review.</p><p class='lp'><b>BUILD</b>the approval screen: nothing acts without the human click.</p><p class='lp'><b>PROVE</b>checkpoint question into the error log.</p></div><div class='rung'><div class='rt'><span class='rn'>17</span>The measuring stick<span class='meta'></span></div><p class='lp'><b>LEARN</b>evals: scoring a system before the world does.</p><p class='lp'><b>BUILD</b>the eval set built and run.</p><p class='lp'><b>PROVE</b>checkpoint question into the error log.</p></div><div class='rung'><div class='rt'><span class='rn'>18</span>The red team<span class='meta'></span></div><p class='lp'><b>LEARN</b>how systems get attacked.</p><p class='lp'><b>BUILD</b>the red-team pass against your own system.</p><p class='lp'><b>PROVE</b>checkpoint question into the error log.</p></div><div class='rung'><div class='rt'><span class='rn'>19</span>The evidence pack<span class='meta'></span></div><p class='lp'><b>LEARN</b>what an auditor or employer asks to see.</p><p class='lp'><b>BUILD</b>the evidence pack assembled.</p><p class='lp'><b>PROVE</b>checkpoint question into the error log.</p></div><div class='rung'><div class='rt'><span class='rn'>20</span>The mocks<span class='meta'></span></div><p class='lp'><b>LEARN</b>exam conditions, no notes.</p><p class='lp'><b>BUILD</b>nothing new: the whole system stands.</p><p class='lp'><b>PROVE</b>two timed mocks in a row over 800, sat a day apart; the Pearson VUE booking opens.</p></div>
+<a class='cta' href='localai/index.html'>Start the course</a>
+</div>
+
+<div class='climb'>
+<div class='head'><span class='cnum'>Climb 2</span><h2>The Architect-Professional course</h2><span class='chip gate'>AFTER THE GATE</span></div>
+<p class='csub'>Roughly 10 to 14 lessons in the same baby-steps style, written once Climb 1's gate is cleared. FixMyHome grows from one home into a company system: many tenants, connections to old systems, cost dashboards, security and testing at scale. Proof: the $175 CCAR-P exam.</p>
+<p class='csub' style='margin-top:2px'>The lesson-by-lesson rungs are written after the gate opens, so this climb is drawn but not yet lined.</p>
+</div>
+
+<div class='climb'>
+<div class='head'><span class='cnum'>Climb 3</span><h2>The nine competences and the 12-project ladder</h2><span class='chip written'>WRITTEN</span></div>
+<p class='csub'>About 470 hours over 18 months, in six phases. Twelve rungs, each paired with its project, climbing from your first script to a full deployment a stranger could rebuild, so the portfolio becomes one coherent body of work. The projects here are the worked examples and can change; the ladder itself does not.</p>
+<div class='rung'><div class='rt'><span class='rn'>P1</span>Big Payments Spotter<span class='meta'>weeks 3-5 · ~10h</span></div><p class='lp'><b>LEARN</b>the terminal, git and first Python.</p><p class='lp'><b>BUILD</b>a script reading a CSV of transactions and flagging anything over £10,000.</p><p class='lp'><b>PROVE</b>it runs on a 1,000-row file and prints a summary.</p></div><div class='rung'><div class='rt'><span class='rn'>P2</span>Make it professional<span class='meta'>weeks 6-8 · ~12h</span></div><p class='lp'><b>LEARN</b>tests, git history and pull requests.</p><p class='lp'><b>BUILD</b>the same script rebuilt with tests and a pull request.</p><p class='lp'><b>PROVE</b>five or more tests pass and the history shows small commits.</p></div><div class='rung'><div class='rt'><span class='rn'>P3</span>Company Checker<span class='meta'>weeks 9-12 · ~15h</span></div><p class='lp'><b>LEARN</b>APIs, secrets and error handling.</p><p class='lp'><b>BUILD</b>a CLI tool looking businesses up on the free Companies House API.</p><p class='lp'><b>PROVE</b>it handles "not found" and rate limits without crashing, and secrets stay out of git.</p></div><div class='rung'><div class='rt'><span class='rn'>P4</span>Brum Credit API<span class='meta'>weeks 13-16 · ~20h</span></div><p class='lp'><b>LEARN</b>web services.</p><p class='lp'><b>BUILD</b>a FastAPI service receiving complaint webhooks, checking an API key, storing to SQLite.</p><p class='lp'><b>PROVE</b>bad keys get a 401 and the tests pass.</p></div><div class='rung'><div class='rt'><span class='rn'>P5</span>Complaint Triage with an LLM<span class='meta'>weeks 17-22 · ~30h</span></div><p class='lp'><b>LEARN</b>LLM APIs, structured outputs, evals.</p><p class='lp'><b>BUILD</b>a model reading each complaint and returning structured JSON.</p><p class='lp'><b>PROVE</b>an eval table compares two models on accuracy, cost per 100 complaints and latency, scored against 30 hand-labelled examples.</p></div><div class='rung'><div class='rt'><span class='rn'>P6</span>Legacy Register MCP Server<span class='meta'>weeks 23-26 · ~20h</span></div><p class='lp'><b>LEARN</b>MCP and tool safety.</p><p class='lp'><b>BUILD</b>an MCP server letting the model search a customer register safely, read-only tools only.</p><p class='lp'><b>PROVE</b>it runs from a CLI coding agent and refuses dangerous tools.</p></div><div class='rung'><div class='rt'><span class='rn'>P7</span>Ship it<span class='meta'>weeks 27-31 · ~25h</span></div><p class='lp'><b>LEARN</b>Docker and CI/CD.</p><p class='lp'><b>BUILD</b>both services in Docker, with automatic tests and deploys to a cloud account.</p><p class='lp'><b>PROVE</b>a live URL, a green CI badge and the monthly cost noted.</p></div><div class='rung'><div class='rt'><span class='rn'>P8</span>Terraform the lot<span class='meta'>weeks 32-38 · ~35h</span></div><p class='lp'><b>LEARN</b>infrastructure as code.</p><p class='lp'><b>BUILD</b>the whole cloud setup rebuilt as Terraform with remote state.</p><p class='lp'><b>PROVE</b>a fresh cloud account goes from nothing to a working URL with one apply, and back to nothing with destroy.</p></div><div class='rung'><div class='rt'><span class='rn'>P9</span>The Messy Estate<span class='meta'>weeks 39-45 · ~40h</span></div><p class='lp'><b>LEARN</b>SQL, ETL and single sign-on.</p><p class='lp'><b>BUILD</b>an ETL job loading deliberately broken legacy exports into Postgres, with SSO login via OIDC.</p><p class='lp'><b>PROVE</b>row counts reconcile and a data horror log explains every fix.</p></div><div class='rung'><div class='rt'><span class='rn'>P10</span>Lock it and watch it<span class='meta'>weeks 46-52 · ~35h</span></div><p class='lp'><b>LEARN</b>secrets, IAM and tracing.</p><p class='lp'><b>BUILD</b>a secrets manager, least-privilege IAM, audit logs, encryption and OpenTelemetry tracing.</p><p class='lp'><b>PROVE</b>an IAM review shows no wildcards, every model call is traced, and five timed break-it drills have written post-mortems.</p></div><div class='rung'><div class='rt'><span class='rn'>P11</span>The full deployment<span class='meta'>weeks 53-64 · ~70h</span></div><p class='lp'><b>LEARN</b>delivery, end to end.</p><p class='lp'><b>BUILD</b>the whole system: estate ingested, model served, triage with human review, legacy systems through MCP, deployed with Terraform, secured, traced, evaluated.</p><p class='lp'><b>PROVE</b>a stranger can deploy it from the README in under an hour, and a compliance officer can read the controls map without asking questions.</p></div><div class='rung'><div class='rt'><span class='rn'>P12</span>Client Simulation Pack<span class='meta'>weeks 65-68 · ~20h</span></div><p class='lp'><b>LEARN</b>discovery, demo and pushback.</p><p class='lp'><b>BUILD</b>recorded mock discovery, demo and pushback sessions.</p><p class='lp'><b>PROVE</b>discovery runs 45 minutes without notes, and any prompt can be decomposed out loud in five minutes.</p></div>
+<table class='tbl'><tr><th>#</th><th>Competence</th><th>Proved by</th><th>Hours</th></tr><tr><td>1</td><td>Build and ship software</td><td>P4</td><td>~120</td></tr><tr><td>2</td><td>Deploy it</td><td>P7-P8</td><td>~80</td></tr><tr><td>3</td><td>Integrate into a client's messy estate</td><td>P9 + flagship</td><td>~100</td></tr><tr><td>4</td><td>Debug live, under pressure</td><td>P10 break-it drills</td><td>~40</td></tr><tr><td>5</td><td>Security and compliance</td><td>P10 + flagship compliance pack</td><td>~50</td></tr><tr><td>6</td><td>Client-facing skills</td><td>P12</td><td>~30</td></tr><tr><td>7</td><td>Speed and prototyping</td><td>48-hour timeboxes inside P5 and P11</td><td>by repetition</td></tr><tr><td>8</td><td>Build with LLMs</td><td>P5, P6, flagship</td><td>~80</td></tr><tr><td>9</td><td>Regulated-domain translation</td><td>flagship compliance pack</td><td>sharpened by use</td></tr></table>
+<p class='csub' style='margin-top:12px'>Competence 9, regulated-domain translation, is the differentiator the UK market pays a premium for.</p>
+</div>
+
+<div class='flag'>
+<div class='kt'>The flagship · Climb 3</div>
+<h2>Project S13: the SEND Integration Backbone, built as public infrastructure</h2>
+<p>33 weeks, about 275 hours, inside the 18 months. A platform of services and data layers exposed through API contracts, not an app: public infrastructure for the management of special educational needs and disabilities. The platform manages SEND and nothing else, and is attached to no other project. It is built from public data on a documented synthetic estate, so no real child's data is used anywhere.</p>
+<p>Seven planes carry it: a deterministic statutory deadline engine over the Children and Families Act 2014, its rules held in a versioned rule pack so a change in the law is a pack revision, not a code rewrite; a multi-agency interoperability fabric on the NHS's UK Core standard; a plan-quality service with its own evaluation harness; optimisation services that recommend and never decide; a thin reference client proving the contracts end to end; a governance and assurance plane; and a national learning loop.</p>
+<p>Eight milestones carry the build. The standard it must meet: open by default, standards before products, built once and run everywhere (onboarding a second council is configuration, demonstrated), rules as data, and real national scale. The bar is deliberately painstaking: a measurable bar for every plane, hand-labelled benchmarks, break-it drills, and receipts for every claim. It never scores a child's suitability for assessment, never drafts tribunal arguments without human authorship, and carries a citation on every generated statement.</p>
+</div>
+
+<div class='arrive'></div>
+
+<div class='arrive'>
+<h2>Arrival: FDE-ready</h2>
+<p>The story employers ask for: the problem, how it was designed, built, tested and deployed, and what happened with real users. Each climb leaves its proof behind as you pass it: working systems, eval tables, compliance packs, and the exam results. The programme closes with a mock client case study scored on a stated rubric, the two things code alone cannot show. That portfolio, not a certificate alone, is what the interviews read.</p>
+</div>
+</div>
+
+<footer><div><a href='courses.html'>Courses</a><a href='jobs.html'>Jobs</a> <a href='library.html'>Library</a>  <a href='community.html'>Community</a> <a href='pathway.html'>Pathway</a> <a href='news.html'>News</a><a href='repos.html'>Repos</a></div><div style='margin-top:10px'>&copy; 2026 TechClout &middot; Birmingham, United Kingdom</div></footer>
+<script>
+/* tutor dashboard door (3 Nov 2026) */
+(function(){var n=document.querySelector('.topnav nav');if(!n)return;fetch('/api/me',{cache:'no-store'}).then(function(r){return r.json()}).then(function(m){if(m&&m.ok&&m.is_admin&&!n.querySelector('.dashlink')){var a=document.createElement('a');a.href='/admin';a.className='dashlink';a.textContent='Dashboard';n.appendChild(a)}}).catch(function(){})})();
+</script></body></html>

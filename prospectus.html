@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang='en'>
+<head>
+<meta charset='utf-8'>
+<meta name='viewport' content='width=device-width, initial-scale=1'>
+<title>The prospectus &middot; TechClout</title>
+<meta name='description' content='The two programmes beyond the Foundation: the Architect-Professional course and the Forward Deployed Engineer programme, described rung by rung.'>
+<style>
+:root{--bg:#0a1626;--panel:#0f2033;--ink:#f4fbff;--muted:#9dbdd4;--faint:#6d93ab;--cyan:#2cc3ea;--cyan2:#7fdcf5;--line:rgba(124,220,245,.16);--on:#0b1b31}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font-family:Tahoma,'Segoe UI',Verdana,sans-serif;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+.topnav{position:sticky;top:0;z-index:10;background:rgba(10,22,38,.94);border-bottom:1px solid rgba(124,220,245,.12)}
+.topnav .in{max-width:1080px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;padding:18px 24px}
+.brand{font-weight:800;font-size:17px;color:var(--ink);text-decoration:none;letter-spacing:.02em}
+.brand i{display:inline-block;width:10px;height:10px;border-radius:3px;background:var(--cyan);margin-right:9px}
+.topnav nav a{color:var(--muted);font-size:14px;font-weight:600;text-decoration:none;margin-left:24px}
+.topnav nav a:hover{color:var(--cyan2)}
+a:focus-visible{outline:2px solid var(--cyan2);outline-offset:3px;border-radius:6px}
+.hero{padding:92px 0 68px}
+.k{font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--cyan)}
+h1{font-size:clamp(36px,6vw,56px);line-height:1.08;font-weight:800;letter-spacing:-.02em;margin:16px 0 18px;max-width:780px}
+.sub{font-size:19px;color:var(--muted);line-height:1.55;max-width:660px}
+.cta-row{display:flex;gap:14px;margin-top:36px;flex-wrap:wrap}
+.btn{font-size:15px;font-weight:800;color:var(--on);background:var(--cyan);padding:14px 26px;border-radius:12px;text-decoration:none}
+.btn:hover{background:var(--cyan2)}
+.btn.ghost{background:#12263f;color:var(--cyan2);border:1px solid rgba(124,220,245,.28)}
+.shelf{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin:26px 0 8px}
+.card{display:flex;flex-direction:column;gap:9px;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:28px 26px;text-decoration:none;color:var(--ink);transition:border-color .15s ease,transform .15s ease}
+.card:hover{border-color:rgba(124,220,245,.45);transform:translateY(-2px)}
+.card .t{font-size:18px;font-weight:700;line-height:1.3}
+.card .d{font-size:14.5px;color:var(--muted);line-height:1.55}
+.card .go{margin-top:auto;padding-top:10px;font-size:13px;font-weight:800;color:var(--cyan);letter-spacing:.02em}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.lesson{display:flex;gap:12px;align-items:baseline;background:var(--panel);border:1px solid rgba(124,220,245,.14);border-radius:12px;padding:16px 18px;text-decoration:none;color:var(--ink)}
+.lesson:hover{border-color:rgba(124,220,245,.45)}
+.lesson .n{font-size:12px;font-weight:800;color:var(--cyan);min-width:24px}
+.lesson .t{font-size:15px;font-weight:600;line-height:1.4}
+.lesson .go{margin-left:auto;font-size:12.5px;font-weight:800;color:var(--cyan2);white-space:nowrap}
+h2.sec{font-size:26px;font-weight:800;letter-spacing:-.01em;margin:64px 0 8px}
+.psec{color:var(--muted);font-size:15.5px;margin:0 0 24px;line-height:1.6;max-width:680px}
+.note{font-size:14px;color:var(--faint);margin-top:26px}
+footer{border-top:1px solid rgba(124,220,245,.12);margin-top:92px;padding:30px 0 52px;color:var(--faint);font-size:13.5px}
+footer a{color:#8fb3c9;text-decoration:none;margin-right:20px}
+footer a:hover{color:var(--cyan2)}
+@media(max-width:560px){.hero{padding:64px 0 48px}.topnav nav a{margin-left:14px;font-size:13px}}
+
+.panel{display:flex;flex-direction:column;gap:9px;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:26px 24px}
+.panel .t{font-size:17px;font-weight:700;line-height:1.35}
+.panel .d{font-size:14.5px;color:var(--muted);line-height:1.6}
+.panel .n{font-size:12px;font-weight:800;color:var(--cyan);letter-spacing:.08em}
+.payrow{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px 20px;font-size:14.5px;color:var(--muted);line-height:1.6}
+.payrow .who{color:var(--ink);font-weight:700}
+.payrow .amt{color:var(--cyan2);font-weight:800}
+
+/* burger menu (3 Nov 2026) */
+.burger{display:none;cursor:pointer;padding:8px 6px;border:1px solid rgba(124,220,245,.25);border-radius:8px;flex:none}
+.burger span{display:block;width:20px;height:2px;background:var(--cyan2);margin:3px 0;border-radius:2px}
+#nv{display:none}
+@media(max-width:560px){
+.topnav .in{flex-wrap:wrap}
+.burger{display:block}
+.topnav nav{display:none;flex-direction:column;align-items:stretch;width:100%;margin-top:12px;padding:6px;background:var(--panel);border:1px solid var(--line);border-radius:10px}
+.topnav nav a{display:block;margin:0;padding:10px 12px;border-radius:8px;font-size:15px}
+.topnav nav a:hover{background:var(--on)}
+#nv:checked ~ nav{display:flex}
+}
+
+.backbtn{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border:1px solid rgba(124,220,245,.25);border-radius:8px;color:var(--cyan2);font-size:16px;text-decoration:none;flex:none}.backbtn:hover{background:rgba(124,220,245,.08)}.burger{display:none;cursor:pointer;padding:8px 6px;border:1px solid rgba(124,220,245,.25);border-radius:8px;flex:none}.burger span{display:block;width:20px;height:2px;background:var(--cyan2);margin:3px 0;border-radius:2px}#nv{display:none}@media(max-width:560px){.topnav .in{flex-wrap:wrap}.burger{display:block}.topnav nav{display:none;flex-direction:column;align-items:stretch;width:100%;margin-top:12px;padding:6px;background:var(--panel);border:1px solid var(--line);border-radius:10px}.topnav nav a{display:block;margin:0;padding:10px 12px;border-radius:8px;font-size:15px}}#nv:checked ~ nav{display:flex}</style>
+<style>
+/* register door (3 Nov 2026) */
+.authin{display:flex;align-items:center;gap:16px;flex:none;margin-left:26px}
+.authin .signin{color:#c3dcec;font-size:14px;font-weight:700}
+.authin .signin:hover{color:#7fdcf5}
+.authin .reg{background:linear-gradient(135deg,#f5b82e,#facc4b);color:#0b1b31;font-weight:800;font-size:13px;padding:9px 18px;border-radius:999px;box-shadow:0 6px 18px rgba(245,184,46,.25);letter-spacing:.02em}
+@media(max-width:560px){.authin{margin-left:10px;gap:10px}.authin .signin{display:none}.authin .reg{padding:8px 14px;font-size:12px}}
+</style><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon.ico" sizes="32x32"><link rel="apple-touch-icon" href="/apple-touch-icon.png"></head>
+<body>
+<div class='topnav'><div class='in'><a class='backbtn' href='#' aria-label='Go back' onclick='if(document.referrer&&document.referrer.indexOf("techclout")>-1){history.back()}else{location.href="index.html"};return false'>&larr;</a><a class='brand' href='/index.html'><img class='brandlogo' src='/img/logo_dark_header.png' alt='TechClout' style='height:min(30px,6vw);width:auto;display:block'></a><input type='checkbox' id='nv'><label class='burger' for='nv' aria-label='Open menu'><span></span><span></span><span></span><span></span></label><nav><a href='courses.html'>Courses</a><a href='jobs.html'>Jobs</a><a href='library.html'>Library</a><a href='community.html'>Community</a><a href='pathway.html'>Pathway</a><a href='news.html'>News</a><a href='repos.html'>Repos</a></nav><span class='authin'><a class='signin' href='login.html'>Sign in</a><a class='reg' href='register.html'>Register</a></span></div></div>
+
+
+<div class='wrap'><div class='hero' style='padding-bottom:44px'>
+<div class='k'>The prospectus</div>
+<h1 style='font-size:clamp(30px,5vw,44px)'>What comes after the Foundation.</h1>
+<p class='sub'>Two programmes sit beyond the first course, described here rung by rung. Each opens only when its gate is cleared. Nothing is sold before it exists.</p>
+</div>
+
+<h2 class='sec'>How every lesson works</h2>
+<p class='psec'>Every lesson in every programme keeps the same three lines. You learn one idea at a time, you build one piece of the running project, and you prove it with a line that says exactly what must be true before the rung is climbed. Nothing is marked done on a feeling.</p>
+<div class='shelf'>
+<div class='panel'><span class='n'>LEARN</span><span class='t'>One idea, plainly</span><span class='d'>A visual explainer in everyday words. One idea at a time, nothing assumed.</span></div>
+<div class='panel'><span class='n'>BUILD</span><span class='t'>One piece, click by click</span><span class='d'>A build step on the running project. You type every command yourself.</span></div>
+<div class='panel'><span class='n'>PROVE</span><span class='t'>One done-when line</span><span class='d'>A checkpoint that says what must be true, or an exam-style question for your log.</span></div>
+</div>
+
+<h2 class='sec'>Programme 1 &middot; The Architect-Professional course</h2>
+<p class='psec'><strong>12 lessons &middot; three movements &middot; opens after the Foundations gate.</strong> The running project grows up. What began as one home becomes a company system: many tenants, connections to old systems, cost dashboards, security and testing at scale. This is the course for the second exam on the ladder, the Architect-Professional.</p>
+<div class='shelf'>
+<div class='panel'><span class='n'>01</span><span class='t'>Many homes, one system</span><span class='d'>The second tenant &middot; the wall between homes &middot; one brain, many rooms &middot; the meter in the hall.</span></div>
+<div class='panel'><span class='n'>02</span><span class='t'>The company grows around it</span><span class='d'>The old filing cabinet &middot; the front door with keys &middot; the watchtower &middot; the ledger.</span></div>
+<div class='panel'><span class='n'>03</span><span class='t'>Proving it holds</span><span class='d'>The net under the tightrope &middot; locks on every floor &middot; the blueprint on the wall &middot; the professional gate.</span></div>
+</div>
+<p class='psec'>The proof at the end is the exam itself: $175, 120 minutes, pass mark 720 out of 1000, no Foundations prerequisite although both help. The habit before it does not change: two timed mocks in a row above the bar, sat a day apart.</p>
+
+<h2 class='sec'>Programme 2 &middot; The Forward Deployed Engineer programme</h2>
+<p class='psec'><strong>About 24 lessons &middot; six movements &middot; one project rung every two to three weeks.</strong> Built on the nine competences of the forward deployed engineer, taught through twelve projects. Each project carries its own done-when proof, and you climb it at the pace the cohort is designed for.</p>
+<div class='shelf'>
+<div class='panel'><span class='n'>M0</span><span class='t'>The workshop</span><span class='d'>Tools, git, cloud accounts, budgets. Proof: hello, GitHub.</span></div>
+<div class='panel'><span class='n'>M1</span><span class='t'>The engineering base</span><span class='d'>Scripts, tests, public data, a keyed API. Proof: five tests green, and secrets never in the repository.</span></div>
+<div class='panel'><span class='n'>M2</span><span class='t'>The model layer</span><span class='d'>Structured reading, eval tables, a safe tool server. Proof: category and urgency as data, and a refusal on dangerous tools.</span></div>
+<div class='panel'><span class='n'>M3</span><span class='t'>Deploy</span><span class='d'>Containers, pipelines, infrastructure as code. Proof: one apply up, one destroy down.</span></div>
+<div class='panel'><span class='n'>M4</span><span class='t'>Integrate and secure</span><span class='d'>Legacy data, sign-on, secrets, tracing. Proof: row counts reconcile, and no wildcards in the policy review.</span></div>
+<div class='panel'><span class='n'>M5</span><span class='t'>The full deployment and the client</span><span class='d'>End to end, compliance, handover, rehearsal. Proof: a stranger deploys it from the README in under an hour.</span></div>
+</div>
+<p class='psec'>Every proof line is a done-when clause. Each says exactly what must be true before the rung counts as climbed, so a stranger can check your work and agree.</p>
+
+<h2 class='sec'>The flagship &middot; Project S13, its own course</h2>
+<p class='psec'><strong>33 weeks &middot; about 275 hours &middot; eight milestone modules.</strong> A platform of services for the management of SEND, built as public infrastructure. It manages SEND and nothing else, and it is attached to no other project.</p>
+<p class='psec'>It is built against a fictional authority on a documented synthetic estate, so no real child's data is anywhere in it. The bar is deliberately painstaking: a measurable bar for every part of the platform, benchmarks labelled by hand, deliberate break-it drills, and receipts for every claim. Its outline opens with the programme.</p>
+
+<h2 class='sec'>The order, plainly</h2>
+<p class='psec'>The first course is open now: twenty lessons that climb to the Architect-Foundations exam. The Architect-Professional course opens once that gate is cleared. The Forward Deployed Engineer programme follows it, and the flagship opens with its own outline. Each programme opens only when its gate is cleared.</p>
+<div class='payrow' style='border:none;padding:18px 0 0'>
+<a class='btn' href='pathway.html'>The full ladder, rung by rung</a>
+<a class='btn ghost' href='login.html'>Students sign in</a>
+</div>
+</div>
+
+<footer><div><a href='courses.html'>Courses</a><a href='jobs.html'>Jobs</a><a href='library.html'>Library</a><a href='community.html'>Community</a><a href='pathway.html'>Pathway</a><a href='news.html'>News</a><a href='repos.html'>Repos</a></div><div style='margin-top:10px'>&copy; 2026 TechClout &middot; Birmingham, United Kingdom</div></footer>
+<script>
+/* tutor dashboard door (3 Nov 2026) */
+(function(){var n=document.querySelector('.topnav nav');if(!n)return;fetch('/api/me',{cache:'no-store'}).then(function(r){return r.json()}).then(function(m){if(m&&m.ok&&m.is_admin&&!n.querySelector('.dashlink')){var a=document.createElement('a');a.href='/admin';a.className='dashlink';a.textContent='Dashboard';n.appendChild(a)}}).catch(function(){})})();
+</script></body>
+</html>
