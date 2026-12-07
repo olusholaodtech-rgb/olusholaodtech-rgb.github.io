@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang='en'>
+<head>
+<meta charset='utf-8'>
+<meta name='viewport' content='width=device-width, initial-scale=1'>
+<title>Getting less wrong: the tap, the static and the folded grid · TechClout</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<style>
+:root{--bg:#0a1626;--panel:#0f2033;--ink:#f4fbff;--muted:#9dbdd4;--faint:#6d93ab;--cyan:#2cc3ea;--cyan2:#7fdcf5;--line:rgba(124,220,245,.16);--on:#0b1b31}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font-family:-apple-system,'Segoe UI','Trebuchet MS',Verdana,sans-serif;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+.topnav{position:sticky;top:0;z-index:10;background:rgba(10,22,38,.94);border-bottom:1px solid rgba(124,220,245,.12)}
+.topnav .in{max-width:1080px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;padding:18px 24px}
+.brand{font-weight:800;font-size:17px;color:var(--ink);text-decoration:none;letter-spacing:.02em}
+.brand i{display:inline-block;width:10px;height:10px;border-radius:3px;background:var(--cyan);margin-right:9px}
+.topnav nav a{color:var(--muted);font-size:14px;font-weight:600;text-decoration:none;margin-left:24px}
+.topnav nav a:hover{color:var(--cyan2)}
+a:focus-visible{outline:2px solid var(--cyan2);outline-offset:3px;border-radius:6px}
+.hero{padding:56px 0 34px}
+.main{max-width:900px;margin:0 auto;padding:0 24px 70px}
+.k{font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--cyan)}
+h1.title{font-size:clamp(26px,4.4vw,38px);line-height:1.15;font-weight:800;letter-spacing:-.02em;margin:12px 0 22px;max-width:820px}
+.lead{font-size:17px;color:var(--muted);line-height:1.6;max-width:720px}
+.sec{margin-top:56px}
+.sechead{display:flex;align-items:baseline;gap:14px;margin-bottom:18px}
+.sechead .num{font-size:13px;font-weight:800;color:var(--cyan);letter-spacing:.08em}
+.sechead h2{font-size:24px;font-weight:800;letter-spacing:-.01em}
+.sec p{font-size:16px;color:var(--muted);line-height:1.7;max-width:720px;margin:0 0 16px}
+.sec p code,.sec li code{font-family:'SF Mono',Menlo,Consolas,monospace;font-size:14px;background:#0c1c30;color:var(--cyan2);padding:2px 7px;border-radius:6px;border:1px solid rgba(124,220,245,.18)}
+.sec li{font-size:16px;color:var(--muted);line-height:1.7;margin:0 0 12px;max-width:720px}
+.sec ol{padding-left:22px}
+.sec strong{color:var(--ink);font-weight:700}
+.sec a{color:var(--cyan2);text-decoration:underline}
+figure{margin:20px 0}
+figure img{width:100%;border-radius:14px;display:block;border:1px solid rgba(124,220,245,.14)}
+figcaption{font-size:12.5px;color:var(--faint);margin-top:8px;line-height:1.5}
+.tm{background:#08111f;border:1px solid rgba(124,220,245,.28);border-radius:14px;padding:18px 18px 14px;margin:8px 0 18px;max-width:760px}
+.tmv{display:flex;gap:14px;flex-wrap:wrap;margin-top:10px}
+.tmv button{font-size:13.5px;font-weight:800;color:var(--on);background:var(--cyan);border:none;border-radius:10px;padding:11px 16px;cursor:pointer}
+.tmv button:hover{background:var(--cyan2)}
+.tmv button.ghost{background:#12263f;color:var(--cyan2);border:1px solid rgba(124,220,245,.28)}
+.filebox{font-family:'SF Mono',Menlo,Consolas,monospace;font-size:13.5px;color:#bfeaf6;background:#050b14;border-radius:10px;padding:14px;min-height:96px;line-height:1.7;white-space:pre-wrap;border:1px solid rgba(124,220,245,.12)}
+.walktitle{font-size:15px;font-weight:800;color:var(--cyan2);margin-bottom:6px}
+.walkdesc{font-size:14.5px;color:var(--muted);line-height:1.6}
+.tstatus{font-size:13px;color:var(--faint);margin-top:10px;min-height:18px}
+.btnrow{display:flex;gap:14px;margin-top:30px;flex-wrap:wrap}
+.btn{font-size:15px;font-weight:800;color:var(--on);background:var(--cyan);padding:14px 26px;border-radius:12px;text-decoration:none}
+.btn:hover{background:var(--cyan2)}
+.btn.ghost{background:#12263f;color:var(--cyan2);border:1px solid rgba(124,220,245,.28)}
+.f{margin-top:30px;font-size:12.5px;color:var(--faint);line-height:1.6}
+@media(max-width:560px){.hero{padding:40px 0 24px}}
+</style>
+
+<body>
+<div class='topnav'><div class='in'><a class='brand' href='/index.html'><img class='brandlogo' src='/img/logo_dark_header.png' alt='TechClout' style='height:min(30px,6vw);width:auto;display:block'></a><nav><a href='../courses.html'>Courses</a><a href='../library.html'>Library</a></nav></div></div>
+<div class='main'>
+<div class='hero'>
+<div class='k'>Lesson 12 lecture note · AI Engineering · FixMyHome</div>
+<h1 class='title'>Getting less wrong: the tap, the static and the folded grid</h1>
+<p class='lead'>Lesson 12 in one line: optimisation is many small steps toward less wrong, information measures surprise, and SVD shrinks a big grid to its essence. By the end you will have run gradient descent by hand on one number for five steps on paper, then the same five steps in the notebook, and checked the two agree.</p>
+</div>
+
+<div class='sec'>
+<div class='sechead'><span class='num'>01</span><h2>One tap, less wrong</h2></div>
+<figure><img src='note_imgs/l12_hero.jpg' alt='Hands tapping a mallet against a chisel shaping a rough clay block under a lamp' loading='lazy'><figcaption>Each tap takes the block a little less wrong. · AI-generated illustration · The TechClout AI course</figcaption></figure>
+<p>Watch a sculptor at the block. No single tap carves the statue; every tap takes the clay a little less wrong, and after many small taps the form is simply there. Training a model is the same: each step nudges the numbers downhill on the error hill from lesson 10, and less wrong is the whole direction of travel.</p>
+<p>Words on screen for this lesson: <strong>LESS WRONG EVERY STEP</strong>.</p>
+</div>
+
+<div class='sec'>
+<div class='sechead'><span class='num'>02</span><h2>The needle and the surprise</h2></div>
+<figure><img src='note_imgs/l12_radio.jpg' alt='Hands tuning a vintage radio until the needle settles on a clear signal' loading='lazy'><figcaption>The needle settles where the signal drowns the static. · AI-generated illustration · The TechClout AI course</figcaption></figure>
+<p>Turn an old radio's dial and you can hear the difference between signal and static. The needle settles where the sound stops surprising you: a clear station repeats what you can predict, and static is all surprise. Information measures exactly that, surprise. A model's error is a kind of static, and each training step tunes the dial until less of it is left.</p>
+</div>
+
+<div class='sec'>
+<div class='sechead'><span class='num'>03</span><h2>The grid that folds small</h2></div>
+<figure><img src='note_imgs/l12_fold.jpg' alt='Hands folding a large sheet printed with a faint grid of numbers into a compact square' loading='lazy'><figcaption>The big grid folds into small ones that rebuild it. · AI-generated illustration · The TechClout AI course</figcaption></figure>
+<p>Take a big grid of numbers, the kind from lesson 9. There is a trick, SVD, that folds it into a few small grids which rebuild it almost exactly: the essence kept, the noise dropped. The lesson-8 letter compressed through a data centre this way. Today it stays a picture you can hold; the hands-on version returns later in the course.</p>
+</div>
+
+<div class='sec'>
+<div class='sechead'><span class='num'>04</span><h2>Five steps on paper</h2></div>
+<figure><img src='note_imgs/l12_steps.jpg' alt='A notebook hill with five numbered pencilled dots stepping down the slope' loading='lazy'><figcaption>Five taps, five numbers, all written by hand first. · AI-generated illustration · The TechClout AI course</figcaption></figure>
+<p>Now the walk itself, on one number. The error is <strong>(point - 3) squared</strong> again, the ball starts at 10, and each tap is the lesson-10 step: move 0.2 times the slope. Five taps, each one written down before the next. The error starts at 49 and you will watch it fall, tap by tap, toward the valley.</p>
+</div>
+
+<div class='sec'>
+<div class='sechead'><span class='num'>05</span><h2>Take the five steps here</h2></div>
+<p>Same walk, same five taps, no pencil needed. Watch the error column as you go.</p>
+<div class='demo'>
+<button class='posb' id='tapb'>TAKE ONE OF THE FIVE STEPS</button>
+<button class='resetb' id='rtap'>RESET</button>
+<div class='filebox' id='tbox'>press TAKE ONE OF THE FIVE STEPS to make the first tap</div>
+<div class='buildstatus' id='tstatus'></div>
+</div>
+</div>
+
+<div class='sec'>
+<div class='sechead'><span class='num'>06</span><h2>Build 12: run gradient descent by hand</h2></div>
+<figure><img src='note_imgs/l12_build.jpg' alt='Hands writing five steps in a notebook beside a laptop showing a falling line' loading='lazy'><figcaption>Build 12: paper first, notebook second, then compare. · AI-generated illustration · The TechClout AI course</figcaption></figure>
+<p>Pencil and notebook, 30 to 45 minutes.</p>
+<p><strong>1.</strong> On paper, draw the valley (point - 3) squared and place the ball at 10. <strong>2.</strong> Work five steps by hand with the rule: next = point minus 0.2 times the slope, where the slope of (point - 3) squared is 2 times (point - 3). Write each new number and its error. <strong>3.</strong> Go to <strong>colab.research.google.com</strong>, open the notebook you made in lesson 2, click <strong>+ Code</strong> for a fresh cell. <strong>4.</strong> Paste these four lines and run once:</p>
+<pre>1  x = 10.0
+2  for step in range(5):
+3      x = x - 0.2 * 2 * (x - 3)   # one tap of the chisel
+4      print(step + 1, round(x, 3), round((x - 3) ** 2, 3))</pre>
+<p><strong>5.</strong> Read the five printed rows: the number and its error, tap by tap. <strong>6.</strong> Check the two agree: your paper column and the notebook's column, step for step. If one differs, the walk will show you where the slip happened. <strong>7.</strong> Write one dated line: which step took the biggest bite of error, and why. (Hint: it is the first one, on the steepest ground.)</p>
+<figure><img src='note_imgs/l12_you.jpg' alt='A learner pausing at the workshop desk at night, notebook and laptop open' loading='lazy'><figcaption>Five taps on paper, five in the notebook, one lesson. · AI-generated illustration · The TechClout AI course</figcaption></figure>
+<p>That closes the maths module. Next up, lesson 13: lines that learn, the first lesson of machine learning.</p>
+</div>
+</div>
+
+<script>
+(function(){
+function el(id){return document.getElementById(id);}
+var x=10.0, taps=0;
+function err(v){return (v-3)*(v-3);}
+function fmt(v){return v.toFixed(3);}
+function show(){
+ el('tbox').textContent='after '+taps+' of the five taps:\nthe number: '+fmt(x)+'\nthe error:   '+fmt(err(x));
+}
+document.getElementById('tapb').addEventListener('click',function(){
+ if(taps>=5){el('tstatus').textContent='all five taps done. press RESET to walk it again.';return;}
+ x=x-0.2*2*(x-3); taps++; show();
+ if(taps===5){el('tstatus').textContent='five taps: the error fell from 49.000 to '+fmt(err(x))+'. still above the valley; more taps would take it lower.';}
+ else{el('tstatus').textContent='tap '+taps+' of 5: the error fell to '+fmt(err(x))+'. steepest ground, biggest bite.';}
+});
+document.getElementById('rtap').addEventListener('click',function(){
+ x=10.0; taps=0;
+ el('tbox').textContent='press TAKE ONE OF THE FIVE STEPS to make the first tap';
+ el('tstatus').textContent='';
+});
+})();
+</script>
+</body>
+</html>

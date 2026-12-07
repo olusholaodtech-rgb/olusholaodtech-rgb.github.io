@@ -1,0 +1,358 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Data Engineering · Course Walk · TechClout</title>
+<meta name="description" content="Walk the TechClout Data Engineering spine: sixteen phases, two projects, one gate per phase.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<style>
+:root{--bg:#07111f;--panel:rgba(10,22,38,.94);--ink:#f4fbff;--muted:#9dbdd4;--faint:#6d93ab;--cyan:#2cc3ea;--cyan2:#7fdcf5;--line:rgba(124,220,245,.16);--on:#0b1b31}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font-family:Tahoma,'Segoe UI',Verdana,sans-serif;-webkit-font-smoothing:antialiased}
+.topnav{position:fixed;top:0;left:0;right:0;z-index:20;background:rgba(10,22,38,.94);border-bottom:1px solid var(--line)}
+.topnav .wrap{max-width:1080px;margin:0 auto;padding:13px 20px;display:flex;align-items:center}
+.brand{font-weight:800;font-size:16px;color:var(--ink);text-decoration:none;letter-spacing:.02em;display:flex;align-items:center}
+.brand img{height:min(26px,6vw);margin-right:10px}
+.brand i{display:inline-block;width:10px;height:10px;border-radius:3px;background:var(--cyan);margin-right:9px}
+.topnav nav{margin-left:auto}
+.topnav nav a{color:var(--muted);font-size:13.5px;font-weight:600;text-decoration:none;margin-left:18px}
+.topnav nav a:hover{color:var(--cyan2)}
+#three{position:fixed;inset:0;top:49px;bottom:34px;z-index:1}
+#three canvas{display:block}
+.footbar{position:fixed;left:0;right:0;bottom:0;z-index:20;background:rgba(10,22,38,.92);border-top:1px solid var(--line);color:var(--faint);font-size:12px;padding:9px 20px;display:flex;gap:18px;align-items:center}
+.footbar a{color:#8fb3c9;text-decoration:none}
+.footbar a:hover{color:var(--cyan2)}
+.footbar .sp{margin-left:auto}
+.k{font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--cyan)}
+#chip{position:fixed;top:64px;right:16px;z-index:15;background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:7px 14px;font-size:12px;font-weight:800;color:var(--cyan2);letter-spacing:.06em}
+#hint{position:fixed;right:16px;bottom:48px;z-index:15;color:var(--faint);font-size:12px}
+#intro,#fin{position:fixed;inset:0;top:49px;z-index:30;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(4,10,18,.22)}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:26px 26px 22px;max-width:600px;max-height:82vh;overflow:auto}
+.panel h1{font-size:23px;margin:6px 0 4px;letter-spacing:.01em}
+.panel .sub{font-size:14.5px;color:var(--muted);line-height:1.6;margin:10px 0 16px}
+.prow{display:flex;align-items:flex-start;gap:10px;margin:9px 0}
+.dot{width:11px;height:11px;border-radius:4px;margin-top:4px;flex:none}
+.dot.inb{background:var(--cyan)}
+.dot.key{background:var(--cyan2)}
+.prow p{margin:0;font-size:14px;color:var(--muted);line-height:1.55}
+.prow b{color:var(--ink);font-weight:800}
+.btn{display:inline-block;font-size:14.5px;font-weight:800;color:var(--on);background:var(--cyan);padding:12px 24px;border-radius:12px;border:0;cursor:pointer;font-family:inherit;text-decoration:none}
+.btn:hover{background:var(--cyan2)}
+.btn.ghost{background:#12263f;color:var(--cyan2);border:1px solid rgba(124,220,245,.28)}
+.btn.ghost:hover{border-color:rgba(124,220,245,.5)}
+.btnrow{display:flex;gap:12px;margin-top:18px;flex-wrap:wrap}
+#card{position:fixed;left:16px;bottom:46px;z-index:25;width:min(460px,calc(100% - 32px));background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px 20px 14px;max-height:min(52vh,420px);overflow:auto;display:none}
+#card h2{font-size:18px;margin:4px 0 10px}
+#card .sec{margin:10px 0}
+#card .sec p{margin:3px 0 0;font-size:13.5px;color:var(--muted);line-height:1.55}
+#card .k2{font-size:10.5px;font-weight:800;letter-spacing:.13em;text-transform:uppercase}
+#card .k2.lb{color:#6d93ab}
+#card .k2.ib{color:var(--cyan)}
+#card .k2.ks{color:var(--cyan2)}
+#card .k2.gt{color:var(--ink)}
+#card .gline{border-left:2px solid rgba(124,220,245,.4);padding-left:10px;margin-left:-12px}
+.navrow{display:flex;align-items:center;gap:10px;margin-top:14px}
+.navrow .sp{flex:1}
+.navrow button{font-family:inherit;font-size:13px;font-weight:800;color:var(--cyan2);background:#12263f;border:1px solid rgba(124,220,245,.28);border-radius:10px;padding:9px 16px;cursor:pointer}
+.navrow button:hover{border-color:rgba(124,220,245,.5)}
+.navrow button:disabled{opacity:.35;cursor:default}
+#pos{font-size:12px;font-weight:800;color:var(--faint);letter-spacing:.06em}
+#fallback{position:relative;z-index:2;max-width:760px;margin:80px auto 60px;padding:0 20px;display:none}
+#fallback h1{font-size:22px}
+.fb{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin:14px 0}
+.fb h3{margin:4px 0 8px;font-size:17px}
+.fb p{font-size:14px;color:var(--muted);line-height:1.55;margin:7px 0}
+.fb b{color:var(--cyan2)}
+@media (max-width:640px){
+ .topnav nav a{margin-left:12px;font-size:12.5px}
+ #chip{top:auto;bottom:92px;right:12px}
+ #hint{display:none}
+}
+</style>
+</head>
+<body>
+<header class="topnav"><div class="wrap">
+ <a class="brand" href="/"><img src="/img/logo_dark_header.png" alt="TechClout">TECHCLOUT</a>
+ <nav><a href="/courses.html">Courses</a><a href="/library.html">Library</a><a href="/community.html">Community</a><a href="/pathway.html">Pathway</a></nav>
+</div></header>
+
+<div id="three"></div>
+<div id="chip">Phase 1 of 16</div>
+<div id="hint">Drag to look around &middot; click a station</div>
+
+<div id="intro"><div class="panel">
+ <div class="k">Data Engineering &middot; The course walk</div>
+ <h1>Sixteen phases. Two projects. One spine.</h1>
+ <p class="sub">Everything in this course is learned twice, once in each world. Walk the spine and see what you build, week by week, and the gate that ends every phase.</p>
+ <div class="prow"><span class="dot inb"></span><p><b>data-inbox.</b> A Gmail for personal data usage in the UK. One inbox where you see, day by day, what organisations have done with your personal data.</p></div>
+ <div class="prow"><span class="dot key"></span><p><b>KeyStone Digital Vestry.</b> The strong box that holds a real small business together: bookings, staff hours, money, and the agents around it.</p></div>
+ <div class="btnrow"><button class="btn" id="tourBtn">Play the tour</button><button class="btn ghost" id="freeBtn">Explore free</button></div>
+</div></div>
+
+<div id="fin" style="display:none"><div class="panel">
+ <div class="k">End of the spine</div>
+ <h1>Every gate green.</h1>
+ <p class="sub">A stranger clones the public repo and every gate passes. That is the whole course, walked. Lessons open as each phase is built.</p>
+ <div class="btnrow"><button class="btn" id="againBtn">Walk it again</button><a class="btn ghost" href="/data-engineering.html">Back to the course</a></div>
+</div></div>
+
+<div id="card">
+ <div class="k" id="cardWeek"></div>
+ <h2 id="cardTitle"></h2>
+ <div class="sec"><span class="k2 lb">You learn</span><p id="cardLearn"></p></div>
+ <div class="sec"><span class="k2 ib">data-inbox</span><p id="cardInbox"></p></div>
+ <div class="sec"><span class="k2 ks">KeyStone</span><p id="cardKey"></p></div>
+ <div class="sec gline"><span class="k2 gt">The gate</span><p id="cardGate"></p></div>
+ <div class="navrow"><button id="prevBtn">&#8249; Back</button><span class="sp"></span><span id="pos"></span><span class="sp"></span><button id="nextBtn">Next &#8250;</button></div>
+</div>
+
+<section id="fallback"><p style="color:#9dbdd4;font-size:14px;margin:12px 0">This is the plain version of the walk. Your browser could not open the 3D view. Try another browser (Chrome or Safari, updated) or another device.</p><div class="fb"><div class="k">Phase 1 of 16 &middot; Week 0</div><h3>The developer standard kit</h3><p><b>data-inbox.</b> data-inbox is born from the same kit, with its folder structure and checks already in place.</p><p><b>KeyStone.</b> KeyStone is born from the same kit, and its first code reviews go on the calendar from day one.</p><p><b>The gate.</b> The empty repos pass their own checks, and a push to the private backup remote succeeds.</p></div>
+<div class="fb"><div class="k">Phase 2 of 16 &middot; Weeks 1–2</div><h3>The event contract</h3><p><b>data-inbox.</b> The event ledger and the person and key tables: the record every later phase writes into.</p><p><b>KeyStone.</b> The strong box foundation: schema first, one secure store for customers, services, staff, sessions and money. The first stories appear on the weekly revenue report.</p><p><b>The gate.</b> Restart the whole stack and lose nothing; a bad event is rejected by the validator and by the database.</p></div>
+<div class="fb"><div class="k">Phase 3 of 16 &middot; Week 3</div><h3>The first fetchers</h3><p><b>data-inbox.</b> The first two fetchers pull public sources in through the same interface, with saved responses so tests run offline.</p><p><b>KeyStone.</b> The intake engine's first fetchers bring bookings and documents in through the same interface.</p><p><b>The gate.</b> Cut the network mid-fetch, rerun, and prove zero duplicates and zero gaps.</p></div>
+<div class="fb"><div class="k">Phase 4 of 16 &middot; Week 4</div><h3>The warehouse</h3><p><b>data-inbox.</b> Raw, staging and mart layers land over the ledger.</p><p><b>KeyStone.</b> The money pipeline: profit per job and staff cost, visible the week it happens.</p><p><b>The gate.</b> The query plan shows partition pruning; a correction hides its original in the view while both rows stay in the ledger.</p></div>
+<div class="fb"><div class="k">Phase 5 of 16 &middot; Week 5</div><h3>Analytics engineering with dbt</h3><p><b>data-inbox.</b> The digest queries become tested, documented models.</p><p><b>KeyStone.</b> The weekly reports become tested, documented models the owner can trust.</p><p><b>The gate.</b> Plant a bad row and the test fails naming it; stall a source and freshness goes red.</p></div>
+<div class="fb"><div class="k">Phase 6 of 16 &middot; Week 6</div><h3>Orchestration with Airflow</h3><p><b>data-inbox.</b> The daily pipeline joins the schedule.</p><p><b>KeyStone.</b> The vestry's daily run joins the same schedule, same replay rules.</p><p><b>The gate.</b> Kill the run mid-flight, backfill the interval, and prove no duplicates and a correct watermark.</p></div>
+<div class="fb"><div class="k">Phase 7 of 16 &middot; Week 7</div><h3>The request engine</h3><p><b>data-inbox.</b> The request engine itself: draft, approve, send, track, parse.</p><p><b>KeyStone.</b> The tutoring school's own data requests run on the same engine: draft before send, approval every time.</p><p><b>The gate.</b> A synthetic request runs end to end; nothing is ever sent without an approval row; the one real bucket is encrypted and absent from fixtures and git.</p></div>
+<div class="fb"><div class="k">Phase 8 of 16 &middot; Week 8</div><h3>Streaming with Kafka</h3><p><b>data-inbox.</b> Events stream as they happen.</p><p><b>KeyStone.</b> Live updates across the strong box: every screen sees the change in seconds.</p><p><b>The gate.</b> Publish a burst and the inbox updates in seconds; delete the topic, rebuild it from the ledger, identical contents.</p></div>
+<div class="fb"><div class="k">Phase 9 of 16 &middot; Week 9</div><h3>The inbox and the doorbell</h3><p><b>data-inbox.</b> The inbox opens: a plain daily digest per person, and the doorbell for permission.</p><p><b>KeyStone.</b> The owner-facing dashboard and consent screens: the business sees itself in one place.</p><p><b>The gate.</b> A non-technical person uses the inbox; a consent request is answered and its receipt signature verifies; delete a person and the ledger row count does not move.</p></div>
+<div class="fb"><div class="k">Phase 10 of 16 &middot; Weeks 10–11</div><h3>Scale-up</h3><p><b>data-inbox.</b> All sources live at once, inside a time budget.</p><p><b>KeyStone.</b> The agent swarm arrives: Atlas researches, Relay communicates, Sentinel verifies.</p><p><b>The gate.</b> Every source passes the conformance test; the daily run completes for 100 persons inside a time budget.</p></div>
+<div class="fb"><div class="k">Phase 11 of 16 &middot; Weeks 12–13</div><h3>The courier</h3><p><b>data-inbox.</b> The courier keeps the inbox filled.</p><p><b>KeyStone.</b> The swarm works through one guarded door, with a human approving every send and every spend.</p><p><b>The gate.</b> The courier files a fixture mailbox correctly; low-confidence items land in the tray, never the ledger; an out-of-scope request is refused and logged.</p></div>
+<div class="fb"><div class="k">Phase 12 of 16 &middot; Week 14</div><h3>PySpark: rebuild from raw</h3><p><b>data-inbox.</b> The full rebuild job.</p><p><b>KeyStone.</b> KPI prediction retrained at scale on the same distributed job.</p><p><b>The gate.</b> The rebuild matches the live ledger, row for row.</p></div>
+<div class="fb"><div class="k">Phase 13 of 16 &middot; Weeks 15–16</div><h3>The capstone</h3><p><b>data-inbox.</b> The system goes live, monitored and documented.</p><p><b>KeyStone.</b> Website regrowth: the whole site rebuilds itself from the strong box, section by section.</p><p><b>The gate.</b> Wipe every outward surface and rebuild everything from the ledger alone; the API output must not change.</p></div>
+<div class="fb"><div class="k">Phase 14 of 16 &middot; Weeks 17–19</div><h3>Cloud and Terraform</h3><p><b>data-inbox.</b> The whole inbox moves to the cloud as code.</p><p><b>KeyStone.</b> The vestry goes live in the cloud for its real client.</p><p><b>The gate.</b> Tear it all down, rebuild it, prove no data lost and no duplicate loads.</p></div>
+<div class="fb"><div class="k">Phase 15 of 16 &middot; Weeks 20–21</div><h3>Quality, lineage, governance</h3><p><b>data-inbox.</b> Lineage: every row can explain where it came from.</p><p><b>KeyStone.</b> Code review sign-off as a first-class deliverable: every structural change carries a senior review.</p><p><b>The gate.</b> Sabotage a source and show which check catches it, who is told, and the lineage path from source to inbox.</p></div>
+<div class="fb"><div class="k">Phase 16 of 16 &middot; Weeks 22–24</div><h3>Careers and public release</h3><p><b>data-inbox.</b> The public release.</p><p><b>KeyStone.</b> Handover to the client, and the public release.</p><p><b>The gate.</b> A stranger clones the public repo and gets every gate green.</p></div></section>
+<noscript><style>#fallback{display:block!important}</style></noscript>
+
+<div class="footbar"><span>The lessons are still being built. This walk shows the spine they grow on.</span><span class="sp"></span><a href="/data-engineering.html">Course page</a><span>&copy; 2026 TechClout &middot; Birmingham, United Kingdom</span></div>
+
+<script type="importmap">
+{"imports":{"three":"/static/vendor/three.module.js","three/addons/":"/static/vendor/addons/"}}
+</script>
+<script>window.__ok=false;setTimeout(function(){if(!window.__ok){var f=document.getElementById("fallback");if(f)f.style.display="block";["three","chip","hint","intro","fin","card"].forEach(function(id){var e=document.getElementById(id);if(e)e.style.display="none"});}},12000);</script>
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+
+const PHASES = [{"w": "Week 0", "t": "The developer standard kit", "learn": "A repository is born properly: a handbook, task folders, a gate folder, a pull-request template, automatic code checks, and a private backup remote, so six months of work never sits on one laptop.", "inbox": "data-inbox is born from the same kit, with its folder structure and checks already in place.", "key": "KeyStone is born from the same kit, and its first code reviews go on the calendar from day one.", "gate": "The empty repos pass their own checks, and a push to the private backup remote succeeds."}, {"w": "Weeks 1–2", "t": "The event contract", "learn": "Docker, Postgres and SQL foundations. Event sourcing and data contracts: the shape of a data-use event is written down first, as a versioned schema file, before any data moves. Then the ledger that stores it, and the person and key tables.", "inbox": "The event ledger and the person and key tables: the record every later phase writes into.", "key": "The strong box foundation: schema first, one secure store for customers, services, staff, sessions and money. The first stories appear on the weekly revenue report.", "gate": "Restart the whole stack and lose nothing; a bad event is rejected by the validator and by the database."}, {"w": "Week 3", "t": "The first fetchers", "learn": "Batch and API ingestion, idempotency (running twice changes nothing), retries. A common interface every data source follows, the first two fetchers, a deterministic event id, and the watermark that remembers where each run got to.", "inbox": "The first two fetchers pull public sources in through the same interface, with saved responses so tests run offline.", "key": "The intake engine's first fetchers bring bookings and documents in through the same interface.", "gate": "Cut the network mid-fetch, rerun, and prove zero duplicates and zero gaps."}, {"w": "Week 4", "t": "The warehouse", "learn": "Raw, staging and mart layers; append-only thinking; corrections. A correction is a new row that points at the row it replaces, so history is never erased. Plus the query: everything about me this week.", "inbox": "Raw, staging and mart layers land over the ledger.", "key": "The money pipeline: profit per job and staff cost, visible the week it happens.", "gate": "The query plan shows partition pruning; a correction hides its original in the view while both rows stay in the ledger."}, {"w": "Week 5", "t": "Analytics engineering with dbt", "learn": "Tested, documented, versioned queries over the ledger: staging models, mart models, schema tests, source freshness and generated documentation.", "inbox": "The digest queries become tested, documented models.", "key": "The weekly reports become tested, documented models the owner can trust.", "gate": "Plant a bad row and the test fails naming it; stall a source and freshness goes red."}, {"w": "Week 6", "t": "Orchestration with Airflow", "learn": "The daily 6am run: fetch, normalise, load, alert. Interval-aware tasks that read and write the watermark, so a failed day can be replayed cleanly.", "inbox": "The daily pipeline joins the schedule.", "key": "The vestry's daily run joins the same schedule, same replay rules.", "gate": "Kill the run mid-flight, backfill the interval, and prove no duplicates and a correct watermark."}, {"w": "Week 7", "t": "The request engine", "learn": "Batch processing, unstructured documents, handling real personal data. Templates for Subject Access Requests, a per-organisation calendar, draft-then-tap approval, the one-month clock with extensions, chasing, and response parsing.", "inbox": "The request engine itself: draft, approve, send, track, parse.", "key": "The tutoring school's own data requests run on the same engine: draft before send, approval every time.", "gate": "A synthetic request runs end to end; nothing is ever sent without an approval row; the one real bucket is encrypted and absent from fixtures and git."}, {"w": "Week 8", "t": "Streaming with Kafka", "learn": "Topics, partitions, consumers and the outbox pattern: the stream is written in the same transaction as the ledger, so the topic can be deleted and rebuilt from the record at any time.", "inbox": "Events stream as they happen.", "key": "Live updates across the strong box: every screen sees the change in seconds.", "gate": "Publish a burst and the inbox updates in seconds; delete the topic, rebuild it from the ledger, identical contents."}, {"w": "Week 9", "t": "The inbox and the doorbell", "learn": "APIs, pagination, auth, email templating, erasure. The FastAPI inbox, the daily 8am digest, the delete-me endpoint, and the sender API: verified senders, one-door addresses, consent requests, signed receipts.", "inbox": "The inbox opens: a plain daily digest per person, and the doorbell for permission.", "key": "The owner-facing dashboard and consent screens: the business sees itself in one place.", "gate": "A non-technical person uses the inbox; a consent request is answered and its receipt signature verifies; delete a person and the ledger row count does not move."}, {"w": "Weeks 10–11", "t": "Scale-up", "learn": "One hundred synthetic persons, every registered data source live, and the README rewritten so a hiring manager can run it. Plus the decision records catch-up.", "inbox": "All sources live at once, inside a time budget.", "key": "The agent swarm arrives: Atlas researches, Relay communicates, Sentinel verifies.", "gate": "Every source passes the conformance test; the daily run completes for 100 persons inside a time budget."}, {"w": "Weeks 12–13", "t": "The courier", "learn": "Agents over a governed interface, classification, unstructured documents. An agent with its own scoped token reads your email, scanned post and official feeds, decides what each item is, and writes through the door with one plain sentence. Unsure items go to a review tray.", "inbox": "The courier keeps the inbox filled.", "key": "The swarm works through one guarded door, with a human approving every send and every spend.", "gate": "The courier files a fixture mailbox correctly; low-confidence items land in the tray, never the ledger; an out-of-scope request is refused and logged."}, {"w": "Week 14", "t": "PySpark: rebuild from raw", "learn": "Distributed processing. One job reprocesses every raw payload in object storage into ledger rows, which is also the proof that raw storage alone is enough to rebuild the whole system.", "inbox": "The full rebuild job.", "key": "KPI prediction retrained at scale on the same distributed job.", "gate": "The rebuild matches the live ledger, row for row."}, {"w": "Weeks 15–16", "t": "The capstone", "learn": "Deployment, monitoring, documentation. Structured logging, a metrics dashboard, the demo video, and the Stage 2 specification published straight from the schema file the code has validated against since week 1.", "inbox": "The system goes live, monitored and documented.", "key": "Website regrowth: the whole site rebuilds itself from the strong box, section by section.", "gate": "Wipe every outward surface and rebuild everything from the ledger alone; the API output must not change."}, {"w": "Weeks 17–19", "t": "Cloud and Terraform", "learn": "One cloud platform, every resource written as code, with a monthly cost estimate committed next to it.", "inbox": "The whole inbox moves to the cloud as code.", "key": "The vestry goes live in the cloud for its real client.", "gate": "Tear it all down, rebuild it, prove no data lost and no duplicate loads."}, {"w": "Weeks 20–21", "t": "Quality, lineage, governance", "learn": "Alerts that reach a person, lineage from source to inbox, access control, the governance note and the data protection impact assessment draft.", "inbox": "Lineage: every row can explain where it came from.", "key": "Code review sign-off as a first-class deliverable: every structural change carries a senior review.", "gate": "Sabotage a source and show which check catches it, who is told, and the lineage path from source to inbox."}, {"w": "Weeks 22–24", "t": "Careers and public release", "learn": "The portfolio README, interview packs built from the project's own tables, CV and LinkedIn, one certification shortlist. Then the finished project goes to public GitHub.", "inbox": "The public release.", "key": "Handover to the client, and the public release.", "gate": "A stranger clones the public repo and gets every gate green."}];
+const SP = 16;
+const Z0 = 10;
+const N = PHASES.length;
+
+const box = document.getElementById('three');
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0x07111f);
+scene.fog = new THREE.Fog(0x07111f, 30, 280);
+
+const camera = new THREE.PerspectiveCamera(55, box.clientWidth / box.clientHeight, 0.1, 500);
+camera.position.set(15, 7.5, 1);
+
+const renderer = new THREE.WebGLRenderer({ antialias: true });
+renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+renderer.setSize(box.clientWidth, box.clientHeight);
+box.appendChild(renderer.domElement);
+window.__ok = true;
+
+const controls = new OrbitControls(camera, renderer.domElement);
+controls.enableDamping = true;
+controls.dampingFactor = 0.08;
+controls.maxPolarAngle = Math.PI / 2.08;
+controls.minDistance = 6;
+controls.maxDistance = 90;
+controls.target.set(0, 3, 13);
+
+scene.add(new THREE.HemisphereLight(0x9cc4dd, 0x0d1c30, 1.5));
+const dir = new THREE.DirectionalLight(0xd4e6f4, 1.3);
+dir.position.set(60, 90, 30);
+scene.add(dir);
+
+const ground = new THREE.Mesh(new THREE.PlaneGeometry(600, 600), new THREE.MeshStandardMaterial({ color: 0x060f1a, roughness: 1 }));
+ground.rotation.x = -Math.PI / 2;
+ground.position.y = -0.02;
+scene.add(ground);
+const grid = new THREE.GridHelper(440, 88, 0x1b4468, 0x123252);
+grid.material.transparent = true; grid.material.opacity = 0.6;
+scene.add(grid);
+
+const zOf = i => Z0 + i * SP;
+const roadLen = SP * N + 60;
+const roadMid = Z0 + (SP * N) / 2 - 12;
+const road = new THREE.Mesh(new THREE.PlaneGeometry(9, roadLen), new THREE.MeshStandardMaterial({ color: 0x1a3049, roughness: 0.85 }));
+road.rotation.x = -Math.PI / 2;
+road.position.set(0, 0.01, roadMid);
+scene.add(road);
+for (const sx of [-4.4, 4.4]) {
+  const edge = new THREE.Mesh(new THREE.BoxGeometry(0.22, 0.02, roadLen), new THREE.MeshBasicMaterial({ color: 0x2b7ba8 }));
+  edge.position.set(sx, 0.03, roadMid);
+  scene.add(edge);
+}
+const dashMat = new THREE.MeshBasicMaterial({ color: 0x1d608a });
+for (let z = -8; z < roadMid + roadLen / 2; z += 4) {
+  const d = new THREE.Mesh(new THREE.PlaneGeometry(0.34, 1.5), dashMat);
+  d.rotation.x = -Math.PI / 2;
+  d.position.set(0, 0.04, z);
+  scene.add(d);
+}
+
+function makeLabel(small, big, bigColor) {
+  const c = document.createElement('canvas'); c.width = 760; c.height = 190;
+  const g = c.getContext('2d');
+  g.textAlign = 'center';
+  g.font = '800 27px Tahoma, "Segoe UI", sans-serif';
+  g.fillStyle = '#2cc3ea';
+  g.fillText(small, 380, 52);
+  let size = 47;
+  do { g.font = '800 ' + size + 'px Tahoma, "Segoe UI", sans-serif'; size -= 2; } while (g.measureText(big).width > 700 && size > 20);
+  g.fillStyle = bigColor || '#f4fbff';
+  g.fillText(big, 380, 118);
+  g.font = '800 24px Tahoma, "Segoe UI", sans-serif';
+  g.fillStyle = 'rgba(124,220,245,.5)';
+  g.fillText('TAP TO OPEN', 380, 165);
+  const t = new THREE.CanvasTexture(c);
+  t.anisotropy = 4;
+  const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: t, transparent: true, depthWrite: false }));
+  s.scale.set(15.5, 3.9, 1);
+  return s;
+}
+
+const gateLights = [], hitboxes = [], groups = [];
+for (let i = 0; i < N; i++) {
+  const p = PHASES[i], z = zOf(i);
+  const grp = new THREE.Group(); grp.position.z = z; scene.add(grp); groups.push(grp);
+  const h1 = 4.2 + 0.18 * i, h2 = h1 + 1.1;
+  const inb = new THREE.Mesh(new THREE.BoxGeometry(6, h1, 6), new THREE.MeshStandardMaterial({ color: 0x16304d, roughness: 0.8, metalness: 0.15 }));
+  inb.position.set(-9.5, h1 / 2, 0); grp.add(inb);
+  const winMat = new THREE.MeshBasicMaterial({ color: 0x2cc3ea, transparent: true, opacity: 0.95 });
+  for (const dz of [-1.6, 0, 1.6]) {
+    const w = new THREE.Mesh(new THREE.PlaneGeometry(0.45, h1 - 1.7), winMat);
+    w.rotation.y = Math.PI / 2;
+    w.position.set(-6.44, h1 / 2, dz); grp.add(w);
+  }
+  const key = new THREE.Mesh(new THREE.BoxGeometry(7, h2, 5), new THREE.MeshStandardMaterial({ color: 0x1b3858, roughness: 0.75, metalness: 0.2 }));
+  key.position.set(10, h2 / 2, 0); grp.add(key);
+  const winMat2 = new THREE.MeshBasicMaterial({ color: 0x9fdcf2, transparent: true, opacity: 0.85 });
+  for (const dz of [-1.1, 1.1]) {
+    const w = new THREE.Mesh(new THREE.PlaneGeometry(0.5, h2 - 2), winMat2);
+    w.rotation.y = -Math.PI / 2;
+    w.position.set(6.44, h2 / 2, dz); grp.add(w);
+  }
+  const lab = makeLabel('PHASE ' + (i + 1) + ' \u00b7 ' + p.w.toUpperCase(), p.t);
+  lab.position.set(0, Math.max(h1, h2) + 4.2, 0); grp.add(lab);
+  const hb = new THREE.Mesh(new THREE.BoxGeometry(24, 16, 12), new THREE.MeshBasicMaterial({ visible: false }));
+  hb.position.set(0, 7, 0); hb.userData.i = i; grp.add(hb); hitboxes.push(hb);
+
+  if (i < N - 1) {
+    const gz = SP / 2;
+    const pil = new THREE.MeshStandardMaterial({ color: 0x1c3a5e, roughness: 0.65, metalness: 0.25 });
+    for (const gx of [-2.8, 2.8]) {
+      const c = new THREE.Mesh(new THREE.CylinderGeometry(0.32, 0.38, 5, 10), pil);
+      c.position.set(gx, 2.5, gz); grp.add(c);
+    }
+    const lintel = new THREE.Mesh(new THREE.BoxGeometry(6.3, 0.5, 0.9), pil);
+    lintel.position.set(0, 5.25, gz); grp.add(lintel);
+    const strip = new THREE.Mesh(new THREE.PlaneGeometry(5.6, 0.3), new THREE.MeshBasicMaterial({ color: 0x1c3a55 }));
+    strip.rotation.y = Math.PI;
+    strip.position.set(0, 4.88, gz - 0.47); grp.add(strip);
+    gateLights[i] = strip.material;
+  }
+}
+
+const arch = new THREE.Group(); scene.add(arch);
+const pilMat = new THREE.MeshStandardMaterial({ color: 0x14284a, roughness: 0.7, metalness: 0.25 });
+for (const gx of [-3.4, 3.4]) {
+  const c = new THREE.Mesh(new THREE.CylinderGeometry(0.4, 0.5, 8, 12), pilMat);
+  c.position.set(gx, 4, -6); arch.add(c);
+}
+const beam = new THREE.Mesh(new THREE.BoxGeometry(7.6, 0.7, 1), pilMat);
+beam.position.set(0, 8.3, -6); arch.add(beam);
+const title = makeLabel('TECHCLOUT \u00b7 THE SPINE \u00b7 24 WEEKS', 'DATA ENGINEERING', '#7fdcf5');
+title.position.set(0, 11.6, -6); arch.add(title);
+const endLab = makeLabel('WEEKS 22\u201324 \u00b7 THE LAST GATE', 'PUBLIC RELEASE', '#7fdcf5');
+endLab.position.set(0, 9, zOf(N - 1) + SP + 2); scene.add(endLab);
+
+let cur = -1, tw = null, inTour = false;
+const raycaster = new THREE.Raycaster(), ptr = new THREE.Vector2();
+let downX = 0, downY = 0;
+
+function ease(x){ return x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; }
+function tween(cp, tp, dur, done){
+  tw = { p0: camera.position.clone(), t0: controls.target.clone(), p1: cp, t1: tp, s: performance.now(), d: dur, f: done };
+  controls.enabled = false;
+}
+function updateGates(i){
+  for (let j = 0; j < gateLights.length; j++) {
+    if (!gateLights[j]) continue;
+    gateLights[j].color.setHex(j < i ? 0x207fa0 : (j === i ? 0x2cc3ea : 0x1c3a55));
+  }
+}
+const $ = id => document.getElementById(id);
+function openCard(i){
+  const p = PHASES[i];
+  $('cardWeek').textContent = 'PHASE ' + (i + 1) + ' OF 16 \u00b7 ' + p.w.toUpperCase();
+  $('cardTitle').textContent = p.t;
+  $('cardLearn').textContent = p.learn;
+  $('cardInbox').textContent = p.inbox;
+  $('cardKey').textContent = p.key;
+  $('cardGate').textContent = p.gate;
+  $('pos').textContent = (i + 1) + ' of 16';
+  $('prevBtn').disabled = i === 0;
+  $('nextBtn').textContent = i === N - 1 ? 'Finish' : 'Next \u203a';
+  $('card').style.display = 'block';
+}
+function goTo(i, open){
+  cur = i; updateGates(i);
+  $('chip').textContent = 'Phase ' + (i + 1) + ' of 16';
+  const z = zOf(i);
+  tween(new THREE.Vector3(13, 8.5, z - 11), new THREE.Vector3(0, 3.2, z + 3), 1700, () => { if (open !== false) openCard(i); });
+}
+function nextStep(){
+  if (cur < N - 1) { goTo(cur + 1); }
+  else { $('card').style.display = 'none'; $('fin').style.display = 'flex'; inTour = false; }
+}
+$('tourBtn').onclick = () => { $('intro').style.display = 'none'; inTour = true; goTo(0); };
+$('freeBtn').onclick = () => { $('intro').style.display = 'none'; controls.enabled = true; };
+$('nextBtn').onclick = nextStep;
+$('prevBtn').onclick = () => { if (cur > 0) goTo(cur - 1); };
+$('againBtn').onclick = () => { $('fin').style.display = 'none'; inTour = true; goTo(0); };
+
+renderer.domElement.addEventListener('pointerdown', e => { downX = e.clientX; downY = e.clientY; });
+renderer.domElement.addEventListener('pointerup', e => {
+  if (Math.hypot(e.clientX - downX, e.clientY - downY) > 7 || tw) return;
+  const r = renderer.domElement.getBoundingClientRect();
+  ptr.x = ((e.clientX - r.left) / r.width) * 2 - 1;
+  ptr.y = -((e.clientY - r.top) / r.height) * 2 + 1;
+  raycaster.setFromCamera(ptr, camera);
+  const hits = raycaster.intersectObjects(hitboxes, false);
+  if (hits.length) { inTour = false; goTo(hits[0].object.userData.i); }
+});
+window.addEventListener('keydown', e => {
+  if (e.key === 'ArrowRight' && cur < N - 1) { inTour = false; goTo(cur + 1); }
+  if (e.key === 'ArrowLeft' && cur > 0) { inTour = false; goTo(cur - 1); }
+});
+window.addEventListener('resize', () => {
+  camera.aspect = box.clientWidth / box.clientHeight;
+  camera.updateProjectionMatrix();
+  renderer.setSize(box.clientWidth, box.clientHeight);
+});
+
+const clock = new THREE.Clock();
+(function animate(){
+  requestAnimationFrame(animate);
+  const dt = clock.getDelta();
+  if (tw) {
+    const k = Math.min((performance.now() - tw.s) / tw.d, 1), e = ease(k);
+    camera.position.lerpVectors(tw.p0, tw.p1, e);
+    controls.target.lerpVectors(tw.t0, tw.t1, e);
+    if (k >= 1) { const f = tw.f; tw = null; controls.enabled = true; if (f) f(); }
+  } else {
+    controls.update();
+  }
+  renderer.render(scene, camera);
+})();
+</script>
+</body>
+</html>

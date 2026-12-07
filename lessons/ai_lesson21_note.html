@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang='en'>
+<head>
+<meta charset='utf-8'>
+<meta name='viewport' content='width=device-width, initial-scale=1'>
+<title>Stopping memorisation: the examiner, the spring and the dark panel · TechClout</title>
+<style>
+:root{--bg:#0a1626;--panel:#0f2033;--ink:#f4fbff;--muted:#9dbdd4;--faint:#6d93ab;--cyan:#2cc3ea;--cyan2:#7fdcf5;--line:rgba(124,220,245,.16);--on:#0b1b31}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font-family:Tahoma,'Segoe UI',Verdana,sans-serif;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+.topnav{position:sticky;top:0;z-index:10;background:rgba(10,22,38,.94);border-bottom:1px solid rgba(124,220,245,.12)}
+.topnav .in{max-width:1080px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;padding:18px 24px}
+.brand{font-weight:800;font-size:17px;color:var(--ink);text-decoration:none;letter-spacing:.02em}
+.brand i{display:inline-block;width:10px;height:10px;border-radius:3px;background:var(--cyan);margin-right:9px}
+.topnav nav a{color:var(--muted);font-size:14px;font-weight:600;text-decoration:none;margin-left:24px}
+.topnav nav a:hover{color:var(--cyan2)}
+a:focus-visible{outline:2px solid var(--cyan2);outline-offset:3px;border-radius:6px}
+.hero{padding:56px 0 34px}
+.main{max-width:900px;margin:0 auto;padding:0 24px 70px}
+.k{font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--cyan)}
+h1.title{font-size:clamp(26px,4.4vw,38px);line-height:1.15;font-weight:800;letter-spacing:-.02em;margin:12px 0 22px;max-width:820px}
+.lead{font-size:17px;color:var(--muted);line-height:1.6;max-width:720px}
+.sec{margin-top:56px}
+.sechead{display:flex;align-items:baseline;gap:14px;margin-bottom:18px}
+.sechead .num{font-size:13px;font-weight:800;color:var(--cyan);letter-spacing:.08em}
+.sechead h2{font-size:24px;font-weight:800;letter-spacing:-.01em}
+.sec p{font-size:16px;color:var(--muted);line-height:1.7;max-width:720px;margin:0 0 16px}
+.sec p code,.sec li code{font-family:'SF Mono',Menlo,Consolas,monospace;font-size:14px;background:#0c1c30;color:var(--cyan2);padding:2px 7px;border-radius:6px;border:1px solid rgba(124,220,245,.18)}
+.sec li{font-size:16px;color:var(--muted);line-height:1.7;margin:0 0 12px;max-width:720px}
+.sec ol{padding-left:22px}
+.sec strong{color:var(--ink);font-weight:700}
+.sec a{color:var(--cyan2);text-decoration:underline}
+figure{margin:20px 0}
+figure img{width:100%;border-radius:14px;display:block;border:1px solid rgba(124,220,245,.14)}
+figcaption{font-size:12.5px;color:var(--faint);margin-top:8px;line-height:1.5}
+.tm{background:#08111f;border:1px solid rgba(124,220,245,.28);border-radius:14px;padding:18px 18px 14px;margin:8px 0 18px;max-width:760px}
+.tmv{display:flex;gap:14px;flex-wrap:wrap;margin-top:10px}
+.tmv button{font-size:13.5px;font-weight:800;color:var(--on);background:var(--cyan);border:none;border-radius:10px;padding:11px 16px;cursor:pointer}
+.tmv button:hover{background:var(--cyan2)}
+.tmv button.ghost{background:#12263f;color:var(--cyan2);border:1px solid rgba(124,220,245,.28)}
+.filebox{font-family:'SF Mono',Menlo,Consolas,monospace;font-size:13.5px;color:#bfeaf6;background:#050b14;border-radius:10px;padding:14px;min-height:96px;line-height:1.7;white-space:pre-wrap;border:1px solid rgba(124,220,245,.12)}
+.walktitle{font-size:15px;font-weight:800;color:var(--cyan2);margin-bottom:6px}
+.walkdesc{font-size:14.5px;color:var(--muted);line-height:1.6}
+.tstatus{font-size:13px;color:var(--faint);margin-top:10px;min-height:18px}
+.btnrow{display:flex;gap:14px;margin-top:30px;flex-wrap:wrap}
+.btn{font-size:15px;font-weight:800;color:var(--on);background:var(--cyan);padding:14px 26px;border-radius:12px;text-decoration:none}
+.btn:hover{background:var(--cyan2)}
+.btn.ghost{background:#12263f;color:var(--cyan2);border:1px solid rgba(124,220,245,.28)}
+.f{margin-top:30px;font-size:12.5px;color:var(--faint);line-height:1.6}
+@media(max-width:560px){.hero{padding:40px 0 24px}}
+.demo{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:22px;margin-top:14px}
+.posb{font-size:13.5px;font-weight:800;color:var(--on);background:var(--cyan);border:none;border-radius:10px;padding:11px 16px;cursor:pointer;font-family:inherit;margin:4px 8px 4px 0}
+.posb:hover{background:var(--cyan2)}
+.posb:disabled{opacity:.35;cursor:default}
+.resetb{font-size:13.5px;font-weight:800;color:var(--cyan2);background:#12263f;border:1px solid rgba(124,220,245,.28);border-radius:10px;padding:11px 16px;cursor:pointer;font-family:inherit;margin:4px 8px 4px 0}
+.resetb:hover{background:#16304f}
+.buildstatus{margin-top:12px;font-size:14px;color:var(--cyan2);min-height:22px;line-height:1.5}
+
+.backbtn{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border:1px solid rgba(124,220,245,.25);border-radius:8px;color:var(--cyan2);font-size:16px;text-decoration:none;flex:none}.backbtn:hover{background:rgba(124,220,245,.08)}.burger{display:none;cursor:pointer;padding:8px 6px;border:1px solid rgba(124,220,245,.25);border-radius:8px;flex:none}.burger span{display:block;width:20px;height:2px;background:var(--cyan2);margin:3px 0;border-radius:2px}#nv{display:none}@media(max-width:560px){.topnav .in{flex-wrap:wrap}.burger{display:block}.topnav nav{display:none;flex-direction:column;align-items:stretch;width:100%;margin-top:12px;padding:6px;background:var(--panel);border:1px solid var(--line);border-radius:10px}.topnav nav a{display:block;margin:0;padding:10px 12px;border-radius:8px;font-size:15px}}#nv:checked ~ nav{display:flex}</style>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon.ico" sizes="32x32"><link rel="apple-touch-icon" href="/apple-touch-icon.png"></head>
+
+<body>
+<div class='topnav'><div class='in'><a class='backbtn' href='#' aria-label='Go back' onclick='if(document.referrer&&document.referrer.indexOf("techclout")>-1){history.back()}else{location.href="../index.html"};return false'>&larr;</a><a class='brand' href='/index.html'><img class='brandlogo' src='/img/logo_dark_header.png' alt='TechClout' style='height:min(30px,6vw);width:auto;display:block'></a><input type='checkbox' id='nv'><label class='burger' for='nv' aria-label='Open menu'><span></span><span></span><span></span><span></span></label><nav><a href='../courses.html'>Courses</a><a href='../library.html'>Library</a></nav></div></div>
+
+<div class='hero'><div class='wrap'>
+<p class='k'>Lesson 21 lecture note · AI Engineering · FixMyHome</p>
+<h1 class='title'>Stopping memorisation: the examiner, the spring and the dark panel</h1>
+<p class='lead'>Lesson 20 gave the stack its step size and promised an unseen report would judge the survivor. Today that promise becomes permanent: every run from now on trains on a pile and answers to an examiner it has never seen. Then the FixMyHome triage net walks straight into the quietest failure in the trade, and meets the two guards that stop it.</p>
+</div></div>
+<div class='main'>
+<div class='sec'>
+<div class='sechead'><span class='num'>01</span><h2>The tell</h2></div>
+<figure><img src='note_imgs/l21_urgent.png' alt="Two identical typed report forms on a worn desk, one stamped URGENT in red, the other unstamped" loading='lazy'>
+<figcaption>Two reports that look the same where it matters and disagree where it counts. · AI-generated illustration · The TechClout AI course</figcaption></figure>
+<p>Lesson 19 built the training loop on one report. Lesson 20 tuned the one dial above it. Both ran on a single report, and the loop did what loops do: it drove the loss toward zero. This lesson hands the machine a pile: five training reports, four dials, and two extra columns nobody asked for. Then it shows you the failure that only a pile can set up.</p>
+<p>Memorisation has a tell, and the tell is a gap. The score on the training pile falls to nothing while the answers on anything new get worse. No error message. No crash. The machine aced the exam it was handed, and it will misread the street. Of all the ways a trained machine can fail, this is the quietest and the most common, and today you will watch it happen on purpose.</p>
+<p>The pile hides the trap in plain sight. Two of its reports look identical where it matters and disagree where it does not. A machine ordered to score the pile perfectly has exactly one road through that trap, and the road runs through a column of pen marks.</p>
+</div>
+
+<div class='sec'>
+<div class='sechead'><span class='num'>02</span><h2>The examiner's brief</h2></div>
+<figure><img src='note_imgs/l21_marks.png' alt="A brass magnifying glass resting on a typed form, close on a small pencilled mark in the margin" loading='lazy'>
+<figcaption>The pen marks: a clerk's private shorthand, digitised just in case. · AI-generated illustration · The TechClout AI course</figcaption></figure>
+<p>Here is the pile. Each report carries four readings and a verdict: the days since it was filed, the rooms in the home, and two pen marks a clerk scribbled in the margin, digitised just in case. The verdict is what the machine must learn: 1 urgent, 0 routine.</p>
+<div class='filebox'>report   days rooms pen1 pen2 verdict
+   1        1     1  0.8  0.3    0
+   2        2     1  0.6  0.1    0
+   3        3     2  0.3  0.4    1
+   4        6     3  0.2  0.2    1
+   5        1     1  0.1  0.1    1</div>
+<p>Look at reports 1 and 5. Same days, same rooms. One routine, one urgent. No rule built from days and rooms can split that pair; it is a genuine exception, and real housing data produces them more often than anybody admits. A machine ordered to drive the pile loss to zero has one road left: the pen marks. On this pile the pen marks happen to line up perfectly with the verdicts, the routine half writing high codes, the urgent half low ones. That alignment is real on the pile and means nothing on the street. It is a clerk's private shorthand, and the machine cannot know that.</p>
+<p>And here is the examiner, the report the machine never trains on: five days, two rooms, pen marks 0.7 and 0.2. By the real pattern, five days is urgent, no question. By its pen marks it looks exactly like the routine half of the pile. The examiner exists to catch whichever story the machine actually learned.</p>
+</div>
+
+<div class='sec'>
+<div class='sechead'><span class='num'>03</span><h2>The trace that convicts</h2></div>
+<figure><img src='note_imgs/l21_slide.png' alt="An old strip chart recorder drawing two diverging ink lines on scrolling graph paper" loading='lazy'>
+<figcaption>Two pens, one page: the pile score falls while the unseen answer slides. · AI-generated illustration · The TechClout AI course</figcaption></figure>
+<p>Run it unguarded: four dials all starting at 0.2, the lander's step 1.0 from lesson 20, 240 passes. One new piece of plumbing: the blame is now shared across the pile. Each report's blame is divided by five before the dials hear it, so no single report owns the panel.</p>
+<p>Pass 1 on paper before you trust the notebook. The five sums are <code>0.62</code>, <code>0.74</code>, <code>1.14</code>, <code>1.88</code> and <code>0.44</code>, the answers <code>0.650</code>, <code>0.677</code>, <code>0.758</code>, <code>0.868</code> and <code>0.608</code>, and the pile loss is <code>0.2222</code>. The blame per report is <code>+0.0592</code>, <code>+0.0592</code>, <code>-0.0178</code>, <code>-0.0061</code> and <code>-0.0373</code>, the blame per dial is <code>0.0504</code>, <code>0.0272</code>, <code>0.0726</code> and <code>0.0116</code>, and the new dials land on <code>(0.1496, 0.1728, 0.1274, 0.1884)</code>. Read the pen1 dial's move: three times as far as the days dial. One pass in, and the pile has already taught the machine to lean on the pen marks.</p>
+<p>Then let it run. After each pass the notebook logs two numbers, and the pair is the whole lesson:</p>
+<div class='filebox'>after pass   1: pile loss=0.2152  examiner answer=0.772
+after pass   2: pile loss=0.2105  examiner answer=0.766
+after pass   4: pile loss=0.2011  examiner answer=0.757
+after pass   8: pile loss=0.1836  examiner answer=0.741
+after pass  16: pile loss=0.1539  examiner answer=0.713
+after pass  32: pile loss=0.1133  examiner answer=0.671
+after pass  64: pile loss=0.0713  examiner answer=0.599
+after pass 120: pile loss=0.0406  examiner answer=0.490
+after pass 240: pile loss=0.0193  examiner answer=0.343</div>
+<p>Watch the two pens draw apart. The pile line falls from <code>0.2152</code> to <code>0.0193</code>. The examiner answer starts at <code>0.772</code>, drifts down, crosses the halfway mark right around pass 120, and ends at <code>0.343</code>. Somewhere on that page the machine quietly changed jobs: from learning the pattern to memorising the pile.</p>
+<p>The final dials tell you how: <code>(-0.323, 2.263, -5.144, 0.190)</code>. The pen1 dial sits at <code>-5.144</code>, the biggest dial on the panel, and the days dial has gone negative. The machine now believes more days means less urgent, because the pen marks took the verdict first and the days column got whatever was left. Send the examiner through: z = 5×(-0.323) + 2×2.263 + 0.7×(-5.144) + 0.2×0.190 = <code>-0.652</code>, answer <code>0.343</code>. A five-day urgent report, filed in the routine pile, by the machine with the best pile score in the room. That is the tell: <code>0.0193</code> on the pile, <code>0.4323</code> on the street.</p>
+</div>
+
+<div class='sec'>
+<div class='sechead'><span class='num'>04</span><h2>The spring: weight decay</h2></div>
+<figure><img src='note_imgs/l21_spring.png' alt="A coiled steel spring anchored to a workbench, pulling back on a brass dial" loading='lazy'>
+<figcaption>The spring: a dial must keep earning its size every pass. · AI-generated illustration · The TechClout AI course</figcaption></figure>
+<p>Guard one is a spring anchored behind every dial. After each pass, every dial shrinks by three percent: <code>w = w × 0.97</code>. A dial that wants to stay big has to keep earning its size every single pass, because the spring pulls it back toward zero before the next nudge lands.</p>
+<p>Why this aims straight at memorisation: the tax is proportional, so the biggest dial pays the biggest bill. The pen1 dial only grows large because it is doing the memorisation work, which makes it precisely the dial the spring taxes hardest. The days dial, doing honest work, barely notices the pull.</p>
+<p>Pass 1 with the spring: the nudge lands the same dials as before, <code>(0.1496, 0.1728, 0.1274, 0.1884)</code>, then the spring pulls: <code>×0.97</code> gives <code>(0.1451, 0.1676, 0.1236, 0.1827)</code>. Same rule, slightly shorter reach, and the pull repeats after every one of the 240 passes.</p>
+<div class='filebox'>after pass   1: pile loss=0.2150  examiner answer=0.766
+after pass   8: pile loss=0.1854  examiner answer=0.740
+after pass  32: pile loss=0.1396  examiner answer=0.698
+after pass 120: pile loss=0.1207  examiner answer=0.664
+after pass 240: pile loss=0.1203  examiner answer=0.662</div>
+<p>After 240 passes the pile score reads <code>0.1203</code>, nowhere near zero: the spring will not let the machine memorise its way down. The examiner answer ends at <code>0.662</code>, back on the right side of the line. The dials: <code>(0.148, 0.474, -1.437, -0.043)</code>. The honest read: the spring blunted the crash and tipped the verdict back, but <code>0.662</code> is not confidence, and the pile loss plateaus near 0.12. On a net this small, the spring is a partial cure. It earns its place as a habit, not as a rescue.</p>
+</div>
+
+<div class='sec'>
+<div class='sechead'><span class='num'>05</span><h2>The dark panel: dropout</h2></div>
+<figure><img src='note_imgs/l21_switch.png' alt="An old telephone switchboard with half its patch cords unplugged, the sockets dark" loading='lazy'>
+<figcaption>Dropout: half the panel goes dark each pass, and the halves swap. · AI-generated illustration · The TechClout AI course</figcaption></figure>
+<p>Guard two is rougher. Before each pass, half the panel goes dark. The panel splits into two halves: the rooms dial and pen2 take pass one, the days dial and pen1 take pass two, and the halves swap every pass for all 240. Dark dials hear no blame and do not move.</p>
+<p>Why this kills the trick: memorising the pen marks is a team play. The verdict leaks from column to column across the panel, and the leak only survives when every wire is awake to pass it along. Put half the panel in the dark and the trick cannot be handed over. Each half has to earn its verdict from the columns it can see, and only days earns anything on its own.</p>
+<div class='filebox'>after pass   1: pile loss=0.2259  examiner answer=0.856
+after pass   8: pile loss=0.2193  examiner answer=0.898
+after pass  32: pile loss=0.1752  examiner answer=0.892
+after pass 120: pile loss=0.0991  examiner answer=0.904
+after pass 240: pile loss=0.0695  examiner answer=0.928</div>
+<p>After 240 passes: pile loss <code>0.0695</code>, examiner answer <code>0.928</code>, examiner loss <code>0.0052</code>. Dials: <code>(0.826, 0.566, -3.653, -0.720)</code>. Look down the examiner column: it never fell below <code>0.856</code>, not once in the whole run. And the price is printed right beside it: pile loss <code>0.0695</code> is nearly four times the unguarded <code>0.0193</code>. The machine gave up the perfect pile score on purpose. That is what a guard is: a deliberate handicap that keeps the dials honest.</p>
+</div>
+
+<div class='sec'>
+<div class='sechead'><span class='num'>06</span><h2>Interactive session: run the three fates yourself</h2></div>
+<p>Three runs, one examiner. Press a fate and watch its 240 passes; then press THE EXAMINER beneath it and read the arithmetic the machine actually did on the report it never saw.</p>
+<div class='btnrow'><button id='d1' class='btn'>THE UNGUARDED RUN</button><button id='d2' class='btn'>THE SPRING</button><button id='d3' class='btn'>THE DARK PANEL</button><button id='drst' class='btn ghost'>RESET</button></div>
+<div class='filebox' id='dbox'>pick a fate and watch its 240 passes run.</div>
+<div class='btnrow'><button id='a1' class='btn'>EXAMINER: UNGUARDED</button><button id='a2' class='btn'>EXAMINER: SPRING</button><button id='a3' class='btn'>EXAMINER: DARK PANEL</button><button id='arst' class='btn ghost'>RESET</button></div>
+<div class='filebox' id='abox'>pick a fate above, then send the examiner through its dials.</div>
+</div>
+
+<div class='sec'>
+<div class='sechead'><span class='num'>07</span><h2>Build 21: the two guards in the trainer</h2></div>
+<figure><img src='note_imgs/l21_check.png' alt="A printed run table with three columns of losses, a pencil circling the lowest examiner loss, a laptop behind" loading='lazy'>
+<figcaption>Two numbers, every run: the pile loss and the examiner loss. · AI-generated illustration · The TechClout AI course</figcaption></figure>
+<p>The spine's build step, in one line: deliberately overfit the FixMyHome triage net to the five reports and their pen marks, then rerun it with a held-out examiner, weight decay and dropout, and watch the unseen score recover while you log both numbers every pass.</p>
+<p>The notebook cell, exactly as you should run it:</p>
+<div class='filebox'>import numpy as np
+
+def sigmoid(x): return 1/(1+np.exp(-x))
+
+# the pile: days, rooms, pen1, pen2, verdict
+train = np.array([
+    [1,1,0.8,0.3,0],
+    [2,1,0.6,0.1,0],
+    [3,2,0.3,0.4,1],
+    [6,3,0.2,0.2,1],
+    [1,1,0.1,0.1,1],
+], dtype=float)
+X, y = train[:,:4], train[:,4]
+
+examiner = np.array([5,2,0.7,0.2])   # held out: never trained on, truth = urgent
+
+def run(passes, decay=0.0, dark=False):
+    w = np.array([0.2,0.2,0.2,0.2])
+    for k in range(1, passes+1):
+        mask = np.ones(4)
+        if dark:                     # the two panel halves swap every pass
+            mask = np.array([1.0 if (k+j) % 2 == 0 else 0.0 for j in range(4)])
+        p = sigmoid(X @ (w*mask))    # forward, with the dark dials silent
+        blame = 2*(p - y)*p*(1-p)/len(train)   # blame, shared across the pile
+        w = w - 1.0*(X*blame[:,None]).sum(axis=0)*mask
+        w = w*(1-decay)              # the spring, after every pass
+        if k in (1, 8, 32, 120, 240):
+            pe = sigmoid(examiner @ w)
+            print(f"   pass {k:3d}: pile loss={np.mean((sigmoid(X@w)-y)**2):.4f}  examiner answer={pe:.3f}")
+    pe = sigmoid(examiner @ w)
+    print(f"   examiner: z={examiner @ w:.3f} answer={pe:.3f} loss={(pe-1)**2:.4f}")
+
+for name, kw in [("no guard",{}), ("weight decay 0.03",{"decay":0.03}), ("dropout (panel halves)",{"dark":True})]:
+    print(name)
+    run(240, **kw)
+
+print("verdict: no guard 0.343 broken, decay 0.662 bent, dropout 0.928 safe")</div>
+<p>The output you should see, line for line:</p>
+<div class='filebox'>no guard
+   pass   1: pile loss=0.2152  examiner answer=0.772
+   pass   8: pile loss=0.1836  examiner answer=0.741
+   pass  32: pile loss=0.1133  examiner answer=0.671
+   pass 120: pile loss=0.0406  examiner answer=0.490
+   pass 240: pile loss=0.0193  examiner answer=0.343
+   examiner: z=-0.652 answer=0.343 loss=0.4323
+weight decay 0.03
+   pass   1: pile loss=0.2150  examiner answer=0.766
+   pass   8: pile loss=0.1854  examiner answer=0.740
+   pass  32: pile loss=0.1396  examiner answer=0.698
+   pass 120: pile loss=0.1207  examiner answer=0.664
+   pass 240: pile loss=0.1203  examiner answer=0.662
+   examiner: z=0.672 answer=0.662 loss=0.1143
+dropout (panel halves)
+   pass   1: pile loss=0.2259  examiner answer=0.856
+   pass   8: pile loss=0.2193  examiner answer=0.898
+   pass  32: pile loss=0.1752  examiner answer=0.892
+   pass 120: pile loss=0.0991  examiner answer=0.904
+   pass 240: pile loss=0.0695  examiner answer=0.928
+   examiner: z=2.560 answer=0.928 loss=0.0052
+verdict: no guard 0.343 broken, decay 0.662 bent, dropout 0.928 safe</div>
+<p>When your table matches the notebook line for line, you have caught memorisation in the act and handed the machine its first two guards. And the habit that outlives this lesson: every training run you ever supervise logs two numbers, the pile loss and the examiner loss. A run that reports only the pile loss is hiding something, and from today you will not let it.</p>
+</div>
+
+<div class='sec'>
+<div class='sechead'><span class='num'>08</span><h2>Where this lands</h2></div>
+<figure><img src='note_imgs/l21_gauge.png' alt="A large brass verdict gauge on a workshop wall, its needle resting solidly in the SAFE zone" loading='lazy'>
+<figcaption>The verdict gauge you now carry on every run: pile score and examiner score, together. · AI-generated illustration · The TechClout AI course</figcaption></figure>
+<p>One examiner, three fates. The unguarded machine: <code>0.343</code>, broken. The spring: <code>0.662</code>, bent but back on the right side. The dark panel: <code>0.928</code>, safe, with a pile score it deliberately never perfected. And the quiet fourth result: strip the pen columns out entirely and the machine cannot split the twins, so it does the honest thing and averages them, pile loss stuck at <code>0.2046</code>, examiner answer <code>0.737</code>, loss <code>0.0691</code>. It never aces the pile and it never betrays the street.</p>
+<p>That fourth machine is the deepest line in the lesson. The best defence against memorising noise is not a cleverer guard; it is not handing the machine the noise in the first place. Every column you collect "just in case" is a door for a private shorthand to walk through. Collect data as if every extra column will be memorised, because on a small pile it will be. And when the noise arrives unlabelled, which it always does, the spring and the dark panel are the two tools that keep the dials honest.</p>
+<p>Lesson 22 puts your guarded trainer to work twice: first as your own hand-built mini framework, then as the same net in PyTorch, so you can see exactly what the library is doing under the hood. The dials you have been turning by hand become somebody else's one-liner, and you will be the one person in the room who knows what it costs.</p>
+</div>
+<div class='btnrow'><a class='btn' href='../ai-engineering.html'>Back to the course</a></div>
+<p class='f'>Every lesson: one video, one lecture note. The build step lives inside the note. · AI Engineering · FixMyHome · TechClout</p>
+</div>
+
+<script>
+(function(){
+function el(id){return document.getElementById(id);}
+var fates={
+"unguarded":"the unguarded run: same pile, same lander step from lesson 20, no protection.\n\n   pass   1: pile loss=0.2152  examiner answer=0.772\n   pass  32: pile loss=0.1133  examiner answer=0.671\n   pass 120: pile loss=0.0406  examiner answer=0.490\n   pass 240: pile loss=0.0193  examiner answer=0.343\n\nthe pile line falls, the examiner answer slides through the halfway mark, and the run ends with the best pile score in the room and an urgent report filed as routine.",
+"spring":"the spring: every dial shrinks three percent after every pass.\n\n   pass   1: pile loss=0.2150  examiner answer=0.766\n   pass  32: pile loss=0.1396  examiner answer=0.698\n   pass 120: pile loss=0.1207  examiner answer=0.664\n   pass 240: pile loss=0.1203  examiner answer=0.662\n\nthe pile score never gets near zero and the verdict comes back on the right side, but barely. a partial cure, and an honest habit.",
+"dark":"the dark panel: half the dials sit out each pass, the two halves swapping.\n\n   pass   1: pile loss=0.2259  examiner answer=0.856\n   pass  32: pile loss=0.1752  examiner answer=0.892\n   pass 120: pile loss=0.0991  examiner answer=0.904\n   pass 240: pile loss=0.0695  examiner answer=0.928\n\nthe examiner answer never falls below 0.856 in the whole run. the price sits beside it: a pile score nearly four times worse, paid on purpose."};
+function run(k){el('dbox').textContent=fates[k];}
+el('d1').addEventListener('click',function(){run("unguarded");});
+el('d2').addEventListener('click',function(){run("spring");});
+el('d3').addEventListener('click',function(){run("dark");});
+el('drst').addEventListener('click',function(){el('dbox').textContent="pick a fate and watch its 240 passes run.";});
+var exm={
+"unguarded":"unguarded dials (-0.323, 2.263, -5.144, 0.190):\n\n   examiner: sum = 5*(-0.323) + 2*2.263 + 0.7*(-5.144) + 0.2*0.190 = -0.652\n   answer = 0.343   loss = 0.4323\n\nverdict: BROKEN. a five-day urgent report filed in the routine pile, by the machine with the best pile score in the room.",
+"spring":"spring dials (0.148, 0.474, -1.437, -0.043):\n\n   examiner: sum = 5*0.148 + 2*0.474 + 0.7*(-1.437) + 0.2*(-0.043) = 0.672\n   answer = 0.662   loss = 0.1143\n\nverdict: BENT. back on the right side of the line, with no confidence behind it. the spring blunts the crash; it does not cure it here.",
+"dark":"dark panel dials (0.826, 0.566, -3.653, -0.720):\n\n   examiner: sum = 5*0.826 + 2*0.566 + 0.7*(-3.653) + 0.2*(-0.720) = 2.560\n   answer = 0.928   loss = 0.0052\n\nverdict: SAFE. the guarded machine answers urgent with room to spare, and paid for it with a pile score it never got to perfect."};
+el('a1').addEventListener('click',function(){el('abox').textContent=exm["unguarded"];});
+el('a2').addEventListener('click',function(){el('abox').textContent=exm["spring"];});
+el('a3').addEventListener('click',function(){el('abox').textContent=exm["dark"];});
+el('arst').addEventListener('click',function(){el('abox').textContent="pick a fate above, then send the examiner through its dials.";});
+})();
+</script>
+<script>
+/* tutor dashboard door (3 Nov 2026) */
+(function(){var n=document.querySelector('.topnav nav');if(!n)return;fetch('/api/me',{cache:'no-store'}).then(function(r){return r.json()}).then(function(m){if(m&&m.ok&&m.is_admin&&!n.querySelector('.dashlink')){var a=document.createElement('a');a.href='/admin';a.className='dashlink';a.textContent='Dashboard';n.appendChild(a)}}).catch(function(){})})();
+</script></body>
+</html>

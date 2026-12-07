@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang='en'>
+<head>
+<meta charset='utf-8'>
+<meta name='viewport' content='width=device-width, initial-scale=1'>
+<meta name='description' content="Lesson 63 of the TechClout AI Engineering course, first in the building-from-scratch module: the complete pipeline drawn as a map before the build. Data, tokenizer, pre-training, fine-tuning, evaluation and serving laid out left to right on one pinned page; every lesson 64 build step gets ticked on this map.">
+<title>The complete pipeline · TechClout</title>
+<style>
+:root{--bg:#0a1626;--panel:#0f2033;--ink:#f4fbff;--muted:#9dbdd4;--faint:#6d93ab;--cyan:#2cc3ea;--cyan2:#7fdcf5;--line:rgba(124,220,245,.16);--on:#0b1b31}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font-family:-apple-system,'Segoe UI','Trebuchet MS',Verdana,sans-serif;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+.topnav{position:sticky;top:0;z-index:10;background:rgba(10,22,38,.94);border-bottom:1px solid rgba(124,220,245,.12)}
+.topnav .in{max-width:1080px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;padding:18px 24px}
+.brand{font-weight:800;font-size:17px;color:var(--ink);text-decoration:none;letter-spacing:.02em}
+.brand i{display:inline-block;width:10px;height:10px;border-radius:3px;background:var(--cyan);margin-right:9px}
+.topnav nav a{color:var(--muted);font-size:14px;font-weight:600;text-decoration:none;margin-left:24px}
+.topnav nav a:hover{color:var(--cyan2)}
+a:focus-visible{outline:2px solid var(--cyan2);outline-offset:3px;border-radius:6px}
+.hero{padding:56px 0 34px}
+.main{max-width:900px;margin:0 auto;padding:0 24px 70px}
+.k{font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--cyan)}
+h1.title{font-size:clamp(26px,4.4vw,38px);line-height:1.15;font-weight:800;letter-spacing:-.02em;margin:12px 0 22px;max-width:820px}
+.lead{font-size:17px;color:var(--muted);line-height:1.6;max-width:720px}
+.sec{margin-top:56px}
+.sechead{display:flex;align-items:baseline;gap:14px;margin-bottom:18px}
+.sechead .num{font-size:13px;font-weight:800;color:var(--cyan);letter-spacing:.08em}
+.sechead h2{font-size:24px;font-weight:800;letter-spacing:-.01em}
+.sec p{font-size:16px;color:var(--muted);line-height:1.7;max-width:720px;margin:0 0 16px}
+.sec p code,.sec li code{font-family:'SF Mono',Menlo,Consolas,monospace;font-size:14px;background:#0c1c30;color:var(--cyan2);padding:2px 7px;border-radius:6px;border:1px solid rgba(124,220,245,.18)}
+.sec li{font-size:16px;color:var(--muted);line-height:1.7;margin:0 0 12px;max-width:720px}
+.sec ol{padding-left:22px}
+.sec strong{color:var(--ink);font-weight:700}
+.sec a{color:var(--cyan2);text-decoration:underline}
+figure{margin:20px 0}
+figure img{width:100%;border-radius:14px;display:block;border:1px solid rgba(124,220,245,.14)}
+figcaption{font-size:12.5px;color:var(--faint);margin-top:8px;line-height:1.5}
+.tm{background:#08111f;border:1px solid rgba(124,220,245,.28);border-radius:14px;padding:18px 18px 14px;margin:8px 0 18px;max-width:760px}
+.filebox{font-family:'SF Mono',Menlo,Consolas,monospace;font-size:13.5px;color:#bfeaf6;background:#050b14;border-radius:10px;padding:14px;min-height:96px;line-height:1.7;white-space:pre-wrap;border:1px solid rgba(124,220,245,.12)}
+.walktitle{font-size:15px;font-weight:800;color:var(--cyan2);margin-bottom:6px}
+.walkdesc{font-size:14.5px;color:var(--muted);line-height:1.6}
+.btnrow{display:flex;gap:14px;margin-top:30px;flex-wrap:wrap}
+.btn{font-size:15px;font-weight:800;color:var(--on);background:var(--cyan);padding:14px 26px;border-radius:12px;text-decoration:none}
+.btn:hover{background:var(--cyan2)}
+.btn.ghost{background:#12263f;color:var(--cyan2);border:1px solid rgba(124,220,245,.28)}
+.f{margin-top:30px;font-size:12.5px;color:var(--faint);line-height:1.6}
+@media(max-width:560px){.hero{padding:40px 0 24px}}
+.demo{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:22px;margin-top:14px}
+.posb{font-size:13.5px;font-weight:800;color:var(--on);background:var(--cyan);border:none;border-radius:10px;padding:11px 16px;cursor:pointer;font-family:inherit;margin:4px 8px 4px 0}
+.posb:hover{background:var(--cyan2)}
+.resetb{font-size:13.5px;font-weight:800;color:var(--cyan2);background:#12263f;border:1px solid rgba(124,220,245,.28);border-radius:10px;padding:11px 16px;cursor:pointer;font-family:inherit;margin:4px 8px 4px 0}
+.resetb:hover{background:#16304f}
+.buildstatus{margin-top:12px;font-size:14px;color:var(--cyan2);min-height:22px;line-height:1.5}
+.qinrow{display:flex;gap:10px;align-items:center;margin-top:10px}
+.qlab{font-size:13px;font-weight:800;color:var(--cyan);white-space:nowrap;width:230px}
+.qin{flex:1;font-size:14px;padding:11px 12px;background:#050b14;color:var(--ink);border:1px solid rgba(124,220,245,.28);border-radius:10px;font-family:inherit;min-width:0}
+.qin:focus{outline:2px solid var(--cyan2);outline-offset:2px}
+@media(max-width:640px){.qinrow{flex-direction:column;align-items:stretch}.qlab{width:auto}}
+</style>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon.ico" sizes="32x32"><link rel="apple-touch-icon" href="/apple-touch-icon.png"></head>
+<div class='topnav'><div class='in'><a class='brand' href='/index.html'><img class='brandlogo' src='/img/logo_dark_header.png' alt='TechClout' style='height:min(30px,6vw);width:auto;display:block'></a><nav><a href='../courses.html'>Courses</a><a href='../library.html'>Library</a></nav></div></div>
+<div class='hero'><div class='wrap'>
+<p class='k'>Lesson 63 lecture note · AI Engineering · FixMyHome</p>
+<h1 class='title'>The complete pipeline</h1>
+<p class='lead'>Lesson 63 opens the building-from-scratch module, and it builds nothing yet: it draws the map first. Data, tokenizer, pre-training, fine-tuning, evaluation and serving, laid out left to right on one page and pinned above the desk. Every build step in the next lesson gets ticked on this map.</p>
+</div></div>
+<div class='main'>
+<div class='sec'>
+<div class='sechead'><span class='num'>01</span><h2>The map before the build</h2></div>
+<figure><img src='note_imgs/l63_teaser.png' alt="A single cream sheet of paper pinned with four brass drawing pins to a cork board above a dark wooden desk, the sheet covered only in hand-drawn empty boxes connected by hand-drawn arrows in pencil, a desk lamp glowing below" loading='lazy'>
+<figcaption>The lesson's rule, pinned: the map before the build. · AI-generated illustration · The TechClout AI course</figcaption></figure>
+<p>Every module so far built one part of the machine. This module builds the machine itself: a small language model, made by hand, from parts. And the rule for that job comes straight from the spine: the map before the build.</p>
+<p>So no code this lesson. The build is a page: one sheet, plain boxes, the path from raw text to a working model drawn left to right. Only when the map is pinned above the desk does the building start, and then every build step in lesson 64 gets ticked on it, in order.</p>
+</div>
+<div class='sec'>
+<div class='sechead'><span class='num'>02</span><h2>The six stations</h2></div>
+<figure><img src='note_imgs/l63_line.png' alt="A long wooden workbench in a dark workshop lined with evenly spaced hanging brass lamps, each over its own small work station with brass tools, a plain unmarked wooden crate resting between two stations" loading='lazy'>
+<figcaption>Stations in a row: nothing skips one, nothing goes backwards. · AI-generated illustration · The TechClout AI course</figcaption></figure>
+<p>The map has six stations, left to right:</p>
+<p><b>Data</b> is the teaching material, the same lesson as lesson 50. <b>Tokenizer</b> turns text into chips, the pieces the model actually reads. <b>Pre-training</b> is the long practice loop that builds the brain itself. <b>Fine-tuning</b> polishes the finished brain on examples of the one job it will do. <b>Evaluation</b> is the exam, marked against the gold set. <b>Serving</b> is the desk where the model answers the crowd.</p>
+<p>Notice the shapes from earlier lessons hiding in the row: the gold set sits at the evaluation station, the serving engine waits at the last one. The map is where all of it lines up.</p>
+</div>
+<div class='sec'>
+<div class='sechead'><span class='num'>03</span><h2>The crate rides the whole line</h2></div>
+<figure><img src='note_imgs/l63_crate.png' alt="A plain unmarked wooden crate riding a conveyor belt through a dark workshop at night, lit work stations and a huge industrial flywheel wheel turning slowly beside the belt" loading='lazy'>
+<figcaption>One crate, the whole line: data in at the left, a working model out at the right. · AI-generated illustration · The TechClout AI course</figcaption></figure>
+<p>Follow one crate: it enters the line as raw data and leaves at the end as a working model. Nothing skips a station, nothing goes backwards, and each station hands the crate to the next in order.</p>
+<p>One station is far longer than the rest. Pre-training is the loop that turns and turns for days while a real model learns; on the map it is drawn with a loop, not a straight arrow, and it is the station lesson 64 spends its whole build inside.</p>
+</div>
+<div class='sec'>
+<div class='sechead'><span class='num'>04</span><h2>The build: draw the map</h2></div>
+<figure><img src='note_imgs/l63_build.png' alt="Two hands drawing with a pencil on a large cream sheet of paper across a dark wooden desk, the drawing just beginning as a few empty rectangles and connecting arrows sketched in pencil, a brass ruler and a mug of pencils beside the sheet" loading='lazy'>
+<figcaption>First strokes: empty boxes first, names after. · AI-generated illustration · The TechClout AI course</figcaption></figure>
+<p>The spine's build: draw the pipeline on one page and pin it above the desk; every L64 build step gets ticked on this map.</p>
+<p>Draw it by hand if you can. Empty boxes first, one per station, in a line; arrows between them; the loop drawn on the pre-training box. The worked example below shows the finished card; yours should name your own page and the spot where it is pinned.</p>
+</div>
+<div class='sec'>
+<div class='sechead'><span class='num'>05</span><h2>Build 63: the pipeline map</h2></div>
+
+<div class='tm'><div class='walktitle'>The spine's build step, verbatim</div>
+<div class='filebox'><pre>draw the pipeline on one
+page and pin it above the
+desk; every L64 build step
+gets ticked on this map.
+(30-45 minutes)</pre></div></div>
+<p>One page, six stations, one loop. The card below is the record: the map, the stations, the long station, the ticks and the promise.</p>
+
+<div class='demo'>
+<div class='walktitle'>The pipeline map, playable</div>
+<div class='walkdesc'>Enter the map, the stations, the long station, the ticks and the promise. Press build and the card is formatted, dated and ready to file. The worked example shows the standard map; yours should describe your own page and pin.</div>
+<div class='qinrow'><span class='qlab'>the map</span><input id='ea' class='qin' placeholder="where the page is pinned and what it looks like"></div>
+<div class='qinrow'><span class='qlab'>the stations</span><input id='eb' class='qin' placeholder="the stations in order, left to right"></div>
+<div class='qinrow'><span class='qlab'>the long station</span><input id='ec' class='qin' placeholder="the station drawn with a loop and why"></div>
+<div class='qinrow'><span class='qlab'>the ticks</span><input id='ed' class='qin' placeholder="which build steps will be ticked on this map"></div>
+<div class='qinrow'><span class='qlab'>the promise</span><input id='ee' class='qin' placeholder="what goes in and what comes out"></div>
+<button class='posb' onclick='buildNote()'>BUILD THE PIPELINE MAP</button>
+<button class='resetb' onclick='fillExample()'>SHOW A WORKED MAP</button>
+<div class='filebox' id='notebox'><pre>the card waits for the map, the stations, the long station, the ticks and the promise, then press build</pre></div>
+<div class='buildstatus' id='notestatus'></div>
+</div>
+
+<p>One caution the map teaches: a map that skips a station is not a shortcut, it is a hole. If a later build does not fit a box, the map is wrong first, not the build.</p>
+
+</div>
+<div class='sec'>
+<div class='sechead'><span class='num'>06</span><h2>Where this lands</h2></div>
+<figure><img src='note_imgs/l64_teaser.png' alt="A small mechanical brain under construction on a dark wooden workbench, made of brass and wood: a shallow tray of small brass tokens under a curved arm casting a narrow spotlight, two neat stacks of small brass blocks and a tiny wooden treadmill belt in front" loading='lazy'>
+<figcaption>Next lesson: the brain itself, built from parts. · AI-generated illustration · The TechClout AI course</figcaption></figure>
+<p>The map is up. Lesson 64 walks onto it and builds the brain itself: the dictionary of chips, the spotlight circuit, the stacked blocks and the practice loop, all of it buildable piece by piece, with every build ticked on the page above your desk.</p>
+<p>Draw your page tonight and pin it. Then open lesson 64 and start ticking boxes.</p>
+</div>
+
+<div class='btnrow'><a class='btn' href='../ai-engineering.html'>Back to the course</a></div>
+</div>
+<script>
+var MO = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+function esc(s){
+ return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+}
+function dateline(){
+ var d = new Date();
+ return d.getDate() + ' ' + MO[d.getMonth()] + ' ' + d.getFullYear();
+}
+function buildNote(){
+ var f = ['ea','eb','ec','ed','ee'].map(function(id){ return document.getElementById(id).value.trim(); });
+ if (f.some(function(v){ return !v; })){
+  document.getElementById('notestatus').textContent = 'all five fields need an answer: the map, the stations, the long station, the ticks and the promise';
+  return;
+ }
+ var t = 'PROJECT CARD · THE PIPELINE MAP · ' + dateline() + '\n';
+ t += '  the map ......... ' + esc(f[0]) + '\n';
+ t += '  the stations .... ' + esc(f[1]) + '\n';
+ t += '  the long station  ' + esc(f[2]) + '\n';
+ t += '  the ticks ....... ' + esc(f[3]) + '\n';
+ t += '  the promise ..... ' + esc(f[4]) + '\n';
+ t += '  the map before the build';
+ document.getElementById('notebox').innerHTML = '<pre>' + t + '</pre>';
+ document.getElementById('notestatus').textContent = 'the map is drawn and pinned: every build from here gets ticked on it';
+}
+function fillExample(){
+ document.getElementById('ea').value = "the map: one cream page pinned above the desk, drawn left to right in pencil";
+ document.getElementById('eb').value = "the stations: data, tokenizer, pre-training, fine-tuning, evaluation, serving";
+ document.getElementById('ec').value = "the long station: pre-training, drawn with a loop because the practice turns and turns";
+ document.getElementById('ed').value = "the ticks: every lesson 64 build step waits here, ticked as it runs";
+ document.getElementById('ee').value = "the promise: a crate goes in as data and comes out a working model";
+ document.getElementById('notestatus').textContent = "this is the shape of a finished card, not yours: replace all five fields with your own page and pin";
+}
+</script>
+<script>
+/* tutor dashboard door (3 Nov 2026) */
+(function(){var n=document.querySelector('.topnav nav');if(!n)return;fetch('/api/me',{cache:'no-store'}).then(function(r){return r.json()}).then(function(m){if(m&&m.ok&&m.is_admin&&!n.querySelector('.dashlink')){var a=document.createElement('a');a.href='/admin';a.className='dashlink';a.textContent='Dashboard';n.appendChild(a)}}).catch(function(){})})();
+</script></body>
+</html>

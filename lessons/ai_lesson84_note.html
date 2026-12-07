@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang='en'>
+<head>
+<meta charset='utf-8'>
+<meta name='viewport' content='width=device-width, initial-scale=1'>
+<meta name='description' content="Lesson 84 of the TechClout AI Engineering course: The feedback loop. Log, improve, redeploy: the loop is the job, and observability is what makes it safe to spin. The build captures thumbs up and thumbs down from the L77 tenants, picks the single worst failure, fixes it, redeploys, and shows the gold-set score before and after.">
+<title>The feedback loop · TechClout</title>
+<style>
+:root{--bg:#0a1626;--panel:#0f2033;--ink:#f4fbff;--muted:#9dbdd4;--faint:#6d93ab;--cyan:#2cc3ea;--cyan2:#7fdcf5;--line:rgba(124,220,245,.16);--on:#0b1b31}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font-family:-apple-system,'Segoe UI','Trebuchet MS',Verdana,sans-serif;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+.topnav{position:sticky;top:0;z-index:10;background:rgba(10,22,38,.94);border-bottom:1px solid rgba(124,220,245,.12)}
+.topnav .in{max-width:1080px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;padding:18px 24px}
+.brand{font-weight:800;font-size:17px;color:var(--ink);text-decoration:none;letter-spacing:.02em}
+.brand i{display:inline-block;width:10px;height:10px;border-radius:3px;background:var(--cyan);margin-right:9px}
+.topnav nav a{color:var(--muted);font-size:14px;font-weight:600;text-decoration:none;margin-left:24px}
+.topnav nav a:hover{color:var(--cyan2)}
+a:focus-visible{outline:2px solid var(--cyan2);outline-offset:3px;border-radius:6px}
+.hero{padding:56px 0 34px}
+.main{max-width:900px;margin:0 auto;padding:0 24px 70px}
+.k{font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--cyan)}
+h1.title{font-size:clamp(26px,4.4vw,38px);line-height:1.15;font-weight:800;letter-spacing:-.02em;margin:12px 0 22px;max-width:820px}
+.lead{font-size:17px;color:var(--muted);line-height:1.6;max-width:720px}
+.sec{margin-top:56px}
+.sechead{display:flex;align-items:baseline;gap:14px;margin-bottom:18px}
+.sechead .num{font-size:13px;font-weight:800;color:var(--cyan);letter-spacing:.08em}
+.sechead h2{font-size:24px;font-weight:800;letter-spacing:-.01em}
+.sec p{font-size:16px;color:var(--muted);line-height:1.7;max-width:720px;margin:0 0 16px}
+.sec p code,.sec li code{font-family:'SF Mono',Menlo,Consolas,monospace;font-size:14px;background:#0c1c30;color:var(--cyan2);padding:2px 7px;border-radius:6px;border:1px solid rgba(124,220,245,.18)}
+.sec li{font-size:16px;color:var(--muted);line-height:1.7;margin:0 0 12px;max-width:720px}
+.sec ol{padding-left:22px}
+.sec strong{color:var(--ink);font-weight:700}
+.sec a{color:var(--cyan2);text-decoration:underline}
+figure{margin:20px 0}
+figure img{width:100%;border-radius:14px;display:block;border:1px solid rgba(124,220,245,.14)}
+figcaption{font-size:12.5px;color:var(--faint);margin-top:8px;line-height:1.5}
+.tm{background:#08111f;border:1px solid rgba(124,220,245,.28);border-radius:14px;padding:18px 18px 14px;margin:8px 0 18px;max-width:760px}
+.filebox{font-family:'SF Mono',Menlo,Consolas,monospace;font-size:13.5px;color:#bfeaf6;background:#050b14;border-radius:10px;padding:14px;min-height:96px;line-height:1.7;white-space:pre-wrap;border:1px solid rgba(124,220,245,.12)}
+.walktitle{font-size:15px;font-weight:800;color:var(--cyan2);margin-bottom:6px}
+.walkdesc{font-size:14.5px;color:var(--muted);line-height:1.6}
+.btnrow{display:flex;gap:14px;margin-top:30px;flex-wrap:wrap}
+.btn{font-size:15px;font-weight:800;color:var(--on);background:var(--cyan);padding:14px 26px;border-radius:12px;text-decoration:none}
+.btn:hover{background:var(--cyan2)}
+.btn.ghost{background:#12263f;color:var(--cyan2);border:1px solid rgba(124,220,245,.28)}
+.f{margin-top:30px;font-size:12.5px;color:var(--faint);line-height:1.6}
+@media(max-width:560px){.hero{padding:40px 0 24px}}
+.demo{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:22px;margin-top:14px}
+.posb{font-size:13.5px;font-weight:800;color:var(--on);background:var(--cyan);border:none;border-radius:10px;padding:11px 16px;cursor:pointer;font-family:inherit;margin:4px 8px 4px 0}
+.posb:hover{background:var(--cyan2)}
+.resetb{font-size:13.5px;font-weight:800;color:var(--cyan2);background:#12263f;border:1px solid rgba(124,220,245,.28);border-radius:10px;padding:11px 16px;cursor:pointer;font-family:inherit;margin:4px 8px 4px 0}
+.resetb:hover{background:#16304f}
+.buildstatus{margin-top:12px;font-size:14px;color:var(--cyan2);min-height:22px;line-height:1.5}
+.qinrow{display:flex;gap:10px;align-items:center;margin-top:10px}
+.qlab{font-size:13px;font-weight:800;color:var(--cyan);white-space:nowrap;width:230px}
+.qin{flex:1;font-size:14px;padding:11px 12px;background:#050b14;color:var(--ink);border:1px solid rgba(124,220,245,.28);border-radius:10px;font-family:inherit;min-width:0}
+.qin:focus{outline:2px solid var(--cyan2);outline-offset:2px}
+@media(max-width:640px){.qinrow{flex-direction:column;align-items:stretch}.qlab{width:auto}}
+/* earn strip (3 Nov 2026) */
+
+</style>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+</head>
+
+<div class='topnav'><div class='in'><a class='brand' href='/index.html'><img class='brandlogo' src='/img/logo_dark_header.png' alt='TechClout' style='height:min(30px,6vw);width:auto;display:block'></a><nav><a href='../courses.html'>Courses</a><a href='../library.html'>Library</a></nav></div></div>
+<div class='hero'><div class='wrap'>
+<p class='k'>Lesson 84 lecture note · AI Engineering · FixMyHome</p>
+<h1 class='title'>The feedback loop</h1>
+<p class='lead'>Lesson 84 keeps the machine turning. Log, improve, redeploy: the loop is the job, and observability is what makes it safe to spin. The build captures thumbs up and thumbs down from the L77 tenants, picks the single worst failure, fixes it, redeploys, and shows the gold-set score before and after.</p>
+</div></div>
+<div class='main'>
+<div class='sec'>
+<div class='sechead'><span class='num'>01</span><h2>The feedback loop</h2></div>
+<figure><img src='note_imgs/l84_teaser.png' alt="A small loop-the-loop track made of two slim brass rails with a single vertical loop in the middle standing on a dark desk, a small wooden toy car waiting at the base of the starting slope, the loop rising empty above it, a lamp above" loading='lazy'>
+<figcaption>The car goes round again, and again, and again. · AI-generated illustration · The TechClout AI course</figcaption></figure>
+<p>Lesson 83 mapped the machine. Lesson 84 keeps it moving. Log, improve, redeploy: the loop is the job. A deployed app is not a finished thing; it is a car on a loop-the-loop track, and every lap is a chance to make the next lap better.</p>
+<p>The spine's words on screen: EVERY LAP, BETTER. The lap is not overhead to pay for the product. In an AI system, the lap is the product.</p>
+</div>
+<div class='sec'>
+<div class='sechead'><span class='num'>02</span><h2>The loop is the job</h2></div>
+<figure><img src='note_imgs/l84_job.png' alt="Two small brass sprockets mounted on short wooden posts on a dark desk, joined by a closed brass chain running in a small circuit between them, a single wooden toy cart riding on the chain's top run as it turns the loop, a lamp above" loading='lazy'>
+<figcaption>Log, improve, redeploy: the chain never stops. · AI-generated illustration · The TechClout AI course</figcaption></figure>
+<p>Log: every run's input, output, cost and verdict lands in the store you built in lessons 76 and 78. Improve: the worst failure from the log becomes the next fix, chosen deliberately rather than by mood. Redeploy: the fixed build goes out through the gate you built in lesson 80, with the tests deciding, not the day's optimism.</p>
+<p>Notice what the loop borrows: the log from module 22, the evals from module 14, the gate from module 23. The feedback loop is not a new part. It is the parts you built, wired into a circle.</p>
+</div>
+<div class='sec'>
+<div class='sechead'><span class='num'>03</span><h2>Every lap, better</h2></div>
+<figure><img src='note_imgs/l84_laps.png' alt="A small loop-the-loop track of two slim brass rails standing on a dark desk with a small wooden toy car at the top of its vertical loop, and along the right side of the desk a long row of small ivory tokens standing on edge beside the track, one token for each completed lap, a lamp above" loading='lazy'>
+<figcaption>The crowd on the right bank grows each lap. · AI-generated illustration · The TechClout AI course</figcaption></figure>
+<p>The spine's second beat: every lap, one part of the machine upgrades itself, and the crowd on the right bank grows each lap. The upgrades are small and honest: one worst failure fixed per lap, never a rewrite. The growing row of tokens is what trust looks like from the outside: real tenants stay, and tell their neighbours, because the app visibly keeps getting better.</p>
+<p>That is the quiet engine behind every durable AI product: not a bigger launch, but a lap rate nobody else is willing to keep.</p>
+</div>
+<div class='sec'>
+<div class='sechead'><span class='num'>04</span><h2>Safe to spin</h2></div>
+<figure><img src='note_imgs/l84_safe.png' alt="A slim brass brake lever mounted on a short wooden base standing beside a small loop-the-loop brass track on a dark desk, its brake pad hovering just clear of the rail, ready to stop the circuit the moment it is pulled, a lamp above" loading='lazy'>
+<figcaption>Observability is the brake that lets you ride fast. · AI-generated illustration · The TechClout AI course</figcaption></figure>
+<p>The spine's idea: observability is what makes it safe to spin. A fast loop with no gauges is a gamble; a fast loop with tracing spans, the failure log, the verdicts and the cost dashboard is a brake lever you can pull the moment a lap goes wrong. You built every part of that lever in module 22.</p>
+<p>So the rule is simple: the loop may spin as fast as the observability can watch. When the watching improves, the speed may follow.</p>
+</div>
+<div class='sec'>
+<div class='sechead'><span class='num'>05</span><h2>The build: one lap, logged</h2></div>
+<figure><img src='note_imgs/l84_build.png' alt="A small wooden tray on a dark desk holding two short stacks of blank ivory cards, one stack taller than the other, with a brass magnifying glass resting beside the tray, as if the tallies are being read one card at a time, a lamp above" loading='lazy'>
+<figcaption>Thumbs up and thumbs down, read one card at a time. · AI-generated illustration · The TechClout AI course</figcaption></figure>
+<p>The spine's build: capture thumbs up and thumbs down from the L77 tenants, pick the single worst failure, fix it, redeploy, and show the gold-set score before and after. The real tenants you linked in lesson 77 are the loop's fuel: their verdicts, honest and dated, become the next fix's target.</p>
+<p>The gold-set score before and after is the spine's discipline: a fix that cannot show the number moving did not happen, however good it felt. This covers repo 14/24, and it is the second-to-last build of the course.</p>
+</div>
+<div class='sec'>
+<div class='sechead'><span class='num'>06</span><h2>Build 84: the lap card</h2></div>
+
+<div class='tm'><div class='walktitle'>The spine's build step, verbatim</div>
+<div class='filebox'><pre>Capture thumbs up
+and thumbs down
+from the L77 tenants,
+pick the single worst
+failure, fix it,
+redeploy, and show
+the gold-set score
+before and after.
+(45 minutes)</pre></div></div>
+<p>One lap, from tally to after-score. The card below is the record: the tally, the worst, the fix, the redeploy, the scores.</p>
+
+<div class='demo'>
+<div class='walktitle'>The lap card, playable</div>
+<div class='walkdesc'>Enter the tally, the worst failure, the fix, the redeploy, and the scores. Press build and the lap card is formatted, dated and ready to file. The worked example shows one finished lap; yours should carry your own tenants' tallies and your own real fix.</div>
+<div class='qinrow'><span class='qlab'>the tally</span><input id='ea' class='qin' placeholder="the thumbs up and thumbs down from the L77 tenants"></div>
+<div class='qinrow'><span class='qlab'>the worst</span><input id='eb' class='qin' placeholder="the single worst failure you picked"></div>
+<div class='qinrow'><span class='qlab'>the fix</span><input id='ec' class='qin' placeholder="what the fix changed"></div>
+<div class='qinrow'><span class='qlab'>the redeploy</span><input id='ed' class='qin' placeholder="how the fixed build went out and through which gate"></div>
+<div class='qinrow'><span class='qlab'>the scores</span><input id='ee' class='qin' placeholder="the gold-set score before and after"></div>
+<button class='posb' onclick='buildNote()'>BUILD THE LAP CARD</button>
+<button class='resetb' onclick='fillExample()'>SHOW A WORKED LAP</button>
+<div class='filebox' id='notebox'><pre>the card waits for the tally, the worst, the fix, the redeploy and the scores, then press build</pre></div>
+<div class='buildstatus' id='notestatus'></div>
+</div>
+
+</div>
+<div class='sec'>
+<div class='sechead'><span class='num'>07</span><h2>Where this lands</h2></div>
+<figure><img src='note_imgs/l85_teaser.png' alt="A miniature wooden bridge model spanning a low paper valley on a dark desk, its whole span lit end to end by a string of tiny warm lamps running along its rail, the small lamps glowing against the dark desk on both banks, a lamp above" loading='lazy'>
+<figcaption>Next lesson: The Crossing. · AI-generated illustration · The TechClout AI course</figcaption></figure>
+<p>Lesson 84 set the loop turning and proved one lap on the record. Lesson 85 is the one the whole course has walked towards: The Crossing, the bridge lit end to end, the benchmark, the score on the board, and the builder stepping aside to wave the next learner onto plank one.</p>
+<p>File the lap card beside the blueprint. Then open lesson 85: the last plank.</p>
+</div>
+
+<div class='btnrow'><a class='btn' href='../ai-engineering.html'>Back to the course</a></div>
+</div>
+<script>
+var MO = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+function esc(s){
+ return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+}
+function dateline(){
+ var d = new Date();
+ return d.getDate() + ' ' + MO[d.getMonth()] + ' ' + d.getFullYear();
+}
+function buildNote(){
+ var f = ['ea','eb','ec','ed','ee'].map(function(id){ return document.getElementById(id).value.trim(); });
+ if (f.some(function(v){ return !v; })){
+  document.getElementById('notestatus').textContent = 'all five fields need an answer: the tally, the worst, the fix, the redeploy and the scores';
+  return;
+ }
+ var t = 'PROJECT CARD · THE LAP CARD · ' + dateline() + '\n';
+ t += '  the tally ...... ' + esc(f[0]) + '\n';
+ t += '  the worst ...... ' + esc(f[1]) + '\n';
+ t += '  the fix ........ ' + esc(f[2]) + '\n';
+ t += '  the redeploy ... ' + esc(f[3]) + '\n';
+ t += '  the scores ..... ' + esc(f[4]) + '\n';
+ t += '  one lap logged; the gold-set score moved on the record';
+ document.getElementById('notebox').innerHTML = '<pre>' + t + '</pre>';
+ document.getElementById('notestatus').textContent = 'one lap logged: the worst failure fixed, the score better on the record';
+}
+function fillExample(){
+ document.getElementById('ea').value = "the tally: the L77 tenants' thumbs up and thumbs down, captured and dated";
+ document.getElementById('eb').value = "the worst: the single worst failure in the tally, named from the log";
+ document.getElementById('ec').value = "the fix: the smallest change that removes that failure, nothing more";
+ document.getElementById('ed').value = "the redeploy: the fixed build shipped through the release gate, tests passing";
+ document.getElementById('ee').value = "the scores: the gold-set score before and after, both numbers on the record";
+ document.getElementById('notestatus').textContent = "this is the shape of a finished lap, not yours: replace all five fields with your own tally and your own fix";
+}
+</script>
+<script>
+/* tutor dashboard door (3 Nov 2026) */
+(function(){var n=document.querySelector('.topnav nav');if(!n)return;fetch('/api/me',{cache:'no-store'}).then(function(r){return r.json()}).then(function(m){if(m&&m.ok&&m.is_admin&&!n.querySelector('.dashlink')){var a=document.createElement('a');a.href='/admin';a.className='dashlink';a.textContent='Dashboard';n.appendChild(a)}}).catch(function(){})})();
+</script></body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+

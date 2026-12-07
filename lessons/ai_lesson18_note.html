@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang='en'>
+<head>
+<meta charset='utf-8'>
+<meta name='viewport' content='width=device-width, initial-scale=1'>
+<title>Layers and squashing: the stack, the sieve and the scoreboard · TechClout</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<style>
+:root{--bg:#0a1626;--panel:#0f2033;--ink:#f4fbff;--muted:#9dbdd4;--faint:#6d93ab;--cyan:#2cc3ea;--cyan2:#7fdcf5;--line:rgba(124,220,245,.16);--on:#0b1b31}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font-family:-apple-system,'Segoe UI','Trebuchet MS',Verdana,sans-serif;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+.topnav{position:sticky;top:0;z-index:10;background:rgba(10,22,38,.94);border-bottom:1px solid rgba(124,220,245,.12)}
+.topnav .in{max-width:1080px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;padding:18px 24px}
+.brand{font-weight:800;font-size:17px;color:var(--ink);text-decoration:none;letter-spacing:.02em}
+.brand i{display:inline-block;width:10px;height:10px;border-radius:3px;background:var(--cyan);margin-right:9px}
+.topnav nav a{color:var(--muted);font-size:14px;font-weight:600;text-decoration:none;margin-left:24px}
+.topnav nav a:hover{color:var(--cyan2)}
+a:focus-visible{outline:2px solid var(--cyan2);outline-offset:3px;border-radius:6px}
+.hero{padding:56px 0 34px}
+.main{max-width:900px;margin:0 auto;padding:0 24px 70px}
+.k{font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--cyan)}
+h1.title{font-size:clamp(26px,4.4vw,38px);line-height:1.15;font-weight:800;letter-spacing:-.02em;margin:12px 0 22px;max-width:820px}
+.lead{font-size:17px;color:var(--muted);line-height:1.6;max-width:720px}
+.sec{margin-top:56px}
+.sechead{display:flex;align-items:baseline;gap:14px;margin-bottom:18px}
+.sechead .num{font-size:13px;font-weight:800;color:var(--cyan);letter-spacing:.08em}
+.sechead h2{font-size:24px;font-weight:800;letter-spacing:-.01em}
+.sec p{font-size:16px;color:var(--muted);line-height:1.7;max-width:720px;margin:0 0 16px}
+.sec p code,.sec li code{font-family:'SF Mono',Menlo,Consolas,monospace;font-size:14px;background:#0c1c30;color:var(--cyan2);padding:2px 7px;border-radius:6px;border:1px solid rgba(124,220,245,.18)}
+.sec li{font-size:16px;color:var(--muted);line-height:1.7;margin:0 0 12px;max-width:720px}
+.sec ol{padding-left:22px}
+.sec strong{color:var(--ink);font-weight:700}
+.sec a{color:var(--cyan2);text-decoration:underline}
+figure{margin:20px 0}
+figure img{width:100%;border-radius:14px;display:block;border:1px solid rgba(124,220,245,.14)}
+figcaption{font-size:12.5px;color:var(--faint);margin-top:8px;line-height:1.5}
+.tm{background:#08111f;border:1px solid rgba(124,220,245,.28);border-radius:14px;padding:18px 18px 14px;margin:8px 0 18px;max-width:760px}
+.tmv{display:flex;gap:14px;flex-wrap:wrap;margin-top:10px}
+.tmv button{font-size:13.5px;font-weight:800;color:var(--on);background:var(--cyan);border:none;border-radius:10px;padding:11px 16px;cursor:pointer}
+.tmv button:hover{background:var(--cyan2)}
+.tmv button.ghost{background:#12263f;color:var(--cyan2);border:1px solid rgba(124,220,245,.28)}
+.filebox{font-family:'SF Mono',Menlo,Consolas,monospace;font-size:13.5px;color:#bfeaf6;background:#050b14;border-radius:10px;padding:14px;min-height:96px;line-height:1.7;white-space:pre-wrap;border:1px solid rgba(124,220,245,.12)}
+.walktitle{font-size:15px;font-weight:800;color:var(--cyan2);margin-bottom:6px}
+.walkdesc{font-size:14.5px;color:var(--muted);line-height:1.6}
+.tstatus{font-size:13px;color:var(--faint);margin-top:10px;min-height:18px}
+.btnrow{display:flex;gap:14px;margin-top:30px;flex-wrap:wrap}
+.btn{font-size:15px;font-weight:800;color:var(--on);background:var(--cyan);padding:14px 26px;border-radius:12px;text-decoration:none}
+.btn:hover{background:var(--cyan2)}
+.btn.ghost{background:#12263f;color:var(--cyan2);border:1px solid rgba(124,220,245,.28)}
+.f{margin-top:30px;font-size:12.5px;color:var(--faint);line-height:1.6}
+@media(max-width:560px){.hero{padding:40px 0 24px}}
+
+.demo{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:22px;margin-top:14px}
+.posb{font-size:13.5px;font-weight:800;color:var(--on);background:var(--cyan);border:none;border-radius:10px;padding:11px 16px;cursor:pointer;font-family:inherit;margin:4px 8px 4px 0}
+.posb:hover{background:var(--cyan2)}
+.posb:disabled{opacity:.35;cursor:default}
+.resetb{font-size:13.5px;font-weight:800;color:var(--cyan2);background:#12263f;border:1px solid rgba(124,220,245,.28);border-radius:10px;padding:11px 16px;cursor:pointer;font-family:inherit;margin:4px 8px 4px 0}
+.resetb:hover{background:#16304f}
+.buildstatus{margin-top:12px;font-size:14px;color:var(--cyan2);min-height:22px;line-height:1.5}
+</style>
+<body>
+<div class='topnav'><div class='in'><a class='brand' href='/index.html'><img class='brandlogo' src='/img/logo_dark_header.png' alt='TechClout' style='height:min(30px,6vw);width:auto;display:block'></a><nav><a href='../courses.html'>Courses</a><a href='../library.html'>Library</a></nav></div></div>
+<div class='hero'><div class='wrap'>
+<p class='k'>Lesson 18 lecture note · AI Engineering · FixMyHome</p>
+<h1 class='title'>Layers and squashing: the stack, the sieve and the scoreboard</h1>
+<p class='lead'>Lesson 17 built one neuron. This lesson copies it, wires the copies into layers, and adds the two parts every stack needs: a sieve between layers and a scoreboard at the end. By the end you will have run one full pass through a three-layer network by hand, watched one weight move the miss, and put a number on how wrong the stack is.</p>
+</div></div>
+<div class='main'>
+<div class='sec'>
+<div class='sechead'><span class='num'>01</span><h2>The atom becomes a lattice</h2></div>
+<figure><img src='note_imgs/l18_hero.png' alt="A wall of patch panels with three columns of small indicator lamps, patch cords arcing between them, several lamps glowing" loading='lazy'>
+<figcaption>One machine became a wall of them, wired in front of each other. · AI-generated illustration · The TechClout AI course</figcaption></figure>
+<p>Lesson 17 ended on an honest ceiling. One neuron draws one straight boundary through the reports: it weighs two numbers, adds them, and answers urgent or not. FixMyHome's real triage does not sit on one straight line. A flat with three rooms flooded after six days and a flat with one damp patch after one day need different reasons, not just different numbers on the same dials.</p>
+<p>The fix is not a bigger neuron. It is more neurons, wired together. Copy the atom. Put a row of copies behind the inputs, and another behind them, until a whole panel of small machines passes its answers forward to the next panel. That panel of panels is a <strong>layer</strong>, and a network is layers stacked deep. The word on the screen for this lesson says it plainly: layers learn layers of meaning. The first layer learns simple things. The layer behind it learns combinations of simple things. Depth is where meaning piles up.</p>
+</div>
+<div class='sec'>
+<div class='sechead'><span class='num'>02</span><h2>Layers, wired in front</h2></div>
+<figure><img src='note_imgs/l18_layers.png' alt="An industrial panel with rows of lamp sockets wired by hand, cloth covered wire running between the rows" loading='lazy'>
+<figcaption>Every socket is one of lesson 17's atoms; every wire carries a weight. · AI-generated illustration · The TechClout AI course</figcaption></figure>
+<p>Here is FixMyHome's triage stack, small enough to hold in your head. The input layer is just the gauges from lesson 17: two numbers, days waiting and rooms affected. It holds no dials; it only passes the readings forward.</p>
+<p>The hidden layer holds three neurons, each a full copy of the lesson 17 machine with its own dials:</p>
+<ol>
+<li>the <strong>delay detector</strong>, tuned to care about days waiting: dials 1.0 and 0.5, start point 0;</li>
+<li>the <strong>size detector</strong>, tuned to care about rooms affected: dials 0.5 and 1.0, start point 0;</li>
+<li>the <strong>quiet detector</strong>, tuned to flag calm homes with a negative dial on days: dial -1.0 on days, 0 on rooms, start point 2.</li>
+</ol>
+<p>The output layer holds one last neuron that reads the three detectors and gives the verdict: dials 0.4 on the delay detector, 0.3 on the size detector, 1.0 on the quiet detector, start point -2. Count every dial across the whole stack and you get thirteen. Lesson 17 had three. This is why a network can express something a single neuron cannot: thirteen dials can agree on a shape one straight line never could.</p>
+</div>
+<div class='sec'>
+<div class='sechead'><span class='num'>03</span><h2>The sieve: squashing between layers</h2></div>
+<figure><img src='note_imgs/l18_sieve.png' alt="An industrial vibratory sieve shaking gravel, round pebbles passing through the mesh and flat shards shaken off" loading='lazy'>
+<figcaption>Anything below zero is shaken away; anything above passes through unchanged. · AI-generated illustration · The TechClout AI course</figcaption></figure>
+<p>Raw sums run wild: -4, 2.8, 40, whatever the dials produce. Layers pass numbers to layers, so the stack needs something that keeps the numbers tame between panels. That something is the <strong>squash</strong>, and in a modern network it has a name: <strong>ReLU</strong>. The rule is one line long. Anything below zero becomes zero; anything above zero passes through unchanged. A -4 arriving at a detector's output leaves as 0. A 7.5 leaves as 7.5.</p>
+<p>You met the idea in lesson 17 as a hard cliff at zero: the bulb fired or stayed dark. ReLU is that cliff, kept. The verdict neuron gets a second squash instead: the <strong>sigmoid</strong>, which squeezes any number, however large or negative, into a value between 0 and 1. That turns the final sum into a probability, a number that reads as "94 percent urgent" instead of a bare 2.8. Sieve between the layers, squeeze at the exit. Every deep network you will ever meet is built from these two moves.</p>
+</div>
+<div class='sec'>
+<div class='sechead'><span class='num'>04</span><h2>One pass through the stack</h2></div>
+<figure><img src='note_imgs/l18_pass.png' alt="A long relay panel at night with a wave of amber lamps lit from left to right, the leading lamps brightest" loading='lazy'>
+<figcaption>A forward pass is a wave: the first panel fires, then the next, then the verdict. · AI-generated illustration · The TechClout AI course</figcaption></figure>
+<p>Run the serious report through the whole stack by hand: 6 days waiting, 3 rooms affected. That report was urgent, so the truth label is 1.</p>
+<p>The delay detector: 1.0 times 6, plus 0.5 times 3, plus 0. That is 6 plus 1.5, so 7.5. ReLU leaves it alone: <strong>7.5</strong>. The size detector: 0.5 times 6 plus 1.0 times 3, that is 3 plus 3, so 6.0. ReLU leaves it alone: <strong>6.0</strong>. The quiet detector: -1.0 times 6 plus 2, that is -4. The sieve flattens it: <strong>0</strong>. A negative reading is the detector saying "this is not my kind of report", and the sieve honors that by passing silence.</p>
+<p>Now the verdict neuron reads the three answers: 0.4 times 7.5, plus 0.3 times 6.0, plus 1.0 times 0, plus the start point -2. That is 3.0 plus 1.8 plus 0 minus 2, so <strong>2.8</strong>. The sigmoid squeezes 2.8 down to <strong>0.94</strong>. The stack answers: 94 percent urgent. Against a truth of 1, that is nearly a bullseye.</p>
+</div>
+<div class='sec'>
+<div class='sechead'><span class='num'>05</span><h2>The scoreboard: the loss</h2></div>
+<figure><img src='note_imgs/l18_score.png' alt="A vintage mechanical tally board with flip counters, one row mismatched and a small red flag raised beside it" loading='lazy'>
+<figcaption>One number for how wrong: the miss, squared. · AI-generated illustration · The TechClout AI course</figcaption></figure>
+<p>Now run the quiet report: 1 day waiting, 1 room affected. The truth is routine, label 0. The delay detector: 1.0 plus 0.5, so 1.5. The size detector: 0.5 plus 1.0, so 1.5. The quiet detector: -1.0 plus 2, so 1.0; this time it survives the sieve, because this really is a calm home.</p>
+<p>The verdict neuron: 0.4 times 1.5, plus 0.3 times 1.5, plus 1.0 times 1.0, minus 2. That is 0.6 plus 0.45 plus 1.0 minus 2, so <strong>0.05</strong>. The sigmoid squeezes it to <strong>0.51</strong>. Look at that number. The truth is routine, 0, and the stack says 51 percent urgent. It is sitting on the fence, wrong in the mildest possible way.</p>
+<p>The <strong>loss</strong> turns that miss into one number. Take the gap between the answer and the truth, and square it. Here: 0.51 minus 0, squared, gives <strong>0.26</strong>. The urgent report's gap was 0.06, squared, a tiny <strong>0.0033</strong>. That is the whole scoreboard: one number per report, saying how wrong the stack is. Lesson 10 hunted a slope to make a line less wrong; the loss is the same idea for a stack. Every dial in those thirteen owns a share of that 0.26, and lesson 19 will show each dial exactly its share.</p>
+</div>
+<div class='sec'>
+<div class='sechead'><span class='num'>06</span><h2>Interactive session: run the stack, then nudge a weight</h2></div>
+<p>Both reports are wired into the demo below. Press a report and the whole pass runs in front of you: the two gauges, the three detectors, the sieve, the verdict, and the loss next to the truth.</p>
+<div class='tm'><div class='tmv'>
+<button class='posb' id='sa'>REPORT A: 6 DAYS, 3 ROOMS</button>
+<button class='posb' id='sb'>REPORT B: 1 DAY, 1 ROOM</button>
+<div class='filebox' id='sbox'>two reports are wired in. press a report to run the full stack: gauges, hidden layer, sieve, verdict, loss.</div>
+</div></div>
+<figure><img src='note_imgs/l18_nudge.png' alt="A gloved hand turning a brass calibration dial down on an industrial control box, amber indicator lamps blurred behind" loading='lazy'>
+<figcaption>One dial out of thirteen, turned down: the miss moves. · AI-generated illustration · The TechClout AI course</figcaption></figure>
+<p>Now isolate one dial out of the thirteen. The quiet detector's wire into the verdict carries weight 1.0. Press the settings below and watch the miss for report B move.</p>
+<div class='tm'><div class='tmv'>
+<button class='posb' id='wd5'>QUIET 0.5</button>
+<button class='posb' id='wd10'>QUIET 1.0</button>
+<button class='posb' id='wd15'>QUIET 1.5</button>
+<button class='resetb' id='wrst'>RESET</button>
+<div class='filebox' id='wbox'>one weight of thirteen, isolated: the quiet detector's wire into the verdict. press a setting to see what the miss does.</div>
+</div></div>
+<p>At 1.0 the stack sits on the fence and the loss reads 0.2627. Slide the weight down to 0.5 and the quiet detector speaks more softly: the answer drops to 0.39, routine wins, and the loss falls to 0.1516. Slide it up to 1.5 and the fence sitting gets worse: 0.63 urgent against a routine truth, loss 0.4021. One dial, thirteen like it, and every one of them owns a share of the miss. Finding those nudges by hand is impossible. Finding them by arithmetic is lesson 19.</p>
+</div>
+<div class='sec'>
+<div class='sechead'><span class='num'>07</span><h2>Build 18: wire three layers, run one pass, record the loss</h2></div>
+<figure><img src='note_imgs/l18_build.png' alt="A wooden desk at night with an open notebook of handwritten sums and layer diagrams beside a laptop with a dark code editor" loading='lazy'>
+<figcaption>The stack on paper first, then in the notebook. · AI-generated illustration · The TechClout AI course</figcaption></figure>
+<p>Wire the same 2, 3, 1 stack in the notebook, run one forward pass on each report, and put the loss on the project card. Twenty to thirty minutes.</p>
+<ol>
+<li>Open the lesson notebook at <code>colab.research.google.com</code>, the one you made in lesson 2, click <code>+ Code</code> for a fresh cell.</li>
+<li>Compute the urgent report by hand first, exactly as section 04 did: two detectors survive the sieve at 7.5 and 6.0, one is flattened to 0, the verdict sums to 2.8, and the sigmoid gives 0.94. Write it on paper before any code runs.</li>
+<li>Paste this cell and run it once:</li>
+</ol>
+<div class='filebox'>import numpy as np
+
+def relu(x): return np.maximum(0, x)
+def sigmoid(x): return 1/(1+np.exp(-x))
+
+W1 = np.array([[1.0, 0.5],   # delay detector: dials on days, rooms
+               [0.5, 1.0],   # size detector
+               [-1.0, 0.0]]) # quiet detector
+b1 = np.array([0.0, 0.0, 2.0])
+W2 = np.array([[0.4, 0.3, 1.0]])  # the verdict reads the three detectors
+b2 = np.array([-2.0])
+
+def forward(x):
+    h = relu(W1 @ np.array(x, dtype=float) + b1)
+    z = (W2 @ h + b2)[0]
+    return h, z, sigmoid(z)
+
+def loss(p, label): return (p - label)**2
+
+for x, label, name in [([6,3], 1, "urgent report"), ([1,1], 0, "routine report")]:
+    h, z, p = forward(x)
+    print(name, "hidden:", h, "sum:", round(z,2), "probability:", round(p,4), "loss:", round(loss(p,label),4))
+
+# nudge one weight: the quiet detector's wire into the verdict
+W2 = np.array([[0.4, 0.3, 0.5]])   # was 1.0
+h, z, p = forward([1,1])
+print("quiet weight 0.5:", round(p,4), "loss:", round(loss(p,0),4))</div>
+<p>Check the printed lines against your paper:</p>
+<div class='filebox'>urgent report hidden: [7.5 6.  0. ] sum: 2.8 probability: 0.9427 loss: 0.0033
+routine report hidden: [1.5 1.5 1. ] sum: 0.05 probability: 0.5125 loss: 0.2627
+quiet weight 0.5: 0.3894 loss: 0.1516</div>
+<p>The <code>W1 @ x</code> line is the lesson 17 sum done for three neurons at once, and <code>np.maximum(0, x)</code> is the sieve in code. The last two lines repeat the demo's nudge: one weight changed, the miss drops from 0.2627 to 0.1516. Write both losses on the project card. Lesson 21 will deliberately make this stack memorise; today's honest 0.2627 is the number to beat.</p>
+</div>
+<div class='sec'>
+<div class='sechead'><span class='num'>08</span><h2>Where this lands</h2></div>
+<p>You now own the full shape of a deep network: layers of lesson 17's atoms, a sieve between layers, a squeeze at the verdict, and a loss that turns wrongness into one honest number. What you do not own yet is the method. Thirteen dials each own a share of the miss, and nudging them one at a time by hand, the way you just did, would take forever on a real network with millions of dials.</p>
+<p>Lesson 19 solves it with the most beautiful idea in deep learning: blame flows backwards. One pass of arithmetic, run from the loss back through every layer, hands every dial its own share of the miss and its own nudge. The words on the screen will say <strong>blame travels backwards</strong>. After that, the stack teaches itself.</p>
+</div>
+</div>
+<script>
+(function(){
+function el(id){return document.getElementById(id);}
+function relu(x){return x < 0 ? 0 : x;}
+function sig(x){return 1/(1+Math.exp(-x));}
+function pass(d,r,wc,label,name){
+  var A=relu(1.0*d+0.5*r), B=relu(0.5*d+1.0*r), C=relu(-1.0*d+2.0);
+  var z=0.4*A+0.3*B+wc*C-2.0;
+  var p=sig(z);
+  var L=(p-label)*(p-label);
+  el('sbox').textContent=name+": "+d+" days waiting, "+r+" room"+(r===1?"":"s")+" affected.\n"
+    +"delay detector: "+A.toFixed(1)+"   size detector: "+B.toFixed(1)+"   quiet detector: "+C.toFixed(1)+"\n"
+    +"verdict sum: "+z.toFixed(2)+"   probability: "+p.toFixed(4)+"\n"
+    +"truth: "+(label===1?"urgent":"routine")+"   loss: "+L.toFixed(4);
+}
+el('sa').addEventListener('click',function(){pass(6,3,1.0,1,"report A");});
+el('sb').addEventListener('click',function(){pass(1,1,1.0,0,"report B");});
+function nudge(wc){
+  var A=relu(1.5), B=relu(1.5), C=relu(1.0);
+  var z=0.4*A+0.3*B+wc*C-2.0, p=sig(z), L=p*p;
+  var note = wc<1.0 ? "the miss got smaller." : (wc>1.0 ? "the miss got bigger." : "back at the fence sitting.");
+  el('wbox').textContent="report B, quiet detector weight set to "+wc.toFixed(1)+":\n"
+    +"verdict sum: "+z.toFixed(2)+"   probability: "+p.toFixed(4)+"\n"
+    +"loss: "+L.toFixed(4)+"   "+note;
+}
+el('wd5').addEventListener('click',function(){nudge(0.5);});
+el('wd10').addEventListener('click',function(){nudge(1.0);});
+el('wd15').addEventListener('click',function(){nudge(1.5);});
+el('wrst').addEventListener('click',function(){el('wbox').textContent="one weight of thirteen, isolated: the quiet detector's wire into the verdict. press a setting to see what the miss does.";});
+})();
+</script>
+</body></html>

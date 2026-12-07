@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang='en'>
+<head>
+<meta charset='utf-8'>
+<meta name='viewport' content='width=device-width, initial-scale=1'>
+<meta name='description' content="Lesson 41 of the TechClout AI Engineering course: show, don’t tell, two worked examples beating a paragraph of instruction, and the build that adds two example pairs to version 1 and diffs the outputs.">
+<title>Show, don’t tell: copy the pattern · TechClout</title>
+<style>
+:root{--bg:#0a1626;--panel:#0f2033;--ink:#f4fbff;--muted:#9dbdd4;--faint:#6d93ab;--cyan:#2cc3ea;--cyan2:#7fdcf5;--line:rgba(124,220,245,.16);--on:#0b1b31}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font-family:Tahoma,'Segoe UI',Verdana,sans-serif;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+.topnav{position:sticky;top:0;z-index:10;background:rgba(10,22,38,.94);border-bottom:1px solid rgba(124,220,245,.12)}
+.topnav .in{max-width:1080px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;padding:18px 24px}
+.brand{font-weight:800;font-size:17px;color:var(--ink);text-decoration:none;letter-spacing:.02em}
+.brand i{display:inline-block;width:10px;height:10px;border-radius:3px;background:var(--cyan);margin-right:9px}
+.topnav nav a{color:var(--muted);font-size:14px;font-weight:600;text-decoration:none;margin-left:24px}
+.topnav nav a:hover{color:var(--cyan2)}
+a:focus-visible{outline:2px solid var(--cyan2);outline-offset:3px;border-radius:6px}
+.hero{padding:56px 0 34px}
+.main{max-width:900px;margin:0 auto;padding:0 24px 70px}
+.k{font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--cyan)}
+h1.title{font-size:clamp(26px,4.4vw,38px);line-height:1.15;font-weight:800;letter-spacing:-.02em;margin:12px 0 22px;max-width:820px}
+.lead{font-size:17px;color:var(--muted);line-height:1.6;max-width:720px}
+.sec{margin-top:56px}
+.sechead{display:flex;align-items:baseline;gap:14px;margin-bottom:18px}
+.sechead .num{font-size:13px;font-weight:800;color:var(--cyan);letter-spacing:.08em}
+.sechead h2{font-size:24px;font-weight:800;letter-spacing:-.01em}
+.sec p{font-size:16px;color:var(--muted);line-height:1.7;max-width:720px;margin:0 0 16px}
+.sec p code,.sec li code{font-family:'SF Mono',Menlo,Consolas,monospace;font-size:14px;background:#0c1c30;color:var(--cyan2);padding:2px 7px;border-radius:6px;border:1px solid rgba(124,220,245,.18)}
+.sec li{font-size:16px;color:var(--muted);line-height:1.7;margin:0 0 12px;max-width:720px}
+.sec ol{padding-left:22px}
+.sec strong{color:var(--ink);font-weight:700}
+.sec a{color:var(--cyan2);text-decoration:underline}
+figure{margin:20px 0}
+figure img{width:100%;border-radius:14px;display:block;border:1px solid rgba(124,220,245,.14)}
+figcaption{font-size:12.5px;color:var(--faint);margin-top:8px;line-height:1.5}
+.tm{background:#08111f;border:1px solid rgba(124,220,245,.28);border-radius:14px;padding:18px 18px 14px;margin:8px 0 18px;max-width:760px}
+.filebox{font-family:'SF Mono',Menlo,Consolas,monospace;font-size:13.5px;color:#bfeaf6;background:#050b14;border-radius:10px;padding:14px;min-height:96px;line-height:1.7;white-space:pre-wrap;border:1px solid rgba(124,220,245,.12)}
+.walktitle{font-size:15px;font-weight:800;color:var(--cyan2);margin-bottom:6px}
+.walkdesc{font-size:14.5px;color:var(--muted);line-height:1.6}
+.btnrow{display:flex;gap:14px;margin-top:30px;flex-wrap:wrap}
+.btn{font-size:15px;font-weight:800;color:var(--on);background:var(--cyan);padding:14px 26px;border-radius:12px;text-decoration:none}
+.btn:hover{background:var(--cyan2)}
+.btn.ghost{background:#12263f;color:var(--cyan2);border:1px solid rgba(124,220,245,.28)}
+.f{margin-top:30px;font-size:12.5px;color:var(--faint);line-height:1.6}
+@media(max-width:560px){.hero{padding:40px 0 24px}}
+.demo{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:22px;margin-top:14px}
+.posb{font-size:13.5px;font-weight:800;color:var(--on);background:var(--cyan);border:none;border-radius:10px;padding:11px 16px;cursor:pointer;font-family:inherit;margin:4px 8px 4px 0}
+.posb:hover{background:var(--cyan2)}
+.resetb{font-size:13.5px;font-weight:800;color:var(--cyan2);background:#12263f;border:1px solid rgba(124,220,245,.28);border-radius:10px;padding:11px 16px;cursor:pointer;font-family:inherit;margin:4px 8px 4px 0}
+.resetb:hover{background:#16304f}
+.buildstatus{margin-top:12px;font-size:14px;color:var(--cyan2);min-height:22px;line-height:1.5}
+.qinrow{display:flex;gap:10px;align-items:center;margin-top:10px}
+.qlab{font-size:13px;font-weight:800;color:var(--cyan);white-space:nowrap;width:230px}
+.qin{flex:1;font-size:14px;padding:11px 12px;background:#050b14;color:var(--ink);border:1px solid rgba(124,220,245,.28);border-radius:10px;font-family:inherit;min-width:0}
+.qin:focus{outline:2px solid var(--cyan2);outline-offset:2px}
+@media(max-width:640px){.qinrow{flex-direction:column;align-items:stretch}.qlab{width:auto}}
+
+.backbtn{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border:1px solid rgba(124,220,245,.25);border-radius:8px;color:var(--cyan2);font-size:16px;text-decoration:none;flex:none}.backbtn:hover{background:rgba(124,220,245,.08)}.burger{display:none;cursor:pointer;padding:8px 6px;border:1px solid rgba(124,220,245,.25);border-radius:8px;flex:none}.burger span{display:block;width:20px;height:2px;background:var(--cyan2);margin:3px 0;border-radius:2px}#nv{display:none}@media(max-width:560px){.topnav .in{flex-wrap:wrap}.burger{display:block}.topnav nav{display:none;flex-direction:column;align-items:stretch;width:100%;margin-top:12px;padding:6px;background:var(--panel);border:1px solid var(--line);border-radius:10px}.topnav nav a{display:block;margin:0;padding:10px 12px;border-radius:8px;font-size:15px}}#nv:checked ~ nav{display:flex}</style>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon.ico" sizes="32x32"><link rel="apple-touch-icon" href="/apple-touch-icon.png"></head>
+
+<body>
+<div class='topnav'><div class='in'><a class='backbtn' href='#' aria-label='Go back' onclick='if(document.referrer&&document.referrer.indexOf("techclout")>-1){history.back()}else{location.href="../index.html"};return false'>&larr;</a><a class='brand' href='/index.html'><img class='brandlogo' src='/img/logo_dark_header.png' alt='TechClout' style='height:min(30px,6vw);width:auto;display:block'></a><input type='checkbox' id='nv'><label class='burger' for='nv' aria-label='Open menu'><span></span><span></span><span></span><span></span></label><nav><a href='../courses.html'>Courses</a><a href='../library.html'>Library</a></nav></div></div>
+
+<div class='hero'><div class='wrap'>
+<p class='k'>Lesson 41 lecture note · AI Engineering · FixMyHome</p>
+<h1 class='title'>Show, don't tell: copy the pattern</h1>
+<p class='lead'>Two worked examples beat a paragraph of instruction. Lesson 41 turns the examples dial: a teacher's hand slides two solved example pairs across the desk, the student model copies the pattern rather than the words, and the output format snaps to match. The build adds two complaint drafts, weak then strong, to the version 1 prompt, reruns the three reports, and logs which dial moved the needle.</p>
+</div></div>
+<div class='main'>
+<div class='sec'>
+<div class='sechead'><span class='num'>01</span><h2>Show, don’t tell</h2></div>
+<figure><img src='note_imgs/l41_teaser.png' alt="A teacher’s hand sliding two completed cream example sheets across a dark wooden desk toward an open ruled notebook and a pencil" loading='lazy'>
+<figcaption>The teacher hands over finished work; nobody explains what good looks like. · AI-generated illustration · The TechClout AI course</figcaption></figure>
+<p>Two worked examples beat a paragraph of instruction. Lesson 41 is the proof: a teacher's hand slides two solved examples across the desk, and the student model copies the pattern rather than the words. The screen's words are copy the pattern.</p><p>This is the quietest superpower in prompting. Instead of describing the answer you want, you hand the model finished answers and let it generalise. The paragraph you would have written about tone, length and order is already inside the examples, shown rather than told.</p>
+</div>
+<div class='sec'>
+<div class='sechead'><span class='num'>02</span><h2>The pattern, not the words</h2></div>
+<figure><img src='note_imgs/l41_pattern.png' alt="Hands copying the layout of two cream sheets propped open against a wooden stand into a ruled notebook with a pencil, the copy matching the shape of the originals" loading='lazy'>
+<figcaption>What gets copied is the shape of the work, never its content. · AI-generated illustration · The TechClout AI course</figcaption></figure>
+<p>The phrase copy the pattern carries the whole idea. The model must not copy the words of your examples into new answers; it must copy what stays constant: the register, the length, the order of parts, the way a complaint is acknowledged before it is answered. The details change per report; the pattern does not.</p><p>That is also the trap. Give one example and the model may parrot its exact phrases into every answer, which reads as copied rather than learned. Two or three examples with different details but the same shape teach the pattern instead of the text. Variety in the details is what makes the pattern learnable.</p>
+</div>
+<div class='sec'>
+<div class='sechead'><span class='num'>03</span><h2>Weak then strong</h2></div>
+<figure><img src='note_imgs/l41_weak.png' alt="Two pairs of cream paper sheets laid on a dark workbench, one pair crumpled and wavy, the other pair flat and neatly aligned, a pencil laid between the pairs" loading='lazy'>
+<figcaption>Weak then strong: the pair teaches the difference, not just the target. · AI-generated illustration · The TechClout AI course</figcaption></figure>
+<p>The spine asks for example pairs, weak then strong, and the pairing is the teaching. A weak complaint draft, the tap is broken, fix it now, next to a strong one, the kitchen tap has dripped since Tuesday, the tenant cannot do Thursdays, a Friday morning visit is proposed. The model sees not just what good is but the difference between weak and strong.</p><p>Write the pairs yourself, before the model answers, from the work you graded in lesson 16. Never lift them from the model's own output: that is the peek from lesson 38 again. Two pairs is enough to start; each pair should carry one failure mode you actually saw.</p>
+</div>
+<div class='sec'>
+<div class='sechead'><span class='num'>04</span><h2>The format snaps to match</h2></div>
+<figure><img src='note_imgs/l41_snap.png' alt="Four identical cream forms laid in a neat row on a dark workbench, each filled in the same way with pencil strokes in the same boxes, the layouts perfectly aligned" loading='lazy'>
+<figcaption>Once the examples are in, the output shape holds without being asked. · AI-generated illustration · The TechClout AI course</figcaption></figure>
+<p>Something happens when the examples go in: the output format snaps to match. Answers that used to wander between one paragraph and five now arrive in the shape of the examples, tags in the same place, the action list in the same order. The shape dial from lesson 40 gets a free assist.</p><p>This is why examples are listed as one of the four dials: they do work that instructions alone cannot. An instruction says keep it short; an example shows exactly what short means. Models are far better at matching a shown pattern than at obeying a described one, which is the whole lesson in one sentence.</p>
+</div>
+<div class='sec'>
+<div class='sechead'><span class='num'>05</span><h2>The diff against version 1</h2></div>
+<figure><img src='note_imgs/l41_diff.png' alt="Two neat stacks of printed reports side by side on a dark workbench, a hand lifting the top sheet from the right-hand stack to compare it against the top sheet of the left-hand stack" loading='lazy'>
+<figcaption>Version 1 and version 2, sheet to sheet: which dial moved the needle? · AI-generated illustration · The TechClout AI course</figcaption></figure>
+<p>The build ends with a diff, sheet against sheet: version 1's three outputs beside version 2's three, the same three reports in both. The question is not are these better, a feeling, but which dial moved, a fact. Tone steadier? Shape held without being asked? Length within a paragraph across all three?</p><p>Logging the verdict matters as much as getting it. The change note on the prompt card now gets its second line: version 2, examples added, the examples dial moved the needle, nothing else touched. Over a course of weeks this ledger becomes the honest record of which prompt changes were worth making.</p>
+</div>
+<div class='sec'>
+<div class='sechead'><span class='num'>06</span><h2>The build: which dial moved</h2></div>
+<figure><img src='note_imgs/l41_build.png' alt="Hands typing on an open laptop in a dim workshop, two small neat stacks of printed reports beside the laptop, a pencil and a small paper tally card between the stacks, a mug of tea at the edge" loading='lazy'>
+<figcaption>Two pairs in, three reports rerun, one verdict logged. · AI-generated illustration · The TechClout AI course</figcaption></figure>
+<p>The spine's build makes it real. Add two example pairs to the version 1 prompt, two complaint drafts, weak then strong, rerun the three reports, and diff the outputs against version 1. Log which dial moved the needle.</p><p>Give the build forty-five minutes. Version 1 stays untouched on the shelf so the diff is clean; version 2 becomes the working prompt. When lesson 42 forces the output shape into the code itself, it will be version 2's shape that gets enforced.</p>
+</div>
+<div class='sec'>
+<div class='sechead'><span class='num'>07</span><h2>Build 41: the examples card</h2></div>
+<div class='tm'><div class='walktitle'>The spine's build step, verbatim</div>
+<div class='filebox'><pre>add two example pairs to the
+version 1 prompt (two complaint
+drafts, weak then strong), rerun the
+three reports, and diff the outputs
+against version 1; log which dial
+moved the needle.
+(45 minutes)</pre></div></div>
+<p>Two pairs in, three reports out, one verdict logged. The card below holds the record: the pairs, where they came from, the rerun, the diff, and the verdict that goes on the prompt card's ledger.</p>
+
+<div class='demo'>
+<div class='walktitle'>The examples card, playable</div>
+<div class='walkdesc'>Enter the example pairs, where they came from, the rerun, the diff against version 1, and the verdict. Press build and the card is formatted, dated and ready to pin. The worked example shows the shape; yours should carry your own pairs and verdict.</div>
+<div class='qinrow'><span class='qlab'>the pairs</span><input id='ea' class='qin' placeholder="the two example pairs, weak then strong"></div>
+<div class='qinrow'><span class='qlab'>the source</span><input id='eb' class='qin' placeholder="where the examples come from"></div>
+<div class='qinrow'><span class='qlab'>the rerun</span><input id='ec' class='qin' placeholder="the three reports rerun, with the date"></div>
+<div class='qinrow'><span class='qlab'>the diff</span><input id='ed' class='qin' placeholder="what changed against version 1"></div>
+<div class='qinrow'><span class='qlab'>the verdict</span><input id='ee' class='qin' placeholder="which dial moved the needle"></div>
+<button class='posb' onclick='buildNote()'>BUILD THE EXAMPLES CARD</button>
+<button class='resetb' onclick='fillExample()'>SHOW A WORKED CARD</button>
+<div class='filebox' id='notebox'><pre>the card waits for the pairs, the source, the rerun, the diff and the verdict, then press build</pre></div>
+<div class='buildstatus' id='notestatus'></div>
+</div>
+
+<p>One warning that outlives this lesson: examples are the strongest dial, and strong dials overpower weak ones. If your examples show a shape different from your shape dial, the model will follow the examples. Keep the pairs in the exact shape the shape dial promises, or fix the shape dial to match.</p>
+</div>
+<div class='sec'>
+<div class='sechead'><span class='num'>08</span><h2>Where this lands</h2></div>
+<figure><img src='note_imgs/l42_teaser.png' alt="A wooden cookie cutter pressing into rolled dough on a floured wooden worktop, five identical cut shapes lined up in a row beside it" loading='lazy'>
+<figcaption>Next lesson: the cookie cutter. Shape enforced, cost saved. · AI-generated illustration · The TechClout AI course</figcaption></figure>
+<p>Version 2 is on record, the diff is logged, and the examples dial has claimed its win. Lesson 42 is the model does what you say. A cookie cutter presses the raw answer into a fixed JSON shape and five identical cookies line up; a printer skips re-printing the page that never changes, the cached prompt.</p><p>Pin the examples card. Then open lesson 42, because most of the time is not always, and FixMyHome is about to stop hoping the shape holds and start enforcing it.</p>
+</div>
+<div class='btnrow'><a class='btn' href='../ai-engineering.html'>Back to the course</a></div>
+</div>
+<script>
+var MO = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+function esc(s){
+ return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+}
+function dateline(){
+ var d = new Date();
+ return d.getDate() + ' ' + MO[d.getMonth()] + ' ' + d.getFullYear();
+}
+function buildNote(){
+ var f = ['ea','eb','ec','ed','ee'].map(function(id){ return document.getElementById(id).value.trim(); });
+ if (f.some(function(v){ return !v; })){
+  document.getElementById('notestatus').textContent = 'all five fields need an answer: the pairs, the source, the rerun, the diff and the verdict';
+  return;
+ }
+ var t = 'PROJECT CARD · THE EXAMPLES DIAL · ' + dateline() + '\n';
+ t += '  the pairs ....... ' + esc(f[0]) + '\n';
+ t += '  the source ...... ' + esc(f[1]) + '\n';
+ t += '  the rerun ....... ' + esc(f[2]) + '\n';
+ t += '  the diff ........ ' + esc(f[3]) + '\n';
+ t += '  the verdict ..... ' + esc(f[4]) + '\n';
+ t += '  copy the pattern';
+ document.getElementById('notebox').innerHTML = '<pre>' + t + '</pre>';
+ document.getElementById('notestatus').textContent = 'card built: pin it beside the prompt card; version 2 is on record';
+}
+function fillExample(){
+ document.getElementById('ea').value = "the pairs: complaint draft weak 'the tap is broken, fix it now' then strong 'the kitchen tap has dripped since Tuesday, the tenant cannot do Thursdays, a Friday morning visit is proposed'";
+ document.getElementById('eb').value = "the source: written by hand this lesson, one pair per failure mode, no model output used";
+ document.getElementById('ec').value = "the rerun: the same three reports from version 1, rerun 3 Nov with the examples dial up";
+ document.getElementById('ed').value = "the diff: tone steadier, shape held without being asked, length within one paragraph across all three";
+ document.getElementById('ee').value = "the verdict: the examples dial moved the needle; task dial unchanged, logged on the prompt card 3 Nov";
+ document.getElementById('notestatus').textContent = "this is the shape of a finished card, not yours: replace all five fields with your own pairs and verdict";
+}
+</script>
+<script>
+/* tutor dashboard door (3 Nov 2026) */
+(function(){var n=document.querySelector('.topnav nav');if(!n)return;fetch('/api/me',{cache:'no-store'}).then(function(r){return r.json()}).then(function(m){if(m&&m.ok&&m.is_admin&&!n.querySelector('.dashlink')){var a=document.createElement('a');a.href='/admin';a.className='dashlink';a.textContent='Dashboard';n.appendChild(a)}}).catch(function(){})})();
+</script></body>
+</html>

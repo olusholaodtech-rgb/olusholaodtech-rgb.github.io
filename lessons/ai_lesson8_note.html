@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang='en'>
+<head>
+<meta charset='utf-8'>
+<meta name='viewport' content='width=device-width, initial-scale=1'>
+<title>Your first API call: text in, text out · TechClout</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<style>
+:root{--bg:#0a1626;--panel:#0f2033;--ink:#f4fbff;--muted:#9dbdd4;--faint:#6d93ab;--cyan:#2cc3ea;--cyan2:#7fdcf5;--line:rgba(124,220,245,.16);--on:#0b1b31}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font-family:-apple-system,'Segoe UI','Trebuchet MS',Verdana,sans-serif;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+.topnav{position:sticky;top:0;z-index:10;background:rgba(10,22,38,.94);border-bottom:1px solid rgba(124,220,245,.12)}
+.topnav .in{max-width:1080px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;padding:18px 24px}
+.brand{font-weight:800;font-size:17px;color:var(--ink);text-decoration:none;letter-spacing:.02em}
+.brand i{display:inline-block;width:10px;height:10px;border-radius:3px;background:var(--cyan);margin-right:9px}
+.topnav nav a{color:var(--muted);font-size:14px;font-weight:600;text-decoration:none;margin-left:24px}
+.topnav nav a:hover{color:var(--cyan2)}
+a:focus-visible{outline:2px solid var(--cyan2);outline-offset:3px;border-radius:6px}
+.hero{padding:56px 0 34px}
+.main{max-width:900px;margin:0 auto;padding:0 24px 70px}
+.k{font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--cyan)}
+h1.title{font-size:clamp(26px,4.4vw,38px);line-height:1.15;font-weight:800;letter-spacing:-.02em;margin:12px 0 22px;max-width:820px}
+.lead{font-size:17px;color:var(--muted);line-height:1.6;max-width:720px}
+.sec{margin-top:56px}
+.sechead{display:flex;align-items:baseline;gap:14px;margin-bottom:18px}
+.sechead .num{font-size:13px;font-weight:800;color:var(--cyan);letter-spacing:.08em}
+.sechead h2{font-size:24px;font-weight:800;letter-spacing:-.01em}
+.sec p{font-size:16px;color:var(--muted);line-height:1.7;max-width:720px;margin:0 0 16px}
+.sec p code,.sec li code{font-family:'SF Mono',Menlo,Consolas,monospace;font-size:14px;background:#0c1c30;color:var(--cyan2);padding:2px 7px;border-radius:6px;border:1px solid rgba(124,220,245,.18)}
+.sec li{font-size:16px;color:var(--muted);line-height:1.7;margin:0 0 12px;max-width:720px}
+.sec ol{padding-left:22px}
+.sec strong{color:var(--ink);font-weight:700}
+.sec a{color:var(--cyan2);text-decoration:underline}
+figure{margin:20px 0}
+figure img{width:100%;border-radius:14px;display:block;border:1px solid rgba(124,220,245,.14)}
+figcaption{font-size:12.5px;color:var(--faint);margin-top:8px;line-height:1.5}
+.tm{background:#08111f;border:1px solid rgba(124,220,245,.28);border-radius:14px;padding:18px 18px 14px;margin:8px 0 18px;max-width:760px}
+.tmv{display:flex;gap:14px;flex-wrap:wrap;margin-top:10px}
+.tmv button{font-size:13.5px;font-weight:800;color:var(--on);background:var(--cyan);border:none;border-radius:10px;padding:11px 16px;cursor:pointer}
+.tmv button:hover{background:var(--cyan2)}
+.tmv button.ghost{background:#12263f;color:var(--cyan2);border:1px solid rgba(124,220,245,.28)}
+.filebox{font-family:'SF Mono',Menlo,Consolas,monospace;font-size:13.5px;color:#bfeaf6;background:#050b14;border-radius:10px;padding:14px;min-height:96px;line-height:1.7;white-space:pre-wrap;border:1px solid rgba(124,220,245,.12)}
+.walktitle{font-size:15px;font-weight:800;color:var(--cyan2);margin-bottom:6px}
+.walkdesc{font-size:14.5px;color:var(--muted);line-height:1.6}
+.tstatus{font-size:13px;color:var(--faint);margin-top:10px;min-height:18px}
+.btnrow{display:flex;gap:14px;margin-top:30px;flex-wrap:wrap}
+.btn{font-size:15px;font-weight:800;color:var(--on);background:var(--cyan);padding:14px 26px;border-radius:12px;text-decoration:none}
+.btn:hover{background:var(--cyan2)}
+.btn.ghost{background:#12263f;color:var(--cyan2);border:1px solid rgba(124,220,245,.28)}
+.f{margin-top:30px;font-size:12.5px;color:var(--faint);line-height:1.6}
+@media(max-width:560px){.hero{padding:40px 0 24px}}
+</style>
+
+<body>
+<div class='topnav'><div class='in'><a class='brand' href='/index.html'><img class='brandlogo' src='/img/logo_dark_header.png' alt='TechClout' style='height:min(30px,6vw);width:auto;display:block'></a><nav><a href='../courses.html'>Courses</a><a href='../library.html'>Library</a></nav></div></div>
+<div class='main'>
+<div class='hero'>
+<div class='k'>Lesson 8 lecture note · AI Engineering · FixMyHome</div>
+<h1 class='title'>Your first API call: text in, text out</h1>
+<p class='lead'>Lesson 8 in one line: you post a letter to a model and it posts one back. The magic you have been admiring in every AI app is six lines of Python, and by the end of this lesson you will have run them yourself and kept the evidence in a file called first_call.txt.</p>
+</div>
+
+<div class='sec'>
+<div class='sechead'><span class='num'>01</span><h2>An envelope to the clouds</h2></div>
+<figure><img src='note_imgs/l8_envelope.jpg' alt='A paper envelope resting on a laptop keyboard facing an open window with moonlit clouds' loading='lazy'><figcaption>Your question is a posted letter. The model lives in the clouds. · AI-generated illustration · The TechClout AI course</figcaption></figure>
+<p>Lesson 7 told you every AI app wears the same five parts. Today you lay the first plank with your own hands: the <strong>API</strong>. An API call is nothing more magical than a posted letter. Your question goes out in an envelope. The model, which lives in a data centre you will never visit, reads it and sends an answer back.</p>
+<p>Text in, text out. That is the whole trick. Everything impressive you have seen an AI do is this one round trip, made from six lines.</p>
+</div>
+
+<div class='sec'>
+<div class='sechead'><span class='num'>02</span><h2>The six lines</h2></div>
+<figure><img src='note_imgs/l8_code.jpg' alt='A laptop screen showing six short lines of code in a soft editor glow' loading='lazy'><figcaption>The whole magic, six lines tall. · AI-generated illustration · The TechClout AI course</figcaption></figure>
+<p>Here are the six lines you will run in your playground notebook. Read them once through before you type anything.</p>
+<pre>1  import requests
+2  url = SANDBOX_URL
+3  key = open("sandbox_key.txt").read().strip()
+4  question = "What counts as an emergency hazard under Awaab's Law?"
+5  reply = requests.post(url, headers={"Authorization": key}, json={"question": question}).text
+6  print(reply)</pre>
+<p>Line 1 fetches the posting tool. Line 2 points at the model's address, which the course file supplies. Line 3 reads your <strong>sandbox key</strong>, the pass that lets your envelope through the door. Line 4 writes the letter. Line 5 posts it and catches the reply. Line 6 reads the reply out loud.</p>
+<p>Run it and the first thing the model sees is, in effect, one word: <strong>HELLO, MODEL.</strong></p>
+</div>
+
+<div class='sec'>
+<div class='sechead'><span class='num'>03</span><h2>The reply comes back wearing a ribbon</h2></div>
+<figure><img src='note_imgs/l8_return.jpg' alt='A returned paper envelope tied with a ribbon lying beside a laptop' loading='lazy'><figcaption>The reply arrives, ribbon and all. · AI-generated illustration · The TechClout AI course</figcaption></figure>
+<figure><img src='note_imgs/l8_reply.jpg' alt='A short paragraph of reply text appearing beneath code on a laptop screen' loading='lazy'><figcaption>Text out: the model's answer, printed under your six lines. · AI-generated illustration · The TechClout AI course</figcaption></figure>
+<p>Seconds later the envelope returns and the reply prints itself under your code. Nothing moved across your desk. The letter never left your machine, a copy of it did, and a copy of the answer came home the same way. This round trip is the plank you will stand on for the rest of the course.</p>
+</div>
+
+<div class='sec'>
+<div class='sechead'><span class='num'>04</span><h2>Change one word, change the answer</h2></div>
+<figure><img src='note_imgs/l8_changed.jpg' alt='A finger pressing one key on a laptop while a pencil rests over a notebook' loading='lazy'><figcaption>One word in the letter, a different answer home. · AI-generated illustration · The TechClout AI course</figcaption></figure>
+<p>Now the part that surprises everyone. Post the envelope again with a different letter, change a single word in line 4, and the answer changes shape entirely. Ask about an <strong>emergency</strong> hazard and the model answers in hours. Ask about a <strong>serious</strong> one and it answers in days.</p>
+<p>Sit with that. You did not retrain anything. You did not install anything. One word of the request steered the whole reply. This is the seed of prompting, the plank you will build properly in module 10. The model is a machine that answers the letter you actually posted, not the one you meant to post.</p>
+</div>
+
+<div class='sec'>
+<div class='sechead'><span class='num'>05</span><h2>A real question for FixMyHome</h2></div>
+<figure><img src='note_imgs/l8_hazard.jpg' alt='A damp mould patch spreading on a plastered wall beside a window in a terraced house' loading='lazy'><figcaption>The question your app will one day answer in seconds. · AI-generated illustration · The TechClout AI course</figcaption></figure>
+<p>The letter in line 4 is not a toy question. FixMyHome exists because a tenant needs to know, quickly, what a landlord must treat as urgent. So your first real call asks it in the project's own words: <strong>what counts as an emergency hazard under Awaab's Law?</strong></p>
+<p>Keep the model's answer, in its own words, with today's date beside it. It becomes evidence. In lessons to come you will check what the law itself says against what the model said, and that habit of checking is what separates an engineer from a user.</p>
+</div>
+
+<div class='sec'>
+<div class='sechead'><span class='num'>06</span><h2>Try the six lines here</h2></div>
+<p>Watch the round trip happen before you spend your own key. Press RUN and the lines light one by one, then the reply appears. Then change one word and post again.</p>
+<div class='demo'>
+<button class='posb' id='runb'>RUN THE SIX LINES</button>
+<button class='posb' id='wordb'>CHANGE ONE WORD</button>
+<button class='resetb' id='resetb'>RESET</button>
+<div class='filebox' id='conbox'>press RUN THE SIX LINES to post your first letter to the model</div>
+<div class='buildstatus' id='constatus'></div>
+</div>
+</div>
+
+<div class='sec'>
+<div class='sechead'><span class='num'>07</span><h2>Build 8: your first real call</h2></div>
+<figure><img src='note_imgs/l8_firstcall.jpg' alt='A notebook page headed first_call.txt with two short handwritten entries' loading='lazy'><figcaption>Build 8: the evidence file, first_call.txt. · AI-generated illustration · The TechClout AI course</figcaption></figure>
+<p>Playground and pencil, 30 to 45 minutes. You will need the notebook you saved as lesson01 in lesson 4.</p>
+<p><strong>1.</strong> Open your playground notebook. <strong>2.</strong> Paste the six lines into one cell. <strong>3.</strong> Run the cell and read the reply about emergency hazards under Awaab's Law. <strong>4.</strong> Save the reply into a file called <strong>first_call.txt</strong>, then use the read command from lesson 4 to open it and check it is really there. <strong>5.</strong> Change one word in line 4 and run again. <strong>6.</strong> Save the second reply into <strong>second_call.txt</strong>. <strong>7.</strong> On paper, write one line: what changed between the two replies, and why one word did it. Keep both files. Lesson 9 will come back to them.</p>
+<p>Next up, lesson 9: the maths, made visible, and why a model that answers letters is really just multiplying.</p>
+</div>
+</div>
+
+<script>
+(function(){
+function el(id){return document.getElementById(id);}
+var lines=['import requests','url = SANDBOX_URL','key = open("sandbox_key.txt").read().strip()','question = "What counts as an emergency hazard under Awaab\'s Law?"','reply = requests.post(url, headers={"Authorization": key}, json={"question": question}).text','print(reply)'];
+var running=false;
+function typeLines(done){
+ if(running)return; running=true;
+ el('conbox').textContent='';
+ var i=0;
+ var t=setInterval(function(){
+  if(i<lines.length){ el('conbox').textContent+=(i+1)+'. '+lines[i]+'\n'; i++; }
+  else{ clearInterval(t); running=false; done(); }
+ },420);
+}
+function showReply(which){
+ var a='the model\'s reply:\nAn emergency hazard is one that presents a significant risk of serious harm to a resident within a very short window, measured in hours, so it must be treated and fixed with urgency rather than queued behind routine repairs.';
+ var b='the model\'s reply:\nA serious hazard is one that causes significant harm over a longer window than an emergency, so it is investigated and repaired on a schedule of days rather than hours. note how one word moved the whole answer from hours to days.';
+ el('conbox').textContent+='\n'+(which?b:a);
+ el('constatus').textContent=which?'same six lines. one word changed. the answer came home different.':'text in, text out. your first envelope has come home.';
+}
+el('runb').addEventListener('click',function(){ typeLines(function(){ showReply(0); }); });
+el('wordb').addEventListener('click',function(){ if(running)return; typeLines(function(){ showReply(1); }); });
+el('resetb').addEventListener('click',function(){
+ el('conbox').textContent='press RUN THE SIX LINES to post your first letter to the model';
+ el('constatus').textContent='';
+});
+})();
+</script>
+</body>
+</html>

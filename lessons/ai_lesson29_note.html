@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang='en'>
+<head>
+<meta charset='utf-8'>
+<meta name='viewport' content='width=device-width, initial-scale=1'>
+<meta name='description' content="Lesson 24 of the TechClout AI Engineering course: how a language model is born, from the river of books to the charm school, the knowledge cutoff, and the model interview build.">
+<title>Many heads, a sense of order · TechClout</title>
+<style>
+:root{--bg:#0a1626;--panel:#0f2033;--ink:#f4fbff;--muted:#9dbdd4;--faint:#6d93ab;--cyan:#2cc3ea;--cyan2:#7fdcf5;--line:rgba(124,220,245,.16);--on:#0b1b31}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font-family:Tahoma,'Segoe UI',Verdana,sans-serif;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+.topnav{position:sticky;top:0;z-index:10;background:rgba(10,22,38,.94);border-bottom:1px solid rgba(124,220,245,.12)}
+.topnav .in{max-width:1080px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;padding:18px 24px}
+.brand{font-weight:800;font-size:17px;color:var(--ink);text-decoration:none;letter-spacing:.02em}
+.brand i{display:inline-block;width:10px;height:10px;border-radius:3px;background:var(--cyan);margin-right:9px}
+.topnav nav a{color:var(--muted);font-size:14px;font-weight:600;text-decoration:none;margin-left:24px}
+.topnav nav a:hover{color:var(--cyan2)}
+a:focus-visible{outline:2px solid var(--cyan2);outline-offset:3px;border-radius:6px}
+.hero{padding:56px 0 34px}
+.main{max-width:900px;margin:0 auto;padding:0 24px 70px}
+.k{font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--cyan)}
+h1.title{font-size:clamp(26px,4.4vw,38px);line-height:1.15;font-weight:800;letter-spacing:-.02em;margin:12px 0 22px;max-width:820px}
+.lead{font-size:17px;color:var(--muted);line-height:1.6;max-width:720px}
+.sec{margin-top:56px}
+.sechead{display:flex;align-items:baseline;gap:14px;margin-bottom:18px}
+.sechead .num{font-size:13px;font-weight:800;color:var(--cyan);letter-spacing:.08em}
+.sechead h2{font-size:24px;font-weight:800;letter-spacing:-.01em}
+.sec p{font-size:16px;color:var(--muted);line-height:1.7;max-width:720px;margin:0 0 16px}
+.sec p code,.sec li code{font-family:'SF Mono',Menlo,Consolas,monospace;font-size:14px;background:#0c1c30;color:var(--cyan2);padding:2px 7px;border-radius:6px;border:1px solid rgba(124,220,245,.18)}
+.sec li{font-size:16px;color:var(--muted);line-height:1.7;margin:0 0 12px;max-width:720px}
+.sec ol{padding-left:22px}
+.sec strong{color:var(--ink);font-weight:700}
+.sec a{color:var(--cyan2);text-decoration:underline}
+figure{margin:20px 0}
+figure img{width:100%;border-radius:14px;display:block;border:1px solid rgba(124,220,245,.14)}
+figcaption{font-size:12.5px;color:var(--faint);margin-top:8px;line-height:1.5}
+.tm{background:#08111f;border:1px solid rgba(124,220,245,.28);border-radius:14px;padding:18px 18px 14px;margin:8px 0 18px;max-width:760px}
+.filebox{font-family:'SF Mono',Menlo,Consolas,monospace;font-size:13.5px;color:#bfeaf6;background:#050b14;border-radius:10px;padding:14px;min-height:96px;line-height:1.7;white-space:pre-wrap;border:1px solid rgba(124,220,245,.12)}
+.walktitle{font-size:15px;font-weight:800;color:var(--cyan2);margin-bottom:6px}
+.walkdesc{font-size:14.5px;color:var(--muted);line-height:1.6}
+.btnrow{display:flex;gap:14px;margin-top:30px;flex-wrap:wrap}
+.btn{font-size:15px;font-weight:800;color:var(--on);background:var(--cyan);padding:14px 26px;border-radius:12px;text-decoration:none}
+.btn:hover{background:var(--cyan2)}
+.btn.ghost{background:#12263f;color:var(--cyan2);border:1px solid rgba(124,220,245,.28)}
+.f{margin-top:30px;font-size:12.5px;color:var(--faint);line-height:1.6}
+@media(max-width:560px){.hero{padding:40px 0 24px}}
+.demo{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:22px;margin-top:14px}
+.posb{font-size:13.5px;font-weight:800;color:var(--on);background:var(--cyan);border:none;border-radius:10px;padding:11px 16px;cursor:pointer;font-family:inherit;margin:4px 8px 4px 0}
+.posb:hover{background:var(--cyan2)}
+.resetb{font-size:13.5px;font-weight:800;color:var(--cyan2);background:#12263f;border:1px solid rgba(124,220,245,.28);border-radius:10px;padding:11px 16px;cursor:pointer;font-family:inherit;margin:4px 8px 4px 0}
+.resetb:hover{background:#16304f}
+.buildstatus{margin-top:12px;font-size:14px;color:var(--cyan2);min-height:22px;line-height:1.5}
+.qinrow{display:flex;gap:10px;align-items:center;margin-top:10px}
+.qlab{font-size:13px;font-weight:800;color:var(--cyan);white-space:nowrap;width:230px}
+.qin{flex:1;font-size:14px;padding:11px 12px;background:#050b14;color:var(--ink);border:1px solid rgba(124,220,245,.28);border-radius:10px;font-family:inherit;min-width:0}
+.qin:focus{outline:2px solid var(--cyan2);outline-offset:2px}
+@media(max-width:640px){.qinrow{flex-direction:column;align-items:stretch}.qlab{width:auto}}
+
+.backbtn{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border:1px solid rgba(124,220,245,.25);border-radius:8px;color:var(--cyan2);font-size:16px;text-decoration:none;flex:none}.backbtn:hover{background:rgba(124,220,245,.08)}.burger{display:none;cursor:pointer;padding:8px 6px;border:1px solid rgba(124,220,245,.25);border-radius:8px;flex:none}.burger span{display:block;width:20px;height:2px;background:var(--cyan2);margin:3px 0;border-radius:2px}#nv{display:none}@media(max-width:560px){.topnav .in{flex-wrap:wrap}.burger{display:block}.topnav nav{display:none;flex-direction:column;align-items:stretch;width:100%;margin-top:12px;padding:6px;background:var(--panel);border:1px solid var(--line);border-radius:10px}.topnav nav a{display:block;margin:0;padding:10px 12px;border-radius:8px;font-size:15px}}#nv:checked ~ nav{display:flex}</style>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon.ico" sizes="32x32"><link rel="apple-touch-icon" href="/apple-touch-icon.png"></head>
+<body>
+<div class='topnav'><div class='in'><a class='backbtn' href='#' aria-label='Go back' onclick='if(document.referrer&&document.referrer.indexOf("techclout")>-1){history.back()}else{location.href="../index.html"};return false'>&larr;</a><a class='brand' href='/index.html'><img class='brandlogo' src='/img/logo_dark_header.png' alt='TechClout' style='height:min(30px,6vw);width:auto;display:block'></a><input type='checkbox' id='nv'><label class='burger' for='nv' aria-label='Open menu'><span></span><span></span><span></span><span></span></label><nav><a href='../courses.html'>Courses</a><a href='../library.html'>Library</a></nav></div></div>
+
+<div class='hero'><div class='wrap'>
+<p class='k'>Lesson 29 lecture note · AI Engineering · FixMyHome</p>
+<h1 class='title'>Many heads, a sense of order</h1>
+<p class='lead'>Lesson 28 built the transformer's atom: one spotlight word asking every other word how relevant they are. Today you multiply that atom and fix its one blind spot. Three heads watch the same sentence for three different things at once, and then the animation shuffles the word cards and shows you exactly what attention alone cannot see: order. The build proves it in your own notebook, one sentence asked twice.</p>
+</div></div>
+<div class='main'>
+
+<div class='sec'>
+<div class='sechead'><span class='num'>01</span><h2>Three lamps over one sentence</h2></div>
+<figure><img src='note_imgs/l29_teaser.png' alt="Three adjustable workshop lamps on clamps all aimed at the same spot on a dark workbench where a short row of wooden blocks lies, their cones of warm light overlapping" loading='lazy'>
+<figcaption>Beat one: three spotlights on one sentence, each asking its own question. · AI-generated illustration · The TechClout AI course</figcaption></figure>
+<p>One attention pass is one head, and one head asks one kind of question. A real transformer runs several at once, side by side, over the same words: in the animation, three spotlights hang above one row of blocks, and each lamp is lit for a different reason. One watches grammar, one watches meaning, one watches rhyme, and none of them talk to each other while they watch.</p>
+<p>Why bother? Because "relevant" is not one thing. For the word "damp" in a tenant report, the grammatically relevant neighbour might be the verb it belongs to, the meaning-relevant neighbour might be "mould" three words away, and a rhyming or rhythmic echo might sit somewhere else entirely. A single spotlight must compromise; three spotlights each get to be right about their own question, and the model merges their findings afterwards.</p>
+</div>
+
+<div class='sec'>
+<div class='sechead'><span class='num'>02</span><h2>What each head watches</h2></div>
+<figure><img src='note_imgs/l29_heads.png' alt="A row of plain wooden blocks on a dark workbench lit by three clamped lamps, each lamp throwing a different overlapping pattern of light: alternating blocks, one group of three, and the first and last together" loading='lazy'>
+<figcaption>Three heads, three patterns of relevance, no two alike. · AI-generated illustration · The TechClout AI course</figcaption></figure>
+<p>Look at the light patterns in the picture and you can read the three heads' personalities. The first lamp lights alternating blocks: a head that tracks structure, the way subjects pair with verbs across distance. The second lights a tight group of three: a head that tracks local meaning, the way "damp" and "mould" and "wall" belong together. The third lights the first and last block: a head that tracks the long thread, the way a complaint's opening sentence still governs its final request.</p>
+<p>Nobody programmes these personalities. They emerge from training, because every head is rewarded for being useful and the cheapest way to be useful is to specialise. Researchers who open trained models up and inspect the beams find heads that track grammar, heads that track position, heads that track names; the workshop has organised itself, and the same sentence is now being read several ways at once.</p>
+</div>
+
+<div class='sec'>
+<div class='sechead'><span class='num'>03</span><h2>Beat two: the shuffle</h2></div>
+<figure><img src='note_imgs/l29_shuffle.png' alt="A row of wooden blocks scattered and shuffled across a dark workbench, some tipped on their sides, one fallen off the bench edge, a single lamp lighting the mess thinly" loading='lazy'>
+<figcaption>Beat two: the same word cards, shuffled. Meaning collapses. · AI-generated illustration · The TechClout AI course</figcaption></figure>
+<p>Then the animation does something cruel. The word cards are shuffled: same blocks, same weight, same letters stamped on their edges, dumped across the bench in the wrong order with one fallen off the edge. And the reading collapses. The three spotlights still shine, the beams still fly, but every beam now connects to the wrong neighbour, because relevance was being judged against an order that no longer exists.</p>
+<p>Here is the uncomfortable truth the beat is making visible: attention, all by itself, has no idea which block came first. It is a circle of simultaneous readers, and a circle has no left and right. To attention, "the landlord promised the tenant a repair" and "a repair the tenant promised the landlord the" are the same set of words with the same set of possible beams. Order is a property attention is constitutionally blind to.</p>
+</div>
+
+<div class='sec'>
+<div class='sechead'><span class='num'>04</span><h2>Numbered tabs: positional encoding</h2></div>
+<figure><img src='note_imgs/l29_tabs.png' alt="Six worn wooden blocks standing in a neat row on a workbench, each with a small blank brass plate screwed to its side, a magnifier resting beside the row" loading='lazy'>
+<figcaption>Numbered tabs, one per block: order walks in with the tags. · AI-generated illustration · The TechClout AI course</figcaption></figure>
+<p>The fix is almost embarrassingly simple, and the animation shows it plainly: every block gets a small brass tag, and the tags are numbered. Order walks back into the room not because attention learned to count, but because each word now carries its position written on its face. When the beams fly again, every word's question includes "and where in the line are you?" as part of what it reads.</p>
+<p>This is positional encoding, and it is why the circle of parallel readers can still know which word came first. The tags are chosen so nearby positions get similar numbers and far positions get different ones, which lets a model that was never taught about order nevertheless reason about "before", "after" and "the last thing you said". Without them, transformers could not read a sentence; with them, they read in parallel and still keep the plot.</p>
+</div>
+
+<div class='sec'>
+<div class='sechead'><span class='num'>05</span><h2>What the words on screen say</h2></div>
+<p>The script's screen carries four words: heads see different things. Keep them as the lesson's first half; the second half lives in the brass tags. Together they answer the two questions any reader of the circle picture should now be asking: who is reading, and how do the readers know the order?</p>
+<p>The full answer, in one breath: many heads, each with its own spotlight and its own question, read every word at once, and positional tags written on each word restore the sequence the circle cannot see. Everything else in module 6 is machinery bolted around that sentence.</p>
+</div>
+
+<div class='sec'>
+<div class='sechead'><span class='num'>06</span><h2>The build: shuffle, ask, restore, ask again</h2></div>
+<figure><img src='note_imgs/l29_shufflebuild.png' alt="A person's two hands mid-shuffle above a dark workbench, wooden blocks being riffled between the palms like playing cards, a notebook and pencil on the bench below" loading='lazy'>
+<figcaption>Run one: the same words, shuffled like a deck. · AI-generated illustration · The TechClout AI course</figcaption></figure>
+<p>The spine's build turns the animation into a personal experiment you can run in your notebook with any model you already use. Take a sentence worth understanding, one from a real FixMyHome complaint, and do two things to it in turn. Shuffle its words and ask the model to explain the sentence; restore the order and ask the same question again; log both answers side by side.</p>
+<p>Write the two answers down exactly as they come, before you judge them. The comparison is the evidence, and the card below formats it dated and ready to pin beside the attention card from lesson 28.</p>
+</div>
+
+<div class='sec'>
+<div class='sechead'><span class='num'>07</span><h2>Build 29: the order log</h2></div>
+<div class='tm'><div class='walktitle'>The spine's build step, verbatim</div>
+<div class='filebox'><pre>in the notebook, shuffle the words of a sentence,
+ask the model to explain it, then restore order
+and ask again; log both answers.</pre></div></div>
+<p>One sentence, two orders, two answers, one log. The card's last field is where the lesson earns its keep: name what changed, in your own words, when only the order did.</p>
+
+<div class='demo'>
+<div class='walktitle'>The order log, playable</div>
+<div class='walkdesc'>Enter the sentence in its true order, then the same words shuffled, the model's answer to the shuffled version, its answer to the restored version, and one line on what changed. Press build and the card is formatted, dated and ready to pin. The worked example shows the shape; yours should carry your own sentence and your model's own two answers.</div>
+<div class='qinrow'><span class='qlab'>the sentence · true order</span><input id='to' class='qin' placeholder="the sentence as it was written"></div>
+<div class='qinrow'><span class='qlab'>the sentence · shuffled</span><input id='sh' class='qin' placeholder="the same words, shuffled"></div>
+<div class='qinrow'><span class='qlab'>the answer · shuffled in</span><input id='as' class='qin' placeholder="what the model said about the shuffled sentence"></div>
+<div class='qinrow'><span class='qlab'>the answer · order restored</span><input id='ar' class='qin' placeholder="what the model said once order was back"></div>
+<div class='qinrow'><span class='qlab'>what changed · one line</span><input id='wc' class='qin' placeholder="the difference, in your own words"></div>
+<button class='posb' onclick='buildNote()'>BUILD THE ORDER LOG</button>
+<button class='resetb' onclick='fillExample()'>SHOW A WORKED LOG</button>
+<div class='filebox' id='notebox'><pre>the order log waits for the sentence, the shuffle and both answers, then press build</pre></div>
+<div class='buildstatus' id='notestatus'></div>
+</div>
+
+<p>Read your own log before you close the notebook. If the model's shuffled answer was nonsense, you have met attention's blind spot in person: the beams were fine, the tags were missing. If the model surprised you and still made sense of the shuffle, log that too, honestly; a strong model leans on its training data's habits of language as well as its architecture, and saying so in your log is a better receipt than a fudged one.</p>
+</div>
+
+<div class='sec'>
+<div class='sechead'><span class='num'>08</span><h2>Where this lands</h2></div>
+<figure><img src='note_imgs/l30_teaser.png' alt="A neat tower of wooden blocks stacked in tidy repeating layers on a dark workbench under one lamp, loose blocks waiting at its base beside chalk marks" loading='lazy'>
+<figcaption>Next lesson: the atoms multiply into the full transformer block. · AI-generated illustration · The TechClout AI course</figcaption></figure>
+<p>You now own the two hard ideas of module 6: attention reads everything at once, and order lives in the tags. Lesson 30 assembles them. Attention, heads, tags, and the small feed-forward network that lets each word digest what it absorbed all stack into one repeating unit, the transformer block, and the screen will say stack the block. The tower in the picture is that unit built from its parts, layers repeating like masonry.</p>
+<p>Pin the order log beside the attention card. Then open lesson 30, because with the atom built and multiplied, you are one lesson away from holding the whole block in your hands.</p>
+</div>
+
+<div class='btnrow'><a class='btn' href='../ai-engineering.html'>Back to the course</a></div>
+</div>
+
+<script>
+var MO = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+function esc(s){
+ return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+}
+function dateline(){
+ var d = new Date();
+ return d.getDate() + ' ' + MO[d.getMonth()] + ' ' + d.getFullYear();
+}
+function buildNote(){
+ var f = ['to','sh','as','ar','wc'].map(function(id){ return document.getElementById(id).value.trim(); });
+ if (f.some(function(v){ return !v; })){
+  document.getElementById('notestatus').textContent = 'all five fields need an answer: true order, shuffled, both answers, and what changed';
+  return;
+ }
+ var t = 'PROJECT CARD · ORDER LOG · ' + dateline() + '\n';
+ t += '  in order ....... ' + esc(f[0]) + '\n';
+ t += '  shuffled ....... ' + esc(f[1]) + '\n';
+ t += '  answer, mixed .. ' + esc(f[2]) + '\n';
+ t += '  answer, fixed .. ' + esc(f[3]) + '\n';
+ t += '  what changed ... ' + esc(f[4]) + '\n';
+ t += '  same words, two orders · positional encoding is the difference';
+ document.getElementById('notebox').innerHTML = '<pre>' + t + '</pre>';
+ document.getElementById('notestatus').textContent = 'log built: pin it beside the attention card; the gap between your two answers is what positional encoding buys';
+}
+function fillExample(){
+ document.getElementById('to').value = "the landlord promised the tenant a repair before winter";
+ document.getElementById('sh').value = "a repair before winter the promised tenant the landlord";
+ document.getElementById('as').value = "the model hedged: it saw a list of nouns and a stray verb and could not say who promised what to whom";
+ document.getElementById('ar').value = "the model explained the landlord promised the tenant a repair before winter, naming who owes what to whom";
+ document.getElementById('wc').value = "same nine words, two orders: only the order let the model find who promised whom";
+ document.getElementById('notestatus').textContent = "this is the shape of a finished log, not yours: replace all five fields with your own sentence and answers";
+}
+</script>
+<script>
+/* tutor dashboard door (3 Nov 2026) */
+(function(){var n=document.querySelector('.topnav nav');if(!n)return;fetch('/api/me',{cache:'no-store'}).then(function(r){return r.json()}).then(function(m){if(m&&m.ok&&m.is_admin&&!n.querySelector('.dashlink')){var a=document.createElement('a');a.href='/admin';a.className='dashlink';a.textContent='Dashboard';n.appendChild(a)}}).catch(function(){})})();
+</script></body>
+</html>

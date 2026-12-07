@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang='en'>
+<head>
+<meta charset='utf-8'>
+<meta name='viewport' content='width=device-width, initial-scale=1'>
+<meta name='description' content="Lesson 48 of the TechClout AI Engineering course: when people actually fine-tune, supervised fine-tuning teaches from example pairs, LoRA clips on cheaply, and the build that walks the fine-tune trio and runs a classifier fine-tune on ten rows.">
+<title>When people actually fine-tune · TechClout</title>
+<style>
+:root{--bg:#0a1626;--panel:#0f2033;--ink:#f4fbff;--muted:#9dbdd4;--faint:#6d93ab;--cyan:#2cc3ea;--cyan2:#7fdcf5;--line:rgba(124,220,245,.16);--on:#0b1b31}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font-family:Tahoma,'Segoe UI',Verdana,sans-serif;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+.topnav{position:sticky;top:0;z-index:10;background:rgba(10,22,38,.94);border-bottom:1px solid rgba(124,220,245,.12)}
+.topnav .in{max-width:1080px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;padding:18px 24px}
+.brand{font-weight:800;font-size:17px;color:var(--ink);text-decoration:none;letter-spacing:.02em}
+.brand i{display:inline-block;width:10px;height:10px;border-radius:3px;background:var(--cyan);margin-right:9px}
+.topnav nav a{color:var(--muted);font-size:14px;font-weight:600;text-decoration:none;margin-left:24px}
+.topnav nav a:hover{color:var(--cyan2)}
+a:focus-visible{outline:2px solid var(--cyan2);outline-offset:3px;border-radius:6px}
+.hero{padding:56px 0 34px}
+.main{max-width:900px;margin:0 auto;padding:0 24px 70px}
+.k{font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--cyan)}
+h1.title{font-size:clamp(26px,4.4vw,38px);line-height:1.15;font-weight:800;letter-spacing:-.02em;margin:12px 0 22px;max-width:820px}
+.lead{font-size:17px;color:var(--muted);line-height:1.6;max-width:720px}
+.sec{margin-top:56px}
+.sechead{display:flex;align-items:baseline;gap:14px;margin-bottom:18px}
+.sechead .num{font-size:13px;font-weight:800;color:var(--cyan);letter-spacing:.08em}
+.sechead h2{font-size:24px;font-weight:800;letter-spacing:-.01em}
+.sec p{font-size:16px;color:var(--muted);line-height:1.7;max-width:720px;margin:0 0 16px}
+.sec p code,.sec li code{font-family:'SF Mono',Menlo,Consolas,monospace;font-size:14px;background:#0c1c30;color:var(--cyan2);padding:2px 7px;border-radius:6px;border:1px solid rgba(124,220,245,.18)}
+.sec li{font-size:16px;color:var(--muted);line-height:1.7;margin:0 0 12px;max-width:720px}
+.sec ol{padding-left:22px}
+.sec strong{color:var(--ink);font-weight:700}
+.sec a{color:var(--cyan2);text-decoration:underline}
+figure{margin:20px 0}
+figure img{width:100%;border-radius:14px;display:block;border:1px solid rgba(124,220,245,.14)}
+figcaption{font-size:12.5px;color:var(--faint);margin-top:8px;line-height:1.5}
+.tm{background:#08111f;border:1px solid rgba(124,220,245,.28);border-radius:14px;padding:18px 18px 14px;margin:8px 0 18px;max-width:760px}
+.filebox{font-family:'SF Mono',Menlo,Consolas,monospace;font-size:13.5px;color:#bfeaf6;background:#050b14;border-radius:10px;padding:14px;min-height:96px;line-height:1.7;white-space:pre-wrap;border:1px solid rgba(124,220,245,.12)}
+.walktitle{font-size:15px;font-weight:800;color:var(--cyan2);margin-bottom:6px}
+.walkdesc{font-size:14.5px;color:var(--muted);line-height:1.6}
+.btnrow{display:flex;gap:14px;margin-top:30px;flex-wrap:wrap}
+.btn{font-size:15px;font-weight:800;color:var(--on);background:var(--cyan);padding:14px 26px;border-radius:12px;text-decoration:none}
+.btn:hover{background:var(--cyan2)}
+.btn.ghost{background:#12263f;color:var(--cyan2);border:1px solid rgba(124,220,245,.28)}
+.f{margin-top:30px;font-size:12.5px;color:var(--faint);line-height:1.6}
+@media(max-width:560px){.hero{padding:40px 0 24px}}
+.demo{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:22px;margin-top:14px}
+.posb{font-size:13.5px;font-weight:800;color:var(--on);background:var(--cyan);border:none;border-radius:10px;padding:11px 16px;cursor:pointer;font-family:inherit;margin:4px 8px 4px 0}
+.posb:hover{background:var(--cyan2)}
+.resetb{font-size:13.5px;font-weight:800;color:var(--cyan2);background:#12263f;border:1px solid rgba(124,220,245,.28);border-radius:10px;padding:11px 16px;cursor:pointer;font-family:inherit;margin:4px 8px 4px 0}
+.resetb:hover{background:#16304f}
+.buildstatus{margin-top:12px;font-size:14px;color:var(--cyan2);min-height:22px;line-height:1.5}
+.qinrow{display:flex;gap:10px;align-items:center;margin-top:10px}
+.qlab{font-size:13px;font-weight:800;color:var(--cyan);white-space:nowrap;width:230px}
+.qin{flex:1;font-size:14px;padding:11px 12px;background:#050b14;color:var(--ink);border:1px solid rgba(124,220,245,.28);border-radius:10px;font-family:inherit;min-width:0}
+.qin:focus{outline:2px solid var(--cyan2);outline-offset:2px}
+@media(max-width:640px){.qinrow{flex-direction:column;align-items:stretch}.qlab{width:auto}}
+</style>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon.ico" sizes="32x32"><link rel="apple-touch-icon" href="/apple-touch-icon.png"></head>
+<div class='topnav'><div class='in'><a class='backbtn' href='#' aria-label='Go back' onclick='if(document.referrer&&document.referrer.indexOf("techclout")>-1){history.back()}else{location.href="../index.html"};return false'>&larr;</a><a class='brand' href='/index.html'><img class='brandlogo' src='/img/logo_dark_header.png' alt='TechClout' style='height:min(30px,6vw);width:auto;display:block'></a><input type='checkbox' id='nv'><label class='burger' for='nv' aria-label='Open menu'><span></span><span></span><span></span><span></span></label><nav><a href='../courses.html'>Courses</a><a href='../library.html'>Library</a></nav></div></div>
+<div class='hero'><div class='wrap'>
+<p class='k'>Lesson 48 lecture note · AI Engineering · FixMyHome</p>
+<h1 class='title'>When people actually fine-tune</h1>
+<p class='lead'>Lesson 47 drew the line: facts on the shelf, habits in the weights. Lesson 48 shows what fine-tuning looks like when it is actually done — less often than the hype says, from example pairs, and clipped on cheaply with LoRA. The build walks the repo's fine-tune trio and runs a real classifier fine-tune on ten rows.</p>
+</div></div>
+<div class='main'>
+<div class='sec'>
+<div class='sechead'><span class='num'>01</span><h2>When people actually fine-tune</h2></div>
+<figure><img src='note_imgs/l48_teaser.png' alt="A huge riveted-steel machine striding on a wide industrial treadmill in a dim workshop, a small worn leather backpack clipped to its shoulder, an old brass electricity meter dial on the brick wall beside it and a small tray of paired cream cards on a stool in the foreground" loading='lazy'>
+<figcaption>The giant model runs on, a small backpack clipped on, the meter reading low. · AI-generated illustration · The TechClout AI course</figcaption></figure>
+<p>Fine-tuning has a hype problem: it sounds like the serious engineer's move, so people reach for it first. The truth is the reverse. Fine-tuning is the specialist tool, reached for late, for a named habit the base model cannot be talked into.</p>
+<p>This lesson walks the three shapes fine-tuning takes — a classifier, supervised fine-tuning, and preference tuning — and shows the trick that makes the whole thing affordable: you do not retrain the giant, you clip a small pack onto its shoulder.</p>
+</div>
+<div class='sec'>
+<div class='sechead'><span class='num'>02</span><h2>Less often than the hype says</h2></div>
+<figure><img src='note_imgs/l48_rare.png' alt="A dim workshop where one small wooden workbench in the foreground is worn bright with years of use, tools laid out ready, behind it a row of large pristine machines standing silent under dust sheets" loading='lazy'>
+<figcaption>The one used bench, and the machines nobody reaches for. · AI-generated illustration · The TechClout AI course</figcaption></figure>
+<p>Look at real AI teams and the pattern holds: the retrieval stack does most of the work, prompting and examples carry most of the rest, and fine-tuning is the worn bench at the front, used for the few habits nothing else fixes. The dust-sheeted machines behind are the retraining fantasies nobody runs.</p>
+<p>Why so rare? A fine-tune needs example pairs written to a standard, a training loop that can quietly make the model worse elsewhere, and an eval to prove it helped. That is weeks of care for a gain retrieval often gives in an afternoon. The decision card from lesson 47 is what keeps the shovel in the shed until the evidence says otherwise.</p>
+</div>
+<div class='sec'>
+<div class='sechead'><span class='num'>03</span><h2>Example pairs: supervised fine-tuning</h2></div>
+<figure><img src='note_imgs/l48_pairs.png' alt="Rows of paired cream index cards clipped together with small brass clips on a dark wooden desk, a hand lowering one more clipped pair onto the end of a row, a brass lamp and a spool of thin wire at the edges" loading='lazy'>
+<figcaption>Supervised fine-tuning: question and answer pairs, written the way they should be. · AI-generated illustration · The TechClout AI course</figcaption></figure>
+<p>Supervised fine-tuning, SFT, is the plainest of the three: show the model pairs — the question on one card, the answer written exactly as it should be on the other — and keep showing until its defaults move. The quality bar sits entirely on the answer cards: a sack of mediocre pairs teaches mediocre habits fluently.</p>
+<p>This is why the spine keeps saying the dataset is the teaching material. Ten pairs written with care beat a thousand scraped ones, and the pairs you have already graded in lessons 42 to 46 are the honest start of FixMyHome's set. Habits are copied from examples, not described in instructions.</p>
+</div>
+<div class='sec'>
+<div class='sechead'><span class='num'>04</span><h2>The cheap backpack: LoRA</h2></div>
+<figure><img src='note_imgs/l48_backpack.png' alt="Two weathered hands buckling a small worn leather backpack's single strap over the shoulder of a huge riveted-steel machine standing on an industrial treadmill, the machine's arm raised to help, a brass electricity meter with its needle low on the brick wall behind" loading='lazy'>
+<figcaption>LoRA: a small pack of trained weights clipped onto the frozen giant. · AI-generated illustration · The TechClout AI course</figcaption></figure>
+<p>Full fine-tuning moves every weight in the model, which means the compute bill of a training run and a copy of the whole model to store. LoRA freezes the giant and trains a small pack of extra weights that clips on: the base model stays untouched, the pack is a few megabytes, and the meter in the spine's animation visibly drops.</p>
+<p>The practical wins are what make it the default: several packs can sit on one base model, swapped per task like tool bags; a pack can be removed the day a habit proves wrong, leaving the base exactly as it was. The cheap backpack is why the gym is affordable at all.</p>
+</div>
+<div class='sec'>
+<div class='sechead'><span class='num'>05</span><h2>The build: walk the fine-tune trio</h2></div>
+<figure><img src='note_imgs/l48_classifier.png' alt="Two hands feeding cream index cards one at a time into a shallow wooden sorting tray divided into labelled slots, ten loose cards fanned in the other hand, a small brass counter dial and pencil beside the tray" loading='lazy'>
+<figcaption>Ten rows in, one pass, the counter keeping the loss. · AI-generated illustration · The TechClout AI course</figcaption></figure>
+<p>The spine's build walks the repo's fine-tune trio — builds 38 to 40: a classifier, supervised fine-tuning, and preference tuning — in read-along mode, and the hands-on default is running build 38's classifier fine-tune on ten rows.</p>
+<p>Give the build forty-five minutes, with the deep walk optional. Read-along means you read each notebook's shape without running it: what goes in, what the loop updates, what comes out. Then the default run trains the classifier on ten rows and prints its loss, small enough to watch every step.</p>
+</div>
+<div class='sec'>
+<div class='sechead'><span class='num'>06</span><h2>Build 48: the fine-tune log card</h2></div>
+
+<div class='tm'><div class='walktitle'>The spine's build step, verbatim</div>
+<div class='filebox'><pre>walk the repo's fine-tune
+trio (builds 38-40:
+classifier, SFT, DPO) in
+read-along mode; the
+hands-on default is running
+build 38's classifier
+fine-tune on ten rows.
+(45 minutes, optional deep)</pre></div></div>
+<p>Read the trio, run the default, log what moved. The card below holds the record: the walk, the run, the rows, the metric and the verdict.</p>
+
+<div class='demo'>
+<div class='walktitle'>The fine-tune log card, playable</div>
+<div class='walkdesc'>Enter the trio read, the default run, the ten rows, the metric and the verdict. Press build and the card is formatted, dated and ready to pin. The worked example shows the shape; yours should carry your own run and numbers.</div>
+<div class='qinrow'><span class='qlab'>the trio read</span><input id='ea' class='qin' placeholder="what builds 38-40 each do, read-along"></div>
+<div class='qinrow'><span class='qlab'>the default run</span><input id='eb' class='qin' placeholder="the classifier fine-tune you actually ran"></div>
+<div class='qinrow'><span class='qlab'>the ten rows</span><input id='ec' class='qin' placeholder="what the ten rows were and how the pass went"></div>
+<div class='qinrow'><span class='qlab'>the metric</span><input id='ed' class='qin' placeholder="the before-and-after you measured"></div>
+<div class='qinrow'><span class='qlab'>the verdict</span><input id='ee' class='qin' placeholder="did the habit take, and what it cost"></div>
+<button class='posb' onclick='buildNote()'>BUILD THE FINE-TUNE LOG CARD</button>
+<button class='resetb' onclick='fillExample()'>SHOW A WORKED CARD</button>
+<div class='filebox' id='notebox'><pre>the card waits for the trio read, the default run, the ten rows, the metric and the verdict, then press build</pre></div>
+<div class='buildstatus' id='notestatus'></div>
+</div>
+
+<p>One caution the card teaches: a fine-tune that improved its ten rows proves nothing about the next ten. Hold a few rows out, grade them by hand like every card before this one, and let the held-out rows, not the training loss, write the verdict.</p>
+
+</div>
+<div class='sec'>
+<div class='sechead'><span class='num'>07</span><h2>Where this lands</h2></div>
+<figure><img src='note_imgs/l49_teaser.png' alt="Two hands holding two cream index cards side by side over a dark wooden desk, weighing one against the other, a small brass star medallion and a small open leather-bound rulebook with a ribbon marker on the desk beside them" loading='lazy'>
+<figcaption>Next lesson: alignment school, where the model learns judgement from rankings and a rulebook. · AI-generated illustration · The TechClout AI course</figcaption></figure>
+<p>The trio is walked, the default run is logged, and the cheap backpack is a real thing you have touched. Lesson 49 goes one layer deeper: alignment school, where the model learns judgement, not just answers — from human rankings, from pairs directly, and from a written rulebook it grades itself against.</p>
+<p>Pin the fine-tune log beside the decision card. Then open lesson 49, because a model that answers well is not yet a model that answers rightly, and FixMyHome is about to get a constitution.</p>
+</div>
+
+<div class='btnrow'><a class='btn' href='../ai-engineering.html'>Back to the course</a></div>
+</div>
+<script>
+var MO = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+function esc(s){
+ return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+}
+function dateline(){
+ var d = new Date();
+ return d.getDate() + ' ' + MO[d.getMonth()] + ' ' + d.getFullYear();
+}
+function buildNote(){
+ var f = ['ea','eb','ec','ed','ee'].map(function(id){ return document.getElementById(id).value.trim(); });
+ if (f.some(function(v){ return !v; })){
+  document.getElementById('notestatus').textContent = 'all five fields need an answer: the trio read, the default run, the ten rows, the metric and the verdict';
+  return;
+ }
+ var t = 'PROJECT CARD · THE FINE-TUNE LOG · ' + dateline() + '\n';
+ t += '  the trio read .. ' + esc(f[0]) + '\n';
+ t += '  the run ........ ' + esc(f[1]) + '\n';
+ t += '  the ten rows ... ' + esc(f[2]) + '\n';
+ t += '  the metric ..... ' + esc(f[3]) + '\n';
+ t += '  the verdict .... ' + esc(f[4]) + '\n';
+ t += '  the cheap backpack';
+ document.getElementById('notebox').innerHTML = '<pre>' + t + '</pre>';
+ document.getElementById('notestatus').textContent = 'card built: pin it beside the decision card; the fine-tune run is on record';
+}
+function fillExample(){
+ document.getElementById('ea').value = "the trio read: builds 38-40 walked read-along; classifier, SFT, DPO, each notebook's shape noted";
+ document.getElementById('eb').value = "the run: build 38's classifier fine-tune, CPU, small batch, loss printed per step";
+ document.getElementById('ec').value = "the ten rows: ten labelled rows trained in one pass, two held out for the check";
+ document.getElementById('ed').value = "the metric: accuracy before and after on the held-out rows, hand-checked";
+ document.getElementById('ee').value = "the verdict: the habit took on the held-out rows, the cheap backpack held, logged 3 Nov";
+ document.getElementById('notestatus').textContent = "this is the shape of a finished card, not yours: replace all five fields with your own run and numbers";
+}
+</script>
+<script>
+/* tutor dashboard door (3 Nov 2026) */
+(function(){var n=document.querySelector('.topnav nav');if(!n)return;fetch('/api/me',{cache:'no-store'}).then(function(r){return r.json()}).then(function(m){if(m&&m.ok&&m.is_admin&&!n.querySelector('.dashlink')){var a=document.createElement('a');a.href='/admin';a.className='dashlink';a.textContent='Dashboard';n.appendChild(a)}}).catch(function(){})})();
+</script></body>
+</html>

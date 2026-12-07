@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang='en'>
+<head>
+<meta charset='utf-8'>
+<meta name='viewport' content='width=device-width, initial-scale=1'>
+<meta name='description' content="Lesson 68 of the TechClout AI Engineering course, opening the vision module: images into numbers. A photograph is a grid of brightness values, a small three-by-three window slides across it and turns edges into numbers, and edges assemble into shapes. The build runs one convolution by hand on a six by six grid with a three by three edge detector, then verifies the same numbers in the notebook.">
+<title>Images into numbers · TechClout</title>
+<style>
+:root{--bg:#0a1626;--panel:#0f2033;--ink:#f4fbff;--muted:#9dbdd4;--faint:#6d93ab;--cyan:#2cc3ea;--cyan2:#7fdcf5;--line:rgba(124,220,245,.16);--on:#0b1b31}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font-family:-apple-system,'Segoe UI','Trebuchet MS',Verdana,sans-serif;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+.topnav{position:sticky;top:0;z-index:10;background:rgba(10,22,38,.94);border-bottom:1px solid rgba(124,220,245,.12)}
+.topnav .in{max-width:1080px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;padding:18px 24px}
+.brand{font-weight:800;font-size:17px;color:var(--ink);text-decoration:none;letter-spacing:.02em}
+.brand i{display:inline-block;width:10px;height:10px;border-radius:3px;background:var(--cyan);margin-right:9px}
+.topnav nav a{color:var(--muted);font-size:14px;font-weight:600;text-decoration:none;margin-left:24px}
+.topnav nav a:hover{color:var(--cyan2)}
+a:focus-visible{outline:2px solid var(--cyan2);outline-offset:3px;border-radius:6px}
+.hero{padding:56px 0 34px}
+.main{max-width:900px;margin:0 auto;padding:0 24px 70px}
+.k{font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--cyan)}
+h1.title{font-size:clamp(26px,4.4vw,38px);line-height:1.15;font-weight:800;letter-spacing:-.02em;margin:12px 0 22px;max-width:820px}
+.lead{font-size:17px;color:var(--muted);line-height:1.6;max-width:720px}
+.sec{margin-top:56px}
+.sechead{display:flex;align-items:baseline;gap:14px;margin-bottom:18px}
+.sechead .num{font-size:13px;font-weight:800;color:var(--cyan);letter-spacing:.08em}
+.sechead h2{font-size:24px;font-weight:800;letter-spacing:-.01em}
+.sec p{font-size:16px;color:var(--muted);line-height:1.7;max-width:720px;margin:0 0 16px}
+.sec p code,.sec li code{font-family:'SF Mono',Menlo,Consolas,monospace;font-size:14px;background:#0c1c30;color:var(--cyan2);padding:2px 7px;border-radius:6px;border:1px solid rgba(124,220,245,.18)}
+.sec li{font-size:16px;color:var(--muted);line-height:1.7;margin:0 0 12px;max-width:720px}
+.sec ol{padding-left:22px}
+.sec strong{color:var(--ink);font-weight:700}
+.sec a{color:var(--cyan2);text-decoration:underline}
+figure{margin:20px 0}
+figure img{width:100%;border-radius:14px;display:block;border:1px solid rgba(124,220,245,.14)}
+figcaption{font-size:12.5px;color:var(--faint);margin-top:8px;line-height:1.5}
+.tm{background:#08111f;border:1px solid rgba(124,220,245,.28);border-radius:14px;padding:18px 18px 14px;margin:8px 0 18px;max-width:760px}
+.filebox{font-family:'SF Mono',Menlo,Consolas,monospace;font-size:13.5px;color:#bfeaf6;background:#050b14;border-radius:10px;padding:14px;min-height:96px;line-height:1.7;white-space:pre-wrap;border:1px solid rgba(124,220,245,.12)}
+.walktitle{font-size:15px;font-weight:800;color:var(--cyan2);margin-bottom:6px}
+.walkdesc{font-size:14.5px;color:var(--muted);line-height:1.6}
+.btnrow{display:flex;gap:14px;margin-top:30px;flex-wrap:wrap}
+.btn{font-size:15px;font-weight:800;color:var(--on);background:var(--cyan);padding:14px 26px;border-radius:12px;text-decoration:none}
+.btn:hover{background:var(--cyan2)}
+.btn.ghost{background:#12263f;color:var(--cyan2);border:1px solid rgba(124,220,245,.28)}
+.f{margin-top:30px;font-size:12.5px;color:var(--faint);line-height:1.6}
+@media(max-width:560px){.hero{padding:40px 0 24px}}
+.demo{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:22px;margin-top:14px}
+.posb{font-size:13.5px;font-weight:800;color:var(--on);background:var(--cyan);border:none;border-radius:10px;padding:11px 16px;cursor:pointer;font-family:inherit;margin:4px 8px 4px 0}
+.posb:hover{background:var(--cyan2)}
+.resetb{font-size:13.5px;font-weight:800;color:var(--cyan2);background:#12263f;border:1px solid rgba(124,220,245,.28);border-radius:10px;padding:11px 16px;cursor:pointer;font-family:inherit;margin:4px 8px 4px 0}
+.resetb:hover{background:#16304f}
+.buildstatus{margin-top:12px;font-size:14px;color:var(--cyan2);min-height:22px;line-height:1.5}
+.qinrow{display:flex;gap:10px;align-items:center;margin-top:10px}
+.qlab{font-size:13px;font-weight:800;color:var(--cyan);white-space:nowrap;width:230px}
+.qin{flex:1;font-size:14px;padding:11px 12px;background:#050b14;color:var(--ink);border:1px solid rgba(124,220,245,.28);border-radius:10px;font-family:inherit;min-width:0}
+.qin:focus{outline:2px solid var(--cyan2);outline-offset:2px}
+@media(max-width:640px){.qinrow{flex-direction:column;align-items:stretch}.qlab{width:auto}}
+/* earn strip (3 Nov 2026) */
+
+</style>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+</head>
+<div class='topnav'><div class='in'><a class='brand' href='/index.html'><img class='brandlogo' src='/img/logo_dark_header.png' alt='TechClout' style='height:min(30px,6vw);width:auto;display:block'></a><nav><a href='../courses.html'>Courses</a><a href='../library.html'>Library</a></nav></div></div>
+<div class='hero'><div class='wrap'>
+<p class='k'>Lesson 68 lecture note · AI Engineering · FixMyHome</p>
+<h1 class='title'>Images into numbers</h1>
+<p class='lead'>Lesson 68 opens the vision module with the first step every seeing machine takes: a photograph becomes a grid of numbers, a small window slides across the grid and turns edges into arithmetic, and edges assemble into shapes. The build runs one convolution by hand on a six by six grid with a three by three edge detector, then verifies the same numbers in the notebook.</p>
+</div></div>
+<div class='main'>
+<div class='sec'>
+<div class='sechead'><span class='num'>01</span><h2>A picture is numbers</h2></div>
+<figure><img src='note_imgs/l68_teaser.png' alt="A framed landscape photograph leaning against a dark workshop wall behind a brass wire grid pane, a hand holding a small square brass frame over a single cell of the grid, a brass lamp lighting the frame from the left" loading='lazy'>
+<figcaption>The first act of seeing: the picture becomes a grid. · AI-generated illustration · The TechClout AI course</figcaption></figure>
+<p>The sound module ended with the house hearing and speaking. The vision module starts the same way the sound module started: the real-world signal becomes numbers. Sound was pressure sampled over time; a picture is brightness sampled over a grid. Every image, to a machine, is a rectangle of values, one number per small square.</p>
+<p>The spine's words on screen carry the method: small windows find shapes. Nothing in this module needs a bigger idea than a sliding window.</p>
+</div>
+<div class='sec'>
+<div class='sechead'><span class='num'>02</span><h2>The number grid</h2></div>
+<figure><img src='note_imgs/l68_grid.png' alt="A framed board on a brick workshop wall holding a fine grid of small square tiles in many different shades of grey and sepia, each tile slightly brighter or darker than its neighbours, a brass lamp lighting the board from the left" loading='lazy'>
+<figcaption>Each small square keeps one brightness value. · AI-generated illustration · The TechClout AI course</figcaption></figure>
+<p>Split the picture into a fine grid and each cell keeps a single value: how bright that spot is. A smooth sky gives neighbouring cells nearly equal values; a sharp edge gives a sudden jump between neighbours. The whole picture is just these values laid out in rows, the way a spreadsheet is just numbers in rows.</p>
+<p>Everything a vision model later does sits on top of this grid. No magic enters until the grid is read.</p>
+</div>
+<div class='sec'>
+<div class='sechead'><span class='num'>03</span><h2>Small windows slide</h2></div>
+<figure><img src='note_imgs/l68_stamp.png' alt="A hand holding a small square brass frame pressed flat against a wall of grey and sepia square tiles, the tiles under the frame glowing brighter, the rest of the tiled wall dim, a brass lamp lighting the scene from the left" loading='lazy'>
+<figcaption>A small stamp slides over the grid and lights the edges. · AI-generated illustration · The TechClout AI course</figcaption></figure>
+<p>Now take a small square stamp, three cells by three cells, and give it a simple question: is there a change of brightness inside me? The stamp slides one cell at a time across the whole grid. Where the values inside it are equal, its answer is small. Where light meets dark inside it, its answer jumps.</p>
+<p>Each slide does the same tiny arithmetic: multiply the nine values under the stamp by nine weights, add them up, write down one number. Slide, multiply, add, record. That is a convolution, and this lesson's build does one entirely by hand.</p>
+</div>
+<div class='sec'>
+<div class='sechead'><span class='num'>04</span><h2>Edges become shapes</h2></div>
+<figure><img src='note_imgs/l68_cat.png' alt="A silhouette of a sitting cat seen from the side with no facial features, assembled from short brass wire segments laid edge to edge on a dark wooden board, a few segments brighter than the rest, loose segments waiting nearby, warm lamp glow" loading='lazy'>
+<figcaption>Edges assemble into a shape. · AI-generated illustration · The TechClout AI course</figcaption></figure>
+<p>Collect the stamp's answers into their own grid and the edges light up where brightness changes. Join the lit lines and outlines appear; join the outlines and shapes appear, the way the wire cat assembles from short segments. Big understanding from small windows.</p>
+<p>Keep the scale in mind: a photograph is thousands of cells and the stamp visits each one, yet the arithmetic never grows beyond nine multiply-and-adds per visit. Seeing, at this first step, is patient repetition of one small question.</p>
+</div>
+<div class='sec'>
+<div class='sechead'><span class='num'>05</span><h2>The build: one convolution by hand</h2></div>
+<figure><img src='note_imgs/l68_build.png' alt="Two hands over a dark wooden desk, one steadying a paper printed with a six by six grid of squares shaded in different depths of grey, a small brass three-by-three frame resting on one corner of the grid, a pencil beside, a dark laptop out of focus behind" loading='lazy'>
+<figcaption>One convolution, worked by hand, then checked in the notebook. · AI-generated illustration · The TechClout AI course</figcaption></figure>
+<p>The spine's build: run one convolution by hand on a 6x6 number grid with a 3x3 edge detector, then verify the same numbers in the notebook.</p>
+<p>Write out a six by six grid of brightness values, choose a three by three edge detector, and slide it across, cell by cell, doing the nine multiply-and-adds by hand for every position. Then run the same grid through the notebook and compare. The worked example below shows the shape of the record.</p>
+</div>
+<div class='sec'>
+<div class='sechead'><span class='num'>06</span><h2>Build 68: the convolution log</h2></div>
+
+<div class='tm'><div class='walktitle'>The spine's build step, verbatim</div>
+<div class='filebox'><pre>run one convolution by hand
+on a 6x6 number grid with a
+3x3 edge detector, then
+verify the same numbers in
+the notebook.
+(45 minutes)</pre></div></div>
+<p>One grid, one stamp, one column of sums, one comparison. The card below is the record: the grid, the stamp, the sum, the check and the verdict.</p>
+
+<div class='demo'>
+<div class='walktitle'>The convolution log, playable</div>
+<div class='walkdesc'>Enter the grid, the stamp, the sum, the check and the verdict. Press build and the log is formatted, dated and ready to file. The worked example shows one hand-run convolution; yours should carry your own grid and your own comparison.</div>
+<div class='qinrow'><span class='qlab'>the grid</span><input id='ea' class='qin' placeholder="your six by six brightness values, written out"></div>
+<div class='qinrow'><span class='qlab'>the stamp</span><input id='eb' class='qin' placeholder="the three by three edge detector you chose"></div>
+<div class='qinrow'><span class='qlab'>the sum</span><input id='ec' class='qin' placeholder="the nine multiply-and-adds and the output per position"></div>
+<div class='qinrow'><span class='qlab'>the check</span><input id='ed' class='qin' placeholder="the notebook run and how the two results compared"></div>
+<div class='qinrow'><span class='qlab'>the verdict</span><input id='ee' class='qin' placeholder="did every hand cell match the notebook"></div>
+<button class='posb' onclick='buildNote()'>BUILD THE CONVOLUTION LOG</button>
+<button class='resetb' onclick='fillExample()'>SHOW A WORKED LOG</button>
+<div class='filebox' id='notebox'><pre>the log waits for the grid, the stamp, the sum, the check and the verdict, then press build</pre></div>
+<div class='buildstatus' id='notestatus'></div>
+</div>
+
+<p>One caution the hand run teaches: an edge detector only finds where brightness changes. A wall of one flat tone gives a zero everywhere, which is the correct answer, not a broken build.</p>
+
+</div>
+<div class='sec'>
+<div class='sechead'><span class='num'>07</span><h2>Where this lands</h2></div>
+<figure><img src='note_imgs/l69_teaser.png' alt="A stack of four small brass-framed picture plates on a dark wooden workbench, the lower plates nearly blank and each plate above showing more assembled brass wire shapes, the top plate nearly a finished picture, a brass lamp lighting the stack" loading='lazy'>
+<figcaption>Next lesson: layers of feature finders stack. · AI-generated illustration · The TechClout AI course</figcaption></figure>
+<p>Lesson 69 stacks the stamps: layers of feature finders, each reading the previous layer's output, and then the shortcut most real systems take, transfer learning, which borrows trained eyes and retrains only the last judgement. The convolution you did by hand becomes a building block.</p>
+<p>File the convolution log beside the speaking log. Then open lesson 69 and let the layers stack.</p>
+</div>
+
+<div class='btnrow'><a class='btn' href='../ai-engineering.html'>Back to the course</a></div>
+</div>
+<script>
+var MO = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+function esc(s){
+ return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+}
+function dateline(){
+ var d = new Date();
+ return d.getDate() + ' ' + MO[d.getMonth()] + ' ' + d.getFullYear();
+}
+function buildNote(){
+ var f = ['ea','eb','ec','ed','ee'].map(function(id){ return document.getElementById(id).value.trim(); });
+ if (f.some(function(v){ return !v; })){
+  document.getElementById('notestatus').textContent = 'all five fields need an answer: the grid, the stamp, the sum, the check and the verdict';
+  return;
+ }
+ var t = 'PROJECT CARD · THE CONVOLUTION LOG · ' + dateline() + '\n';
+ t += '  the grid ...... ' + esc(f[0]) + '\n';
+ t += '  the stamp ..... ' + esc(f[1]) + '\n';
+ t += '  the sum ....... ' + esc(f[2]) + '\n';
+ t += '  the check ..... ' + esc(f[3]) + '\n';
+ t += '  the verdict ... ' + esc(f[4]) + '\n';
+ t += '  small windows find shapes';
+ document.getElementById('notebox').innerHTML = '<pre>' + t + '</pre>';
+ document.getElementById('notestatus').textContent = 'one convolution done by hand: the paper and the notebook agree';
+}
+function fillExample(){
+ document.getElementById('ea').value = "the grid: six rows and six columns of brightness values written out by hand";
+ document.getElementById('eb').value = "the stamp: a three by three edge detector, slid cell by cell across the grid";
+ document.getElementById('ec').value = "the sum: nine multiply-and-adds per position, one output number each";
+ document.getElementById('ed').value = "the check: the same numbers run in the notebook, the two results compared side by side";
+ document.getElementById('ee').value = "the verdict: every hand cell matches the notebook; the window idea is proven";
+ document.getElementById('notestatus').textContent = "this is the shape of a finished log, not yours: replace all five fields with your own grid and comparison";
+}
+</script>
+<script>
+/* tutor dashboard door (3 Nov 2026) */
+(function(){var n=document.querySelector('.topnav nav');if(!n)return;fetch('/api/me',{cache:'no-store'}).then(function(r){return r.json()}).then(function(m){if(m&&m.ok&&m.is_admin&&!n.querySelector('.dashlink')){var a=document.createElement('a');a.href='/admin';a.className='dashlink';a.textContent='Dashboard';n.appendChild(a)}}).catch(function(){})})();
+</script></body>
+</html>

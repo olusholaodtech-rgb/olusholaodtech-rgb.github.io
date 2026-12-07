@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang='en'>
+<head>
+<meta charset='utf-8'>
+<meta name='viewport' content='width=device-width, initial-scale=1'>
+<title>One fake neuron: weights, a sum and a squash · TechClout</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<style>
+:root{--bg:#0a1626;--panel:#0f2033;--ink:#f4fbff;--muted:#9dbdd4;--faint:#6d93ab;--cyan:#2cc3ea;--cyan2:#7fdcf5;--line:rgba(124,220,245,.16);--on:#0b1b31}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font-family:-apple-system,'Segoe UI','Trebuchet MS',Verdana,sans-serif;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+.topnav{position:sticky;top:0;z-index:10;background:rgba(10,22,38,.94);border-bottom:1px solid rgba(124,220,245,.12)}
+.topnav .in{max-width:1080px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;padding:18px 24px}
+.brand{font-weight:800;font-size:17px;color:var(--ink);text-decoration:none;letter-spacing:.02em}
+.brand i{display:inline-block;width:10px;height:10px;border-radius:3px;background:var(--cyan);margin-right:9px}
+.topnav nav a{color:var(--muted);font-size:14px;font-weight:600;text-decoration:none;margin-left:24px}
+.topnav nav a:hover{color:var(--cyan2)}
+a:focus-visible{outline:2px solid var(--cyan2);outline-offset:3px;border-radius:6px}
+.hero{padding:56px 0 34px}
+.main{max-width:900px;margin:0 auto;padding:0 24px 70px}
+.k{font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--cyan)}
+h1.title{font-size:clamp(26px,4.4vw,38px);line-height:1.15;font-weight:800;letter-spacing:-.02em;margin:12px 0 22px;max-width:820px}
+.lead{font-size:17px;color:var(--muted);line-height:1.6;max-width:720px}
+.sec{margin-top:56px}
+.sechead{display:flex;align-items:baseline;gap:14px;margin-bottom:18px}
+.sechead .num{font-size:13px;font-weight:800;color:var(--cyan);letter-spacing:.08em}
+.sechead h2{font-size:24px;font-weight:800;letter-spacing:-.01em}
+.sec p{font-size:16px;color:var(--muted);line-height:1.7;max-width:720px;margin:0 0 16px}
+.sec p code,.sec li code{font-family:'SF Mono',Menlo,Consolas,monospace;font-size:14px;background:#0c1c30;color:var(--cyan2);padding:2px 7px;border-radius:6px;border:1px solid rgba(124,220,245,.18)}
+.sec li{font-size:16px;color:var(--muted);line-height:1.7;margin:0 0 12px;max-width:720px}
+.sec ol{padding-left:22px}
+.sec strong{color:var(--ink);font-weight:700}
+.sec a{color:var(--cyan2);text-decoration:underline}
+figure{margin:20px 0}
+figure img{width:100%;border-radius:14px;display:block;border:1px solid rgba(124,220,245,.14)}
+figcaption{font-size:12.5px;color:var(--faint);margin-top:8px;line-height:1.5}
+.tm{background:#08111f;border:1px solid rgba(124,220,245,.28);border-radius:14px;padding:18px 18px 14px;margin:8px 0 18px;max-width:760px}
+.tmv{display:flex;gap:14px;flex-wrap:wrap;margin-top:10px}
+.tmv button{font-size:13.5px;font-weight:800;color:var(--on);background:var(--cyan);border:none;border-radius:10px;padding:11px 16px;cursor:pointer}
+.tmv button:hover{background:var(--cyan2)}
+.tmv button.ghost{background:#12263f;color:var(--cyan2);border:1px solid rgba(124,220,245,.28)}
+.filebox{font-family:'SF Mono',Menlo,Consolas,monospace;font-size:13.5px;color:#bfeaf6;background:#050b14;border-radius:10px;padding:14px;min-height:96px;line-height:1.7;white-space:pre-wrap;border:1px solid rgba(124,220,245,.12)}
+.walktitle{font-size:15px;font-weight:800;color:var(--cyan2);margin-bottom:6px}
+.walkdesc{font-size:14.5px;color:var(--muted);line-height:1.6}
+.tstatus{font-size:13px;color:var(--faint);margin-top:10px;min-height:18px}
+.btnrow{display:flex;gap:14px;margin-top:30px;flex-wrap:wrap}
+.btn{font-size:15px;font-weight:800;color:var(--on);background:var(--cyan);padding:14px 26px;border-radius:12px;text-decoration:none}
+.btn:hover{background:var(--cyan2)}
+.btn.ghost{background:#12263f;color:var(--cyan2);border:1px solid rgba(124,220,245,.28)}
+.f{margin-top:30px;font-size:12.5px;color:var(--faint);line-height:1.6}
+@media(max-width:560px){.hero{padding:40px 0 24px}}
+
+.demo{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:22px;margin-top:14px}
+.posb{font-size:13.5px;font-weight:800;color:var(--on);background:var(--cyan);border:none;border-radius:10px;padding:11px 16px;cursor:pointer;font-family:inherit;margin:4px 8px 4px 0}
+.posb:hover{background:var(--cyan2)}
+.posb:disabled{opacity:.35;cursor:default}
+.resetb{font-size:13.5px;font-weight:800;color:var(--cyan2);background:#12263f;border:1px solid rgba(124,220,245,.28);border-radius:10px;padding:11px 16px;cursor:pointer;font-family:inherit;margin:4px 8px 4px 0}
+.resetb:hover{background:#16304f}
+.buildstatus{margin-top:12px;font-size:14px;color:var(--cyan2);min-height:22px;line-height:1.5}
+</style>
+<body>
+<div class='topnav'><div class='in'><a class='brand' href='/index.html'><img class='brandlogo' src='/img/logo_dark_header.png' alt='TechClout' style='height:min(30px,6vw);width:auto;display:block'></a><nav><a href='../courses.html'>Courses</a><a href='../library.html'>Library</a></nav></div></div>
+<div class='hero'><div class='wrap'>
+<p class='k'>Lesson 17 lecture note · AI Engineering · FixMyHome</p>
+<h1 class='title'>One fake neuron: weights, a sum and a squash</h1>
+<p class='lead'>Sixteen lessons in, every sorter FixMyHome owns was built from rules a human wrote: a keyword list, a nearest neighbour, a widest margin. This lesson builds the first machine nobody writes a rule into. It is one neuron: two inputs, two dials, a sum and a squash. By the end you will have set its dials by hand, flipped one dial and watched a decision flip, and swept that dial across ten reports to find the sweet spot that training will one day find on its own.</p>
+</div></div>
+<div class='main'>
+<div class='sec'>
+<div class='sechead'><span class='num'>01</span><h2>The atom of everything</h2></div>
+<figure><img src='note_imgs/l17_hero.jpg' alt="A homemade electrical machine with two gauges, two dials and one glowing bulb on a workshop bench" loading='lazy'><figcaption>Two gauges, two dials, one bulb: the whole machine. · AI-generated illustration · The TechClout AI course</figcaption></figure>
+<p>Everything still ahead of you in this course, from the model that reads a damp report to the one that drafts a complaint, is built from copies of one small machine. This lesson builds that machine on the bench. Two gauges read the inputs. Two dials set how much each input counts. A starting number sets the machine's mood. One bulb answers yes or no. That is a neuron, and it is the atom of deep learning.</p>
+<p>Real networks string together billions of these atoms. Every one of them, without exception, does what yours is about to do: multiply, add, squash, answer. If you can run this machine by hand, nothing later in the course is magic.</p>
+</div>
+
+<div class='sec'>
+<div class='sechead'><span class='num'>02</span><h2>Weights are dials</h2></div>
+<figure><img src='note_imgs/l17_dials.jpg' alt="Two brass control dials with needles on a worn metal panel" loading='lazy'><figcaption>A weight is a dial that says how much an input counts. · AI-generated illustration · The TechClout AI course</figcaption></figure>
+<p>FixMyHome's report reduces to two numbers for this lesson: days waiting, and rooms affected. Each number flows into the machine through a dial. The day dial decides how much each waiting day pulls the answer toward urgent. The room dial does the same for rooms. The maths under the dial is one multiplication: input times weight. A wide-open dial makes its input loud. A dial at zero silences its input completely.</p>
+<p>Nobody writes a rule like <code>if days &gt; 5 then urgent</code>. The rule that emerges is whatever the dials make true, and the next three sections are just that truth being computed.</p>
+</div>
+
+<div class='sec'>
+<div class='sechead'><span class='num'>03</span><h2>The sum, and where it starts</h2></div>
+<figure><img src='note_imgs/l17_sum.jpg' alt="An old mechanical adding machine mid-calculation with a paper tape curling out" loading='lazy'><figcaption>The machine adds everything, including its starting mood. · AI-generated illustration · The TechClout AI course</figcaption></figure>
+<p>The machine adds the weighted inputs: <code>w1 × days + w2 × rooms</code>. Then one more number joins the sum, the <strong>bias</strong>, the starting position. Set ours at minus eight:</p>
+<p><code>sum = w1 × days + w2 × rooms - 8</code></p>
+<p>The bias is the machine's mood before any evidence arrives. At minus eight it starts deep in routine territory, and the inputs have to climb out before the bulb will light. Hand arithmetic for the serious report, six days waiting and three rooms affected, with dials at 2.0 and 1.5: 2.0 × 6 = 12, then 1.5 × 3 = 4.5, then 12 + 4.5 - 8 = <strong>8.5</strong>. Hold that number. The next section spends it.</p>
+</div>
+
+<div class='sec'>
+<div class='sechead'><span class='num'>04</span><h2>The squash</h2></div>
+<figure><img src='note_imgs/l17_squash.jpg' alt="A filament bulb lit amber beside a needle gauge in a dark workshop" loading='lazy'><figcaption>Past zero the filament lights: the machine has answered. · AI-generated illustration · The TechClout AI course</figcaption></figure>
+<p>The bulb asks one question: did the sum make it past zero? A sum of 8.5 is past zero, so the filament lights and the machine answers <code>urgent</code>. A sum of minus 2.5 is not, so the bulb stays dark and the machine answers <code>routine</code>. That last step, any number in, one shaped answer out, is the <strong>squash</strong>. Ours is a hard cliff at zero.</p>
+<p>Real networks use softer slopes, a sigmoid easing numbers into the space between dark and lit instead of snapping, but the job never changes: whatever number arrives, one decision leaves. In code the squash is one comparison, and you will read it in the build below.</p>
+</div>
+
+<div class='sec'>
+<div class='sechead'><span class='num'>05</span><h2>One nudge changes everything</h2></div>
+<figure><img src='note_imgs/l17_nudge.jpg' alt="A hand turning a knurled dial on an instrument panel while the needle swings" loading='lazy'><figcaption>One nudge, and the machine answers differently. · AI-generated illustration · The TechClout AI course</figcaption></figure>
+<p>Try the quiet report at the starting dials, two days waiting and one room: 2.0 × 2 = 4, plus 1.5 × 1 = 1.5, minus 8 gives <strong>-2.5</strong>. Dark. Truth: routine. Right. Now nudge the day dial up from 2.0 to 4.0 and ask the quiet report again: 4.0 × 2 + 1.5 × 1 - 8 = <strong>1.5</strong>. The bulb fires on a routine report. A false alarm, manufactured by one nudge.</p>
+<p>Nudge back down to 1.0 and both reports come home: quiet = 1.0 × 2 + 1.5 × 1 - 8 = -4.5, dark, right. Serious = 1.0 × 6 + 1.5 × 3 - 8 = 2.5, fires, right. That is the whole secret of this module. Learning is nudging dials and keeping the nudges that help. Lesson 19 shows the machine nudging itself; for today, your hand is the training loop.</p>
+</div>
+
+<div class='sec'>
+<div class='sechead'><span class='num'>06</span><h2>Try it here: fire the neuron, then sweep the dial</h2></div>
+<p><strong>Fire the neuron.</strong> Two inputs, dials at 2.0 and 1.5, starting point minus 8. Pick a report and read the whole answer: the sum, the bulb, and whether the machine was right. Then nudge the day dial and pick the same report again.</p>
+<div class='demo'>
+<button class='posb' id='qa'>QUIET REPORT</button>
+<button class='posb' id='qb'>SERIOUS REPORT</button>
+<button class='posb' id='qup'>NUDGE DAY DIAL UP</button>
+<button class='posb' id='qdown'>NUDGE DAY DIAL DOWN</button>
+<button class='resetb' id='qreset'>RESET</button>
+<div class='filebox' id='nbox'>two inputs, two dials, one starting number. pick a report and see what the machine answers.</div>
+</div>
+<figure><img src='note_imgs/l17_sweep.jpg' alt="A row of round indicator lamps on a worn panel, the right-hand ones lit amber" loading="lazy"><figcaption>One dial at a time: the lamps are the machine's answers as the dial turns. · AI-generated illustration · The TechClout AI course</figcaption></figure>
+<p style='margin-top:26px'><strong>Then sweep the dial.</strong> Ten reports, six routine and four urgent. Step the day dial through six positions and count how many of the ten the machine gets right. Find the sweet spot.</p>
+<div class='demo'>
+<button class='posb' id='d00'>DIAL 0.0</button>
+<button class='posb' id='d05'>DIAL 0.5</button>
+<button class='posb' id='d10'>DIAL 1.0</button>
+<button class='posb' id='d15'>DIAL 1.5</button>
+<button class='posb' id='d20'>DIAL 2.0</button>
+<button class='posb' id='d25'>DIAL 2.5</button>
+<button class='resetb' id='sweeprst'>RESET</button>
+<div class='filebox' id='sbox'>ten reports, one dial to sweep: 0.0, 0.5, 1.0, 1.5, 2.0, 2.5. find the sweet spot.</div>
+</div>
+</div>
+
+<div class='sec'>
+<div class='sechead'><span class='num'>07</span><h2>Build 17: compute one neuron, then sweep it</h2></div>
+<figure><img src='note_imgs/l17_build.jpg' alt="A desk at night with a laptop, a pencil sketch of a small machine and a mug of tea" loading='lazy'><figcaption>The neuron on paper first, then in the notebook. · AI-generated illustration · The TechClout AI course</figcaption></figure>
+<p>One neuron, computed by hand and then by code, then swept across ten reports to find its sweet spot. Thirty to forty-five minutes.</p>
+<ol>
+<li>Open the lesson notebook at <code>colab.research.google.com</code>, the one you made in lesson 2, click <code>+ Code</code> for a fresh cell.</li>
+<li>Compute by hand first. The serious report: 6 days waiting, 3 rooms affected. Dials: 2.0 and 1.5, starting point -8. Write the multiplications, the sum and the verdict on paper before any code runs.</li>
+<li>Paste these lines and run once:</li>
+</ol>
+<div class='filebox'>reports = [
+    (2, 1, "routine"),
+    (6, 3, "urgent"),
+    (1, 1, "routine"),
+    (7, 2, "urgent"),
+    (3, 2, "routine"),
+    (8, 2, "urgent"),
+    (2, 3, "routine"),
+    (5, 1, "urgent"),
+    (1, 2, "routine"),
+    (5, 2, "routine")]
+
+def neuron(days, rooms, w1, w2, bias):
+    s = w1*days + w2*rooms + bias
+    return s, s > 0
+
+print(neuron(6, 3, 2.0, 1.5, -8))
+print(neuron(2, 1, 2.0, 1.5, -8))
+print(neuron(2, 1, 4.0, 1.5, -8))</div>
+<p>The line <code>s &gt; 0</code> is the squash in code: any number in, one True or False out. Check the three printed lines against your paper:</p>
+<div class='filebox'>(8.5, True)
+(-2.5, False)
+(1.5, True)</div>
+<p>The third line is the nudge from section 05: same quiet report, one dial moved from 2.0 to 4.0, answer flipped into a false alarm. Now paste the sweep and run once:</p>
+<div class='filebox'>best_w1, best_score = None, -1
+for w1 in [0, 0.5, 1.0, 1.5, 2.0, 2.5]:
+    right = 0
+    for days, rooms, truth in reports:
+        s, fire = neuron(days, rooms, w1, 1.5, -8)
+        if (fire and truth == "urgent") or (not fire and truth == "routine"):
+            right = right + 1
+    print(w1, "of 10:", right)
+    if right > best_score:
+        best_w1, best_score = w1, right
+
+print("best dial:", best_w1, "score:", best_score)</div>
+<p>The seven printed lines should be:</p>
+<div class='filebox'>0 of 10: 6
+0.5 of 10: 6
+1.0 of 10: 9
+1.5 of 10: 9
+2.0 of 10: 7
+2.5 of 10: 7
+best dial: 1.0 score: 9</div>
+<p>Read the sweep like a surveyor. At 0.0 and 0.5 the bulb never lights: all four urgent reports missed, the score of 6 is the sheepdog from lesson 16. At 1.0 the machine catches three of four urgent reports and misses one. At 1.5 it catches all four but rings false on one routine report. Same score of 9, different miss: recall at one dial, precision at the other. Log the best dial, 1.0, and its score, 9 of 10, on the project card. Every later module must beat it without hand-set dials.</p>
+</div>
+
+<div class='sec'>
+<div class='sechead'><span class='num'>08</span><h2>Where this lands</h2></div>
+<p>One neuron is a decision machine with a ceiling: it can only draw one straight boundary through the reports, and FixMyHome's real problems bend. The point of today was never the boundary. It was the shape of the machine: weights as dials, a sum, a squash, and a nudge that changes the answer. You now own every moving part a deep network has.</p>
+<p>Lesson 18 stacks these atoms into layers, squashes between them, and measures the miss with a loss. The words on the screen will say <strong>layers learn layers of meaning</strong>, and the loss will say how wrong the stack is. Lesson 19 then shows the blame flowing backwards, so every dial learns its own nudge.</p>
+</div>
+
+<script>
+(function(){ function el(id){return document.getElementById(id);}
+var w1 = 2.0;
+function sgn(d, r){ return w1*d + 1.5*r - 8; }
+el('qa').addEventListener('click',function(){var s = sgn(2,1);
+var v = s > 0 ? "the bulb fires. answer: urgent.\ntruth: routine. that is a false alarm, made by the dials as they sit." : "the bulb stays dark. answer: routine.\ntruth: routine. right.";
+el('nbox').textContent="the quiet report: 2 days waiting, 1 room affected.\nsum = " + w1.toFixed(1) + " × 2 + 1.5 × 1 - 8 = " + s.toFixed(1) + ".\n" + v;});
+el('qb').addEventListener('click',function(){var s = sgn(6,3);
+var v = s > 0 ? "the bulb fires. answer: urgent.\ntruth: urgent. right." + (s > 15 ? " the dial is shouting." : "") : "the bulb stays dark. answer: routine.\ntruth: urgent. an urgent report missed.";
+el('nbox').textContent="the serious report: 6 days waiting, 3 rooms affected.\nsum = " + w1.toFixed(1) + " × 6 + 1.5 × 3 - 8 = " + s.toFixed(1) + ".\n" + v;});
+el('qup').addEventListener('click',function(){w1 = 4.0; el('nbox').textContent="day dial nudged up to 4.0. the room dial holds at 1.5.\nask the reports again: the machine now answers with new dials.";});
+el('qdown').addEventListener('click',function(){w1 = 1.0; el('nbox').textContent="day dial nudged down to 1.0. the room dial holds at 1.5.\nask the reports again: nudging down is also learning.";});
+el('qreset').addEventListener('click',function(){w1 = 2.0; el('nbox').textContent="dials back to 2.0 and 1.5, starting point -8. pick a report.";});
+el('d00').addEventListener('click',function(){el('sbox').textContent="day dial at 0.0. the sum never rises above zero, so the bulb never fires: all four urgent reports are missed.\nscore: 6 of 10, every point from routine reports correctly ignored. the sheepdog, lesson 16 style.";});
+el('d05').addEventListener('click',function(){el('sbox').textContent="day dial at 0.5. still nothing fires; the best urgent sum is -0.5.\nscore: 6 of 10. the dial has not woken up yet.";});
+el('d10').addEventListener('click',function(){el('sbox').textContent="day dial at 1.0. score: 9 of 10.\nthree of four urgent reports caught; the missed one is the quiet-looking urgent report, 5 days and 1 room, sum -1.5. recall suffers.";});
+el('d15').addEventListener('click',function(){el('sbox').textContent="day dial at 1.5. score: 9 of 10.\nall four urgent reports caught, but the routine report with 5 days and 2 rooms now rings false, sum 2.5. precision suffers. same nine, different miss.";});
+el('d20').addEventListener('click',function(){el('sbox').textContent="day dial at 2.0. score: 7 of 10.\nthree routine reports ring false (sums 0.5, 1.0 and 5.0). the dial is shouting.";});
+el('d25').addEventListener('click',function(){el('sbox').textContent="day dial at 2.5. score: 7 of 10.\nstill three false alarms. past the sweet spot, more weight buys nothing but noise.";});
+el('sweeprst').addEventListener('click',function(){el('sbox').textContent="ten reports, one dial to sweep: 0.0, 0.5, 1.0, 1.5, 2.0, 2.5. find the sweet spot.";});
+})();
+</script>
+</body>
+</html>

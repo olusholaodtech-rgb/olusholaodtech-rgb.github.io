@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang='en'>
+<head>
+<meta charset='utf-8'>
+<meta name='viewport' content='width=device-width, initial-scale=1'>
+<meta name='description' content="Lesson 64 of the TechClout AI Engineering course: pre-training a mini-GPT. The dictionary of chips, the spotlight circuit, the stacked blocks and the practice loop, assembled in order from the repository's GPT builds with the loss printed falling; every build ticked on the lesson 63 map.">
+<title>Pre-training a mini-GPT · TechClout</title>
+<style>
+:root{--bg:#0a1626;--panel:#0f2033;--ink:#f4fbff;--muted:#9dbdd4;--faint:#6d93ab;--cyan:#2cc3ea;--cyan2:#7fdcf5;--line:rgba(124,220,245,.16);--on:#0b1b31}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font-family:-apple-system,'Segoe UI','Trebuchet MS',Verdana,sans-serif;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+.topnav{position:sticky;top:0;z-index:10;background:rgba(10,22,38,.94);border-bottom:1px solid rgba(124,220,245,.12)}
+.topnav .in{max-width:1080px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;padding:18px 24px}
+.brand{font-weight:800;font-size:17px;color:var(--ink);text-decoration:none;letter-spacing:.02em}
+.brand i{display:inline-block;width:10px;height:10px;border-radius:3px;background:var(--cyan);margin-right:9px}
+.topnav nav a{color:var(--muted);font-size:14px;font-weight:600;text-decoration:none;margin-left:24px}
+.topnav nav a:hover{color:var(--cyan2)}
+a:focus-visible{outline:2px solid var(--cyan2);outline-offset:3px;border-radius:6px}
+.hero{padding:56px 0 34px}
+.main{max-width:900px;margin:0 auto;padding:0 24px 70px}
+.k{font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--cyan)}
+h1.title{font-size:clamp(26px,4.4vw,38px);line-height:1.15;font-weight:800;letter-spacing:-.02em;margin:12px 0 22px;max-width:820px}
+.lead{font-size:17px;color:var(--muted);line-height:1.6;max-width:720px}
+.sec{margin-top:56px}
+.sechead{display:flex;align-items:baseline;gap:14px;margin-bottom:18px}
+.sechead .num{font-size:13px;font-weight:800;color:var(--cyan);letter-spacing:.08em}
+.sechead h2{font-size:24px;font-weight:800;letter-spacing:-.01em}
+.sec p{font-size:16px;color:var(--muted);line-height:1.7;max-width:720px;margin:0 0 16px}
+.sec p code,.sec li code{font-family:'SF Mono',Menlo,Consolas,monospace;font-size:14px;background:#0c1c30;color:var(--cyan2);padding:2px 7px;border-radius:6px;border:1px solid rgba(124,220,245,.18)}
+.sec li{font-size:16px;color:var(--muted);line-height:1.7;margin:0 0 12px;max-width:720px}
+.sec ol{padding-left:22px}
+.sec strong{color:var(--ink);font-weight:700}
+.sec a{color:var(--cyan2);text-decoration:underline}
+figure{margin:20px 0}
+figure img{width:100%;border-radius:14px;display:block;border:1px solid rgba(124,220,245,.14)}
+figcaption{font-size:12.5px;color:var(--faint);margin-top:8px;line-height:1.5}
+.tm{background:#08111f;border:1px solid rgba(124,220,245,.28);border-radius:14px;padding:18px 18px 14px;margin:8px 0 18px;max-width:760px}
+.filebox{font-family:'SF Mono',Menlo,Consolas,monospace;font-size:13.5px;color:#bfeaf6;background:#050b14;border-radius:10px;padding:14px;min-height:96px;line-height:1.7;white-space:pre-wrap;border:1px solid rgba(124,220,245,.12)}
+.walktitle{font-size:15px;font-weight:800;color:var(--cyan2);margin-bottom:6px}
+.walkdesc{font-size:14.5px;color:var(--muted);line-height:1.6}
+.btnrow{display:flex;gap:14px;margin-top:30px;flex-wrap:wrap}
+.btn{font-size:15px;font-weight:800;color:var(--on);background:var(--cyan);padding:14px 26px;border-radius:12px;text-decoration:none}
+.btn:hover{background:var(--cyan2)}
+.btn.ghost{background:#12263f;color:var(--cyan2);border:1px solid rgba(124,220,245,.28)}
+.f{margin-top:30px;font-size:12.5px;color:var(--faint);line-height:1.6}
+@media(max-width:560px){.hero{padding:40px 0 24px}}
+.demo{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:22px;margin-top:14px}
+.posb{font-size:13.5px;font-weight:800;color:var(--on);background:var(--cyan);border:none;border-radius:10px;padding:11px 16px;cursor:pointer;font-family:inherit;margin:4px 8px 4px 0}
+.posb:hover{background:var(--cyan2)}
+.resetb{font-size:13.5px;font-weight:800;color:var(--cyan2);background:#12263f;border:1px solid rgba(124,220,245,.28);border-radius:10px;padding:11px 16px;cursor:pointer;font-family:inherit;margin:4px 8px 4px 0}
+.resetb:hover{background:#16304f}
+.buildstatus{margin-top:12px;font-size:14px;color:var(--cyan2);min-height:22px;line-height:1.5}
+.qinrow{display:flex;gap:10px;align-items:center;margin-top:10px}
+.qlab{font-size:13px;font-weight:800;color:var(--cyan);white-space:nowrap;width:230px}
+.qin{flex:1;font-size:14px;padding:11px 12px;background:#050b14;color:var(--ink);border:1px solid rgba(124,220,245,.28);border-radius:10px;font-family:inherit;min-width:0}
+.qin:focus{outline:2px solid var(--cyan2);outline-offset:2px}
+@media(max-width:640px){.qinrow{flex-direction:column;align-items:stretch}.qlab{width:auto}}
+</style>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon.ico" sizes="32x32"><link rel="apple-touch-icon" href="/apple-touch-icon.png"></head>
+<div class='topnav'><div class='in'><a class='brand' href='/index.html'><img class='brandlogo' src='/img/logo_dark_header.png' alt='TechClout' style='height:min(30px,6vw);width:auto;display:block'></a><nav><a href='../courses.html'>Courses</a><a href='../library.html'>Library</a></nav></div></div>
+<div class='hero'><div class='wrap'>
+<p class='k'>Lesson 64 lecture note · AI Engineering · FixMyHome</p>
+<h1 class='title'>Pre-training a mini-GPT</h1>
+<p class='lead'>Lesson 64 walks onto the lesson 63 map and builds the brain itself: a dictionary of chips, a spotlight circuit, stacked blocks and a practice loop. Four parts, assembled in order from the repository's GPT builds, with the loss printed falling as proof. Every build gets ticked on the map above the desk.</p>
+</div></div>
+<div class='main'>
+<div class='sec'>
+<div class='sechead'><span class='num'>01</span><h2>A brain you can build</h2></div>
+<figure><img src='note_imgs/l64_teaser.png' alt="A small mechanical brain under construction on a dark wooden workbench, made of brass and wood: a shallow tray of small brass tokens under a curved arm casting a narrow spotlight, two neat stacks of small brass blocks and a tiny wooden treadmill belt in front" loading='lazy'>
+<figcaption>The whole thing is buildable: four parts, no mystery. · AI-generated illustration · The TechClout AI course</figcaption></figure>
+<p>A big language model looks like magic from outside. Up close it is four parts wired together, and every part is small enough to build by hand at desk scale. The spine's words on screen say the lesson's promise: a brain you can build.</p>
+<p>The four parts: the dictionary of chips, the spotlight circuit, the stacked blocks and the practice loop. Each gets a section below, and each is one build from the repository, run in order.</p>
+</div>
+<div class='sec'>
+<div class='sechead'><span class='num'>02</span><h2>The dictionary of chips</h2></div>
+<figure><img src='note_imgs/l64_chips.png' alt="A round brass tray on a dark wooden desk holding plain brass tokens under a warm desk lamp, a pair of brass tweezers lifting one token out of the tray" loading='lazy'>
+<figcaption>Every chip gets a dictionary entry, and every chip gets its place. · AI-generated illustration · The TechClout AI course</figcaption></figure>
+<p>The first build gives every chip a dictionary entry, the token embeddings from lesson 51. The tray is the vocabulary: each chip carries a vector the model can learn from, not a word.</p>
+<p>Chips alone are not enough: the model must also know where each chip sits in the line, because order carries meaning. The positional embeddings give each chip its place, its address in the row. Together the two are build one, and it is ticked on the map first.</p>
+</div>
+<div class='sec'>
+<div class='sechead'><span class='num'>03</span><h2>The spotlight circuit</h2></div>
+<figure><img src='note_imgs/l64_spotlight.png' alt="A round brass tray of plain brass tokens on a dark wooden desk, a curved brass arm above casting a narrow warm spotlight onto a small cluster of tokens while the rest sit in shadow, dust drifting in the beam" loading='lazy'>
+<figcaption>Attention, at desk scale: the beam picks the chips that matter. · AI-generated illustration · The TechClout AI course</figcaption></figure>
+<p>Build two is the spotlight circuit, multi-head self-attention. For every chip in the line, the model shines a narrow beam across the whole tray and asks: which chips matter for this one? A pronoun looks back at the name it stands for; a verb looks at its subject.</p>
+<p>Multi-head means several spotlights instead of one, each free to look for something different: one beam follows who did what, another follows the time, another the topic. The beams run in parallel, and their answers join.</p>
+</div>
+<div class='sec'>
+<div class='sechead'><span class='num'>04</span><h2>Stacked blocks and the practice loop</h2></div>
+<figure><img src='note_imgs/l64_blocks.png' alt="A hand placing one small brass block on top of a growing stack of identical blocks on a dark wooden workbench, other finished stacks nearby and a small oval treadmill loop running blurred in the background" loading='lazy'>
+<figcaption>One block is attention plus a mixer; the stack is the model. · AI-generated illustration · The TechClout AI course</figcaption></figure>
+<p>Build three wires one spotlight and a small mixer into a single box, the transformer block: attention picks the chips that matter, the mixer reworks each chip in place, and the box hands its output up. Build four stacks the boxes: the blocks pile up, and the output of one becomes the input of the next. The stack's height is the model's depth.</p>
+<p>Behind the stack, the practice loop turns: the training loop feeds the model examples, measures how wrong each guess is as a single number called the loss, and nudges every weight to make it smaller. It turns for as long as the build runs, and the loss is its only scoreboard.</p>
+</div>
+<div class='sec'>
+<div class='sechead'><span class='num'>05</span><h2>The build: assemble the mini-GPT</h2></div>
+<figure><img src='note_imgs/l64_build.png' alt="Two hands holding a narrow strip of paper fresh from a small printer, the strip carrying a plain ink line that falls steadily from top left to bottom right, an open laptop glowing blurred and unreadable behind" loading='lazy'>
+<figcaption>The proof of the build: the loss, printed, falling. · AI-generated illustration · The TechClout AI course</figcaption></figure>
+<p>The spine's build: run the repo's GPT assembly builds in order: token and positional embeddings, multi-head self-attention, transformer block, model assembly, training loop; print the loss falling.</p>
+<p>Five builds, one order, and the map gets a tick after each. The loss curve is the proof that the whole assembly works: it need not be low, it must fall. The worked example below shows one assembly log; yours should carry your own runs and the loss numbers you printed.</p>
+</div>
+<div class='sec'>
+<div class='sechead'><span class='num'>06</span><h2>Build 64: the assembly log</h2></div>
+
+<div class='tm'><div class='walktitle'>The spine's build step, verbatim</div>
+<div class='filebox'><pre>run the repo's GPT
+assembly builds in order:
+token and positional
+embeddings, multi-head
+self-attention, transformer
+block, model assembly,
+training loop; print the
+loss falling.
+(45 minutes plus homework)</pre></div></div>
+<p>Five builds in one order, one tick each. The card below is the record: the four builds and the fall.</p>
+
+<div class='demo'>
+<div class='walktitle'>The assembly log, playable</div>
+<div class='walkdesc'>Enter build one through build four and the fall. Press build and the log is formatted, dated and ready to file. The worked example shows one assembly; yours should carry your own build runs and loss numbers.</div>
+<div class='qinrow'><span class='qlab'>build one</span><input id='ea' class='qin' placeholder="token and positional embeddings, as you ran them"></div>
+<div class='qinrow'><span class='qlab'>build two</span><input id='eb' class='qin' placeholder="multi-head self-attention, as you ran it"></div>
+<div class='qinrow'><span class='qlab'>build three</span><input id='ec' class='qin' placeholder="the transformer block, as you ran it"></div>
+<div class='qinrow'><span class='qlab'>build four</span><input id='ed' class='qin' placeholder="the model assembled, as it stacked up"></div>
+<div class='qinrow'><span class='qlab'>the fall</span><input id='ee' class='qin' placeholder="the training loop and the printed loss"></div>
+<button class='posb' onclick='buildNote()'>BUILD THE ASSEMBLY LOG</button>
+<button class='resetb' onclick='fillExample()'>SHOW A WORKED LOG</button>
+<div class='filebox' id='notebox'><pre>the log waits for build one through four and the fall, then press build</pre></div>
+<div class='buildstatus' id='notestatus'></div>
+</div>
+
+<p>One caution the log teaches: a loss that will not fall is a message, not a failure. It usually means one build is out of order or wired wrong, so the log is read against the map before anything is retrained.</p>
+
+</div>
+<div class='sec'>
+<div class='sechead'><span class='num'>07</span><h2>Where this lands</h2></div>
+<figure><img src='note_imgs/l65_teaser.png' alt="A heavy plain wooden piano standing on a wheeled carriage in a dark workshop, a tall wooden staircase rising behind it with a small chalk tick marked on the edge of each step, warm lamps overhead" loading='lazy'>
+<figcaption>Next lesson: the jobs too heavy for one machine. · AI-generated illustration · The TechClout AI course</figcaption></figure>
+<p>The mini-GPT is assembled and its loss falls. Lesson 65 closes the module with the question the desk cannot answer: what happens when the piano is too heavy for one machine. The job gets split across many, and every run takes a photograph of its progress, the checkpoint, so the climb continues after any restart.</p>
+<p>Tick the fifth box on your map and pin the log beside it. Then open lesson 65 and see how big jobs split.</p>
+</div>
+
+<div class='btnrow'><a class='btn' href='../ai-engineering.html'>Back to the course</a></div>
+</div>
+<script>
+var MO = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+function esc(s){
+ return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+}
+function dateline(){
+ var d = new Date();
+ return d.getDate() + ' ' + MO[d.getMonth()] + ' ' + d.getFullYear();
+}
+function buildNote(){
+ var f = ['ea','eb','ec','ed','ee'].map(function(id){ return document.getElementById(id).value.trim(); });
+ if (f.some(function(v){ return !v; })){
+  document.getElementById('notestatus').textContent = 'all five fields need an answer: build one through build four and the fall';
+  return;
+ }
+ var t = 'PROJECT CARD · THE ASSEMBLY LOG · ' + dateline() + '\n';
+ t += '  build one ... ' + esc(f[0]) + '\n';
+ t += '  build two ... ' + esc(f[1]) + '\n';
+ t += '  build three . ' + esc(f[2]) + '\n';
+ t += '  build four .. ' + esc(f[3]) + '\n';
+ t += '  the fall .... ' + esc(f[4]) + '\n';
+ t += '  a brain you can build';
+ document.getElementById('notebox').innerHTML = '<pre>' + t + '</pre>';
+ document.getElementById('notestatus').textContent = 'the mini-GPT is assembled: five builds ticked on the map, the loss printed falling';
+}
+function fillExample(){
+ document.getElementById('ea').value = "build one: token and positional embeddings, the chip dictionary plus each chip's place in the line";
+ document.getElementById('eb').value = "build two: multi-head self-attention, several spotlights instead of one";
+ document.getElementById('ec').value = "build three: the transformer block, attention and a small mixer wired into one box";
+ document.getElementById('ed').value = "build four: the model assembled, blocks stacked to the planned height";
+ document.getElementById('ee').value = "the fall: the training loop ran and the printed loss dropped run by run";
+ document.getElementById('notestatus').textContent = "this is the shape of a finished log, not yours: replace all five fields with your own build runs and numbers";
+}
+</script>
+<script>
+/* tutor dashboard door (3 Nov 2026) */
+(function(){var n=document.querySelector('.topnav nav');if(!n)return;fetch('/api/me',{cache:'no-store'}).then(function(r){return r.json()}).then(function(m){if(m&&m.ok&&m.is_admin&&!n.querySelector('.dashlink')){var a=document.createElement('a');a.href='/admin';a.className='dashlink';a.textContent='Dashboard';n.appendChild(a)}}).catch(function(){})})();
+</script></body>
+</html>

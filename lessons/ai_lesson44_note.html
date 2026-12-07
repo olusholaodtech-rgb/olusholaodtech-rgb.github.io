@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang='en'>
+<head>
+<meta charset='utf-8'>
+<meta name='viewport' content='width=device-width, initial-scale=1'>
+<meta name='description' content="Lesson 41 of the TechClout AI Engineering course: show, don’t tell, two worked examples beating a paragraph of instruction, and the build that adds two example pairs to version 1 and diffs the outputs.">
+<title>RAG in one picture · TechClout</title>
+<style>
+:root{--bg:#0a1626;--panel:#0f2033;--ink:#f4fbff;--muted:#9dbdd4;--faint:#6d93ab;--cyan:#2cc3ea;--cyan2:#7fdcf5;--line:rgba(124,220,245,.16);--on:#0b1b31}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font-family:Tahoma,'Segoe UI',Verdana,sans-serif;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+.topnav{position:sticky;top:0;z-index:10;background:rgba(10,22,38,.94);border-bottom:1px solid rgba(124,220,245,.12)}
+.topnav .in{max-width:1080px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;padding:18px 24px}
+.brand{font-weight:800;font-size:17px;color:var(--ink);text-decoration:none;letter-spacing:.02em}
+.brand i{display:inline-block;width:10px;height:10px;border-radius:3px;background:var(--cyan);margin-right:9px}
+.topnav nav a{color:var(--muted);font-size:14px;font-weight:600;text-decoration:none;margin-left:24px}
+.topnav nav a:hover{color:var(--cyan2)}
+a:focus-visible{outline:2px solid var(--cyan2);outline-offset:3px;border-radius:6px}
+.hero{padding:56px 0 34px}
+.main{max-width:900px;margin:0 auto;padding:0 24px 70px}
+.k{font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--cyan)}
+h1.title{font-size:clamp(26px,4.4vw,38px);line-height:1.15;font-weight:800;letter-spacing:-.02em;margin:12px 0 22px;max-width:820px}
+.lead{font-size:17px;color:var(--muted);line-height:1.6;max-width:720px}
+.sec{margin-top:56px}
+.sechead{display:flex;align-items:baseline;gap:14px;margin-bottom:18px}
+.sechead .num{font-size:13px;font-weight:800;color:var(--cyan);letter-spacing:.08em}
+.sechead h2{font-size:24px;font-weight:800;letter-spacing:-.01em}
+.sec p{font-size:16px;color:var(--muted);line-height:1.7;max-width:720px;margin:0 0 16px}
+.sec p code,.sec li code{font-family:'SF Mono',Menlo,Consolas,monospace;font-size:14px;background:#0c1c30;color:var(--cyan2);padding:2px 7px;border-radius:6px;border:1px solid rgba(124,220,245,.18)}
+.sec li{font-size:16px;color:var(--muted);line-height:1.7;margin:0 0 12px;max-width:720px}
+.sec ol{padding-left:22px}
+.sec strong{color:var(--ink);font-weight:700}
+.sec a{color:var(--cyan2);text-decoration:underline}
+figure{margin:20px 0}
+figure img{width:100%;border-radius:14px;display:block;border:1px solid rgba(124,220,245,.14)}
+figcaption{font-size:12.5px;color:var(--faint);margin-top:8px;line-height:1.5}
+.tm{background:#08111f;border:1px solid rgba(124,220,245,.28);border-radius:14px;padding:18px 18px 14px;margin:8px 0 18px;max-width:760px}
+.filebox{font-family:'SF Mono',Menlo,Consolas,monospace;font-size:13.5px;color:#bfeaf6;background:#050b14;border-radius:10px;padding:14px;min-height:96px;line-height:1.7;white-space:pre-wrap;border:1px solid rgba(124,220,245,.12)}
+.walktitle{font-size:15px;font-weight:800;color:var(--cyan2);margin-bottom:6px}
+.walkdesc{font-size:14.5px;color:var(--muted);line-height:1.6}
+.btnrow{display:flex;gap:14px;margin-top:30px;flex-wrap:wrap}
+.btn{font-size:15px;font-weight:800;color:var(--on);background:var(--cyan);padding:14px 26px;border-radius:12px;text-decoration:none}
+.btn:hover{background:var(--cyan2)}
+.btn.ghost{background:#12263f;color:var(--cyan2);border:1px solid rgba(124,220,245,.28)}
+.f{margin-top:30px;font-size:12.5px;color:var(--faint);line-height:1.6}
+@media(max-width:560px){.hero{padding:40px 0 24px}}
+.demo{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:22px;margin-top:14px}
+.posb{font-size:13.5px;font-weight:800;color:var(--on);background:var(--cyan);border:none;border-radius:10px;padding:11px 16px;cursor:pointer;font-family:inherit;margin:4px 8px 4px 0}
+.posb:hover{background:var(--cyan2)}
+.resetb{font-size:13.5px;font-weight:800;color:var(--cyan2);background:#12263f;border:1px solid rgba(124,220,245,.28);border-radius:10px;padding:11px 16px;cursor:pointer;font-family:inherit;margin:4px 8px 4px 0}
+.resetb:hover{background:#16304f}
+.buildstatus{margin-top:12px;font-size:14px;color:var(--cyan2);min-height:22px;line-height:1.5}
+.qinrow{display:flex;gap:10px;align-items:center;margin-top:10px}
+.qlab{font-size:13px;font-weight:800;color:var(--cyan);white-space:nowrap;width:230px}
+.qin{flex:1;font-size:14px;padding:11px 12px;background:#050b14;color:var(--ink);border:1px solid rgba(124,220,245,.28);border-radius:10px;font-family:inherit;min-width:0}
+.qin:focus{outline:2px solid var(--cyan2);outline-offset:2px}
+@media(max-width:640px){.qinrow{flex-direction:column;align-items:stretch}.qlab{width:auto}}
+</style>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon.ico" sizes="32x32"><link rel="apple-touch-icon" href="/apple-touch-icon.png"></head>
+<div class='topnav'><div class='in'><a class='backbtn' href='#' aria-label='Go back' onclick='if(document.referrer&&document.referrer.indexOf("techclout")>-1){history.back()}else{location.href="../index.html"};return false'>&larr;</a><a class='brand' href='/index.html'><img class='brandlogo' src='/img/logo_dark_header.png' alt='TechClout' style='height:min(30px,6vw);width:auto;display:block'></a><input type='checkbox' id='nv'><label class='burger' for='nv' aria-label='Open menu'><span></span><span></span><span></span><span></span></label><nav><a href='../courses.html'>Courses</a><a href='../library.html'>Library</a></nav></div></div>
+<div class='hero'><div class='wrap'>
+<p class='k'>Lesson 44 lecture note · AI Engineering · FixMyHome</p>
+<h1 class='title'>RAG in one picture</h1>
+<p class='lead'>Lesson 43 handed one document over and the model answered honestly. Lesson 44 is the whole picture: fetch the right pages first, hand them to the model, then ask. The build splits the housing-law text into chunks with a sensible size and overlap, stores them, and prints three chunks to check the seams.</p>
+</div></div>
+<div class='main'>
+<div class='sec'>
+<div class='sechead'><span class='num'>01</span><h2>RAG in one picture</h2></div>
+<figure><img src='note_imgs/l44_teaser.png' alt="A hand reaching into a dark workshop shelf pulling two cream folders partway out, their papers crisp against the dustier shelf behind" loading='lazy'>
+<figcaption>Fetch first: the right pages come off the shelf before the model is asked anything. · AI-generated illustration · The TechClout AI course</figcaption></figure>
+<p>The name is retrieval augmented generation, and it is shorter than it sounds. Retrieve, then generate. A searcher finds the pages that matter, hands them to the model together with the question, and the model answers from those pages instead of from memory. Lesson 43 did this with one document; lesson 44 is the machinery that does it when the documents number dozens.</p>
+<p>One picture holds the whole lesson: fetch, hand over, answer. Everything in what follows is one of those three words wearing different clothes.</p>
+</div>
+<div class='sec'>
+<div class='sechead'><span class='num'>02</span><h2>Fetch first, guess never</h2></div>
+<figure><img src='note_imgs/l44_fetch.png' alt="A wooden card index box on a dark desk, one drawer open, a hand lifting two cream cards out together" loading='lazy'>
+<figcaption>The searcher pulls only the two cards the question needs; the shelf stays closed otherwise. · AI-generated illustration · The TechClout AI course</figcaption></figure>
+<p>The fetching step is the one people skip when they first meet RAG, and skipping it is what makes the answers mushy. Before the model sees anything, a separate small program decides which pages the question needs. It is the librarian in the spine's animation, pulling two pages from the shelf, not the whole shelf.</p>
+<p>Why fetch instead of hand over everything? Two reasons. The prompt can only hold so much, and pages that are not relevant are noise that pushes the real answer further from the model's attention. Fetching keeps the hand-over small and on-topic.</p>
+</div>
+<div class='sec'>
+<div class='sechead'><span class='num'>03</span><h2>Hand the pages over</h2></div>
+<figure><img src='note_imgs/l44_handover.png' alt="A fan of cream paper pages pushed halfway under a wooden office door, warm light spilling from beyond" loading='lazy'>
+<figcaption>The pages slide under the door with the question; nothing is asked from memory. · AI-generated illustration · The TechClout AI course</figcaption></figure>
+<p>Then the hand-over. The fetched pages and the question travel together into the model, and the instruction is explicit: answer from what is in front of you. The model is no longer consulting the shelf it once read; it is reading the pages you just gave it. The tenancy agreement is in the prompt, and so is the piece of housing law that bears on the question.</p>
+<p>This is the same move lesson 43 made, now made deliberately and every time. The document is not optional context. It is the source the answer is built from.</p>
+</div>
+<div class='sec'>
+<div class='sechead'><span class='num'>04</span><h2>The answer cites its pages</h2></div>
+<figure><img src='note_imgs/l44_answer.png' alt="A cream index card pinned at the centre of a corkboard, two narrower printed strips pinned directly beneath it, each with its own brass pin" loading='lazy'>
+<figcaption>The answer hangs with its two sources; every claim can be traced back to a strip. · AI-generated illustration · The TechClout AI course</figcaption></figure>
+<p>Because the answer was built from handed-over pages, it can say so. The spine's animation ends with the answer sliding back carrying its references: this clause came from page one, that duty from the tenancy's section four. An answer with citations is checkable. You can read the two strips under the card and see whether the card tells the truth.</p>
+<p>This is the quiet discipline that separates RAG answers from lucky guesses. Lesson 43 graded answers honest failure or lucky guess; lesson 44's answers carry their sources, so the grading becomes something anyone can do in seconds.</p>
+</div>
+<div class='sec'>
+<div class='sechead'><span class='num'>05</span><h2>Chunks with overlap</h2></div>
+<figure><img src='note_imgs/l44_chunks.png' alt="A row of cream index cards on a dark wooden desk, each card overlapping the next like roof tiles, a hand laying the next card into the row" loading='lazy'>
+<figcaption>The text is cut into cards; each card carries a little of its neighbour so no rule is cut in half. · AI-generated illustration · The TechClout AI course</figcaption></figure>
+<p>Whole documents are too big to hand over one at a time, so the text is cut into chunks, pieces of a sensible size the fetcher can pick from. The cut has one danger: a rule that spans a boundary gets sliced in half, and both halves become useless.</p>
+<p>The standard fix is overlap: each chunk carries a little of the previous chunk's ending at its top, like roof tiles shedding water. Where one chunk ends, the next begins with the last paragraph repeated, so a rule cut at a seam exists in full on one side or the other. Sensible size and real overlap, that is the whole craft at this stage.</p>
+</div>
+<div class='sec'>
+<div class='sechead'><span class='num'>06</span><h2>Check the seams</h2></div>
+<figure><img src='note_imgs/l44_seams.png' alt="Three printed paper strips laid end to end on a dark wooden desk, a fingertip pressing the seam where one strip's edge overlaps the next" loading='lazy'>
+<figcaption>Print three chunks and read the joins: two clean, one clause split across the seam. · AI-generated illustration · The TechClout AI course</figcaption></figure>
+<p>The build's last step is the one that makes the craft honest. Print three chunks and look at the seams. Two joins should read clean, each side complete and sensible. The third is the check: find the seam where a clause was split across the join, and see the overlap carrying it.</p>
+<p>A seam that loses half a rule is not a small defect. It is the reason a future question gets a mangled answer: the fetcher pulled the chunk, the chunk was broken, and nothing downstream can repair a rule that was cut in half. Fixing it at the cutting stage is minutes; discovering it at question time is a mystery.</p>
+</div>
+<div class='sec'>
+<div class='sechead'><span class='num'>07</span><h2>The build: chunk the housing law</h2></div>
+
+<div class='tm'><div class='walktitle'>The spine's build step, verbatim</div>
+<div class='filebox'><pre>split the housing-law text
+(Awaab's Law guidance and
+the tenancy agreement) into
+chunks with a sensible size
+and overlap, store them, and
+print three chunks to check
+the seams.
+(45 minutes)</pre></div></div>
+<p>The two texts from lesson 43's folder become a shelf of chunk cards. The card below holds the record: the text, the size, the overlap, where the cards live, and what the seams showed.</p>
+
+<div class='demo'>
+<div class='walktitle'>The chunk shelf card, playable</div>
+<div class='walkdesc'>Enter the text, the size, the overlap, the store and the seams. Press build and the card is formatted, dated and ready to pin. The worked example shows the shape; yours should carry your own numbers and seam findings.</div>
+<div class='qinrow'><span class='qlab'>the text</span><input id='ea' class='qin' placeholder="what was split, and when"></div>
+<div class='qinrow'><span class='qlab'>the size</span><input id='eb' class='qin' placeholder="chunk size and where you cut"></div>
+<div class='qinrow'><span class='qlab'>the overlap</span><input id='ec' class='qin' placeholder="how much each chunk carries of its neighbour"></div>
+<div class='qinrow'><span class='qlab'>the store</span><input id='ed' class='qin' placeholder="where the chunk cards live"></div>
+<div class='qinrow'><span class='qlab'>the seams</span><input id='ee' class='qin' placeholder="what the three printed chunks showed"></div>
+<button class='posb' onclick='buildNote()'>BUILD THE CHUNK SHELF CARD</button>
+<button class='resetb' onclick='fillExample()'>SHOW A WORKED CARD</button>
+<div class='filebox' id='notebox'><pre>the card waits for the text, the size, the overlap, the store and the seams, then press build</pre></div>
+<div class='buildstatus' id='notestatus'></div>
+</div>
+
+<p>One thing this build is not yet: it does not fetch. The cards exist and the seams are honest, but nothing yet picks the right card for a question. That picker is next lesson's subject, and it is made of maths, not card catalogues.</p>
+
+</div>
+<div class='sec'>
+<div class='sechead'><span class='num'>08</span><h2>Where this lands</h2></div>
+<figure><img src='note_imgs/l45_teaser.png' alt="A hand hovering over a sheet of graph paper scattered with brass map pins, two pins clustered close and one lone pin far away" loading='lazy'>
+<figcaption>Next lesson: meanings become coordinates, and nearest neighbours are the search. Meaning has a map. · AI-generated illustration · The TechClout AI course</figcaption></figure>
+<p>The chunks are cut, stored and seam-checked, and the fetch step still runs on guesswork. Lesson 45 is embeddings deep. Every chunk becomes a point on a map of meaning, and the question lands on the same map, so finding the right pages becomes finding the nearest neighbours.</p>
+<p>Pin the chunk shelf card beside the file check card. Then open lesson 45, because the shelf is built and it is time to teach the machine where things stand on it.</p>
+</div>
+
+<div class='btnrow'><a class='btn' href='../ai-engineering.html'>Back to the course</a></div>
+</div>
+<script>
+var MO = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+function esc(s){
+ return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+}
+function dateline(){
+ var d = new Date();
+ return d.getDate() + ' ' + MO[d.getMonth()] + ' ' + d.getFullYear();
+}
+function buildNote(){
+ var f = ['ea','eb','ec','ed','ee'].map(function(id){ return document.getElementById(id).value.trim(); });
+ if (f.some(function(v){ return !v; })){
+  document.getElementById('notestatus').textContent = 'all five fields need an answer: the text, the size, the overlap, the store and the seams';
+  return;
+ }
+ var t = 'PROJECT CARD · THE CHUNK SHELF · ' + dateline() + '\n';
+ t += '  the text ...... ' + esc(f[0]) + '\n';
+ t += '  the size ...... ' + esc(f[1]) + '\n';
+ t += '  the overlap ... ' + esc(f[2]) + '\n';
+ t += '  the store ..... ' + esc(f[3]) + '\n';
+ t += '  the seams ..... ' + esc(f[4]) + '\n';
+ t += '  fetch, hand over, answer';
+ document.getElementById('notebox').innerHTML = '<pre>' + t + '</pre>';
+ document.getElementById('notestatus').textContent = 'card built: pin it beside the file check card; the chunk shelf is on record';
+}
+function fillExample(){
+ document.getElementById('ea').value = "the text: the housing-law text, the Awaab's Law guidance and the tenancy agreement, both split on 3 Nov";
+ document.getElementById('eb').value = "the size: chunks of about 300 words, cut at paragraph breaks where the text allows";
+ document.getElementById('ec').value = "the overlap: one shared paragraph carried onto the next chunk, so no rule is cut in half at a seam";
+ document.getElementById('ed').value = "the store: the chunk cards kept in the course folder, numbered in reading order";
+ document.getElementById('ee').value = "the seams: three chunks printed, two clean seams, one clause split across a join, overlap raised and re-cut";
+ document.getElementById('notestatus').textContent = "this is the shape of a finished card, not yours: replace all five fields with your own numbers and findings";
+}
+</script>
+<script>
+/* tutor dashboard door (3 Nov 2026) */
+(function(){var n=document.querySelector('.topnav nav');if(!n)return;fetch('/api/me',{cache:'no-store'}).then(function(r){return r.json()}).then(function(m){if(m&&m.ok&&m.is_admin&&!n.querySelector('.dashlink')){var a=document.createElement('a');a.href='/admin';a.className='dashlink';a.textContent='Dashboard';n.appendChild(a)}}).catch(function(){})})();
+</script></body>
+</html>

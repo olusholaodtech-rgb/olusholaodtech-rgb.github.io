@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang='en'>
+<head>
+<meta charset='utf-8'>
+<meta name='viewport' content='width=device-width, initial-scale=1'>
+<title>What an AI engineer actually does: the bridge, plank by plank · TechClout</title>
+<style>
+:root{--bg:#0a1626;--panel:#0f2033;--ink:#f4fbff;--muted:#9dbdd4;--faint:#6d93ab;--cyan:#2cc3ea;--cyan2:#7fdcf5;--line:rgba(124,220,245,.16);--on:#0b1b31}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font-family:Tahoma,'Segoe UI',Verdana,sans-serif;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+.topnav{position:sticky;top:0;z-index:10;background:rgba(10,22,38,.94);border-bottom:1px solid rgba(124,220,245,.12)}
+.topnav .in{max-width:1080px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;padding:18px 24px}
+.brand{font-weight:800;font-size:17px;color:var(--ink);text-decoration:none;letter-spacing:.02em}
+.brand i{display:inline-block;width:10px;height:10px;border-radius:3px;background:var(--cyan);margin-right:9px}
+.topnav nav a{color:var(--muted);font-size:14px;font-weight:600;text-decoration:none;margin-left:24px}
+.topnav nav a:hover{color:var(--cyan2)}
+a:focus-visible{outline:2px solid var(--cyan2);outline-offset:3px;border-radius:6px}
+.hero{padding:56px 0 34px}
+.main{max-width:900px;margin:0 auto;padding:0 24px 70px}
+.k{font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--cyan)}
+h1.title{font-size:clamp(26px,4.4vw,38px);line-height:1.15;font-weight:800;letter-spacing:-.02em;margin:12px 0 22px;max-width:820px}
+.lead{font-size:17px;color:var(--muted);line-height:1.6;max-width:720px}
+.sec{margin-top:56px}
+.sechead{display:flex;align-items:baseline;gap:14px;margin-bottom:18px}
+.sechead .num{font-size:13px;font-weight:800;color:var(--cyan);letter-spacing:.08em}
+.sechead h2{font-size:24px;font-weight:800;letter-spacing:-.01em}
+.sec p{font-size:16px;color:var(--muted);line-height:1.7;max-width:720px;margin:0 0 16px}
+.sec p code,.sec li code{font-family:'SF Mono',Menlo,Consolas,monospace;font-size:14px;background:#0c1c30;color:var(--cyan2);padding:2px 7px;border-radius:6px;border:1px solid rgba(124,220,245,.18)}
+.sec li{font-size:16px;color:var(--muted);line-height:1.7;margin:0 0 12px;max-width:720px}
+.sec ol{padding-left:22px}
+.sec strong{color:var(--ink);font-weight:700}
+.sec a{color:var(--cyan2);text-decoration:underline}
+figure{margin:20px 0}
+figure img{width:100%;border-radius:14px;display:block;border:1px solid rgba(124,220,245,.14)}
+figcaption{font-size:12.5px;color:var(--faint);margin-top:8px;line-height:1.5}
+.tm{background:#08111f;border:1px solid rgba(124,220,245,.28);border-radius:14px;padding:18px 18px 14px;margin:8px 0 18px;max-width:760px}
+.tmv{display:flex;gap:14px;flex-wrap:wrap;margin-top:10px}
+.tmv button{font-size:13.5px;font-weight:800;color:var(--on);background:var(--cyan);border:none;border-radius:10px;padding:11px 16px;cursor:pointer}
+.tmv button:hover{background:var(--cyan2)}
+.tmv button.ghost{background:#12263f;color:var(--cyan2);border:1px solid rgba(124,220,245,.28)}
+.filebox{font-family:'SF Mono',Menlo,Consolas,monospace;font-size:13.5px;color:#bfeaf6;background:#050b14;border-radius:10px;padding:14px;min-height:96px;line-height:1.7;white-space:pre-wrap;border:1px solid rgba(124,220,245,.12);font-family:'SF Mono',Menlo,Consolas,monospace}
+.tstatus{font-size:13px;color:var(--faint);margin-top:10px;min-height:18px}
+.btnrow{display:flex;gap:14px;margin-top:30px;flex-wrap:wrap}
+.btn{font-size:15px;font-weight:800;color:var(--on);background:var(--cyan);padding:14px 26px;border-radius:12px;text-decoration:none}
+.btn:hover{background:var(--cyan2)}
+.btn.ghost{background:#12263f;color:var(--cyan2);border:1px solid rgba(124,220,245,.28)}
+.f{margin-top:30px;font-size:12.5px;color:var(--faint);line-height:1.6}
+@media(max-width:560px){.hero{padding:40px 0 24px}}
+
+.backbtn{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border:1px solid rgba(124,220,245,.25);border-radius:8px;color:var(--cyan2);font-size:16px;text-decoration:none;flex:none}.backbtn:hover{background:rgba(124,220,245,.08)}.burger{display:none;cursor:pointer;padding:8px 6px;border:1px solid rgba(124,220,245,.25);border-radius:8px;flex:none}.burger span{display:block;width:20px;height:2px;background:var(--cyan2);margin:3px 0;border-radius:2px}#nv{display:none}@media(max-width:560px){.topnav .in{flex-wrap:wrap}.burger{display:block}.topnav nav{display:none;flex-direction:column;align-items:stretch;width:100%;margin-top:12px;padding:6px;background:var(--panel);border:1px solid var(--line);border-radius:10px}.topnav nav a{display:block;margin:0;padding:10px 12px;border-radius:8px;font-size:15px}}#nv:checked ~ nav{display:flex}</style>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon.ico" sizes="32x32"><link rel="apple-touch-icon" href="/apple-touch-icon.png"></head>
+<body>
+<div class='topnav'><div class='in'><a class='backbtn' href='#' aria-label='Go back' onclick='if(document.referrer&&document.referrer.indexOf("techclout")>-1){history.back()}else{location.href="../index.html"};return false'>&larr;</a><a class='brand' href='/index.html'><img class='brandlogo' src='/img/logo_dark_header.png' alt='TechClout' style='height:min(30px,6vw);width:auto;display:block'></a><input type='checkbox' id='nv'><label class='burger' for='nv' aria-label='Open menu'><span></span><span></span><span></span><span></span></label><nav><a href='../courses.html'>Courses</a><a href='../library.html'>Library</a></nav></div></div>
+
+<div class='main'>
+<div class='hero'>
+<div class='k'>Lesson 1 lecture note · AI Engineering · FixMyHome</div>
+<h1 class='title'>What an AI engineer actually does: build the bridge, plank by plank</h1>
+<p class='lead'>Lesson 1 in one line: the model is borrowed intelligence waiting on one bank of a river, the real problem waits on the other, and the AI engineer is the person who builds the bridge. Read this, cross the bridge below, then do Build 1 on paper.</p>
+</div>
+
+<div class='sec'>
+<div class='sechead'><span class='num'>01</span><h2>Two banks, one river</h2></div>
+<figure><img src='note_imgs/l1_banks.jpg' alt='A river at dusk with a glowing wire brain on the left bank and a lamplit table of stacked papers on the right bank' loading='lazy'><figcaption>The model on one bank, the problem on the other, and the gap where the work lives. · AI-generated illustration · The TechClout AI course</figcaption></figure>
+<p>On the left bank stands a <strong>model</strong>: a system that has read more text than any human could read in a hundred lifetimes. It can write, summarise, explain, and answer. It is genuinely extraordinary, and tonight you learn the truth that keeps engineers humble about it: <strong>on its own, it knows nothing about your street</strong>. It has never met your tenant, seen your kitchen ceiling, or read the law that says how fast a landlord must act.</p>
+<p>On the right bank sits the <strong>real problem</strong>. In our project it is a tenant in a damp flat and a landlord who must investigate within a legal deadline, and the tenant needs help that arrives on time, in plain words, with proof kept. The teacher with a hundred essays in the lesson stands for every real problem with real stakes and no time to spare.</p>
+<p>Between the banks runs the river. <strong>The gap is where all the work is.</strong> Nothing crosses it by itself, no matter how clever the model is. Somebody has to build the bridge, and that somebody has a job title: <strong>AI engineer</strong>. That is the whole of this lesson, and the whole of this course: you are about to become the builder.</p>
+</div>
+
+<div class='sec'>
+<div class='sechead'><span class='num'>02</span><h2>The builder lays five planks</h2></div>
+<figure><img src='note_imgs/l1_builder.jpg' alt='A builder in workwear and a head torch laying wooden planks across a river toward a glowing wire brain on the far bank' loading='lazy'><figcaption>The bridge goes in plank by plank, in the dark, one at a time. · AI-generated illustration · The TechClout AI course</figcaption></figure>
+<p>The builder in the lesson lays five planks across the river, one soft chime each. These five planks are the Bridge Framework, the roadmap this whole course follows, and each one is a skill you will build hands-on:</p>
+<ol>
+<li><strong>API</strong>: the door. How your code knocks on the model's door and gets an answer back.</li>
+<li><strong>PROMPT</strong>: the words of the knock. How you ask so the answer is actually useful.</li>
+<li><strong>TESTING</strong>: the inspector. How you check an answer before a real person ever sees it.</li>
+<li><strong>RETRIEVAL</strong>: the filing cabinet. How you hand the model exactly the facts it needs: the law, the deadline, the tenant's own record.</li>
+<li><strong>DEPLOYMENT</strong>: opening day. How the finished thing reaches the tenant's phone and keeps running.</li>
+</ol>
+<p>Notice what is <strong>not</strong> on the list: inventing the intelligence. The model is <strong>borrowed intelligence</strong>, like borrowing the village library: enormous, free to read, not yours to rewrite. The engineering is everything around the borrowing, and that is what this course teaches, plank by plank. Five planks sounds small. Laid across real problems, it is a career.</p>
+</div>
+
+<div class='sec'>
+<div class='sechead'><span class='num'>03</span><h2>The teacher walks across</h2></div>
+<figure><img src='note_imgs/l1_teacher.jpg' alt='A warm lantern glowing on a simple wooden plank bridge over a stream at dusk, a wooden stool and a canvas folder resting beside it' loading='lazy'><figcaption>When the planks hold, the problem side walks over and the questions start coming back. · AI-generated illustration · The TechClout AI course</figcaption></figure>
+<p>Beat three of the lesson is quiet and important: once the planks are down, <strong>the teacher walks across</strong>, questions start coming back over the bridge, and the stack of essays she is carrying shrinks. That is what a finished AI app feels like from the outside. Nothing magical happens at the moment of completion; a bridge simply starts carrying traffic, one question at a time.</p>
+<p>For FixMyHome, the traffic looks like this: a tenant types <strong>the ceiling in the back bedroom is damp and it is getting worse</strong>, and your bridge carries that question to the model with the right facts attached, and carries an answer back that names the correct legal deadline. The tenant's stack of worries shrinks, exactly like the teacher's essays.</p>
+<p>One warning worth framing, because it separates engineers from tourists: a bridge that carries one question is a demonstration. A bridge that carries every question, on a bad day, in the rain, is engineering. <strong>TESTING</strong> and <strong>DEPLOYMENT</strong>, planks four and five, are what make the difference, and later lessons give each its own night.</p>
+</div>
+
+<div class='sec'>
+<div class='sechead'><span class='num'>04</span><h2>Where the heavy lifting happens</h2></div>
+<figure><img src='note_imgs/l1_cloud.jpg' alt='An engineer silhouetted in a vast dark data hall between rows of glowing server racks' loading='lazy'><figcaption>Some engineers tend the model itself, and that work runs far away, in halls like this. · AI-generated illustration · The TechClout AI course</figcaption></figure>
+<p>The lesson's fourth beat steps inside a warehouse of glowing cards: some engineers tend the model itself, and that work runs in the cloud, on machines like these. Training and hosting big models takes buildings of computers and power budgets most countries would notice. That is <strong>their</strong> bridge, and it is already built for you.</p>
+<p>Here is the part that should change how you see your own desk: <strong>your laptop is enough to start.</strong> The heavy lifting happens far away; what crosses the river to your machine is a question and an answer, a few kilobytes at a time. Building the bridge needs patience and care, not hardware.</p>
+<figure><img src='note_imgs/l1_laptop.jpg' alt='An ordinary silver laptop open on a wooden workshop bench under a warm lamp, a notebook and pen beside it' loading='lazy'><figcaption>Your whole workshop for the first half of this course. · AI-generated illustration · The TechClout AI course</figcaption></figure>
+<p>In this course we use <strong>Google Colab</strong> as the workshop bench: free, opens in your browser, nothing to install, and it is where every build step happens from lesson 2 onward. (One awareness note from the roadmap, so nothing ever arrives unexplained: the hands-on cloud work lands much later, in module 16. Tonight it is only a picture of somebody else's warehouse.)</p>
+</div>
+
+<div class='sec'>
+<div class='sechead'><span class='num'>05</span><h2>Hundreds of bridges, and YOU</h2></div>
+<figure><img src='note_imgs/l1_aerial.jpg' alt='An aerial view at dusk of a wide river valley crossed by many separate bridges, town lights on both banks' loading='lazy'><figcaption>Every bridge carries different traffic, and every one was built by somebody. · AI-generated illustration · The TechClout AI course</figcaption></figure>
+<p>The camera pulls back and the valley fills with bridges: hundreds of them over the same river, each one a different app. One carries homework help, one carries medical admin, one carries a small shop's invoices. Same river, same five planks, different problems on the right bank. That is the quiet secret of this industry: <strong>the planks are standard; the problem you choose is what makes the bridge yours</strong>.</p>
+<p>Then the builder turns to camera and one word fills the screen: <strong>YOU</strong>. Not a metaphor, a job description. Every bridge in that valley has a person behind it who started exactly where you are standing tonight: with a problem they cared about and five planks they had not laid yet. Yours is damp, deadlines and proof. Let's go and name it.</p>
+</div>
+
+<div class='sec'>
+<div class='sechead'><span class='num'>06</span><h2>Cross the bridge yourself</h2></div>
+<p>This is the lesson, demonstrated right here on the page. Five planks, no river required. Tap each plank to light it and see exactly what it carries for FixMyHome. Light all five and the teacher can walk across. Nothing to install, nothing can break.</p>
+<div class='tm'>
+<div class='filebox' id='bbtext'>The river is wide. Tap a plank to lay the first one.</div>
+<div class='tstatus' id='bbstatus'>0 of 5 planks laid. The teacher is waiting on the right bank.</div>
+<div class='tmv'>
+<button id='plk_api'>1 · API</button>
+<button id='plk_prompt'>2 · PROMPT</button>
+<button id='plk_testing'>3 · TESTING</button>
+<button id='plk_retrieval'>4 · RETRIEVAL</button>
+<button id='plk_deploy'>5 · DEPLOYMENT</button>
+<button id='bbreset' class='ghost'>RESET</button>
+</div>
+</div>
+<p>Notice the order you just walked. The planks are not equal: <strong>RETRIEVAL is the plank that turns a clever stranger into your assistant</strong>, because the facts in the folder (the law, the deadline, the record) are what make an answer about <strong>your</strong> tenant rather than any tenant. It gets its own night soon, and you will feel the bridge firm up when it lands.</p>
+</div>
+
+<div class='sec'>
+<div class='sechead'><span class='num'>07</span><h2>Build 1: name the problem, draw the bridge</h2></div>
+<figure><img src='note_imgs/l1_sketch.jpg' alt='Hands sketching a bridge between two river banks with a pencil on white paper by lamplight' loading='lazy'><figcaption>Tonight's build needs no computer at all, only paper, a pencil and thirty to forty-five minutes. · AI-generated illustration · The TechClout AI course</figcaption></figure>
+<p>Build 1 is the one build in this course with no screen, because its job is to fix the <strong>problem</strong> in your head before any code exists. Thirty to forty-five minutes, paper and pencil. Do it in order:</p>
+<ol>
+<li><strong>Get the paper.</strong> Any blank sheet: the back of an envelope counts. Pencil, eraser, done. No account, no download, nothing to open.</li>
+<li><strong>Draw the left bank.</strong> A circle, labelled <strong>MODEL</strong>. Under it, one line: <strong>has read everything, knows nothing about my tenants yet</strong>.</li>
+<li><strong>Draw the right bank.</strong> A stick figure, labelled <strong>THE PROBLEM</strong>. Under it, one line about a tenant in a damp flat and a landlord who must act by a legal deadline.</li>
+<li><strong>Draw the river</strong> between them. Leave a good gap: the gap is the job.</li>
+<li><strong>Lay five planks.</strong> Five short lines across the river, labelled <strong>API, PROMPT, TESTING, RETRIEVAL, DEPLOYMENT</strong>, in that order, left to right.</li>
+<li><strong>Write the one sentence.</strong> Under the drawing, in your own words, name the problem FixMyHome will solve. It is yours when you would happily say it to a neighbour. A shape to grow from, not to copy: <strong>FixMyHome helps a tenant report damp, learn the legal deadline, and keep proof the landlord was told.</strong></li>
+<li><strong>Keep the sheet.</strong> It becomes page one of your project folder. Every later build adds a real plank to the real bridge, and this drawing is the map they all follow.</li>
+</ol>
+<p><strong>Check:</strong> cover this note. Can you say what stands on each bank, name the five planks in order, and read out your one sentence without looking? If a plank slips, tap through the bridge above once more, then finish the drawing.</p>
+<p><strong>Interactive checkpoint:</strong> your five-question exam for this lesson is on the . Pass it and lesson 2 unlocks.</p>
+</div>
+
+<div class='sec'>
+<div class='sechead'><span class='num'>08</span><h2>Next lesson</h2></div>
+<p>Lesson 2 follows once your checkpoint is passed: <strong>the only Python an AI app needs</strong>. Five tools and one habit, and the first three lines of real code go into FixMyHome's notebook, click by click in Colab. Bring the drawing.</p>
+</div>
+<div class='btnrow'><a class='btn ghost' href='ai_lesson1.html'>Back to the lesson</a><a class='btn ghost' href='../ai-engineering.html'>AI Engineering course</a></div>
+<div class='f'>TechClout · AI Engineering · FixMyHome</div>
+</div>
+<script>
+(function(){
+var planks={
+ api:{t:'API. The door. Your code sends the tenant\u2019s question across the river to the model and gets an answer back. A knock you can build in a few lines.'},
+ prompt:{t:'PROMPT. The words of the knock. The same model answers differently depending on how you ask; writing the question well is a skill you already own.'},
+ testing:{t:'TESTING. The inspector. Every answer is checked at your bench before a tenant ever sees it. A wrong answer caught here costs nothing.'},
+ retrieval:{t:'RETRIEVAL. The filing cabinet. Before answering, the model reads the folder you prepared: the law, the deadline, the tenant\u2019s own record.'},
+ deploy:{t:'DEPLOYMENT. Opening day. The bridge opens to real people: the tenant opens their phone, and your bridge carries the question across.'}
+};
+var lit={};
+function el(id){return document.getElementById(id);}
+function count(){var n=0;for(var k in lit){if(lit[k])n++;}return n;}
+function render(){
+ for(var k in planks){
+  var b=el('plk_'+k);if(!b)continue;
+  if(lit[k]){b.className='';}else{b.className='ghost';}
+ }
+ var n=count();
+ if(n===0){el('bbtext').textContent='The river is wide. Tap a plank to lay the first one.';el('bbstatus').textContent='0 of 5 planks laid. The teacher is waiting on the right bank.';return;}
+ if(n<5){el('bbstatus').textContent=n+' of 5 planks laid. '+(5-n)+' more before the teacher can cross.';}
+ else{el('bbstatus').textContent='The bridge is complete. The teacher walks across with her essays, and the questions start coming back. The word on the screen is YOU.';}
+}
+for(var k in planks){(function(k){
+ el('plk_'+k).addEventListener('click',function(){
+  lit[k]=true;el('bbtext').textContent=planks[k].t;render();
+ });
+})(k);}
+el('bbreset').addEventListener('click',function(){lit={};render();});
+render();
+})();
+</script>
+<script>
+/* tutor dashboard door (3 Nov 2026) */
+(function(){var n=document.querySelector('.topnav nav');if(!n)return;fetch('/api/me',{cache:'no-store'}).then(function(r){return r.json()}).then(function(m){if(m&&m.ok&&m.is_admin&&!n.querySelector('.dashlink')){var a=document.createElement('a');a.href='/admin';a.className='dashlink';a.textContent='Dashboard';n.appendChild(a)}}).catch(function(){})})();
+</script></body>
+</html>

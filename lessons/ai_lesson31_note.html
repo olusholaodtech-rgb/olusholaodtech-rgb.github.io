@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang='en'>
+<head>
+<meta charset='utf-8'>
+<meta name='viewport' content='width=device-width, initial-scale=1'>
+<meta name='description' content="Lesson 24 of the TechClout AI Engineering course: how a language model is born, from the river of books to the charm school, the knowledge cutoff, and the model interview build.">
+<title>Three families: fill, predict, translate · TechClout</title>
+<style>
+:root{--bg:#0a1626;--panel:#0f2033;--ink:#f4fbff;--muted:#9dbdd4;--faint:#6d93ab;--cyan:#2cc3ea;--cyan2:#7fdcf5;--line:rgba(124,220,245,.16);--on:#0b1b31}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font-family:Tahoma,'Segoe UI',Verdana,sans-serif;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+.topnav{position:sticky;top:0;z-index:10;background:rgba(10,22,38,.94);border-bottom:1px solid rgba(124,220,245,.12)}
+.topnav .in{max-width:1080px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;padding:18px 24px}
+.brand{font-weight:800;font-size:17px;color:var(--ink);text-decoration:none;letter-spacing:.02em}
+.brand i{display:inline-block;width:10px;height:10px;border-radius:3px;background:var(--cyan);margin-right:9px}
+.topnav nav a{color:var(--muted);font-size:14px;font-weight:600;text-decoration:none;margin-left:24px}
+.topnav nav a:hover{color:var(--cyan2)}
+a:focus-visible{outline:2px solid var(--cyan2);outline-offset:3px;border-radius:6px}
+.hero{padding:56px 0 34px}
+.main{max-width:900px;margin:0 auto;padding:0 24px 70px}
+.k{font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--cyan)}
+h1.title{font-size:clamp(26px,4.4vw,38px);line-height:1.15;font-weight:800;letter-spacing:-.02em;margin:12px 0 22px;max-width:820px}
+.lead{font-size:17px;color:var(--muted);line-height:1.6;max-width:720px}
+.sec{margin-top:56px}
+.sechead{display:flex;align-items:baseline;gap:14px;margin-bottom:18px}
+.sechead .num{font-size:13px;font-weight:800;color:var(--cyan);letter-spacing:.08em}
+.sechead h2{font-size:24px;font-weight:800;letter-spacing:-.01em}
+.sec p{font-size:16px;color:var(--muted);line-height:1.7;max-width:720px;margin:0 0 16px}
+.sec p code,.sec li code{font-family:'SF Mono',Menlo,Consolas,monospace;font-size:14px;background:#0c1c30;color:var(--cyan2);padding:2px 7px;border-radius:6px;border:1px solid rgba(124,220,245,.18)}
+.sec li{font-size:16px;color:var(--muted);line-height:1.7;margin:0 0 12px;max-width:720px}
+.sec ol{padding-left:22px}
+.sec strong{color:var(--ink);font-weight:700}
+.sec a{color:var(--cyan2);text-decoration:underline}
+figure{margin:20px 0}
+figure img{width:100%;border-radius:14px;display:block;border:1px solid rgba(124,220,245,.14)}
+figcaption{font-size:12.5px;color:var(--faint);margin-top:8px;line-height:1.5}
+.tm{background:#08111f;border:1px solid rgba(124,220,245,.28);border-radius:14px;padding:18px 18px 14px;margin:8px 0 18px;max-width:760px}
+.filebox{font-family:'SF Mono',Menlo,Consolas,monospace;font-size:13.5px;color:#bfeaf6;background:#050b14;border-radius:10px;padding:14px;min-height:96px;line-height:1.7;white-space:pre-wrap;border:1px solid rgba(124,220,245,.12)}
+.walktitle{font-size:15px;font-weight:800;color:var(--cyan2);margin-bottom:6px}
+.walkdesc{font-size:14.5px;color:var(--muted);line-height:1.6}
+.btnrow{display:flex;gap:14px;margin-top:30px;flex-wrap:wrap}
+.btn{font-size:15px;font-weight:800;color:var(--on);background:var(--cyan);padding:14px 26px;border-radius:12px;text-decoration:none}
+.btn:hover{background:var(--cyan2)}
+.btn.ghost{background:#12263f;color:var(--cyan2);border:1px solid rgba(124,220,245,.28)}
+.f{margin-top:30px;font-size:12.5px;color:var(--faint);line-height:1.6}
+@media(max-width:560px){.hero{padding:40px 0 24px}}
+.demo{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:22px;margin-top:14px}
+.posb{font-size:13.5px;font-weight:800;color:var(--on);background:var(--cyan);border:none;border-radius:10px;padding:11px 16px;cursor:pointer;font-family:inherit;margin:4px 8px 4px 0}
+.posb:hover{background:var(--cyan2)}
+.resetb{font-size:13.5px;font-weight:800;color:var(--cyan2);background:#12263f;border:1px solid rgba(124,220,245,.28);border-radius:10px;padding:11px 16px;cursor:pointer;font-family:inherit;margin:4px 8px 4px 0}
+.resetb:hover{background:#16304f}
+.buildstatus{margin-top:12px;font-size:14px;color:var(--cyan2);min-height:22px;line-height:1.5}
+.qinrow{display:flex;gap:10px;align-items:center;margin-top:10px}
+.qlab{font-size:13px;font-weight:800;color:var(--cyan);white-space:nowrap;width:230px}
+.qin{flex:1;font-size:14px;padding:11px 12px;background:#050b14;color:var(--ink);border:1px solid rgba(124,220,245,.28);border-radius:10px;font-family:inherit;min-width:0}
+.qin:focus{outline:2px solid var(--cyan2);outline-offset:2px}
+@media(max-width:640px){.qinrow{flex-direction:column;align-items:stretch}.qlab{width:auto}}
+
+.backbtn{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border:1px solid rgba(124,220,245,.25);border-radius:8px;color:var(--cyan2);font-size:16px;text-decoration:none;flex:none}.backbtn:hover{background:rgba(124,220,245,.08)}.burger{display:none;cursor:pointer;padding:8px 6px;border:1px solid rgba(124,220,245,.25);border-radius:8px;flex:none}.burger span{display:block;width:20px;height:2px;background:var(--cyan2);margin:3px 0;border-radius:2px}#nv{display:none}@media(max-width:560px){.topnav .in{flex-wrap:wrap}.burger{display:block}.topnav nav{display:none;flex-direction:column;align-items:stretch;width:100%;margin-top:12px;padding:6px;background:var(--panel);border:1px solid var(--line);border-radius:10px}.topnav nav a{display:block;margin:0;padding:10px 12px;border-radius:8px;font-size:15px}}#nv:checked ~ nav{display:flex}</style>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon.ico" sizes="32x32"><link rel="apple-touch-icon" href="/apple-touch-icon.png"></head>
+<body>
+<div class='topnav'><div class='in'><a class='backbtn' href='#' aria-label='Go back' onclick='if(document.referrer&&document.referrer.indexOf("techclout")>-1){history.back()}else{location.href="../index.html"};return false'>&larr;</a><a class='brand' href='/index.html'><img class='brandlogo' src='/img/logo_dark_header.png' alt='TechClout' style='height:min(30px,6vw);width:auto;display:block'></a><input type='checkbox' id='nv'><label class='burger' for='nv' aria-label='Open menu'><span></span><span></span><span></span><span></span></label><nav><a href='../courses.html'>Courses</a><a href='../library.html'>Library</a></nav></div></div>
+
+<div class='hero'><div class='wrap'>
+<p class='k'>Lesson 31 lecture note · AI Engineering · FixMyHome</p>
+<h1 class='title'>Three families: fill, predict, translate</h1>
+<p class='lead'>Lesson 30 stacked the block and you ran one forward pass through it. Today you meet the three families that block grew into: BERT fills blanks, GPT predicts the next word, T5 turns text into text. The animation hangs three birds on one wire, each with its own job, and the build runs the same tenant complaint through a masked model and a causal model so you can feel the difference in their answers.</p>
+</div></div>
+<div class='main'>
+
+<div class='sec'>
+<div class='sechead'><span class='num'>01</span><h2>Three birds on one wire</h2></div>
+<figure><img src='note_imgs/l31_teaser.png' alt="Three small birds perched on one sagging telegraph wire above a workshop yard, the middle bird holding leaves in its beak" loading='lazy'>
+<figcaption>One block inside, three jobs outside: the birds share the wire, not the work. · AI-generated illustration · The TechClout AI course</figcaption></figure>
+<p>Every modern language model is a stack of the block you built, which raises a fair question: if the machine is the same, why do the products behave so differently? The answer is the training job. The block is the engine; the family is what the engine was paid to practise, and there are three great families of practice.</p>
+<p>The animation gives each family a bird on the same wire. One pecks at the blanks between its neighbours until every gap is filled. One keeps threading beads onto a string, one after another, never looking ahead. One picks up a leaf from one branch and lands it, translated, on another. Fill, predict, translate: hold those three words and you can place almost any model you meet.</p>
+</div>
+
+<div class='sec'>
+<div class='sechead'><span class='num'>02</span><h2>The filler: masked models</h2></div>
+<figure><img src='note_imgs/l31_fill.png' alt="A small bird perched on a wire strung across a dark workbench, leaning down to peck at a row of wooden blocks with one block missing from the line, a second bird waiting further along" loading='lazy'>
+<figcaption>Beat one: the filler pecks the blanks until the line is whole. · AI-generated illustration · The TechClout AI course</figcaption></figure>
+<p>The first family trains by mutilation: take a sentence, hide a word, and pay the model for putting it back. That is what the filler bird is doing, pecking at the gap in the row until the line is whole again. A model trained this way, the masked family, BERT's family, reads in both directions at once, because to refill a hole in the middle you are allowed to look at everything, before and after.</p>
+<p>The reward is understanding. A masked model knows what a sentence means but was never paid for continuing it, so its natural shape is the underliner, the classifier, the extractor: it tells you what a complaint is about, which paragraph carries the obligation, whether the sentiment is angry. Ask it to write you a paragraph and you are using the wrong bird.</p>
+</div>
+
+<div class='sec'>
+<div class='sechead'><span class='num'>03</span><h2>The stringer: causal models</h2></div>
+<figure><img src='note_imgs/l31_predict.png' alt="A small bird perched at the end of a wire strung across a workbench, holding one more wooden bead in its beak above a string of beads already threaded along the wire" loading='lazy'>
+<figcaption>Beat two: the stringer adds one bead, then another, never looking ahead. · AI-generated illustration · The TechClout AI course</figcaption></figure>
+<p>The second family trains by continuation: show the model everything up to a point and pay it for the next word, then hide the tail and do it again, forever. That is the stringer bird, adding one bead at a time and never glancing at the end of the wire, because its training never let it. A model trained this way, the causal family, GPT's family, reads in one direction only, and its natural shape is the writer: the draft, the reply, the continuation.</p>
+<p>This is the family behind the chat boxes, and knowing why matters more than the name. A causal model answers you by continuing the text you gave it, which is why phrasing your request well changes so much: the model is not looking up an answer, it is extending your sentence in the most plausible way it learned. The block inside is the one you built in lesson 30; the job outside is different.</p>
+</div>
+
+<div class='sec'>
+<div class='sechead'><span class='num'>04</span><h2>The carrier: text-to-text</h2></div>
+<figure><img src='note_imgs/l31_translate.png' alt="A small bird in mid-flight carrying a single autumn leaf in its beak, leaving one bare branch by a workshop fence and heading for another branch across the yard" loading='lazy'>
+<figcaption>Beat three: the carrier takes the leaf from one branch and lands it, changed, on another. · AI-generated illustration · The TechClout AI course</figcaption></figure>
+<p>The third family refuses to choose. It trains on pairs: text in, text out, whatever the pair happens to be. Translate this, summarise that, answer the question, extract the dates. The carrier bird picks the leaf up on one branch and lands it on another, and the shape of the leaf is whatever the destination needs. T5's family, the text-to-text family, turns every task into the same motion: read the left side, produce the right side.</p>
+<p>The practical value of the carrier is uniformity. One model, one interface, many jobs, which is why it taught the field that a single machine could be instructed by prefix rather than rebuilt per task. When you meet a model that seems to do everything from one prompt box, you are usually holding a descendant of this family's idea.</p>
+</div>
+
+<div class='sec'>
+<div class='sechead'><span class='num'>05</span><h2>What the words on screen say</h2></div>
+<p>The script's screen carries three words, one per bird: fill, predict, translate. They are the family names stripped of branding, and they are the fastest diagnosis you own. Before you pick a model for a job, ask which of the three jobs it was trained to do, because the family sets what you can reasonably ask.</p>
+<p>The trap the lesson guards against is real: models are now fine-tuned across families until the borders blur, and a chat product can sit on any of the three. The families still describe the training core, and the core still leaks through at the edges: fillers summarize better than they continue, stringers continue better than they extract, and knowing that saves you an afternoon of using the wrong bird.</p>
+</div>
+
+<div class='sec'>
+<div class='sechead'><span class='num'>06</span><h2>The build: one complaint, two models</h2></div>
+<figure><img src='note_imgs/l31_build.png' alt="A person's hand writing two short lines in an open paper notebook on a dark workbench, one line above a ruled divide and one below, fountain pen mid-stroke" loading='lazy'>
+<figcaption>Two lines, one divide: the same complaint, read by two families. · AI-generated illustration · The TechClout AI course</figcaption></figure>
+<p>The spine's build turns the three birds into a personal experiment. Take one FixMyHome tenant complaint, the same sentence both times, and run it through a masked model and a causal model in your notebook. Log what each one does with it, then write the comparison in two lines. The divide ruled across the notebook page is the whole point: same words above and below, different behaviour either side.</p>
+<p>Use whatever models you already have access to; the lesson asks for the contrast, not for specific products. A masked model asked to fill or classify, a causal model asked to continue, the same complaint fed to both, and honesty about what each one actually returned.</p>
+</div>
+
+<div class='sec'>
+<div class='sechead'><span class='num'>07</span><h2>Build 31: the two-line comparison</h2></div>
+<div class='tm'><div class='walktitle'>The spine's build step, verbatim</div>
+<div class='filebox'><pre>run the same tenant complaint through a masked
+model and a causal model in the notebook;
+compare the two outputs in a two-line note.</pre></div></div>
+<p>One complaint, two families, two lines. The card below holds the record: what you fed them, what each family did with it, where they differed most, and the takeaway in your own words.</p>
+
+<div class='demo'>
+<div class='walktitle'>The two-line comparison, playable</div>
+<div class='walkdesc'>Enter the complaint you used, what the masked model returned, what the causal model returned, where the two differed most, and your one-line takeaway. Press build and the card is formatted, dated and ready to pin. The worked example shows the shape; yours should carry your own models' own answers.</div>
+<div class='qinrow'><span class='qlab'>the complaint</span><input id='cp' class='qin' placeholder="the sentence both models were given"></div>
+<div class='qinrow'><span class='qlab'>masked model said</span><input id='ms' class='qin' placeholder="what the filler did with it"></div>
+<div class='qinrow'><span class='qlab'>causal model said</span><input id='cs' class='qin' placeholder="what the stringer did with it"></div>
+<div class='qinrow'><span class='qlab'>biggest difference</span><input id='bd' class='qin' placeholder="where the two behaviours split most"></div>
+<div class='qinrow'><span class='qlab'>takeaway · one line</span><input id='tk' class='qin' placeholder="the lesson in your own words"></div>
+<button class='posb' onclick='buildNote()'>BUILD THE COMPARISON NOTE</button>
+<button class='resetb' onclick='fillExample()'>SHOW A WORKED NOTE</button>
+<div class='filebox' id='notebox'><pre>the note waits for the complaint, both answers and the takeaway, then press build</pre></div>
+<div class='buildstatus' id='notestatus'></div>
+</div>
+
+<p>If both models answered in the same register, look again before logging a tie: a causal model asked a fill-shaped question will mime a filler, and a masked model behind a chat wrapper will mime a stringer. The build's honest outcome is whatever happened, including a surprise; the two-line note is about what you observed, not about confirming the diagram.</p>
+</div>
+
+<div class='sec'>
+<div class='sechead'><span class='num'>08</span><h2>Where this lands</h2></div>
+<figure><img src='note_imgs/l32_teaser.png' alt="A tall wooden shelving unit in a dim workshop storeroom, one narrow shelf brightly lit by a single lamp while the rest recede into darkness" loading='lazy'>
+<figcaption>Next lesson: the big library that lights only the shelves it needs. · AI-generated illustration · The TechClout AI course</figcaption></figure>
+<p>You can now name the family by its job: fill, predict, translate. Lesson 32 asks the follow-up question every deployer eventually faces: if these models are enormous, how does anyone afford to run them? The answer is four tricks, and the animation opens in a library where only the shelves a question actually needs light up.</p>
+<p>Pin the comparison note. Then open lesson 32, because the block you built, stacked and trained three ways, now has to earn its keep at a price someone will pay.</p>
+</div>
+
+<div class='btnrow'><a class='btn' href='../ai-engineering.html'>Back to the course</a></div>
+</div>
+
+<script>
+var MO = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+function esc(s){
+ return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+}
+function dateline(){
+ var d = new Date();
+ return d.getDate() + ' ' + MO[d.getMonth()] + ' ' + d.getFullYear();
+}
+function buildNote(){
+ var f = ['cp','ms','cs','bd','tk'].map(function(id){ return document.getElementById(id).value.trim(); });
+ if (f.some(function(v){ return !v; })){
+  document.getElementById('notestatus').textContent = 'all five fields need an answer: complaint, both answers, the split, takeaway';
+  return;
+ }
+ var t = 'PROJECT CARD · TWO-MODEL COMPARISON · ' + dateline() + '\n';
+ t += '  complaint ......... ' + esc(f[0]) + '\n';
+ t += '  masked model said . ' + esc(f[1]) + '\n';
+ t += '  causal model said . ' + esc(f[2]) + '\n';
+ t += '  biggest difference  ' + esc(f[3]) + '\n';
+ t += '  takeaway .......... ' + esc(f[4]) + '\n';
+ t += '  same block, two jobs · the family sets the question';
+ document.getElementById('notebox').innerHTML = '<pre>' + t + '</pre>';
+ document.getElementById('notestatus').textContent = 'note built: pin it beside the forward-pass log; family first, questions second';
+}
+function fillExample(){
+ document.getElementById('cp').value = "the tenant reports damp in the bedroom wall";
+ document.getElementById('ms').value = "the model filled the blank: it chose the landlord (0.91) over the council (0.06) as who should act on the damp";
+ document.getElementById('cs').value = "the model continued the sentence: it predicted the next words about arranging a repair visit rather than answering";
+ document.getElementById('bd').value = "the filler looked both ways to fill the hole; the stringer could only walk forward from the words given";
+ document.getElementById('tk').value = "same block inside, different training job outside: name the family before you set the task";
+ document.getElementById('notestatus').textContent = "this is the shape of a finished note, not yours: replace all five fields with your own complaint and answers";
+}
+</script>
+<script>
+/* tutor dashboard door (3 Nov 2026) */
+(function(){var n=document.querySelector('.topnav nav');if(!n)return;fetch('/api/me',{cache:'no-store'}).then(function(r){return r.json()}).then(function(m){if(m&&m.ok&&m.is_admin&&!n.querySelector('.dashlink')){var a=document.createElement('a');a.href='/admin';a.className='dashlink';a.textContent='Dashboard';n.appendChild(a)}}).catch(function(){})})();
+</script></body>
+</html>

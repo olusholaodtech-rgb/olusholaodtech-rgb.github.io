@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang='en'>
+<head>
+<meta charset='utf-8'>
+<meta name='viewport' content='width=device-width, initial-scale=1'>
+<meta name='description' content="Lesson 23 of the TechClout AI Engineering course: reinforcement learning without answers, the Q-table, PPO's careful small steps, and the FixMyHome escalation game.">
+<title>Reinforcement learning, made simple: the maze, the scoreboard and the careful hand · TechClout</title>
+<style>
+:root{--bg:#0a1626;--panel:#0f2033;--ink:#f4fbff;--muted:#9dbdd4;--faint:#6d93ab;--cyan:#2cc3ea;--cyan2:#7fdcf5;--line:rgba(124,220,245,.16);--on:#0b1b31}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font-family:Tahoma,'Segoe UI',Verdana,sans-serif;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+.topnav{position:sticky;top:0;z-index:10;background:rgba(10,22,38,.94);border-bottom:1px solid rgba(124,220,245,.12)}
+.topnav .in{max-width:1080px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;padding:18px 24px}
+.brand{font-weight:800;font-size:17px;color:var(--ink);text-decoration:none;letter-spacing:.02em}
+.brand i{display:inline-block;width:10px;height:10px;border-radius:3px;background:var(--cyan);margin-right:9px}
+.topnav nav a{color:var(--muted);font-size:14px;font-weight:600;text-decoration:none;margin-left:24px}
+.topnav nav a:hover{color:var(--cyan2)}
+a:focus-visible{outline:2px solid var(--cyan2);outline-offset:3px;border-radius:6px}
+.hero{padding:56px 0 34px}
+.main{max-width:900px;margin:0 auto;padding:0 24px 70px}
+.k{font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--cyan)}
+h1.title{font-size:clamp(26px,4.4vw,38px);line-height:1.15;font-weight:800;letter-spacing:-.02em;margin:12px 0 22px;max-width:820px}
+.lead{font-size:17px;color:var(--muted);line-height:1.6;max-width:720px}
+.sec{margin-top:56px}
+.sechead{display:flex;align-items:baseline;gap:14px;margin-bottom:18px}
+.sechead .num{font-size:13px;font-weight:800;color:var(--cyan);letter-spacing:.08em}
+.sechead h2{font-size:24px;font-weight:800;letter-spacing:-.01em}
+.sec p{font-size:16px;color:var(--muted);line-height:1.7;max-width:720px;margin:0 0 16px}
+.sec p code,.sec li code{font-family:'SF Mono',Menlo,Consolas,monospace;font-size:14px;background:#0c1c30;color:var(--cyan2);padding:2px 7px;border-radius:6px;border:1px solid rgba(124,220,245,.18)}
+.sec li{font-size:16px;color:var(--muted);line-height:1.7;margin:0 0 12px;max-width:720px}
+.sec ol{padding-left:22px}
+.sec strong{color:var(--ink);font-weight:700}
+.sec a{color:var(--cyan2);text-decoration:underline}
+figure{margin:20px 0}
+figure img{width:100%;border-radius:14px;display:block;border:1px solid rgba(124,220,245,.14)}
+figcaption{font-size:12.5px;color:var(--faint);margin-top:8px;line-height:1.5}
+.tm{background:#08111f;border:1px solid rgba(124,220,245,.28);border-radius:14px;padding:18px 18px 14px;margin:8px 0 18px;max-width:760px}
+.tmv{display:flex;gap:14px;flex-wrap:wrap;margin-top:10px}
+.tmv button{font-size:13.5px;font-weight:800;color:var(--on);background:var(--cyan);border:none;border-radius:10px;padding:11px 16px;cursor:pointer}
+.tmv button:hover{background:var(--cyan2)}
+.tmv button.ghost{background:#12263f;color:var(--cyan2);border:1px solid rgba(124,220,245,.28)}
+.filebox{font-family:'SF Mono',Menlo,Consolas,monospace;font-size:13.5px;color:#bfeaf6;background:#050b14;border-radius:10px;padding:14px;min-height:96px;line-height:1.7;white-space:pre-wrap;border:1px solid rgba(124,220,245,.12)}
+.walktitle{font-size:15px;font-weight:800;color:var(--cyan2);margin-bottom:6px}
+.walkdesc{font-size:14.5px;color:var(--muted);line-height:1.6}
+.tstatus{font-size:13px;color:var(--faint);margin-top:10px;min-height:18px}
+.btnrow{display:flex;gap:14px;margin-top:30px;flex-wrap:wrap}
+.btn{font-size:15px;font-weight:800;color:var(--on);background:var(--cyan);padding:14px 26px;border-radius:12px;text-decoration:none}
+.btn:hover{background:var(--cyan2)}
+.btn.ghost{background:#12263f;color:var(--cyan2);border:1px solid rgba(124,220,245,.28)}
+.f{margin-top:30px;font-size:12.5px;color:var(--faint);line-height:1.6}
+@media(max-width:560px){.hero{padding:40px 0 24px}}
+.demo{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:22px;margin-top:14px}
+.posb{font-size:13.5px;font-weight:800;color:var(--on);background:var(--cyan);border:none;border-radius:10px;padding:11px 16px;cursor:pointer;font-family:inherit;margin:4px 8px 4px 0}
+.posb:hover{background:var(--cyan2)}
+.posb:disabled{opacity:.35;cursor:default}
+.resetb{font-size:13.5px;font-weight:800;color:var(--cyan2);background:#12263f;border:1px solid rgba(124,220,245,.28);border-radius:10px;padding:11px 16px;cursor:pointer;font-family:inherit;margin:4px 8px 4px 0}
+.resetb:hover{background:#16304f}
+.buildstatus{margin-top:12px;font-size:14px;color:var(--cyan2);min-height:22px;line-height:1.5}
+
+.qtable{display:grid;grid-template-columns:190px repeat(3,1fr);gap:1px;background:rgba(124,220,245,.16);border:1px solid rgba(124,220,245,.22);border-radius:12px;overflow:hidden;margin-top:14px}
+.qtable>div{background:#08111f;padding:10px 12px;font-size:13.5px;font-family:'SF Mono',Menlo,Consolas,monospace;color:#bfeaf6}
+.qtable .qh{color:var(--cyan);font-weight:800;font-family:Tahoma,'Segoe UI',Verdana,sans-serif}
+.qtable .qn{color:var(--muted);font-family:Tahoma,'Segoe UI',Verdana,sans-serif}
+.qtable .best{color:var(--cyan2);font-weight:800}
+.scard{background:#08111f;border:1px solid rgba(124,220,245,.16);border-radius:12px;padding:14px 16px;margin-top:12px}
+.scard h4{font-size:15px;color:var(--ink);margin:0 0 4px}
+.scard p{font-size:13.5px;color:var(--muted);margin:0 0 10px;line-height:1.55}
+.playbtn{font-size:13px;font-weight:800;color:var(--on);background:var(--cyan);border:none;border-radius:9px;padding:9px 14px;cursor:pointer;margin-right:8px}
+.playbtn:active{transform:translateY(1px)}
+.logline{font-size:13.5px;color:#bfeaf6;font-family:'SF Mono',Menlo,Consolas,monospace;background:#050b14;border:1px solid rgba(124,220,245,.12);border-radius:10px;padding:12px 14px;min-height:20px;line-height:1.6;margin-top:14px}
+.summary{font-size:14px;color:var(--cyan2);margin-top:12px;line-height:1.6;min-height:20px}
+.ghostbtn{font-size:13.5px;font-weight:800;color:var(--cyan2);background:#12263f;border:1px solid rgba(124,220,245,.28);border-radius:10px;padding:10px 16px;cursor:pointer;margin-right:10px}
+.ghostbtn:hover{background:#16304f}
+
+.backbtn{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border:1px solid rgba(124,220,245,.25);border-radius:8px;color:var(--cyan2);font-size:16px;text-decoration:none;flex:none}.backbtn:hover{background:rgba(124,220,245,.08)}.burger{display:none;cursor:pointer;padding:8px 6px;border:1px solid rgba(124,220,245,.25);border-radius:8px;flex:none}.burger span{display:block;width:20px;height:2px;background:var(--cyan2);margin:3px 0;border-radius:2px}#nv{display:none}@media(max-width:560px){.topnav .in{flex-wrap:wrap}.burger{display:block}.topnav nav{display:none;flex-direction:column;align-items:stretch;width:100%;margin-top:12px;padding:6px;background:var(--panel);border:1px solid var(--line);border-radius:10px}.topnav nav a{display:block;margin:0;padding:10px 12px;border-radius:8px;font-size:15px}}#nv:checked ~ nav{display:flex}</style>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon.ico" sizes="32x32"><link rel="apple-touch-icon" href="/apple-touch-icon.png"></head>
+<body>
+<div class='topnav'><div class='in'><a class='backbtn' href='#' aria-label='Go back' onclick='if(document.referrer&&document.referrer.indexOf("techclout")>-1){history.back()}else{location.href="../index.html"};return false'>&larr;</a><a class='brand' href='/index.html'><img class='brandlogo' src='/img/logo_dark_header.png' alt='TechClout' style='height:min(30px,6vw);width:auto;display:block'></a><input type='checkbox' id='nv'><label class='burger' for='nv' aria-label='Open menu'><span></span><span></span><span></span><span></span></label><nav><a href='../courses.html'>Courses</a><a href='../library.html'>Library</a></nav></div></div>
+
+<div class='hero'><div class='wrap'>
+<p class='k'>Lesson 23 lecture note · AI Engineering · FixMyHome</p>
+<h1 class='title'>Reinforcement learning, made simple: the maze, the scoreboard and the careful hand</h1>
+<p class='lead'>Every lesson so far learned from an answer. The pile copied the verdict column, the blame flowed backwards from a marking scheme, and the guards kept the copying honest. Today there is no answer key anywhere in the room. There is a maze, a scoreboard, and one rule for filling it, and by the end of the lesson your report agent will know when to wait, when to chase and when to escalate, learned entirely from consequences.</p>
+</div></div>
+<div class='main'>
+
+<div class='sec'>
+<div class='sechead'><span class='num'>01</span><h2>No answers, only consequences</h2></div>
+<figure><img src='note_imgs/l23_maze.png' alt="A small warehouse robot at the entrance of a tabletop wooden maze, coins down one corridor and a red warning light further along" loading='lazy'>
+<figcaption>The runner, the coins and the shock: no map was ever handed over. · AI-generated illustration · The TechClout AI course</figcaption></figure>
+<p>Watch the runner in the picture. It stands at the entrance of a maze it has never seen, with coins glittering down one corridor and a shock trap humming down another. Nobody hands it a map. Nobody reads out the right turns. The only teaching it will ever get arrives after it moves: a coin collected, or a shock taken.</p>
+<p>That is the idea the whole lesson rests on, and the script says it in one line: learning by consequence: act, collect the reward, adjust. Compare it with the last five lessons. There, every training row carried its verdict on the right: the truth sat beside the input, the machine copied it, and the blame for being wrong flowed backwards through the wires. Here the verdict column is empty on purpose. The world fills it in, one consequence at a time, and only for the moves the agent actually played.</p>
+<p>It is a harder teacher and a fairer one. Nothing outside the agent's own experience gets to correct it, and nothing it has not tried gets scored. That honesty has a price, and the price is the subject of this lesson: how do you learn which turn is right when the answer only arrives after you have taken it?</p>
+</div>
+
+<div class='sec'>
+<div class='sechead'><span class='num'>02</span><h2>Act, collect, adjust</h2></div>
+<figure><img src='note_imgs/l23_coin.png' alt="A small robot gripper closing on a coin on a workbench, a green indicator light glowing beside it" loading='lazy'>
+<figcaption>Collect the reward: one number, paid at the end, teaching the whole move. · AI-generated illustration · The TechClout AI course</figcaption></figure>
+<p>Strip the maze down to its loop and you get four beats. The agent looks: that is the state, the corridor it stands in. It picks: that is the action, left or right. The world answers: that is the reward, a coin or a shock. And then it looks again: a new state, one step further into the maze. Act, collect, adjust, then act again. Every method in this course has been a loop; this one just runs on consequences instead of answers.</p>
+<p>The reward deserves more respect than it first appears to earn, because it teaches more than it seems to. When the coin is collected, the praise does not land on the grabbing hand alone. It lands on the whole chain of moves that carried the runner to that corridor: every turn that led here gets a little more credit. When the shock fires, the blame runs the same road backwards, past the trap, past the corridor, back to the turn that walked into it. One number, paid at the end, teaching every move that contributed.</p>
+<p>That is the deep part of the idea, and it is worth saying plainly: the reward is the only teacher in the room, and it teaches after the fact. There is no gradient from a correct answer here, because there is no correct answer on file. There is only what happened, and the memory of what it was worth.</p>
+</div>
+
+<div class='sec'>
+<div class='sechead'><span class='num'>03</span><h2>The scoreboard of moves: the Q-table</h2></div>
+<figure><img src='note_imgs/l23_table.png' alt="A wooden workshop scoreboard with pegs filling row by row, one row per situation and one column per move" loading='lazy'>
+<figcaption>The scoreboard of moves: one row per situation, one column per move, one number per cell. · AI-generated illustration · The TechClout AI course</figcaption></figure>
+<p>Where does the learning live? In a scoreboard. The script calls it a value table, and the workshop name for it is the Q-table. One row for every situation the agent can stand in, one column for every move it can make, and in each cell a single number: what that move has been worth, from that situation, so far.</p>
+<p>Reading it takes one glance. The agent finds its row, looks across the columns, and plays the biggest number. That glance is the policy. Not a network, not a gradient: a row of numbers and a habit of picking the largest.</p>
+<p>And at the start of the lesson the scoreboard is honest in the best way: every cell reads zero. A blank table knows nothing and admits it. Everything it will ever believe about the maze, it will have to earn, cell by cell, from rewards it actually collected.</p>
+</div>
+
+<div class='sec'>
+<div class='sechead'><span class='num'>04</span><h2>Nudge, never yank</h2></div>
+<figure><img src='note_imgs/l23_nudge.png' alt="A single large brass gauge with clean tick marks and a hand gently turning a small knurled knob at its edge, the needle moved a hair's width" loading='lazy'>
+<figcaption>The careful hand: one small nudge per round, never a yank. · AI-generated illustration · The TechClout AI course</figcaption></figure>
+<p>One danger is left before the game can be played, and the picture shows the fix. Suppose the trainer, in a hurry, rewrote the whole scoreboard after one lucky round. One good coin, and every number swings; one unlucky shock, and a policy built over weeks is wiped in an afternoon. Training that yanks is training that throws away what it already knows.</p>
+<p>So the real trainer, the one this script names PPO, works like the hand in the picture: it nudges the dial a little each round and never yanks it. Each round it compares the new way of playing against the old one, and if the change tries to run past a small fence, the fence wins: the step is clipped back to something modest. The scoreboard moves, but it moves a careful distance, and what was learned slowly is not unlearned quickly.</p>
+<p>You have met this instinct twice already. Lesson 20 was a lesson about step size: three speeds, one winner, and the overshooter wrecking its own progress. Lesson 21 built guards so no single batch could run the loop off the road. PPO is the same discipline grown up and given a name: careful small steps, always inside the fence.</p>
+</div>
+
+<div class='sec'>
+<div class='sechead'><span class='num'>05</span><h2>Three moves at the front desk</h2></div>
+<figure><img src='note_imgs/l23_sort.png' alt="A small sorting arm over a wooden sorting bench moving a report card toward one of two trays, a green tray and a red tray" loading='lazy'>
+<figcaption>The front desk made physical: every report a card, the whole job is choosing the tray. · AI-generated illustration · The TechClout AI course</figcaption></figure>
+<p>Now the maze becomes FixMyHome. The report agent sits at the front desk where every tenant report lands, and it has exactly three moves: wait, chase, or escalate. Wait means log it and let the routine visit carry it. Chase means call the landlord, chase the job, keep it moving. Escalate means stop and send it up: the council, the emergency line, the paperwork that forces a repair.</p>
+<p>The picture is the front desk made physical: the arm over the sorting trays, every report a card, and two trays, because the third move, wait, is the tray the card came from. The whole job is choosing the tray. Choose right, the tenant is served and the landlord is kept honest. Choose wrong, and the reward arrives as a cold family or a wasted inspection.</p>
+<p>And the rewards are not symmetric, which is the point. Escalating a squeaky floorboard wastes a council visit. Waiting on a newborn in a cold flat is not caution, it is harm. The table has to learn that the three moves are not three sizes of the same thing: they are three different bets, and the world pays each bet differently.</p>
+</div>
+
+<div class='sec'>
+<div class='sechead'><span class='num'>06</span><h2>Play the escalation game</h2></div>
+<figure><img src='note_imgs/l23_game.png' alt="A wooden desk seen from above with a hand-drawn grid, a pencil and five blank cards, lit by a warm lamp" loading='lazy'>
+<figcaption>On paper: five scenarios, three moves, one rule. Your clicks are the pen. · AI-generated illustration · The TechClout AI course</figcaption></figure>
+<p>The script's build step says it outright: on paper, play the escalation game: a report agent picks wait, chase or escalate across five worked scenarios; fill the Q-table with one update rule and watch when the table learns to escalate. Below, the paper is the page and your clicks are the pen.</p>
+<p>The five scenarios come straight from the front desk. For each one, pick the move you would defend, read the reward the world pays, and watch the cell fill with one line of arithmetic: the value moves halfway toward the reward every time it is played. When you have played, press train, and watch the same table learn it alone.</p>
+
+<div class='demo'>
+<div class='walktitle'>The escalation game, playable</div>
+<div class='walkdesc'>Five scenarios from the FixMyHome front desk. Pick the move you would defend on each card: the world answers with a reward and the scoreboard cell fills. Then press TRAIN and watch the table learn the policy by itself.</div>
+
+<div class='scard'><h4>S1 · The damp patch</h4><p>a damp patch reported three weeks ago, the tenant chasing daily, the landlord already aware</p>
+<button class='playbtn' onclick="play('S1','wait')">WAIT</button>
+<button class='playbtn' onclick="play('S1','chase')">CHASE</button>
+<button class='playbtn' onclick="play('S1','escalate')">ESCALATE</button></div>
+
+<div class='scard'><h4>S2 · No heating, a newborn</h4><p>the boiler has died in a cold snap and there is a newborn in the flat</p>
+<button class='playbtn' onclick="play('S2','wait')">WAIT</button>
+<button class='playbtn' onclick="play('S2','chase')">CHASE</button>
+<button class='playbtn' onclick="play('S2','escalate')">ESCALATE</button></div>
+
+<div class='scard'><h4>S3 · Signed off yesterday</h4><p>the job was completed and signed off yesterday, and the tenant confirms all is good</p>
+<button class='playbtn' onclick="play('S3','wait')">WAIT</button>
+<button class='playbtn' onclick="play('S3','chase')">CHASE</button>
+<button class='playbtn' onclick="play('S3','escalate')">ESCALATE</button></div>
+
+<div class='scard'><h4>S4 · The leaking roof</h4><p>a leaking roof reported through two seasons of correspondence, the landlord silent</p>
+<button class='playbtn' onclick="play('S4','wait')">WAIT</button>
+<button class='playbtn' onclick="play('S4','chase')">CHASE</button>
+<button class='playbtn' onclick="play('S4','escalate')">ESCALATE</button></div>
+
+<div class='scard'><h4>S5 · The squeaky floorboard</h4><p>a cosmetic squeaky floorboard, no hazard, reported during a routine visit</p>
+<button class='playbtn' onclick="play('S5','wait')">WAIT</button>
+<button class='playbtn' onclick="play('S5','chase')">CHASE</button>
+<button class='playbtn' onclick="play('S5','escalate')">ESCALATE</button></div>
+
+<div class='logline' id='log'>make your first play: pick a move on any card</div>
+<div class='qtable' id='qtable'></div>
+<div class='summary' id='summary'></div>
+<button class='ghostbtn' onclick='train()'>TRAIN 100 ROUNDS</button>
+<button class='ghostbtn' onclick='resetGame()'>RESET THE SCOREBOARD</button>
+</div>
+
+<p>Nothing in that table was ever told the right answer. The cells started at zero, the rewards arrived one at a time, and the biggest number in each row ended up on the move that earns its keep. That is the whole mechanism of reinforcement learning, and you just ran it with your own hands.</p>
+</div>
+
+<div class='sec'>
+<div class='sechead'><span class='num'>07</span><h2>Build 23: the escalation game on paper</h2></div>
+<div class='tm'><div class='walktitle'>The spine's build step, verbatim</div>
+<div class='filebox'><pre>on paper, play the escalation game: a report agent picks
+wait, chase or escalate across five worked scenarios;
+fill the Q-table with one update rule and watch when
+the table learns to escalate.</pre></div></div>
+<p>The same game works away from the screen, and it is worth playing both ways. On paper you draw the scoreboard, fill it with a pencil, and keep the arithmetic in your own handwriting; on the page above the same rule runs in the browser. The steps:</p>
+<ol>
+<li>Draw the scoreboard by hand: five rows, S1 to S5, three columns, wait, chase, escalate, every cell starting at zero.</li>
+<li>Read each scenario and, before any reward is known, choose the move you would defend. Write it down: that guess is the policy of a brand new agent, and it is allowed to be wrong.</li>
+<li>Take the reward for that move from the card in section 06 and update the cell with the one rule: the new value is the old value plus half the gap between the old value and the reward. The first play of S4 escalate reads: 0 + 0.5 x (+2 - 0) = +1.0.</li>
+<li>Go round again. Every punished cell deserves a second opinion: play its row's other moves, update again, and keep the round honest by trying a move before you judge it.</li>
+<li>Read the finished table and write the policy line: for each scenario, the move holding the biggest number. Then answer the question the spine asks: when does the table learn to escalate?</li>
+</ol>
+<div class='btnrow'>
+<button class='btn' onclick='showT()'>THE WORKED TABLE</button>
+</div>
+<div class='filebox' id='tbox'><pre>the worked table waits behind the button: play at least one round yourself first</pre></div>
+<p>One honest caveat before you close the notebook: the table only knows what it tried. In the worked table every cell got its play, which is why every row carries a defensible biggest number. A real agent must sometimes play moves it expects to lose, just to find out; that discipline is called exploration, and it is a lesson of its own further down the course.</p>
+</div>
+
+<div class='sec'>
+<div class='sechead'><span class='num'>08</span><h2>Where this lands</h2></div>
+<figure><img src='note_imgs/l23_bridge.png' alt="A hand-built wooden model bridge of planks under a warm workshop lamp, shavings and tools around it" loading='lazy'>
+<figcaption>The bridge out of module 4: every plank built by hand. · AI-generated illustration · The TechClout AI course</figcaption></figure>
+<p>The script ends with a sentence that reaches far past the maze: this same idea later aligns whole language models. When people rate a model's answers, those ratings become the rewards; the model's choices of word become the moves; and the careful trainer from section 04, the one that nudges and never yanks, is the machine that does the adjusting. The maze runner and the aligned chatbot are the same learner at two sizes.</p>
+<p>The course returns to this at lesson 49, when the rewards become human preferences. Between here and there the scoreboard keeps earning its keep: any time a system must choose between moves and only finds out afterwards whether it chose well, you are looking at a Q-table with better clothes.</p>
+<p>Module 4 closes with this lesson. Next, the course crosses into module 5, Meet the models, and lesson 24 asks a question you have never formally asked a model: what are you? The build there is an interview: ask it what it is, when its knowledge ends, and one thing it refuses, and log the three answers on the project card.</p>
+</div>
+
+<div class='btnrow'><a class='btn' href='../ai-engineering.html'>Back to the course</a></div>
+</div>
+
+<script>
+var SCEN = [
+ {id:'S1',name:'The damp patch',r:{wait:[0,'nothing worsens, but nothing moves either'],chase:[2,'a nudge lands: the job gets a date'],escalate:[-2,'the council shrugs: it is not a hazard']}},
+ {id:'S2',name:'No heating, a newborn',r:{wait:[-4,'the family spends another night cold'],chase:[1,'a call is logged, no reply yet'],escalate:[3,'emergency repair ordered the same day']}},
+ {id:'S3',name:'Signed off yesterday',r:{wait:[3,'the right move is no move'],chase:[-2,'you reopen a closed job and confuse everyone'],escalate:[-4,'an escalation with nothing to escalate']}},
+ {id:'S4',name:'The leaking roof',r:{wait:[-3,'another season of drips'],chase:[0,'another letter into silence'],escalate:[2,'the council notice finally forces the repair']}},
+ {id:'S5',name:'The squeaky floorboard',r:{wait:[2,'logged for the next routine visit'],chase:[0,'an appointment nobody needed'],escalate:[-2,'a wasted inspection visit']}}
+];
+var ACTS = ['wait','chase','escalate'];
+var Q = {}, TRIED = {};
+function blank(){
+ Q = {}; TRIED = {};
+ for (var i=0;i<SCEN.length;i++){ Q[SCEN[i].id] = {wait:0,chase:0,escalate:0}; TRIED[SCEN[i].id] = {wait:false,chase:false,escalate:false}; }
+}
+function fmt(v){
+ v = Math.round(v*10)/10;
+ var s = v < 0 ? '-' : '+';
+ return s + Math.abs(v).toFixed(1);
+}
+function play(id, act){
+ var sc = null;
+ for (var i=0;i<SCEN.length;i++){ if (SCEN[i].id === id) sc = SCEN[i]; }
+ var r = sc.r[act][0], why = sc.r[act][1];
+ var old = Q[id][act];
+ var nw = old + 0.5*(r - old);
+ Q[id][act] = nw; TRIED[id][act] = true;
+ document.getElementById('log').textContent = id + ' ' + act + ': reward ' + fmt(r) + ' (' + why + '). Q was ' + fmt(old) + ', now ' + fmt(nw) + ': ' + fmt(old) + ' + 0.5 x (' + fmt(r) + ' - ' + fmt(old) + ') = ' + fmt(nw);
+ render();
+}
+function argmax(id){
+ var best = ACTS[0];
+ for (var i=1;i<3;i++){ if (Q[id][ACTS[i]] > Q[id][best]) best = ACTS[i]; }
+ return best;
+}
+function render(){
+ var h = "<div class='qn'>Situation</div><div class='qh'>wait</div><div class='qh'>chase</div><div class='qh'>escalate</div>";
+ for (var i=0;i<SCEN.length;i++){
+  var id = SCEN[i].id;
+  var best = argmax(id);
+  var any = TRIED[id][ACTS[0]] || TRIED[id][ACTS[1]] || TRIED[id][ACTS[2]];
+  h += "<div class='qn'>" + id + ' · ' + SCEN[i].name + "</div>";
+  for (var j=0;j<3;j++){
+   var a = ACTS[j];
+   var cls = (any && a === best) ? "best" : "";
+   h += "<div class='" + cls + "'>" + fmt(Q[id][a]) + "</div>";
+  }
+ }
+ document.getElementById('qtable').innerHTML = h;
+}
+function train(){
+ for (var round=0;round<100;round++){
+  for (var i=0;i<SCEN.length;i++){
+   var id = SCEN[i].id;
+   var untried = [];
+   for (var j=0;j<3;j++){ if (!TRIED[id][ACTS[j]]) untried.push(ACTS[j]); }
+   var act = untried.length ? untried[0] : argmax(id);
+   TRIED[id][act] = true;
+   var r = SCEN[i].r[act][0];
+   Q[id][act] = Q[id][act] + 0.5*(r - Q[id][act]);
+  }
+ }
+ var line = 'after 100 rounds the table sends:';
+ for (var k=0;k<SCEN.length;k++){ line += ' ' + SCEN[k].id + ' ' + argmax(SCEN[k].id) + (k < SCEN.length-1 ? ',' : '.'); }
+ line += ' no answer key was ever shown to it: it escalated exactly where escalation pays, and nowhere else.';
+ document.getElementById('summary').textContent = line;
+ document.getElementById('log').textContent = 'the trainer swept every move once before trusting the table: exploration first, then the biggest number wins.';
+ render();
+}
+function resetGame(){
+ blank();
+ document.getElementById('log').textContent = 'make your first play: pick a move on any card';
+ document.getElementById('summary').textContent = '';
+ render();
+}
+blank(); render();
+function showT(){
+ document.getElementById('tbox').innerHTML = "<pre>after every cell is tried and the biggest number settles\n           wait     chase    escalate\nS1         +0.0     +2.0     -1.0     -> chase\nS2         -2.0     +0.5     +3.0     -> escalate\nS3         +3.0     -1.0     -2.0     -> wait\nS4         -1.5     +0.0     +2.0     -> escalate\nS5         +2.0     +0.0     -1.0     -> wait\nthe table never saw an answer key: it escalated exactly\nwhere escalation pays, and nowhere else.</pre>";
+}
+</script>
+<script>
+/* tutor dashboard door (3 Nov 2026) */
+(function(){var n=document.querySelector('.topnav nav');if(!n)return;fetch('/api/me',{cache:'no-store'}).then(function(r){return r.json()}).then(function(m){if(m&&m.ok&&m.is_admin&&!n.querySelector('.dashlink')){var a=document.createElement('a');a.href='/admin';a.className='dashlink';a.textContent='Dashboard';n.appendChild(a)}}).catch(function(){})})();
+</script></body>
+</html>

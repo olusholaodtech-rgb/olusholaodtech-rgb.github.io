@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang='en'>
+<head>
+<meta charset='utf-8'>
+<meta name='viewport' content='width=device-width, initial-scale=1'>
+<meta name='description' content="Lesson 55 of the TechClout AI Engineering course: MCP, the universal tool plug. One protocol, many clients: a one-tool MCP server exposing FixMyHome's lookup-the-deadline tool, and the call from the lesson 53 loop that proves the plug works.">
+<title>MCP: the universal tool plug · TechClout</title>
+<style>
+:root{--bg:#0a1626;--panel:#0f2033;--ink:#f4fbff;--muted:#9dbdd4;--faint:#6d93ab;--cyan:#2cc3ea;--cyan2:#7fdcf5;--line:rgba(124,220,245,.16);--on:#0b1b31}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font-family:-apple-system,'Segoe UI','Trebuchet MS',Verdana,sans-serif;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+.topnav{position:sticky;top:0;z-index:10;background:rgba(10,22,38,.94);border-bottom:1px solid rgba(124,220,245,.12)}
+.topnav .in{max-width:1080px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;padding:18px 24px}
+.brand{font-weight:800;font-size:17px;color:var(--ink);text-decoration:none;letter-spacing:.02em}
+.brand i{display:inline-block;width:10px;height:10px;border-radius:3px;background:var(--cyan);margin-right:9px}
+.topnav nav a{color:var(--muted);font-size:14px;font-weight:600;text-decoration:none;margin-left:24px}
+.topnav nav a:hover{color:var(--cyan2)}
+a:focus-visible{outline:2px solid var(--cyan2);outline-offset:3px;border-radius:6px}
+.hero{padding:56px 0 34px}
+.main{max-width:900px;margin:0 auto;padding:0 24px 70px}
+.k{font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--cyan)}
+h1.title{font-size:clamp(26px,4.4vw,38px);line-height:1.15;font-weight:800;letter-spacing:-.02em;margin:12px 0 22px;max-width:820px}
+.lead{font-size:17px;color:var(--muted);line-height:1.6;max-width:720px}
+.sec{margin-top:56px}
+.sechead{display:flex;align-items:baseline;gap:14px;margin-bottom:18px}
+.sechead .num{font-size:13px;font-weight:800;color:var(--cyan);letter-spacing:.08em}
+.sechead h2{font-size:24px;font-weight:800;letter-spacing:-.01em}
+.sec p{font-size:16px;color:var(--muted);line-height:1.7;max-width:720px;margin:0 0 16px}
+.sec p code,.sec li code{font-family:'SF Mono',Menlo,Consolas,monospace;font-size:14px;background:#0c1c30;color:var(--cyan2);padding:2px 7px;border-radius:6px;border:1px solid rgba(124,220,245,.18)}
+.sec li{font-size:16px;color:var(--muted);line-height:1.7;margin:0 0 12px;max-width:720px}
+.sec ol{padding-left:22px}
+.sec strong{color:var(--ink);font-weight:700}
+.sec a{color:var(--cyan2);text-decoration:underline}
+figure{margin:20px 0}
+figure img{width:100%;border-radius:14px;display:block;border:1px solid rgba(124,220,245,.14)}
+figcaption{font-size:12.5px;color:var(--faint);margin-top:8px;line-height:1.5}
+.tm{background:#08111f;border:1px solid rgba(124,220,245,.28);border-radius:14px;padding:18px 18px 14px;margin:8px 0 18px;max-width:760px}
+.filebox{font-family:'SF Mono',Menlo,Consolas,monospace;font-size:13.5px;color:#bfeaf6;background:#050b14;border-radius:10px;padding:14px;min-height:96px;line-height:1.7;white-space:pre-wrap;border:1px solid rgba(124,220,245,.12)}
+.walktitle{font-size:15px;font-weight:800;color:var(--cyan2);margin-bottom:6px}
+.walkdesc{font-size:14.5px;color:var(--muted);line-height:1.6}
+.btnrow{display:flex;gap:14px;margin-top:30px;flex-wrap:wrap}
+.btn{font-size:15px;font-weight:800;color:var(--on);background:var(--cyan);padding:14px 26px;border-radius:12px;text-decoration:none}
+.btn:hover{background:var(--cyan2)}
+.btn.ghost{background:#12263f;color:var(--cyan2);border:1px solid rgba(124,220,245,.28)}
+.f{margin-top:30px;font-size:12.5px;color:var(--faint);line-height:1.6}
+@media(max-width:560px){.hero{padding:40px 0 24px}}
+.demo{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:22px;margin-top:14px}
+.posb{font-size:13.5px;font-weight:800;color:var(--on);background:var(--cyan);border:none;border-radius:10px;padding:11px 16px;cursor:pointer;font-family:inherit;margin:4px 8px 4px 0}
+.posb:hover{background:var(--cyan2)}
+.resetb{font-size:13.5px;font-weight:800;color:var(--cyan2);background:#12263f;border:1px solid rgba(124,220,245,.28);border-radius:10px;padding:11px 16px;cursor:pointer;font-family:inherit;margin:4px 8px 4px 0}
+.resetb:hover{background:#16304f}
+.buildstatus{margin-top:12px;font-size:14px;color:var(--cyan2);min-height:22px;line-height:1.5}
+.qinrow{display:flex;gap:10px;align-items:center;margin-top:10px}
+.qlab{font-size:13px;font-weight:800;color:var(--cyan);white-space:nowrap;width:230px}
+.qin{flex:1;font-size:14px;padding:11px 12px;background:#050b14;color:var(--ink);border:1px solid rgba(124,220,245,.28);border-radius:10px;font-family:inherit;min-width:0}
+.qin:focus{outline:2px solid var(--cyan2);outline-offset:2px}
+@media(max-width:640px){.qinrow{flex-direction:column;align-items:stretch}.qlab{width:auto}}
+</style>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon.ico" sizes="32x32"><link rel="apple-touch-icon" href="/apple-touch-icon.png"></head>
+<div class='topnav'><div class='in'><a class='backbtn' href='#' aria-label='Go back' onclick='if(document.referrer&&document.referrer.indexOf("techclout")>-1){history.back()}else{location.href="../index.html"};return false'>&larr;</a><a class='brand' href='/index.html'><img class='brandlogo' src='/img/logo_dark_header.png' alt='TechClout' style='height:min(30px,6vw);width:auto;display:block'></a><input type='checkbox' id='nv'><label class='burger' for='nv' aria-label='Open menu'><span></span><span></span><span></span><span></span></label><nav><a href='../courses.html'>Courses</a><a href='../library.html'>Library</a></nav></div></div>
+<div class='hero'><div class='wrap'>
+<p class='k'>Lesson 55 lecture note · AI Engineering · FixMyHome</p>
+<h1 class='title'>MCP: the universal tool plug</h1>
+<p class='lead'>Lesson 55 answers the question the first tool raised: who else can call it? MCP, the model context protocol, is the universal plug: write the server once and every compatible client speaks to it. Build the plug, not the wires.</p>
+</div></div>
+<div class='main'>
+<div class='sec'>
+<div class='sechead'><span class='num'>01</span><h2>One plug for every client</h2></div>
+<figure><img src='note_imgs/l55_teaser.png' alt="A wide brass multi-socket wall plate on a workshop wall at night with several differently shaped electric plugs seated side by side in it, their cords hanging down to a cluttered workbench below, warm lamp glow" loading='lazy'>
+<figcaption>The universal socket: one protocol, many clients, every shape of plug. · AI-generated illustration · The TechClout AI course</figcaption></figure>
+<p>Lesson 54 gave FixMyHome a tool with a form. Lesson 55 answers the next question: who else can call it? MCP, the model context protocol, is the universal plug: write the server once and every compatible client speaks to it. One protocol, many clients.</p>
+<p>The spine's animation hangs a universal socket on the wall, plugs devices of every shape into it, and hangs a menu of resources beside the socket. The narration is the rule of the lesson: build the plug, not the wires.</p>
+</div>
+<div class='sec'>
+<div class='sechead'><span class='num'>02</span><h2>Devices of every shape</h2></div>
+<figure><img src='note_imgs/l55_devices.png' alt="An old wooden extension board on a workshop wall powering an anglepoise lamp, a small vintage radio and a desk fan all switched on at once, their cords running down to a cluttered workbench, warm lamp glow" loading='lazy'>
+<figcaption>Every shape of client plugs in and works on the same board. · AI-generated illustration · The TechClout AI course</figcaption></figure>
+<p>Devices of every shape plug into the same socket and work: an editor, a chat client, a test harness, another agent. None of them needs a bespoke wire to FixMyHome, because the protocol is the contract and the server keeps its side of it.</p>
+<p>The pay-off is the one you have been paying toward since lesson 53: the loop did not change when the tool moved behind the plug. Think, act, look, repeat, with the act step now reaching through a standard socket.</p>
+</div>
+<div class='sec'>
+<div class='sechead'><span class='num'>03</span><h2>What rides the plug</h2></div>
+<figure><img src='note_imgs/l55_menu.png' alt="A plain cream card hanging from a small brass hook on a workshop wall directly beside a wide brass multi-socket wall plate with several plugs seated in it, the card blank, warm lamp glow" loading='lazy'>
+<figcaption>The menu beside the socket: resources, prompts and sampling ride the same plug. · AI-generated illustration · The TechClout AI course</figcaption></figure>
+<p>Three things ride the plug, not just tool calls. Resources: files and records a client can read, the tenancy agreement among them. Prompts: ready-made openings a client can list and reuse. Sampling: the server asking a model for help, the traffic running both ways. The menu beside the socket is the point: a client can browse what the server offers before calling anything.</p>
+<p>FixMyHome will lean on all three in time, but the deadline lookup stays the first resident, because it is the tool the loop already knows how to call.</p>
+</div>
+<div class='sec'>
+<div class='sechead'><span class='num'>04</span><h2>The build: a one-tool server</h2></div>
+<figure><img src='note_imgs/l55_build.png' alt="Close view of a hand tightening the last brass screw with a small screwdriver on a new single brass socket box mounted onto a wide brass multi-socket wall plate on a workshop wall, a cord end waiting nearby" loading='lazy'>
+<figcaption>One socket, mounted properly: the server is written once and registered. · AI-generated illustration · The TechClout AI course</figcaption></figure>
+<p>The spine's build makes the plug real: a one-tool MCP server exposing FixMyHome's lookup-the-deadline tool, and a call from the loop built in lesson 53.</p>
+<p>One tool is the right size. The point of the lesson is the wiring, not the catalogue: prove that one tool written once speaks to a client it has never met, and the second tool becomes copywork.</p>
+</div>
+<div class='sec'>
+<div class='sechead'><span class='num'>05</span><h2>Call it from the loop</h2></div>
+<figure><img src='note_imgs/l55_call.png' alt="A hand pushing an electric plug into one socket of a wide brass multi-socket wall plate on a workshop wall, a glowing open laptop sitting on the cluttered workbench below with its light spilling over tools, other plugs already seated" loading='lazy'>
+<figcaption>The round trip: the loop reaches through the plug and the answer comes back. · AI-generated illustration · The TechClout AI course</figcaption></figure>
+<p>The proof is the round trip: the loop lists the server's tools, sees the deadline lookup, calls it, and reads the answer. The same think-act-look trace as lesson 53, printed again with one new line: the tool was reached through the plug.</p>
+<p>When that line appears, FixMyHome has stopped being the only client of its own work. Anything that speaks the protocol can now sit where the loop sat.</p>
+</div>
+<div class='sec'>
+<div class='sechead'><span class='num'>06</span><h2>Build 55: the universal plug card</h2></div>
+
+<div class='tm'><div class='walktitle'>The spine's build step, verbatim</div>
+<div class='filebox'><pre>build a one-tool MCP
+server that exposes
+FixMyHome's
+lookup-the-deadline tool,
+and call it from the
+loop built in L53.
+(45 minutes)</pre></div></div>
+<p>One server, one tool, one client call. The card below holds the record: the server, the tool, the client, the call and the plug.</p>
+
+<div class='demo'>
+<div class='walktitle'>The universal plug card, playable</div>
+<div class='walkdesc'>Enter the server, the tool, the client, the call and the plug. Press build and the card is formatted, dated and ready to file. The worked example shows one tool behind one socket; yours should carry your own server and your own round trip.</div>
+<div class='qinrow'><span class='qlab'>the server</span><input id='ea' class='qin' placeholder="the MCP server you wrote, and what it wraps"></div>
+<div class='qinrow'><span class='qlab'>the tool</span><input id='eb' class='qin' placeholder="the tool it exposes, and the schema it declares"></div>
+<div class='qinrow'><span class='qlab'>the client</span><input id='ec' class='qin' placeholder="who listed the server's tools, and what they saw"></div>
+<div class='qinrow'><span class='qlab'>the call</span><input id='ed' class='qin' placeholder="the round trip through the plug, and what came back"></div>
+<div class='qinrow'><span class='qlab'>the plug</span><input id='ee' class='qin' placeholder="where the server is registered, and who can call it tomorrow"></div>
+<button class='posb' onclick='buildNote()'>BUILD THE UNIVERSAL PLUG CARD</button>
+<button class='resetb' onclick='fillExample()'>SHOW A WORKED CARD</button>
+<div class='filebox' id='notebox'><pre>the card waits for the server, the tool, the client, the call and the plug, then press build</pre></div>
+<div class='buildstatus' id='notestatus'></div>
+</div>
+
+<p>One caution the card teaches: a plug is a promise, not a private line. Once the server is registered, any compatible client can call the tool, so the schema, the errors and the audit trail you built in the gateway lessons are part of the plug too. Never expose a tool whose inputs you would not let a stranger fill.</p>
+
+</div>
+<div class='sec'>
+<div class='sechead'><span class='num'>07</span><h2>Where this lands</h2></div>
+<figure><img src='note_imgs/l56_teaser.png' alt="Close view of a hand filing a cream index card into the open top drawer of a small wooden card-file cabinet on a dark wooden desk, loose index cards beside it and a row of brass drawer pulls below, brass lamp glow" loading='lazy'>
+<figcaption>Next lesson: the context window is a small desk; file what falls off. · AI-generated illustration · The TechClout AI course</figcaption></figure>
+<p>The plug is in and the loop called through it. Lesson 56 faces the desk's other limit: the context window is small, and FixMyHome must remember. A memory system files what falls off and hands it back on demand, and a planner cuts big goals into numbered cards. File what falls off.</p>
+<p>Pin the universal plug card beside the first tool card. Then open lesson 56, because the desk is already full: the loop, the tool and the plug all produce paper, and the filing has to start somewhere.</p>
+</div>
+
+<div class='btnrow'><a class='btn' href='../ai-engineering.html'>Back to the course</a></div>
+</div>
+<script>
+var MO = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+function esc(s){
+ return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+}
+function dateline(){
+ var d = new Date();
+ return d.getDate() + ' ' + MO[d.getMonth()] + ' ' + d.getFullYear();
+}
+function buildNote(){
+ var f = ['ea','eb','ec','ed','ee'].map(function(id){ return document.getElementById(id).value.trim(); });
+ if (f.some(function(v){ return !v; })){
+  document.getElementById('notestatus').textContent = 'all five fields need an answer: the server, the tool, the client, the call and the plug';
+  return;
+ }
+ var t = 'PROJECT CARD · THE UNIVERSAL PLUG · ' + dateline() + '\n';
+ t += '  the server ..... ' + esc(f[0]) + '\n';
+ t += '  the tool ....... ' + esc(f[1]) + '\n';
+ t += '  the client ..... ' + esc(f[2]) + '\n';
+ t += '  the call ....... ' + esc(f[3]) + '\n';
+ t += '  the plug ....... ' + esc(f[4]) + '\n';
+ t += '  build the plug, not the wires';
+ document.getElementById('notebox').innerHTML = '<pre>' + t + '</pre>';
+ document.getElementById('notestatus').textContent = 'card built: the plug is in; FixMyHome\'s tool speaks one protocol to every client';
+}
+function fillExample(){
+ document.getElementById('ea').value = "the server: a one-tool MCP server wrapping FixMyHome's deadline lookup, written once this evening";
+ document.getElementById('eb').value = "the tool: lookup-the-deadline, exposed over the protocol with its schema declared once";
+ document.getElementById('ec').value = "the client: the loop from lesson 53 listed the server's tools and saw the deadline lookup";
+ document.getElementById('ed').value = "the call: one FixMyHome task ran the tool through the plug; the answer came back inside the loop";
+ document.getElementById('ee').value = "the plug: the server registered in the project config, so any compatible client can call it tomorrow";
+ document.getElementById('notestatus').textContent = "this is the shape of a finished card, not yours: replace all five fields with your own server and round trip";
+}
+</script>
+<script>
+/* tutor dashboard door (3 Nov 2026) */
+(function(){var n=document.querySelector('.topnav nav');if(!n)return;fetch('/api/me',{cache:'no-store'}).then(function(r){return r.json()}).then(function(m){if(m&&m.ok&&m.is_admin&&!n.querySelector('.dashlink')){var a=document.createElement('a');a.href='/admin';a.className='dashlink';a.textContent='Dashboard';n.appendChild(a)}}).catch(function(){})})();
+</script></body>
+</html>

@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang='en'>
+<head>
+<meta charset='utf-8'>
+<meta name='viewport' content='width=device-width, initial-scale=1'>
+<meta name='description' content="Lesson 24 of the TechClout AI Engineering course: how a language model is born, from the river of books to the charm school, the knowledge cutoff, and the model interview build.">
+<title>Text into numbers: chips, counts, coordinates · TechClout</title>
+<style>
+:root{--bg:#0a1626;--panel:#0f2033;--ink:#f4fbff;--muted:#9dbdd4;--faint:#6d93ab;--cyan:#2cc3ea;--cyan2:#7fdcf5;--line:rgba(124,220,245,.16);--on:#0b1b31}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font-family:Tahoma,'Segoe UI',Verdana,sans-serif;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+.topnav{position:sticky;top:0;z-index:10;background:rgba(10,22,38,.94);border-bottom:1px solid rgba(124,220,245,.12)}
+.topnav .in{max-width:1080px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;padding:18px 24px}
+.brand{font-weight:800;font-size:17px;color:var(--ink);text-decoration:none;letter-spacing:.02em}
+.brand i{display:inline-block;width:10px;height:10px;border-radius:3px;background:var(--cyan);margin-right:9px}
+.topnav nav a{color:var(--muted);font-size:14px;font-weight:600;text-decoration:none;margin-left:24px}
+.topnav nav a:hover{color:var(--cyan2)}
+a:focus-visible{outline:2px solid var(--cyan2);outline-offset:3px;border-radius:6px}
+.hero{padding:56px 0 34px}
+.main{max-width:900px;margin:0 auto;padding:0 24px 70px}
+.k{font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--cyan)}
+h1.title{font-size:clamp(26px,4.4vw,38px);line-height:1.15;font-weight:800;letter-spacing:-.02em;margin:12px 0 22px;max-width:820px}
+.lead{font-size:17px;color:var(--muted);line-height:1.6;max-width:720px}
+.sec{margin-top:56px}
+.sechead{display:flex;align-items:baseline;gap:14px;margin-bottom:18px}
+.sechead .num{font-size:13px;font-weight:800;color:var(--cyan);letter-spacing:.08em}
+.sechead h2{font-size:24px;font-weight:800;letter-spacing:-.01em}
+.sec p{font-size:16px;color:var(--muted);line-height:1.7;max-width:720px;margin:0 0 16px}
+.sec p code,.sec li code{font-family:'SF Mono',Menlo,Consolas,monospace;font-size:14px;background:#0c1c30;color:var(--cyan2);padding:2px 7px;border-radius:6px;border:1px solid rgba(124,220,245,.18)}
+.sec li{font-size:16px;color:var(--muted);line-height:1.7;margin:0 0 12px;max-width:720px}
+.sec ol{padding-left:22px}
+.sec strong{color:var(--ink);font-weight:700}
+.sec a{color:var(--cyan2);text-decoration:underline}
+figure{margin:20px 0}
+figure img{width:100%;border-radius:14px;display:block;border:1px solid rgba(124,220,245,.14)}
+figcaption{font-size:12.5px;color:var(--faint);margin-top:8px;line-height:1.5}
+.tm{background:#08111f;border:1px solid rgba(124,220,245,.28);border-radius:14px;padding:18px 18px 14px;margin:8px 0 18px;max-width:760px}
+.filebox{font-family:'SF Mono',Menlo,Consolas,monospace;font-size:13.5px;color:#bfeaf6;background:#050b14;border-radius:10px;padding:14px;min-height:96px;line-height:1.7;white-space:pre-wrap;border:1px solid rgba(124,220,245,.12)}
+.walktitle{font-size:15px;font-weight:800;color:var(--cyan2);margin-bottom:6px}
+.walkdesc{font-size:14.5px;color:var(--muted);line-height:1.6}
+.btnrow{display:flex;gap:14px;margin-top:30px;flex-wrap:wrap}
+.btn{font-size:15px;font-weight:800;color:var(--on);background:var(--cyan);padding:14px 26px;border-radius:12px;text-decoration:none}
+.btn:hover{background:var(--cyan2)}
+.btn.ghost{background:#12263f;color:var(--cyan2);border:1px solid rgba(124,220,245,.28)}
+.f{margin-top:30px;font-size:12.5px;color:var(--faint);line-height:1.6}
+@media(max-width:560px){.hero{padding:40px 0 24px}}
+.demo{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:22px;margin-top:14px}
+.posb{font-size:13.5px;font-weight:800;color:var(--on);background:var(--cyan);border:none;border-radius:10px;padding:11px 16px;cursor:pointer;font-family:inherit;margin:4px 8px 4px 0}
+.posb:hover{background:var(--cyan2)}
+.resetb{font-size:13.5px;font-weight:800;color:var(--cyan2);background:#12263f;border:1px solid rgba(124,220,245,.28);border-radius:10px;padding:11px 16px;cursor:pointer;font-family:inherit;margin:4px 8px 4px 0}
+.resetb:hover{background:#16304f}
+.buildstatus{margin-top:12px;font-size:14px;color:var(--cyan2);min-height:22px;line-height:1.5}
+.qinrow{display:flex;gap:10px;align-items:center;margin-top:10px}
+.qlab{font-size:13px;font-weight:800;color:var(--cyan);white-space:nowrap;width:230px}
+.qin{flex:1;font-size:14px;padding:11px 12px;background:#050b14;color:var(--ink);border:1px solid rgba(124,220,245,.28);border-radius:10px;font-family:inherit;min-width:0}
+.qin:focus{outline:2px solid var(--cyan2);outline-offset:2px}
+@media(max-width:640px){.qinrow{flex-direction:column;align-items:stretch}.qlab{width:auto}}
+
+.backbtn{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border:1px solid rgba(124,220,245,.25);border-radius:8px;color:var(--cyan2);font-size:16px;text-decoration:none;flex:none}.backbtn:hover{background:rgba(124,220,245,.08)}.burger{display:none;cursor:pointer;padding:8px 6px;border:1px solid rgba(124,220,245,.25);border-radius:8px;flex:none}.burger span{display:block;width:20px;height:2px;background:var(--cyan2);margin:3px 0;border-radius:2px}#nv{display:none}@media(max-width:560px){.topnav .in{flex-wrap:wrap}.burger{display:block}.topnav nav{display:none;flex-direction:column;align-items:stretch;width:100%;margin-top:12px;padding:6px;background:var(--panel);border:1px solid var(--line);border-radius:10px}.topnav nav a{display:block;margin:0;padding:10px 12px;border-radius:8px;font-size:15px}}#nv:checked ~ nav{display:flex}</style>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon.ico" sizes="32x32"><link rel="apple-touch-icon" href="/apple-touch-icon.png"></head>
+<body>
+<div class='topnav'><div class='in'><a class='backbtn' href='#' aria-label='Go back' onclick='if(document.referrer&&document.referrer.indexOf("techclout")>-1){history.back()}else{location.href="../index.html"};return false'>&larr;</a><a class='brand' href='/index.html'><img class='brandlogo' src='/img/logo_dark_header.png' alt='TechClout' style='height:min(30px,6vw);width:auto;display:block'></a><input type='checkbox' id='nv'><label class='burger' for='nv' aria-label='Open menu'><span></span><span></span><span></span><span></span></label><nav><a href='../courses.html'>Courses</a><a href='../library.html'>Library</a></nav></div></div>
+
+<div class='hero'><div class='wrap'>
+<p class='k'>Lesson 33 lecture note · AI Engineering · FixMyHome</p>
+<h1 class='title'>Text into numbers: chips, counts, coordinates</h1>
+<p class='lead'>Lesson 32 priced the big models. Today the bill is paid in a currency you have never seen minted: before any transformer reads a word, the word becomes numbers, and the way it becomes numbers decides a lot. Meaning gets compressed stepwise, chips first, counts next, coordinates last, and subwords keep rare words from being invisible. The build tokenizes one tenant complaint two ways and counts what each cut.</p>
+</div></div>
+<div class='main'>
+
+<div class='sec'>
+<div class='sechead'><span class='num'>01</span><h2>A sentence, chopped</h2></div>
+<figure><img src='note_imgs/l33_teaser.png' alt="A large worn wooden chopping board on a dark workbench covered with small hand-cut wooden chits and chips, a cleaver resting beside a neat row of freshly cut chips" loading='lazy'>
+<figcaption>Before the model sees words, the words are cut into chips. · AI-generated illustration · The TechClout AI course</figcaption></figure>
+<p>A transformer computes with numbers, never with words, so the very first machine in the pipeline is a knife. The tokenizer takes your sentence and chops it into pieces called tokens, the chips on the board, and each chip gets a number. Everything you studied in lessons 27 to 32, the attention, the heads, the tower, runs on that numbered stream, never on the sentence itself.</p>
+<p>The screen carries two words, meaning compressed, and the compression is the point: the chips are not the meaning, they are the smallest carriers the model can count with. Get the chopping wrong and everything downstream inherits the mistake, which is why this lesson stops and studies the knife before the arithmetic.</p>
+</div>
+
+<div class='sec'>
+<div class='sechead'><span class='num'>02</span><h2>Chips: what a token is</h2></div>
+<figure><img src='note_imgs/l33_chips.png' alt="A neat single row of small blank wooden chits laid out with even gaps across a dark workbench, a sharp bench knife resting at the end of the row" loading='lazy'>
+<figcaption>Beat one: the sentence laid out one chip per piece, gaps and all. · AI-generated illustration · The TechClout AI course</figcaption></figure>
+<p>A token is whatever the knife decided is one piece: sometimes a whole word, sometimes part of a word, sometimes a lone punctuation mark. The naive cut is at spaces, and it feels obvious, but it is wrong in ways the build will make you count. Chips are the unit of billing, of context windows, of attention cost; when a product prices per token or quotes a context length, it is counting these chips.</p>
+<p>Two properties matter before anything else. Every chip comes from a fixed menu, the model's vocabulary, which was learned from its training text, and every sentence the model will ever read is rebuilt from that one menu. A word absent from the menu is not a failure of the model; it is a failure of the knife, and the next section's trick is how good knives avoid it.</p>
+</div>
+
+<div class='sec'>
+<div class='sechead'><span class='num'>03</span><h2>Counts: the bag and the bars</h2></div>
+<figure><img src='note_imgs/l33_bag.png' alt="Small wooden chips gathered into tight stacks of different heights arranged in a line on a dark workbench, a canvas tally bag slumped beside them" loading='lazy'>
+<figcaption>Beat two: the chips counted into a bag, the counts rising into bars. · AI-generated illustration · The TechClout AI course</figcaption></figure>
+<p>The first numbers a sentence produces are counts: how many times each chip appears. The animation sweeps the chips into a bag and stands the counts up as bars, the simplest picture of a text that exists. This bag of counts powered a generation of models before transformers, and it still explains a hard truth: a bag knows what was said but nothing about the order it was said in, which is exactly the limitation the transformer's positional encoding answered in lesson 29.</p>
+<p>The bars are also your first vocabulary statistics, and they explain why the menu looks the way it does. Common chips have towering bars and rare ones barely rise, so a vocabulary learned from frequency alone would spend its slots on the common and drop the rare. Watch the bars when you think about model size: the vocabulary is a budget, and every chip in it was a slot somebody chose to spend.</p>
+</div>
+
+<div class='sec'>
+<div class='sechead'><span class='num'>04</span><h2>Coordinates: the meaning map</h2></div>
+<figure><img src='note_imgs/l33_map.png' alt="A large cork notice board on a workshop wall, brass map pins clustered into loose distinct groups, thread joining pins in the same cluster, a few outliers standing alone" loading='lazy'>
+<figcaption>Beat three: the bars become points, and similar words land together. · AI-generated illustration · The TechClout AI course</figcaption></figure>
+<p>Counts say what was said, not what it means, so the last step turns each chip into coordinates, a point in a space with thousands of dimensions. The pin board is the honest picture: every chip is a pin, and the model was trained so that pins used in similar ways end up in the same cluster. Landlord and tenant land near each other; damp and mould are neighbours; the thread between pins is what the training found, not what anybody drew.</p>
+<p>These coordinate lists, the embeddings, are the actual input to the tower you built in lesson 30. The geometry is the meaning: distance stands in for similarity, direction can carry relationship, and everything the model ever learns about language is written as movement in this space. When a later lesson talks about a model "knowing" something, it knows it as shape here.</p>
+</div>
+
+<div class='sec'>
+<div class='sechead'><span class='num'>05</span><h2>Subwords: the long word split</h2></div>
+<figure><img src='note_imgs/l33_split.png' alt="One long wooden chit cut cleanly into two shorter pieces lying side by side on a dark workbench, a fine saw and fresh sawdust just beyond the cut" loading='lazy'>
+<figcaption>A long word split into two syllable chips it can build from. · AI-generated illustration · The TechClout AI course</figcaption></figure>
+<p>The knife's cleverest trick is cutting long words into reusable pieces, subwords, instead of carving a slot for every word in the language. The animation splits one long chip into two syllable chips, and the reason is arithmetic: no vocabulary can hold every word, but a few hundred pieces can rebuild millions of them. condensation becomes smaller known pieces; the model has seen each piece thousands of times, so nothing a customer writes arrives invisible.</p>
+<p>This is also why rare-word behaviour surprises people. A model can be fluent about contracts and stumble on a made-up product name, because the name arrives as unfamiliar pieces rebuilt on the fly. The knife is not magic; it is a fixed menu plus a splitting rule, and knowing that rule is the difference between being confused by tokenization and diagnosing it.</p>
+</div>
+
+<div class='sec'>
+<div class='sechead'><span class='num'>06</span><h2>The build: one complaint, two tokenizers</h2></div>
+<figure><img src='note_imgs/l33_build.png' alt="A person's hands sorting small blank wooden chips into two separate rows on a dark workbench, one longer row and one shorter row separated by a steel rule" loading='lazy'>
+<figcaption>Two knives, one sentence: the chips counted in two rows. · AI-generated illustration · The TechClout AI course</figcaption></figure>
+<p>The spine's build makes the knife personal. Take one FixMyHome tenant complaint and cut it two ways: the naive way, splitting at every space, and a real tokenizer from a working library. Count the chips each way produced, then write which tokenizer understood the long words better and why. The two rows of chips above are the shape of the answer before you compute it.</p>
+<p>Give the build forty-five minutes and use whatever tokenizer your notebook already has. The deliverable is the count and the reason, not a treatise: a complaint, two numbers, and one honest sentence about which knife knew more.</p>
+</div>
+
+<div class='sec'>
+<div class='sechead'><span class='num'>07</span><h2>Build 33: the tokenizer comparison</h2></div>
+<div class='tm'><div class='walktitle'>The spine's build step, verbatim</div>
+<div class='filebox'><pre>tokenize one tenant complaint two ways
+(whitespace and a real tokenizer), count
+the chips, and write which tokenizer
+understood the long words better and why.</pre></div></div>
+<p>One complaint, two knives, two counts. The card below holds the record: what you fed them, how many chips each produced, which knife understood the long words better, and the one-line why.</p>
+
+<div class='demo'>
+<div class='walktitle'>The tokenizer comparison, playable</div>
+<div class='walkdesc'>Enter the complaint you tokenized, how many chips each cut produced, which tokenizer understood the long words better, and your one-line why. Press build and the card is formatted, dated and ready to pin. The worked example shows the shape; yours should carry your own two counts.</div>
+<div class='qinrow'><span class='qlab'>the complaint</span><input id='cp' class='qin' placeholder="the sentence you cut both ways"></div>
+<div class='qinrow'><span class='qlab'>whitespace said</span><input id='ws' class='qin' placeholder="the space-splitter's chip count"></div>
+<div class='qinrow'><span class='qlab'>real tokenizer said</span><input id='rt' class='qin' placeholder="the real tokenizer's chip count"></div>
+<div class='qinrow'><span class='qlab'>long words won by</span><input id='lw' class='qin' placeholder="which knife handled the long words better"></div>
+<div class='qinrow'><span class='qlab'>why · one line</span><input id='wy' class='qin' placeholder="the reason in your own words"></div>
+<button class='posb' onclick='buildNote()'>BUILD THE COMPARISON CARD</button>
+<button class='resetb' onclick='fillExample()'>SHOW A WORKED CARD</button>
+<div class='filebox' id='notebox'><pre>the card waits for the complaint, both counts and the why, then press build</pre></div>
+<div class='buildstatus' id='notestatus'></div>
+</div>
+
+<p>If both knives produced the same count, check whether your complaint was too easy: short common words cut identically, and the lesson's point lives in the long and rare ones. Feed a second complaint with one genuinely long word and count again before logging a tie.</p>
+</div>
+
+<div class='sec'>
+<div class='sechead'><span class='num'>08</span><h2>Where this lands</h2></div>
+<figure><img src='note_imgs/l34_teaser.png' alt="A worn leather tool belt hanging from a peg on a workshop wall, every loop filled with a different single-purpose hand tool" loading='lazy'>
+<figcaption>Next lesson: many small machines, one toolbelt. · AI-generated illustration · The TechClout AI course</figcaption></figure>
+<p>You can now walk a sentence all the way to the model's front door: chopped into chips, counted into bars, placed as pins on the meaning map, with subwords catching the words the menu missed. Lesson 34 steps back from the pipeline and looks at the jobs small models did well before the big models arrived, and the toolbelt the big model now carries them on.</p>
+<p>Pin the comparison card. Then open lesson 34, because every chip you counted today is the raw material those classic jobs were built to sort.</p>
+</div>
+
+<div class='btnrow'><a class='btn' href='../ai-engineering.html'>Back to the course</a></div>
+</div>
+
+<script>
+var MO = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+function esc(s){
+ return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+}
+function dateline(){
+ var d = new Date();
+ return d.getDate() + ' ' + MO[d.getMonth()] + ' ' + d.getFullYear();
+}
+function buildNote(){
+ var f = ['cp','ws','rt','lw','wy'].map(function(id){ return document.getElementById(id).value.trim(); });
+ if (f.some(function(v){ return !v; })){
+  document.getElementById('notestatus').textContent = 'all five fields need an answer: complaint, both counts, the winner, the why';
+  return;
+ }
+ var t = 'PROJECT CARD · TOKENIZER COMPARISON · ' + dateline() + '\n';
+ t += '  complaint ........ ' + esc(f[0]) + '\n';
+ t += '  whitespace said .. ' + esc(f[1]) + '\n';
+ t += '  real tokenizer ... ' + esc(f[2]) + '\n';
+ t += '  long words won by  ' + esc(f[3]) + '\n';
+ t += '  why .............. ' + esc(f[4]) + '\n';
+ t += '  meaning, compressed · chips first, coordinates second';
+ document.getElementById('notebox').innerHTML = '<pre>' + t + '</pre>';
+ document.getElementById('notestatus').textContent = 'card built: pin it beside the one-pager; every number downstream starts here';
+}
+function fillExample(){
+ document.getElementById('cp').value = "the tenant reports condensation on the bedroom window every morning";
+ document.getElementById('ws').value = "whitespace cut the complaint into 10 chips, one per word and punctuation mark";
+ document.getElementById('rt').value = "the real tokenizer cut it into 14 chips, splitting the long words into known pieces";
+ document.getElementById('lw').value = "the real tokenizer: it rebuilt condensation from small pieces it had seen thousands of times";
+ document.getElementById('wy').value = "whitespace only knows whole words, so a long rare word arrives unseen; subwords rebuild it from parts the training data supplied";
+ document.getElementById('notestatus').textContent = "this is the shape of a finished card, not yours: replace all five fields with your own complaint and counts";
+}
+</script>
+<script>
+/* tutor dashboard door (3 Nov 2026) */
+(function(){var n=document.querySelector('.topnav nav');if(!n)return;fetch('/api/me',{cache:'no-store'}).then(function(r){return r.json()}).then(function(m){if(m&&m.ok&&m.is_admin&&!n.querySelector('.dashlink')){var a=document.createElement('a');a.href='/admin';a.className='dashlink';a.textContent='Dashboard';n.appendChild(a)}}).catch(function(){})})();
+</script></body>
+</html>

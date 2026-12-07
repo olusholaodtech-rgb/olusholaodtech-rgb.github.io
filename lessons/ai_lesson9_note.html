@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang='en'>
+<head>
+<meta charset='utf-8'>
+<meta name='viewport' content='width=device-width, initial-scale=1'>
+<title>Numbers in rows and boxes: the grid is the machine's shape · TechClout</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<style>
+:root{--bg:#0a1626;--panel:#0f2033;--ink:#f4fbff;--muted:#9dbdd4;--faint:#6d93ab;--cyan:#2cc3ea;--cyan2:#7fdcf5;--line:rgba(124,220,245,.16);--on:#0b1b31}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font-family:-apple-system,'Segoe UI','Trebuchet MS',Verdana,sans-serif;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+.topnav{position:sticky;top:0;z-index:10;background:rgba(10,22,38,.94);border-bottom:1px solid rgba(124,220,245,.12)}
+.topnav .in{max-width:1080px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;padding:18px 24px}
+.brand{font-weight:800;font-size:17px;color:var(--ink);text-decoration:none;letter-spacing:.02em}
+.brand i{display:inline-block;width:10px;height:10px;border-radius:3px;background:var(--cyan);margin-right:9px}
+.topnav nav a{color:var(--muted);font-size:14px;font-weight:600;text-decoration:none;margin-left:24px}
+.topnav nav a:hover{color:var(--cyan2)}
+a:focus-visible{outline:2px solid var(--cyan2);outline-offset:3px;border-radius:6px}
+.hero{padding:56px 0 34px}
+.main{max-width:900px;margin:0 auto;padding:0 24px 70px}
+.k{font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--cyan)}
+h1.title{font-size:clamp(26px,4.4vw,38px);line-height:1.15;font-weight:800;letter-spacing:-.02em;margin:12px 0 22px;max-width:820px}
+.lead{font-size:17px;color:var(--muted);line-height:1.6;max-width:720px}
+.sec{margin-top:56px}
+.sechead{display:flex;align-items:baseline;gap:14px;margin-bottom:18px}
+.sechead .num{font-size:13px;font-weight:800;color:var(--cyan);letter-spacing:.08em}
+.sechead h2{font-size:24px;font-weight:800;letter-spacing:-.01em}
+.sec p{font-size:16px;color:var(--muted);line-height:1.7;max-width:720px;margin:0 0 16px}
+.sec p code,.sec li code{font-family:'SF Mono',Menlo,Consolas,monospace;font-size:14px;background:#0c1c30;color:var(--cyan2);padding:2px 7px;border-radius:6px;border:1px solid rgba(124,220,245,.18)}
+.sec li{font-size:16px;color:var(--muted);line-height:1.7;margin:0 0 12px;max-width:720px}
+.sec ol{padding-left:22px}
+.sec strong{color:var(--ink);font-weight:700}
+.sec a{color:var(--cyan2);text-decoration:underline}
+figure{margin:20px 0}
+figure img{width:100%;border-radius:14px;display:block;border:1px solid rgba(124,220,245,.14)}
+figcaption{font-size:12.5px;color:var(--faint);margin-top:8px;line-height:1.5}
+.tm{background:#08111f;border:1px solid rgba(124,220,245,.28);border-radius:14px;padding:18px 18px 14px;margin:8px 0 18px;max-width:760px}
+.tmv{display:flex;gap:14px;flex-wrap:wrap;margin-top:10px}
+.tmv button{font-size:13.5px;font-weight:800;color:var(--on);background:var(--cyan);border:none;border-radius:10px;padding:11px 16px;cursor:pointer}
+.tmv button:hover{background:var(--cyan2)}
+.tmv button.ghost{background:#12263f;color:var(--cyan2);border:1px solid rgba(124,220,245,.28)}
+.filebox{font-family:'SF Mono',Menlo,Consolas,monospace;font-size:13.5px;color:#bfeaf6;background:#050b14;border-radius:10px;padding:14px;min-height:96px;line-height:1.7;white-space:pre-wrap;border:1px solid rgba(124,220,245,.12)}
+.walktitle{font-size:15px;font-weight:800;color:var(--cyan2);margin-bottom:6px}
+.walkdesc{font-size:14.5px;color:var(--muted);line-height:1.6}
+.tstatus{font-size:13px;color:var(--faint);margin-top:10px;min-height:18px}
+.btnrow{display:flex;gap:14px;margin-top:30px;flex-wrap:wrap}
+.btn{font-size:15px;font-weight:800;color:var(--on);background:var(--cyan);padding:14px 26px;border-radius:12px;text-decoration:none}
+.btn:hover{background:var(--cyan2)}
+.btn.ghost{background:#12263f;color:var(--cyan2);border:1px solid rgba(124,220,245,.28)}
+.f{margin-top:30px;font-size:12.5px;color:var(--faint);line-height:1.6}
+@media(max-width:560px){.hero{padding:40px 0 24px}}
+</style>
+
+<body>
+<div class='topnav'><div class='in'><a class='brand' href='/index.html'><img class='brandlogo' src='/img/logo_dark_header.png' alt='TechClout' style='height:min(30px,6vw);width:auto;display:block'></a><nav><a href='../courses.html'>Courses</a><a href='../library.html'>Library</a></nav></div></div>
+<div class='main'>
+<div class='hero'>
+<div class='k'>Lesson 9 lecture note · AI Engineering · FixMyHome</div>
+<h1 class='title'>Numbers in rows and boxes: the grid is the machine's shape</h1>
+<p class='lead'>Lesson 9 in one line: data lives in grids, a matrix is a grid that moves, stretches and squashes other grids, and deep learning turns out to be grids all the way down. By the end you will have reshaped FixMyHome's own numbers and multiplied two grids into one, by hand and in the notebook.</p>
+</div>
+
+<div class='sec'>
+<div class='sechead'><span class='num'>01</span><h2>A spreadsheet flattens into a grid</h2></div>
+<figure><img src='note_imgs/l9_hero.jpg' alt='A laptop screen glowing with a soft grid of numbers in neat rows and columns at night' loading='lazy'><figcaption>Every table you have ever seen is already a matrix in disguise. · AI-generated illustration · The TechClout AI course</figcaption></figure>
+<p>Look at anything you have ever put in rows: a report log, a class register, a bank statement. Rows and columns. That shape has a formal name, a <strong>matrix</strong>, and machines are unusually good at it. While a sentence is read one word at a time, a grid is taken in whole, at once.</p>
+<p>Words on screen for this lesson: <strong>GRIDS DO THE WORK</strong>. Hold that thought; everything in module 2 earns it.</p>
+</div>
+
+<div class='sec'>
+<div class='sechead'><span class='num'>02</span><h2>A matrix moves, stretches and squashes</h2></div>
+<figure><img src='note_imgs/l9_stretch.jpg' alt='Hands pulling a translucent sheet printed with a square grid wider in one direction' loading='lazy'><figcaption>One matrix, applied to a grid, and the whole space stretches. · AI-generated illustration · The TechClout AI course</figcaption></figure>
+<p>A matrix is not just storage. Multiply a grid <strong>by</strong> a matrix and the grid transforms: stretched wider in one direction, squashed in another, turned, flattened. The same ten numbers, reshaped from two rows of five into five rows of two, stop being two lists and become five reports. The shape carries the meaning.</p>
+<p>This is why reshaping is not a tidy-up. It is you deciding what the machine should treat as one thing.</p>
+</div>
+
+<div class='sec'>
+<div class='sechead'><span class='num'>03</span><h2>Even pictures are grids</h2></div>
+<figure><img src='note_imgs/l9_photo.jpg' alt='A printed photograph, half sharp and half dissolving into a grid of small squares' loading='lazy'><figcaption>A photo under the grid: every picture is numbers in rows and boxes. · AI-generated illustration · The TechClout AI course</figcaption></figure>
+<p>Take any photo and lay a fine grid over it. Each small square holds three numbers: how much red, how much green, how much blue. A photograph is a matrix wearing a picture. A video is grids in sequence. Sound can be drawn as one too.</p>
+<p>Say it once and believe it: deep learning is <strong>grids all the way down</strong>. When a model in lesson 8 answered your letter, inside that data centre, grids were multiplying.</p>
+</div>
+
+<div class='sec'>
+<div class='sechead'><span class='num'>04</span><h2>Two grids multiply into one</h2></div>
+<figure><img src='note_imgs/l9_multiply.jpg' alt='Two printed tables of numbers with pencil arrows crossing rows to columns' loading='lazy'><figcaption>Row meets column: the crossing is the whole method. · AI-generated illustration · The TechClout AI course</figcaption></figure>
+<p>Matrix multiplication sounds fearsome and works like this: a row of the first grid crosses a column of the second, each pair of numbers multiplies, the products add, and one number lands where the row and column meet. Dots travelling row-times-column, over and over, until the new grid is full.</p>
+<p>Rows of the first must match columns of the second in length, which is why shapes matter. A 2x5 grid multiplied by a 5x2 grid gives a 2x2. Those four numbers are five reports squeezed into four crossings.</p>
+</div>
+
+<div class='sec'>
+<div class='sechead'><span class='num'>05</span><h2>Try the reshape and the multiply here</h2></div>
+<p>These are FixMyHome's numbers: five reports, each with days waiting and rooms affected. Lay them out both ways and multiply.</p>
+<div class='demo'>
+<button class='posb' id='g25'>SHOW THE 2x5 GRID</button>
+<button class='posb' id='g52'>SHOW THE 5x2 GRID</button>
+<button class='posb' id='gmul'>MULTIPLY</button>
+<button class='resetb' id='gres'>RESET</button>
+<div class='filebox' id='gbox'>press SHOW THE 2x5 GRID to lay FixMyHome's five reports out in rows</div>
+<div class='buildstatus' id='gstatus'></div>
+</div>
+</div>
+
+<div class='sec'>
+<div class='sechead'><span class='num'>06</span><h2>Build 9: reshape FixMyHome's numbers</h2></div>
+<figure><img src='note_imgs/l9_log.jpg' alt='An open handwritten report log with dates, rooms and damp observations' loading='lazy'><figcaption>Build 9: ten numbers straight from the report log. · AI-generated illustration · The TechClout AI course</figcaption></figure>
+<p>Playground and pencil, 30 to 45 minutes. You will need the notebook you saved in lesson 4.</p>
+<p><strong>1.</strong> Open your notebook and start a new cell. <strong>2.</strong> Copy these seven lines and run them once:</p>
+<pre>1  import numpy as np
+2  days  = np.array([12, 7, 3, 21, 8])
+3  rooms = np.array([1, 2, 1, 3, 2])
+4  grid    = np.vstack([days, rooms])   # 2 rows of 5
+5  flipped = grid.T                     # 5 rows of 2
+6  product = grid @ flipped             # 2 by 2
+7  print(product)</pre>
+<p><strong>3.</strong> Read the 2x5 grid out loud: two rows, five reports. <strong>4.</strong> Read the 5x2 grid: five reports, each carrying its days and its rooms. <strong>5.</strong> Run the multiply and read the 2x2 that comes out. <strong>6.</strong> On paper, write one line: what does each of the four numbers in the 2x2 count? There is no trick answer; the honest line is the point. <strong>7.</strong> Swap three of the numbers for your own log's real figures and run again. The grids change; the crossing never does.</p>
+<figure><img src='note_imgs/l9_you.jpg' alt='A learner writing one line in a notebook beside a laptop showing a glowing grid' loading='lazy'><figcaption>One line in your own words, dated, next to first_call.txt. · AI-generated illustration · The TechClout AI course</figcaption></figure>
+<p>Next up, lesson 10: slopes and rates, the only bit of algebra a model really leans on.</p>
+</div>
+</div>
+
+<script>
+(function(){
+function el(id){return document.getElementById(id);}
+var A=[[12,7,3,21,8],[1,2,1,3,2]];
+var B=[[12,1],[7,2],[3,1],[21,3],[8,2]];
+function show2x5(){
+ el('gbox').textContent='grid A, 2 rows of 5:\nrow 1 (days waiting):   12   7   3  21   8\nrow 2 (rooms affected):  1   2   1   3   2\n\nfive reports laid flat.';
+ el('gstatus').textContent='';
+}
+function show5x2(){
+ el('gbox').textContent='grid B, 5 rows of 2 (one report per row):\n 12   1\n  7   2\n  3   1\n 21   3\n  8   2\n\nthe same ten numbers, standing up.';
+ el('gstatus').textContent='';
+}
+function multiply(){
+ var p=[[0,0],[0,0]];
+ for(var i=0;i<2;i++)for(var j=0;j<2;j++){var s=0;for(var k=0;k<5;k++){s+=A[i][k]*B[k][j];}p[i][j]=s;}
+ el('gbox').textContent='A x B, a 2x2 grid:\nrow 1 x col 1: '+p[0][0]+'\nrow 1 x col 2: '+p[0][1]+'\nrow 2 x col 1: '+p[1][0]+'\nrow 2 x col 2: '+p[1][1]+'\n\neach crossing added five products. four numbers hold all five reports.';
+ el('gstatus').textContent='row meets column, five products add, one number lands. that is the whole method.';
+}
+el('g25').addEventListener('click',show2x5);
+el('g52').addEventListener('click',show5x2);
+el('gmul').addEventListener('click',function(){ if(!el('gbox').textContent) return; multiply(); });
+el('gres').addEventListener('click',function(){
+ el('gbox').textContent='press SHOW THE 2x5 GRID to lay FixMyHome\'s five reports out in rows';
+ el('gstatus').textContent='';
+});
+})();
+</script>
+</body>
+</html>

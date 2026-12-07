@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang='en'>
+<head>
+<meta charset='utf-8'>
+<meta name='viewport' content='width=device-width, initial-scale=1'>
+<title>The only Python an AI app needs: five tools and one habit · TechClout</title>
+<style>
+:root{--bg:#0a1626;--panel:#0f2033;--ink:#f4fbff;--muted:#9dbdd4;--faint:#6d93ab;--cyan:#2cc3ea;--cyan2:#7fdcf5;--line:rgba(124,220,245,.16);--on:#0b1b31}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font-family:Tahoma,'Segoe UI',Verdana,sans-serif;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+.topnav{position:sticky;top:0;z-index:10;background:rgba(10,22,38,.94);border-bottom:1px solid rgba(124,220,245,.12)}
+.topnav .in{max-width:1080px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;padding:18px 24px}
+.brand{font-weight:800;font-size:17px;color:var(--ink);text-decoration:none;letter-spacing:.02em}
+.brand i{display:inline-block;width:10px;height:10px;border-radius:3px;background:var(--cyan);margin-right:9px}
+.topnav nav a{color:var(--muted);font-size:14px;font-weight:600;text-decoration:none;margin-left:24px}
+.topnav nav a:hover{color:var(--cyan2)}
+a:focus-visible{outline:2px solid var(--cyan2);outline-offset:3px;border-radius:6px}
+.hero{padding:56px 0 34px}
+.main{max-width:900px;margin:0 auto;padding:0 24px 70px}
+.k{font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--cyan)}
+h1.title{font-size:clamp(26px,4.4vw,38px);line-height:1.15;font-weight:800;letter-spacing:-.02em;margin:12px 0 22px;max-width:820px}
+.lead{font-size:17px;color:var(--muted);line-height:1.6;max-width:720px}
+.sec{margin-top:56px}
+.sechead{display:flex;align-items:baseline;gap:14px;margin-bottom:18px}
+.sechead .num{font-size:13px;font-weight:800;color:var(--cyan);letter-spacing:.08em}
+.sechead h2{font-size:24px;font-weight:800;letter-spacing:-.01em}
+.sec p{font-size:16px;color:var(--muted);line-height:1.7;max-width:720px;margin:0 0 16px}
+.sec p code,.sec li code{font-family:'SF Mono',Menlo,Consolas,monospace;font-size:14px;background:#0c1c30;color:var(--cyan2);padding:2px 7px;border-radius:6px;border:1px solid rgba(124,220,245,.18)}
+.sec li{font-size:16px;color:var(--muted);line-height:1.7;margin:0 0 12px;max-width:720px}
+.sec ol{padding-left:22px}
+.sec strong{color:var(--ink);font-weight:700}
+.sec a{color:var(--cyan2);text-decoration:underline}
+figure{margin:20px 0}
+figure img{width:100%;border-radius:14px;display:block;border:1px solid rgba(124,220,245,.14)}
+figcaption{font-size:12.5px;color:var(--faint);margin-top:8px;line-height:1.5}
+.tm{background:#08111f;border:1px solid rgba(124,220,245,.28);border-radius:14px;padding:18px 18px 14px;margin:8px 0 18px;max-width:760px}
+.tmv{display:flex;gap:14px;flex-wrap:wrap;margin-top:10px}
+.tmv button{font-size:13.5px;font-weight:800;color:var(--on);background:var(--cyan);border:none;border-radius:10px;padding:11px 16px;cursor:pointer}
+.tmv button:hover{background:var(--cyan2)}
+.tmv button.ghost{background:#12263f;color:var(--cyan2);border:1px solid rgba(124,220,245,.28)}
+.filebox{font-family:'SF Mono',Menlo,Consolas,monospace;font-size:13.5px;color:#bfeaf6;background:#050b14;border-radius:10px;padding:14px;min-height:96px;line-height:1.7;white-space:pre-wrap;border:1px solid rgba(124,220,245,.12)}
+.tstatus{font-size:13px;color:var(--faint);margin-top:10px;min-height:18px}
+.btnrow{display:flex;gap:14px;margin-top:30px;flex-wrap:wrap}
+.btn{font-size:15px;font-weight:800;color:var(--on);background:var(--cyan);padding:14px 26px;border-radius:12px;text-decoration:none}
+.btn:hover{background:var(--cyan2)}
+.btn.ghost{background:#12263f;color:var(--cyan2);border:1px solid rgba(124,220,245,.28)}
+.f{margin-top:30px;font-size:12.5px;color:var(--faint);line-height:1.6}
+@media(max-width:560px){.hero{padding:40px 0 24px}}
+
+.backbtn{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border:1px solid rgba(124,220,245,.25);border-radius:8px;color:var(--cyan2);font-size:16px;text-decoration:none;flex:none}.backbtn:hover{background:rgba(124,220,245,.08)}.burger{display:none;cursor:pointer;padding:8px 6px;border:1px solid rgba(124,220,245,.25);border-radius:8px;flex:none}.burger span{display:block;width:20px;height:2px;background:var(--cyan2);margin:3px 0;border-radius:2px}#nv{display:none}@media(max-width:560px){.topnav .in{flex-wrap:wrap}.burger{display:block}.topnav nav{display:none;flex-direction:column;align-items:stretch;width:100%;margin-top:12px;padding:6px;background:var(--panel);border:1px solid var(--line);border-radius:10px}.topnav nav a{display:block;margin:0;padding:10px 12px;border-radius:8px;font-size:15px}}#nv:checked ~ nav{display:flex}</style>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon.ico" sizes="32x32"><link rel="apple-touch-icon" href="/apple-touch-icon.png"></head>
+<body>
+<div class='topnav'><div class='in'><a class='backbtn' href='#' aria-label='Go back' onclick='if(document.referrer&&document.referrer.indexOf("techclout")>-1){history.back()}else{location.href="../index.html"};return false'>&larr;</a><a class='brand' href='/index.html'><img class='brandlogo' src='/img/logo_dark_header.png' alt='TechClout' style='height:min(30px,6vw);width:auto;display:block'></a><input type='checkbox' id='nv'><label class='burger' for='nv' aria-label='Open menu'><span></span><span></span><span></span><span></span></label><nav><a href='../courses.html'>Courses</a><a href='../library.html'>Library</a></nav></div></div>
+
+<div class='main'>
+<div class='hero'>
+<div class='k'>Lesson 2 lecture note · AI Engineering · FixMyHome</div>
+<h1 class='title'>The only Python an AI app needs: five tools and one habit</h1>
+<p class='lead'>Lesson 2 in one line: Python looks like a warehouse with thousands of tools, but an AI app is built with five of them, plus one habit that turns mistakes into progress: errors are directions. Read this, run the three lines below, then do Build 2 in Colab.</p>
+</div>
+
+<div class='sec'>
+<div class='sechead'><span class='num'>01</span><h2>A toolbox with exactly five tools</h2></div>
+<figure><img src='note_imgs/l2_toolsbox.jpg' alt='An open wooden toolbox on a workbench at night with a hammer, screwdriver, tape measure, brush and pencil laid out beside a lamp' loading='lazy'><figcaption>Five tools, each with a name, nothing else in the box tonight. · AI-generated illustration · The TechClout AI course</figcaption></figure>
+<p>Yesterday you drew the bridge. Tonight we meet the hands that build it. Python, the language almost every AI app speaks, can look frightening: shelf after shelf of tools, thousands of them. Here is the truth that changes the first day of learning into an evening: <strong>the app we are building uses five tools</strong>. Not five hundred. Five.</p>
+<p>Each tool has an everyday name and a Python spelling, and by the end of tonight all five will be familiar:</p>
+<ol>
+<li><strong>NAME A THING</strong> · <code>report = "kitchen ceiling damp"</code></li>
+<li><strong>REPEAT A THING</strong> · <code>for day in days:</code></li>
+<li><strong>PACKAGE A THING</strong> · <code>def draft_report(tenant):</code></li>
+<li><strong>KEEP A LIST</strong> · <code>rooms = ["kitchen", "bathroom"]</code></li>
+<li><strong>ASK THE MODEL</strong> · your code sends a question across the river, text comes back</li>
+</ol>
+<p>That is the whole shopping list for the first half of this course. Everything FixMyHome becomes is assembled from these five moves, the way a whole house is assembled from cuts, joins and levels.</p>
+</div>
+
+<div class='sec'>
+<div class='sechead'><span class='num'>02</span><h2>A robot builds a house with five tools</h2></div>
+<figure><img src='note_imgs/l2_robot.jpg' alt='A small friendly robot with a rounded head and warm glowing eyes assembling a tiny wooden house from blocks under a workbench lamp' loading='lazy'><figcaption>Nothing clever in the hands, only the five moves, used patiently. · AI-generated illustration · The TechClout AI course</figcaption></figure>
+<p>The lesson's second beat is the one worth watching twice: a small robot builds an entire house using only those five tools. It names a block, repeats a move for every wall, packages the roof-building into one neat routine it can call again, keeps a list of parts, and asks the model when it is unsure. <strong>No sixth tool appears, and the house still gets built.</strong></p>
+<p>This is the real shape of professional code. Engineers are not typing spells from a grimoire; they are combining a handful of simple moves in patient order. When you read a page of Python and feel lost, remember the robot: somewhere inside those lines are the same five tools, used more times.</p>
+</div>
+
+<div class='sec'>
+<div class='sechead'><span class='num'>03</span><h2>The five tools, in Python words</h2></div>
+<p>Now each tool in its own spelling. Nothing here needs to be memorised tonight; every one returns in a later build until it is simply yours.</p>
+<ol>
+<li><strong>NAME A THING.</strong> <code>report = "kitchen ceiling damp"</code>. The equals sign does not mean "equals" here; it means <em>put this value in a box with this name</em>. From then on, <code>report</code> <em>is</em> the report. Names are how a program remembers.</li>
+<li><strong>REPEAT A THING.</strong> <code>for day in days:</code> followed by an indented line. The indented line runs once for each item. Three days in the list, three runs of the line. This is the tool that turns one line of code into a thousand pieces of work.</li>
+<li><strong>PACKAGE A THING.</strong> <code>def draft_report(tenant):</code> wraps several lines into a box with a name. Write the work once, call it by name whenever it is needed: <code>draft_report("A. Okafor")</code>. Packaging is how a program grows without becoming a tangle.</li>
+<li><strong>KEEP A LIST.</strong> <code>rooms = ["kitchen", "bathroom", "hallway"]</code>. A row of slots that keeps its order, holds anything, and pairs naturally with the loop: one pass of work per item.</li>
+<li><strong>ASK THE MODEL.</strong> A few lines that send a question over the network and receive text back. This is the tool that makes an ordinary program an AI app, and it is the only one of the five that needs something extra (an address and a key), which is exactly what lesson 3 is about. Tonight it stays a picture.</li>
+</ol>
+<figure><img src='note_imgs/l2_list.jpg' alt='Wooden pigeonhole shelves on a stone wall holding labelled boxes and rolled papers under a work lamp' loading='lazy'><figcaption>KEEP A LIST: slots in order, anything in a slot, the loop visits each one. · AI-generated illustration · The TechClout AI course</figcaption></figure>
+</div>
+
+<div class='sec'>
+<div class='sechead'><span class='num'>04</span><h2>Ask the model: the envelope</h2></div>
+<figure><img src='note_imgs/l2_askmodel.jpg' alt='A laptop screen showing a glowing network of connected points above a keyboard, a hand resting on one key' loading='lazy'><figcaption>The question leaves your machine, the answer returns as plain text. · AI-generated illustration · The TechClout AI course</figcaption></figure>
+<p>Tool five deserves its own moment, because it is the one that separates an AI engineer from every other kind. The picture from the lesson: your code writes the question on an envelope, posts it across the river, and an answer comes back as plain text. That is genuinely all that happens. The model's enormous intelligence lives far away; what crosses to your laptop is small and light.</p>
+<p>Two things make the answer good, and both are planks you already know from yesterday's drawing: <strong>PROMPT</strong> (how the question is written) and <strong>RETRIEVAL</strong> (which facts travel in the envelope with it). Tonight we only name the envelope. Lesson 3 opens it for real, with an address and a key.</p>
+</div>
+
+<div class='sec'>
+<div class='sechead'><span class='num'>05</span><h2>More shelves ahead</h2></div>
+<figure><img src='note_imgs/l2_shelves.jpg' alt='A long warehouse aisle of tall shelves stacked with boxes under warm lamps, vanishing into the distance' loading='lazy'><figcaption>MORE SHELVES AHEAD: nothing is missing tonight, the rest simply comes later. · AI-generated illustration · The TechClout AI course</figcaption></figure>
+<p>The camera pans along the warehouse: shelf after shelf, floor to ceiling, and a painted sign reading <strong>MORE SHELVES AHEAD</strong>. This beat exists for your peace of mind. The warehouse is real: thousands of tools, whole careers spent on single aisles. <strong>None of it is required tonight, and none of it is missing from you.</strong></p>
+<p>Every professional you will ever admire started with five tools and a habit. The shelves keep standing where they are, and you visit them one at a time, exactly when a build needs something new. That is not the slow way; it is the only way anybody has ever actually learned this.</p>
+</div>
+
+<div class='sec'>
+<div class='sechead'><span class='num'>06</span><h2>Errors are directions</h2></div>
+<figure><img src='note_imgs/l2_error.jpg' alt='A laptop screen in a dark workshop showing code with a red squiggle under one word' loading='lazy'><figcaption>The red line is not a scolding. It is a pointing finger. · AI-generated illustration · The TechClout AI course</figcaption></figure>
+<p>Beat four of the lesson is the most useful ninety seconds in it. A red error squiggle appears under the robot's work, and instead of panicking, the robot <strong>reads the error like a letter</strong>, changes one word, and the house completes. Because that is what an error is: <strong>a letter from the language, telling you two facts and nothing about you</strong>.</p>
+<ol>
+<li><strong>Where:</strong> the exact line number, printed on the left.</li>
+<li><strong>What:</strong> the name of the thing it could not understand, usually a mistyped word.</li>
+</ol>
+<p>That is the entire content of most errors you will meet this month. The habit is <strong>ERRORS ARE DIRECTIONS</strong>: read the last line of the letter, out loud if you can, find the line, fix the word, run again. Beginners fear the red text. Engineers read it first, every time, because it is faster than any other way of finding the mistake. You are going to practise this deliberately in tonight's build, by breaking your own code on purpose.</p>
+</div>
+
+<div class='sec'>
+<div class='sechead'><span class='num'>07</span><h2>Run the three lines right here</h2></div>
+<p>These are FixMyHome's first real lines, the exact three you will run in Colab. Press <strong>RUN THE LINES</strong> and watch what a name, a list and a loop do together. Then break them on purpose and read the letter.</p>
+<div class='tm'>
+<div class='filebox' id='pybox'>report = "kitchen ceiling damp"
+for day in ["Monday", "Tuesday", "Wednesday"]:
+    print(report)</div>
+<div class='tstatus' id='pystatus'>the code is written. press RUN THE LINES.</div>
+<div class='tmv'>
+<button id='pyb1'>RUN THE LINES</button>
+<button id='pyb2'>BREAK ONE ON PURPOSE</button>
+<button id='pyb3' class='ghost'>READ THE ERROR</button>
+<button id='pyb4' class='ghost'>FIX IT</button>
+<button id='pyb5' class='ghost'>RESET</button>
+</div>
+</div>
+<p>Notice what the run proves: one name held the report, one list held the days, one loop printed the report once per day. Three lines, three tools, and FixMyHome has logged its first damp report. Now do it for real, in your own notebook.</p>
+</div>
+
+<div class='sec'>
+<div class='sechead'><span class='num'>08</span><h2>Build 2: the first three lines in Colab</h2></div>
+<figure><img src='note_imgs/l2_colab.jpg' alt='A laptop in a lamplit workshop showing a notebook-style coding page with three highlighted lines and a play button' loading='lazy'><figcaption>The workshop bench tonight: Colab in your browser, three lines, one play button. · AI-generated illustration · The TechClout AI course</figcaption></figure>
+<p>Everything below is click-by-click on <a href='https://colab.research.google.com/' target='_blank' rel='noopener'>Google Colab</a> (free, opens in your browser, nothing to install, any modern browser). Thirty to forty-five minutes. Every click is its own step; do them in order.</p>
+<ol>
+<li><strong>Open Colab:</strong> go to <a href='https://colab.research.google.com/' target='_blank' rel='noopener'>colab.research.google.com</a>. If you are asked to sign in, click <strong>Sign in</strong> (top right) and use any Google account. If you do not have one, the same screen lets you create one, free.</li>
+<li><strong>New notebook:</strong> click <strong>New notebook</strong>. A blank page opens, named <code>Untitled0.ipynb</code> at the top.</li>
+<li><strong>Name the notebook:</strong> click that <code>Untitled0.ipynb</code> title, type <strong>lesson01</strong>, press Enter. This notebook is home for every build in this module; keep it.</li>
+<li><strong>First cell:</strong> click <strong>+ Code</strong>. A cell appears, ready for typing.</li>
+<li><strong>Type the three lines exactly</strong> (the indentation of line 3 matters: Colab usually adds four spaces automatically after the colon; if it does not, press the space bar four times):<br><code>report = "kitchen ceiling damp"</code><br><code>for day in ["Monday", "Tuesday", "Wednesday"]:</code><br><code>&nbsp;&nbsp;&nbsp;&nbsp;print(report)</code></li>
+<li><strong>Run:</strong> press play (the round button left of the cell) or <strong>Ctrl+Enter</strong>. The first run takes a few seconds. Output appears under the cell: <code>kitchen ceiling damp</code>, three times, one per day. <strong>FixMyHome has logged its first report.</strong></li>
+<li><strong>Break one on purpose:</strong> change <code>print</code> to <code>prnt</code> (nothing else), run again. The page fills with red. Do not fix it yet.</li>
+<li><strong>Read the error out loud:</strong> find the <em>last</em> line of the red text: <code>NameError: name 'prnt' is not defined</code>. Read it aloud. Then glance up: the error also names the line (the small number on the left). Two facts, nothing about you.</li>
+<li><strong>Fix it:</strong> change <code>prnt</code> back to <code>print</code>, run again, three clean lines return. That loop, <strong>break, read, fix</strong>, is the daily rhythm of every working engineer. You have now done it once, deliberately.</li>
+<li><strong>Make it yours (optional, two minutes):</strong> change the list to your own rooms, for example <code>["kitchen", "bathroom", "hallway"]</code>, and run again. The report prints once per room: your data, your loop.</li>
+</ol>
+<p><strong>Check:</strong> cover this note. Can you name the five tools, say what the equals sign really does, and read out loud what <code>NameError: name 'prnt' is not defined</code> is telling you? If a tool slips, run the panel above again, then do it for real in Colab.</p>
+<p><strong>Interactive checkpoint:</strong> your five-question exam for this lesson is on the . Pass it and lesson 3 unlocks.</p>
+</div>
+
+<div class='sec'>
+<div class='sechead'><span class='num'>09</span><h2>Next lesson</h2></div>
+<p>Lesson 3 follows once your checkpoint is passed: <strong>what an API is, and where keys live</strong>. The model's front desk, a meter that ticks pay per word, and the one rule of keys: they live in safes, never on the counter. The envelope from tool five gets its address and its key, and FixMyHome asks a real model a real question for the first time.</p>
+</div>
+<div class='btnrow'><a class='btn ghost' href='ai_lesson2.html'>Back to the lesson</a><a class='btn ghost' href='../ai-engineering.html'>AI Engineering course</a></div>
+<div class='f'>TechClout · AI Engineering · FixMyHome</div>
+</div>
+<script>
+(function(){
+var clean='report = "kitchen ceiling damp"\nfor day in ["Monday", "Tuesday", "Wednesday"]:\n    print(report)';
+var broken='report = "kitchen ceiling damp"\nfor day in ["Monday", "Tuesday", "Wednesday"]:\n    prnt(report)';
+var out='kitchen ceiling damp\nkitchen ceiling damp\nkitchen ceiling damp';
+var err='NameError                                 Traceback (most recent call last)\n  Cell 1, in <cell>\n      3     prnt(report)\nNameError: name \u2018prnt\u2019 is not defined';
+var read=err+'\n\nthe letter says two things:\n  1. WHERE: cell 1, line 3 (line numbers on the left)\n  2. WHAT: the word "prnt" is not defined (a mistyped name)\nnothing about you. fix the word and run again.';
+function el(id){return document.getElementById(id);}
+function show(t,s){el('pybox').textContent=t;el('pystatus').textContent=s;}
+el('pyb1').addEventListener('click',function(){show(clean+'\n\n'+out,'three lines ran: one name, one list, one printed line. the loop printed the report once per day.');});
+el('pyb2').addEventListener('click',function(){show(broken+'\n\n'+err,'the page goes red. python is not angry: the letter points. press READ THE ERROR.');});
+el('pyb3').addEventListener('click',function(){show(read,'read the last line of the letter out loud. that is the habit.');});
+el('pyb4').addEventListener('click',function(){show(clean+'\n\n'+out,'fixed. break, read, fix: the daily rhythm of every working engineer.');});
+el('pyb5').addEventListener('click',function(){show(clean,'the code is written. press RUN THE LINES.');});
+})();
+</script>
+<script>
+/* tutor dashboard door (3 Nov 2026) */
+(function(){var n=document.querySelector('.topnav nav');if(!n)return;fetch('/api/me',{cache:'no-store'}).then(function(r){return r.json()}).then(function(m){if(m&&m.ok&&m.is_admin&&!n.querySelector('.dashlink')){var a=document.createElement('a');a.href='/admin';a.className='dashlink';a.textContent='Dashboard';n.appendChild(a)}}).catch(function(){})})();
+</script></body>
+</html>

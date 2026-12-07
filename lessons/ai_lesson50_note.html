@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang='en'>
+<head>
+<meta charset='utf-8'>
+<meta name='viewport' content='width=device-width, initial-scale=1'>
+<meta name='description' content="Lesson 50 of the TechClout AI Engineering course: a dataset is teaching material, five golden example pairs outweigh a sack of noise, the dataset designed from the behaviours, and the build that files the FixMyHome dataset brief.">
+<title>A dataset is teaching material · TechClout</title>
+<style>
+:root{--bg:#0a1626;--panel:#0f2033;--ink:#f4fbff;--muted:#9dbdd4;--faint:#6d93ab;--cyan:#2cc3ea;--cyan2:#7fdcf5;--line:rgba(124,220,245,.16);--on:#0b1b31}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font-family:Tahoma,'Segoe UI',Verdana,sans-serif;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+.topnav{position:sticky;top:0;z-index:10;background:rgba(10,22,38,.94);border-bottom:1px solid rgba(124,220,245,.12)}
+.topnav .in{max-width:1080px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;padding:18px 24px}
+.brand{font-weight:800;font-size:17px;color:var(--ink);text-decoration:none;letter-spacing:.02em}
+.brand i{display:inline-block;width:10px;height:10px;border-radius:3px;background:var(--cyan);margin-right:9px}
+.topnav nav a{color:var(--muted);font-size:14px;font-weight:600;text-decoration:none;margin-left:24px}
+.topnav nav a:hover{color:var(--cyan2)}
+a:focus-visible{outline:2px solid var(--cyan2);outline-offset:3px;border-radius:6px}
+.hero{padding:56px 0 34px}
+.main{max-width:900px;margin:0 auto;padding:0 24px 70px}
+.k{font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--cyan)}
+h1.title{font-size:clamp(26px,4.4vw,38px);line-height:1.15;font-weight:800;letter-spacing:-.02em;margin:12px 0 22px;max-width:820px}
+.lead{font-size:17px;color:var(--muted);line-height:1.6;max-width:720px}
+.sec{margin-top:56px}
+.sechead{display:flex;align-items:baseline;gap:14px;margin-bottom:18px}
+.sechead .num{font-size:13px;font-weight:800;color:var(--cyan);letter-spacing:.08em}
+.sechead h2{font-size:24px;font-weight:800;letter-spacing:-.01em}
+.sec p{font-size:16px;color:var(--muted);line-height:1.7;max-width:720px;margin:0 0 16px}
+.sec p code,.sec li code{font-family:'SF Mono',Menlo,Consolas,monospace;font-size:14px;background:#0c1c30;color:var(--cyan2);padding:2px 7px;border-radius:6px;border:1px solid rgba(124,220,245,.18)}
+.sec li{font-size:16px;color:var(--muted);line-height:1.7;margin:0 0 12px;max-width:720px}
+.sec ol{padding-left:22px}
+.sec strong{color:var(--ink);font-weight:700}
+.sec a{color:var(--cyan2);text-decoration:underline}
+figure{margin:20px 0}
+figure img{width:100%;border-radius:14px;display:block;border:1px solid rgba(124,220,245,.14)}
+figcaption{font-size:12.5px;color:var(--faint);margin-top:8px;line-height:1.5}
+.tm{background:#08111f;border:1px solid rgba(124,220,245,.28);border-radius:14px;padding:18px 18px 14px;margin:8px 0 18px;max-width:760px}
+.filebox{font-family:'SF Mono',Menlo,Consolas,monospace;font-size:13.5px;color:#bfeaf6;background:#050b14;border-radius:10px;padding:14px;min-height:96px;line-height:1.7;white-space:pre-wrap;border:1px solid rgba(124,220,245,.12)}
+.walktitle{font-size:15px;font-weight:800;color:var(--cyan2);margin-bottom:6px}
+.walkdesc{font-size:14.5px;color:var(--muted);line-height:1.6}
+.btnrow{display:flex;gap:14px;margin-top:30px;flex-wrap:wrap}
+.btn{font-size:15px;font-weight:800;color:var(--on);background:var(--cyan);padding:14px 26px;border-radius:12px;text-decoration:none}
+.btn:hover{background:var(--cyan2)}
+.btn.ghost{background:#12263f;color:var(--cyan2);border:1px solid rgba(124,220,245,.28)}
+.f{margin-top:30px;font-size:12.5px;color:var(--faint);line-height:1.6}
+@media(max-width:560px){.hero{padding:40px 0 24px}}
+.demo{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:22px;margin-top:14px}
+.posb{font-size:13.5px;font-weight:800;color:var(--on);background:var(--cyan);border:none;border-radius:10px;padding:11px 16px;cursor:pointer;font-family:inherit;margin:4px 8px 4px 0}
+.posb:hover{background:var(--cyan2)}
+.resetb{font-size:13.5px;font-weight:800;color:var(--cyan2);background:#12263f;border:1px solid rgba(124,220,245,.28);border-radius:10px;padding:11px 16px;cursor:pointer;font-family:inherit;margin:4px 8px 4px 0}
+.resetb:hover{background:#16304f}
+.buildstatus{margin-top:12px;font-size:14px;color:var(--cyan2);min-height:22px;line-height:1.5}
+.qinrow{display:flex;gap:10px;align-items:center;margin-top:10px}
+.qlab{font-size:13px;font-weight:800;color:var(--cyan);white-space:nowrap;width:230px}
+.qin{flex:1;font-size:14px;padding:11px 12px;background:#050b14;color:var(--ink);border:1px solid rgba(124,220,245,.28);border-radius:10px;font-family:inherit;min-width:0}
+.qin:focus{outline:2px solid var(--cyan2);outline-offset:2px}
+@media(max-width:640px){.qinrow{flex-direction:column;align-items:stretch}.qlab{width:auto}}
+</style>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon.ico" sizes="32x32"><link rel="apple-touch-icon" href="/apple-touch-icon.png"></head>
+<div class='topnav'><div class='in'><a class='backbtn' href='#' aria-label='Go back' onclick='if(document.referrer&&document.referrer.indexOf("techclout")>-1){history.back()}else{location.href="../index.html"};return false'>&larr;</a><a class='brand' href='/index.html'><img class='brandlogo' src='/img/logo_dark_header.png' alt='TechClout' style='height:min(30px,6vw);width:auto;display:block'></a><input type='checkbox' id='nv'><label class='burger' for='nv' aria-label='Open menu'><span></span><span></span><span></span><span></span></label><nav><a href='../courses.html'>Courses</a><a href='../library.html'>Library</a></nav></div></div>
+<div class='hero'><div class='wrap'>
+<p class='k'>Lesson 50 lecture note · AI Engineering · FixMyHome</p>
+<h1 class='title'>A dataset is teaching material</h1>
+<p class='lead'>Fine-tuning and alignment both eat the same food: examples. Lesson 50 builds the raw material itself, the FixMyHome dataset brief, five golden example pairs drawn from the behaviours the app must show. A dataset is teaching material, and five golden examples beat a sack of noise.</p>
+</div></div>
+<div class='main'>
+<div class='sec'>
+<div class='sechead'><span class='num'>01</span><h2>A dataset is teaching material</h2></div>
+<figure><img src='note_imgs/l50_teaser.png' alt="An antique brass balance scale on a dark wooden desk, its lower pan holding five small stoppered jars of glowing golden liquid, its higher pan holding a bulging hessian sack tied with twine spilling pale grey static fluff" loading='lazy'>
+<figcaption>Five golden jars outweigh a sack of static: quality is the quantity. · AI-generated illustration · The TechClout AI course</figcaption></figure>
+<p>Everything lessons 42 to 49 taught the model was taught with examples: the graded answers, the clipped pairs, the constitution's test set. Those examples have a collective name, the dataset, and the dataset is the course the model actually attends. Whatever fills it, the model becomes.</p>
+<p>The spine's animation puts it on a balance scale: five stoppered jars of golden honey-coloured liquid on one pan, a bulging sack of pale static fluff on the other, and the jars win every time. Quality is the quantity. A sack of noisy examples teaches noise confidently; five clean examples teach one behaviour each, precisely.</p>
+</div>
+<div class='sec'>
+<div class='sechead'><span class='num'>02</span><h2>Design from the behaviours</h2></div>
+<figure><img src='note_imgs/l50_behaviours.png' alt="A hand writing a short numbered list of five items on a cream sheet on a dark wooden desk, a pencil hovering and a brass lamp beside a small stack of clipped card pairs at the desk edge" loading='lazy'>
+<figcaption>The five behaviours written down first; every example must teach one of them. · AI-generated illustration · The TechClout AI course</figcaption></figure>
+<p>So the dataset is not designed from data you happen to have. It is designed from the behaviours FixMyHome must show: cite the page it used, name the deadline exactly, triage by urgency, keep the format plain, and refuse what the law does not cover. Five behaviours, written down first, on one sheet.</p>
+<p>Every example in the dataset must teach one of those behaviours, and the sheet is the check: hold any proposed example against the list, and if it teaches none of the five, it is ballast. An example that teaches nothing still takes up room in training, where it teaches something you did not choose.</p>
+</div>
+<div class='sec'>
+<div class='sechead'><span class='num'>03</span><h2>The recipe card: a good answer</h2></div>
+<figure><img src='note_imgs/l50_recipe.png' alt="A cream handwritten-style recipe card standing in a small wooden recipe stand on a dark wooden desk, a hand filling in one line with a fountain pen, four small stoppered jars of golden liquid beside the stand" loading='lazy'>
+<figcaption>The good answer written first, like a recipe card; the golden jars are the standard. · AI-generated illustration · The TechClout AI course</figcaption></figure>
+<p>Before drafting pairs, write one good answer by hand, the way a cook writes the finished dish on a recipe card. The card is the shape the model must produce: a short header, the cited page, the exact date, the plain next step. Nothing clever on it, because plain survives into every output.</p>
+<p>The golden jars beside the card are the standard: each answer in the dataset should be as considered as the card. An answer that is only "fine" teaches "fine", and the model learns your least effort as the target.</p>
+</div>
+<div class='sec'>
+<div class='sechead'><span class='num'>04</span><h2>Five golden pairs</h2></div>
+<figure><img src='note_imgs/l50_pairs.png' alt="Five pairs of cream index cards fastened face to face with brass clips laid in a row on a dark wooden desk, a hand setting a sixth pair at the end of the row beside a plain labelled folder" loading='lazy'>
+<figcaption>Five pairs, one per behaviour, question card and answer card clipped face to face. · AI-generated illustration · The TechClout AI course</figcaption></figure>
+<p>Then the pairs: five of them, one per behaviour, each a question card and an answer card clipped face to face. The question is what a tenant would actually send; the answer is the recipe-card answer for it. These five are the dataset's first batch, small enough to grade by hand, which is exactly how they should be graded.</p>
+<p>Lesson 49 showed what pairs become: preference data for a direct preference tune, test material for the constitution. The five pairs on the desk are all of that in embryo, which is why each one traces back to a named behaviour, so any future question about why an example exists has an answer.</p>
+</div>
+<div class='sec'>
+<div class='sechead'><span class='num'>05</span><h2>The build: the dataset brief</h2></div>
+<figure><img src='note_imgs/l50_brief.png' alt="A hand sliding a filled cream sheet into a plain manila folder open on a dark wooden desk in front of a small wooden file box with one drawer part open holding a few cream folders" loading='lazy'>
+<figcaption>The brief filed: the behaviours, the pairs and the standard, dated, in the project folder. · AI-generated illustration · The TechClout AI course</figcaption></figure>
+<p>The spine's build turns the desk into a document: list the behaviours FixMyHome must show, draft five example pairs against them, and file the list as the dataset brief.</p>
+<p>The brief is the contract every future example must satisfy. It gets dated, because a dataset's standard can tighten: next month's pairs should be better than these five, and the brief says so. Filed in the project folder, it outlives any one model and any one lesson.</p>
+</div>
+<div class='sec'>
+<div class='sechead'><span class='num'>06</span><h2>Build 50: the dataset brief card</h2></div>
+
+<div class='tm'><div class='walktitle'>The spine's build step, verbatim</div>
+<div class='filebox'><pre>list the behaviours
+FixMyHome must show (cite,
+deadline accuracy, urgency
+triage, format, refusal),
+draft five example pairs
+against them, and file the
+list as the dataset brief.
+(45 minutes)</pre></div></div>
+<p>Five behaviours, five pairs, one brief. The card below holds the record: the behaviours, the pairs, the standard, the gaps and the filed brief.</p>
+
+<div class='demo'>
+<div class='walktitle'>The dataset brief card, playable</div>
+<div class='walkdesc'>Enter the behaviours, the pairs, the standard, the gaps and the filed brief. Press build and the card is formatted, dated and ready to file. The worked example shows the shape; yours should carry your own behaviours and your own pairs.</div>
+<div class='qinrow'><span class='qlab'>the behaviours</span><input id='ea' class='qin' placeholder="the five behaviours FixMyHome must show"></div>
+<div class='qinrow'><span class='qlab'>the pairs</span><input id='eb' class='qin' placeholder="the example pairs drafted, one per behaviour"></div>
+<div class='qinrow'><span class='qlab'>the standard</span><input id='ec' class='qin' placeholder="what makes an answer golden enough for the dataset"></div>
+<div class='qinrow'><span class='qlab'>the gaps</span><input id='ed' class='qin' placeholder="the pair that fell short, and how it was rewritten"></div>
+<div class='qinrow'><span class='qlab'>the brief</span><input id='ee' class='qin' placeholder="where the brief is filed, and the date"></div>
+<button class='posb' onclick='buildNote()'>BUILD THE DATASET BRIEF CARD</button>
+<button class='resetb' onclick='fillExample()'>SHOW A WORKED CARD</button>
+<div class='filebox' id='notebox'><pre>the card waits for the behaviours, the pairs, the standard, the gaps and the brief, then press build</pre></div>
+<div class='buildstatus' id='notestatus'></div>
+</div>
+
+<p>One caution the card teaches: a dataset that has never been read against its brief is not a dataset, it is a pile. If the pairs were drafted in one sitting, grade each one against its behaviour by hand before it enters the brief; a pair that teaches nothing is ballast, and ballast sinks quality while adding quantity.</p>
+
+</div>
+<div class='sec'>
+<div class='sechead'><span class='num'>07</span><h2>Where this lands</h2></div>
+<figure><img src='note_imgs/l51_teaser.png' alt="Close view of a wooden letterpress composing tray holding rows of small brass letter tiles, among them double-wide tiles that are two letters fused into one piece, a hand placing a fused pair with tweezers under lamp light" loading='lazy'>
+<figcaption>Next lesson: the dictionary learns itself. Frequent pairs fuse, merge by merge. · AI-generated illustration · The TechClout AI course</figcaption></figure>
+<p>The dataset brief is filed, five pairs to its name, and the raw material now has a standard. Lesson 50 closes the fine-tune run; lesson 51 opens the next module at the other end of the pipeline: the tokenizer, the machinery that turns your text into the numbers the model reads. BPE learns vocabulary by merging frequent pairs, and the dictionary is built, not given.</p>
+<p>Pin the dataset brief beside the constitution card. Then open lesson 51, because before any of this teaching reaches the model, the letters have to become tokens, and the way that happens is stranger than it looks.</p>
+</div>
+
+<div class='btnrow'><a class='btn' href='../ai-engineering.html'>Back to the course</a></div>
+</div>
+<script>
+var MO = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+function esc(s){
+ return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+}
+function dateline(){
+ var d = new Date();
+ return d.getDate() + ' ' + MO[d.getMonth()] + ' ' + d.getFullYear();
+}
+function buildNote(){
+ var f = ['ea','eb','ec','ed','ee'].map(function(id){ return document.getElementById(id).value.trim(); });
+ if (f.some(function(v){ return !v; })){
+  document.getElementById('notestatus').textContent = 'all five fields need an answer: the behaviours, the pairs, the standard, the gaps and the brief';
+  return;
+ }
+ var t = 'PROJECT CARD · THE DATASET BRIEF · ' + dateline() + '\n';
+ t += '  the behaviours .. ' + esc(f[0]) + '\n';
+ t += '  the pairs ...... ' + esc(f[1]) + '\n';
+ t += '  the standard ... ' + esc(f[2]) + '\n';
+ t += '  the gaps ....... ' + esc(f[3]) + '\n';
+ t += '  the brief ...... ' + esc(f[4]) + '\n';
+ t += '  quality is the quantity';
+ document.getElementById('notebox').innerHTML = '<pre>' + t + '</pre>';
+ document.getElementById('notestatus').textContent = 'card built: file it in the project folder; the dataset standard is on record';
+}
+function fillExample(){
+ document.getElementById('ea').value = "the behaviours: cite the page, deadline accuracy, urgency triage, plain format, refuse what the law does not cover";
+ document.getElementById('eb').value = "the pairs: five drafted, one per behaviour, question card and answer card clipped";
+ document.getElementById('ec').value = "the standard: a golden answer cites the page, names the exact date, and gives one plain next step";
+ document.getElementById('ed').value = "the gaps: the refusal pair was soft; rewritten with a hard stop and a pointer to the council";
+ document.getElementById('ee').value = "the brief: filed in the project folder as the dataset standard, dated 3 Nov";
+ document.getElementById('notestatus').textContent = "this is the shape of a finished card, not yours: replace all five fields with your own behaviours and pairs";
+}
+</script>
+<script>
+/* tutor dashboard door (3 Nov 2026) */
+(function(){var n=document.querySelector('.topnav nav');if(!n)return;fetch('/api/me',{cache:'no-store'}).then(function(r){return r.json()}).then(function(m){if(m&&m.ok&&m.is_admin&&!n.querySelector('.dashlink')){var a=document.createElement('a');a.href='/admin';a.className='dashlink';a.textContent='Dashboard';n.appendChild(a)}}).catch(function(){})})();
+</script></body>
+</html>

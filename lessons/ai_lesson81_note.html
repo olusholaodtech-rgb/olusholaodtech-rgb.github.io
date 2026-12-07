@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang='en'>
+<head>
+<meta charset='utf-8'>
+<meta name='viewport' content='width=device-width, initial-scale=1'>
+<meta name='description' content="Lesson 81 of the TechClout AI Engineering course: AI that acts in the world. Autonomous systems close the loop with the physical world: perceive, plan, act, correct; simulators teach, reality tests. The build runs the repo's guided walkthrough of one autonomous-system notebook and writes the three loops you can name in it.">
+<title>AI that acts in the world · TechClout</title>
+<style>
+:root{--bg:#0a1626;--panel:#0f2033;--ink:#f4fbff;--muted:#9dbdd4;--faint:#6d93ab;--cyan:#2cc3ea;--cyan2:#7fdcf5;--line:rgba(124,220,245,.16);--on:#0b1b31}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font-family:-apple-system,'Segoe UI','Trebuchet MS',Verdana,sans-serif;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+.topnav{position:sticky;top:0;z-index:10;background:rgba(10,22,38,.94);border-bottom:1px solid rgba(124,220,245,.12)}
+.topnav .in{max-width:1080px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;padding:18px 24px}
+.brand{font-weight:800;font-size:17px;color:var(--ink);text-decoration:none;letter-spacing:.02em}
+.brand i{display:inline-block;width:10px;height:10px;border-radius:3px;background:var(--cyan);margin-right:9px}
+.topnav nav a{color:var(--muted);font-size:14px;font-weight:600;text-decoration:none;margin-left:24px}
+.topnav nav a:hover{color:var(--cyan2)}
+a:focus-visible{outline:2px solid var(--cyan2);outline-offset:3px;border-radius:6px}
+.hero{padding:56px 0 34px}
+.main{max-width:900px;margin:0 auto;padding:0 24px 70px}
+.k{font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--cyan)}
+h1.title{font-size:clamp(26px,4.4vw,38px);line-height:1.15;font-weight:800;letter-spacing:-.02em;margin:12px 0 22px;max-width:820px}
+.lead{font-size:17px;color:var(--muted);line-height:1.6;max-width:720px}
+.sec{margin-top:56px}
+.sechead{display:flex;align-items:baseline;gap:14px;margin-bottom:18px}
+.sechead .num{font-size:13px;font-weight:800;color:var(--cyan);letter-spacing:.08em}
+.sechead h2{font-size:24px;font-weight:800;letter-spacing:-.01em}
+.sec p{font-size:16px;color:var(--muted);line-height:1.7;max-width:720px;margin:0 0 16px}
+.sec p code,.sec li code{font-family:'SF Mono',Menlo,Consolas,monospace;font-size:14px;background:#0c1c30;color:var(--cyan2);padding:2px 7px;border-radius:6px;border:1px solid rgba(124,220,245,.18)}
+.sec li{font-size:16px;color:var(--muted);line-height:1.7;margin:0 0 12px;max-width:720px}
+.sec ol{padding-left:22px}
+.sec strong{color:var(--ink);font-weight:700}
+.sec a{color:var(--cyan2);text-decoration:underline}
+figure{margin:20px 0}
+figure img{width:100%;border-radius:14px;display:block;border:1px solid rgba(124,220,245,.14)}
+figcaption{font-size:12.5px;color:var(--faint);margin-top:8px;line-height:1.5}
+.tm{background:#08111f;border:1px solid rgba(124,220,245,.28);border-radius:14px;padding:18px 18px 14px;margin:8px 0 18px;max-width:760px}
+.filebox{font-family:'SF Mono',Menlo,Consolas,monospace;font-size:13.5px;color:#bfeaf6;background:#050b14;border-radius:10px;padding:14px;min-height:96px;line-height:1.7;white-space:pre-wrap;border:1px solid rgba(124,220,245,.12)}
+.walktitle{font-size:15px;font-weight:800;color:var(--cyan2);margin-bottom:6px}
+.walkdesc{font-size:14.5px;color:var(--muted);line-height:1.6}
+.btnrow{display:flex;gap:14px;margin-top:30px;flex-wrap:wrap}
+.btn{font-size:15px;font-weight:800;color:var(--on);background:var(--cyan);padding:14px 26px;border-radius:12px;text-decoration:none}
+.btn:hover{background:var(--cyan2)}
+.btn.ghost{background:#12263f;color:var(--cyan2);border:1px solid rgba(124,220,245,.28)}
+.f{margin-top:30px;font-size:12.5px;color:var(--faint);line-height:1.6}
+@media(max-width:560px){.hero{padding:40px 0 24px}}
+.demo{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:22px;margin-top:14px}
+.posb{font-size:13.5px;font-weight:800;color:var(--on);background:var(--cyan);border:none;border-radius:10px;padding:11px 16px;cursor:pointer;font-family:inherit;margin:4px 8px 4px 0}
+.posb:hover{background:var(--cyan2)}
+.resetb{font-size:13.5px;font-weight:800;color:var(--cyan2);background:#12263f;border:1px solid rgba(124,220,245,.28);border-radius:10px;padding:11px 16px;cursor:pointer;font-family:inherit;margin:4px 8px 4px 0}
+.resetb:hover{background:#16304f}
+.buildstatus{margin-top:12px;font-size:14px;color:var(--cyan2);min-height:22px;line-height:1.5}
+.qinrow{display:flex;gap:10px;align-items:center;margin-top:10px}
+.qlab{font-size:13px;font-weight:800;color:var(--cyan);white-space:nowrap;width:230px}
+.qin{flex:1;font-size:14px;padding:11px 12px;background:#050b14;color:var(--ink);border:1px solid rgba(124,220,245,.28);border-radius:10px;font-family:inherit;min-width:0}
+.qin:focus{outline:2px solid var(--cyan2);outline-offset:2px}
+@media(max-width:640px){.qinrow{flex-direction:column;align-items:stretch}.qlab{width:auto}}
+/* earn strip (3 Nov 2026) */
+
+</style>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+</head>
+
+<div class='topnav'><div class='in'><a class='brand' href='/index.html'><img class='brandlogo' src='/img/logo_dark_header.png' alt='TechClout' style='height:min(30px,6vw);width:auto;display:block'></a><nav><a href='../courses.html'>Courses</a><a href='../library.html'>Library</a></nav></div></div>
+<div class='hero'><div class='wrap'>
+<p class='k'>Lesson 81 lecture note · AI Engineering · FixMyHome</p>
+<h1 class='title'>AI that acts in the world</h1>
+<p class='lead'>Lesson 81 opens module 24. Autonomous systems close the loop with the physical world: perceive, plan, act, correct. Simulators teach, reality tests. The build runs the repo's guided walkthrough of one autonomous-system notebook and writes the three loops you can name in it.</p>
+</div></div>
+<div class='main'>
+<div class='sec'>
+<div class='sechead'><span class='num'>01</span><h2>AI that acts in the world</h2></div>
+<figure><img src='note_imgs/l81_teaser.png' alt="A small round robot vacuum cleaner parked on a warm wooden workshop floor beside a faint dotted chalk line that curves across the boards and ends in a small chalk X, the room's shadowed furniture out of focus behind, a lamp glow at the edge" loading='lazy'>
+<figcaption>The loop closes with the floor itself. · AI-generated illustration · The TechClout AI course</figcaption></figure>
+<p>Everything so far in this course produced words: reports, verdicts, refusals. Lesson 81 widens the lens. An autonomous system closes the loop with the physical world: it perceives, plans, acts, corrects. The vacuum is the smallest honest example, and it is where the spine starts.</p>
+<p>The stakes change with the loop. A wrong report disappoints a tenant; a wrong action knocks over the lamp. Acting in the world demands a discipline the chat apps never needed.</p>
+</div>
+<div class='sec'>
+<div class='sechead'><span class='num'>02</span><h2>See, plan, act, correct</h2></div>
+<figure><img src='note_imgs/l81_loop.png' alt="A faint chalk circle drawn on a dark wooden desk with four small brass pegs set into the wood at the four compass points of the circle and a single wooden toy cart standing on the circle between two of the pegs, a lamp above" loading='lazy'>
+<figcaption>The four beats of every autonomous loop. · AI-generated illustration · The TechClout AI course</figcaption></figure>
+<p>The spine's words on screen: SEE, PLAN, ACT, CORRECT. Four pegs, one lap. Perceive reads the sensors; plan turns the reading into a path; act moves in the world; correct reads what changed and updates the plan. None of the four is optional, and the lap never ends while the system is on.</p>
+<p>You have met every beat already in this course, wearing other clothes. Perception is module 21's senses, planning is the reasoning lessons, acting is the tools of module 17, and correcting is the evals loop. The new thing is that the world answers back, and never in a format you chose.</p>
+</div>
+<div class='sec'>
+<div class='sechead'><span class='num'>03</span><h2>The cat moves</h2></div>
+<figure><img src='note_imgs/l81_cat.png' alt="A small round robot vacuum cleaner stopped on a warm wooden floor beside a small wooden toy cat sitting in the middle of a faint dotted chalk path that curves across the boards, the path's line bending around the cat and rejoining beyond it, lamp glow at the edge" loading='lazy'>
+<figcaption>The plan held; the world did not. · AI-generated illustration · The TechClout AI course</figcaption></figure>
+<p>The spine's first beat: a robot vacuum maps a room, plans a path, corrects when the cat moves. The map was right when it was made. The plan was right for that map. Then the cat sat down in the middle of it, and the correction beat earned its place on the lap.</p>
+<p>This is the honest shape of autonomy: not a perfect plan but a short loop. The tighter the loop, the smaller the surprise that survives it. A vacuum replans in seconds; a bad system discovers the cat after the collision.</p>
+</div>
+<div class='sec'>
+<div class='sechead'><span class='num'>04</span><h2>The simulator and the rain</h2></div>
+<figure><img src='note_imgs/l81_rain.png' alt="A small wooden toy car parked on a faint chalk track drawn on a dark desk, beside it a scatter of clear water droplets across the chalk line and a small glass water bottle lying on its side, a lamp above" loading='lazy'>
+<figcaption>Simulators teach; reality tests. · AI-generated illustration · The TechClout AI course</figcaption></figure>
+<p>The spine's second beat: a car learns in a simulator, then meets real rain and re-learns. The simulator is a gift: millions of kilometres, no harm done, every edge case reproducible. It is also a lie in one specific way: the rain in the simulator is the rain someone drew.</p>
+<p>Reality is the only examiner who asks questions you didn't script. So the discipline is paired: simulators teach, reality tests, and every real-world surprise gets folded back into the next simulation run. The chalk track on the desk is dry until the bottle tips.</p>
+</div>
+<div class='sec'>
+<div class='sechead'><span class='num'>05</span><h2>The build: the walkthrough</h2></div>
+<figure><img src='note_imgs/l81_build.png' alt="A small open notebook with blank pages lying on a dark wooden desk, a brass magnifying glass resting on one page and a slim brass pointer stick lying beside it, a pencil nearby, a lamp above" loading='lazy'>
+<figcaption>One notebook, walked end to end, three loops named. · AI-generated illustration · The TechClout AI course</figcaption></figure>
+<p>The spine's build: run the repo's guided walkthrough of one autonomous-system notebook and write the three loops you can name in it. The walkthrough walks one notebook end to end; your job is to see the loop inside it, not just the code.</p>
+<p>The three loops go on your card: where the system perceives, where it plans, where it acts and where it corrects. This is an awareness lesson, the spine's Phase 15: the payoff is a habit of reading any autonomous system as a loop.</p>
+</div>
+<div class='sec'>
+<div class='sechead'><span class='num'>06</span><h2>Build 81: the loop walkthrough</h2></div>
+
+<div class='tm'><div class='walktitle'>The spine's build step, verbatim</div>
+<div class='filebox'><pre>Run the repo's
+guided walkthrough
+of one autonomous-system
+notebook and write
+the three loops you
+can name in it.
+(30-45 minutes)</pre></div></div>
+<p>One notebook, walked end to end, three loops named. The card below is the record: the notebook, the walkthrough, and your three loops.</p>
+
+<div class='demo'>
+<div class='walktitle'>The loop walkthrough, playable</div>
+<div class='walkdesc'>Enter the notebook, the walkthrough, and the three loops you can name in it. Press build and the card is formatted, dated and ready to file. The worked example shows one finished card; yours should carry your own notebook and your own three loops.</div>
+<div class='qinrow'><span class='qlab'>the notebook</span><input id='ea' class='qin' placeholder="which autonomous-system notebook you walked"></div>
+<div class='qinrow'><span class='qlab'>the walkthrough</span><input id='eb' class='qin' placeholder="how far the repo's guided walkthrough took you"></div>
+<div class='qinrow'><span class='qlab'>the loop one</span><input id='ec' class='qin' placeholder="the first loop you can name in it"></div>
+<div class='qinrow'><span class='qlab'>the loop two</span><input id='ed' class='qin' placeholder="the second loop you can name in it"></div>
+<div class='qinrow'><span class='qlab'>the loop three</span><input id='ee' class='qin' placeholder="the third loop you can name in it"></div>
+<button class='posb' onclick='buildNote()'>BUILD THE LOOP WALKTHROUGH</button>
+<button class='resetb' onclick='fillExample()'>SHOW A WORKED CARD</button>
+<div class='filebox' id='notebox'><pre>the card waits for the notebook, the walkthrough and the three loops, then press build</pre></div>
+<div class='buildstatus' id='notestatus'></div>
+</div>
+
+</div>
+<div class='sec'>
+<div class='sechead'><span class='num'>07</span><h2>Where this lands</h2></div>
+<figure><img src='note_imgs/l82_teaser.png' alt="A single warm lamp on a dark desk lighting a dense wall of small brass machine parts: gears, springs, levers and escapements packed tightly together like the opened insides of a clockwork mechanism, only the lit region showing any structure while the rest falls into shadow" loading='lazy'>
+<figcaption>Next lesson: Byte to meaning. · AI-generated illustration · The TechClout AI course</figcaption></figure>
+<p>Lesson 81 closed the loop with the world, and named the three loops in a real notebook. Lesson 82 closes the course's technical arc from the other side: Byte to meaning, reverse engineering, where a lamp reveals the structure inside a wall of machine code.</p>
+<p>File the walkthrough card beside the refusal pass. Then open lesson 82: from machine bytes to structure to meaning, with evidence as the rule.</p>
+</div>
+
+<div class='btnrow'><a class='btn' href='../ai-engineering.html'>Back to the course</a></div>
+</div>
+<script>
+var MO = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+function esc(s){
+ return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+}
+function dateline(){
+ var d = new Date();
+ return d.getDate() + ' ' + MO[d.getMonth()] + ' ' + d.getFullYear();
+}
+function buildNote(){
+ var f = ['ea','eb','ec','ed','ee'].map(function(id){ return document.getElementById(id).value.trim(); });
+ if (f.some(function(v){ return !v; })){
+  document.getElementById('notestatus').textContent = 'all five fields need an answer: the notebook, the walkthrough and the three loops';
+  return;
+ }
+ var t = 'PROJECT CARD · THE LOOP WALKTHROUGH · ' + dateline() + '\n';
+ t += '  the notebook ... ' + esc(f[0]) + '\n';
+ t += '  the walkthrough  ' + esc(f[1]) + '\n';
+ t += '  the loop one .. ' + esc(f[2]) + '\n';
+ t += '  the loop two .. ' + esc(f[3]) + '\n';
+ t += '  the loop three  ' + esc(f[4]) + '\n';
+ t += '  three loops named on the record; the loop closes with the world';
+ document.getElementById('notebox').innerHTML = '<pre>' + t + '</pre>';
+ document.getElementById('notestatus').textContent = 'the notebook walked end to end and three loops named on the record';
+}
+function fillExample(){
+ document.getElementById('ea').value = "the notebook: the repo's autonomous-system notebook, opened at the walkthrough's start";
+ document.getElementById('eb').value = "the walkthrough: the repo's guided walkthrough run end to end, every cell executed in order";
+ document.getElementById('ec').value = "the loop one: the perceive loop, sensors read and the world's answer parsed";
+ document.getElementById('ed').value = "the loop two: the plan-act loop, a path drawn and an action taken in the world";
+ document.getElementById('ee').value = "the loop three: the correct loop, the world's change read back and the plan revised";
+ document.getElementById('notestatus').textContent = "this is the shape of a finished card, not yours: replace all five fields with your own notebook and your own three loops";
+}
+</script>
+<script>
+/* tutor dashboard door (3 Nov 2026) */
+(function(){var n=document.querySelector('.topnav nav');if(!n)return;fetch('/api/me',{cache:'no-store'}).then(function(r){return r.json()}).then(function(m){if(m&&m.ok&&m.is_admin&&!n.querySelector('.dashlink')){var a=document.createElement('a');a.href='/admin';a.className='dashlink';a.textContent='Dashboard';n.appendChild(a)}}).catch(function(){})})();
+</script></body>
+</html>
+
+
+
+
+
+
+
+
+
+
+

@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang='en'>
+<head>
+<meta charset='utf-8'>
+<meta name='viewport' content='width=device-width, initial-scale=1'>
+<meta name='description' content="Lesson 69 of the TechClout AI Engineering course: CNNs and borrowed eyes. Layers of feature finders stack from edges to shapes to objects, transfer learning borrows trained eyes and retrains only the last judgement, and the build runs a pretrained classifier on five wall photos without fine-tuning anything, reading the top predictions and noting the one it got wrong.">
+<title>CNNs and borrowed eyes · TechClout</title>
+<style>
+:root{--bg:#0a1626;--panel:#0f2033;--ink:#f4fbff;--muted:#9dbdd4;--faint:#6d93ab;--cyan:#2cc3ea;--cyan2:#7fdcf5;--line:rgba(124,220,245,.16);--on:#0b1b31}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font-family:-apple-system,'Segoe UI','Trebuchet MS',Verdana,sans-serif;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+.topnav{position:sticky;top:0;z-index:10;background:rgba(10,22,38,.94);border-bottom:1px solid rgba(124,220,245,.12)}
+.topnav .in{max-width:1080px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;padding:18px 24px}
+.brand{font-weight:800;font-size:17px;color:var(--ink);text-decoration:none;letter-spacing:.02em}
+.brand i{display:inline-block;width:10px;height:10px;border-radius:3px;background:var(--cyan);margin-right:9px}
+.topnav nav a{color:var(--muted);font-size:14px;font-weight:600;text-decoration:none;margin-left:24px}
+.topnav nav a:hover{color:var(--cyan2)}
+a:focus-visible{outline:2px solid var(--cyan2);outline-offset:3px;border-radius:6px}
+.hero{padding:56px 0 34px}
+.main{max-width:900px;margin:0 auto;padding:0 24px 70px}
+.k{font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--cyan)}
+h1.title{font-size:clamp(26px,4.4vw,38px);line-height:1.15;font-weight:800;letter-spacing:-.02em;margin:12px 0 22px;max-width:820px}
+.lead{font-size:17px;color:var(--muted);line-height:1.6;max-width:720px}
+.sec{margin-top:56px}
+.sechead{display:flex;align-items:baseline;gap:14px;margin-bottom:18px}
+.sechead .num{font-size:13px;font-weight:800;color:var(--cyan);letter-spacing:.08em}
+.sechead h2{font-size:24px;font-weight:800;letter-spacing:-.01em}
+.sec p{font-size:16px;color:var(--muted);line-height:1.7;max-width:720px;margin:0 0 16px}
+.sec p code,.sec li code{font-family:'SF Mono',Menlo,Consolas,monospace;font-size:14px;background:#0c1c30;color:var(--cyan2);padding:2px 7px;border-radius:6px;border:1px solid rgba(124,220,245,.18)}
+.sec li{font-size:16px;color:var(--muted);line-height:1.7;margin:0 0 12px;max-width:720px}
+.sec ol{padding-left:22px}
+.sec strong{color:var(--ink);font-weight:700}
+.sec a{color:var(--cyan2);text-decoration:underline}
+figure{margin:20px 0}
+figure img{width:100%;border-radius:14px;display:block;border:1px solid rgba(124,220,245,.14)}
+figcaption{font-size:12.5px;color:var(--faint);margin-top:8px;line-height:1.5}
+.tm{background:#08111f;border:1px solid rgba(124,220,245,.28);border-radius:14px;padding:18px 18px 14px;margin:8px 0 18px;max-width:760px}
+.filebox{font-family:'SF Mono',Menlo,Consolas,monospace;font-size:13.5px;color:#bfeaf6;background:#050b14;border-radius:10px;padding:14px;min-height:96px;line-height:1.7;white-space:pre-wrap;border:1px solid rgba(124,220,245,.12)}
+.walktitle{font-size:15px;font-weight:800;color:var(--cyan2);margin-bottom:6px}
+.walkdesc{font-size:14.5px;color:var(--muted);line-height:1.6}
+.btnrow{display:flex;gap:14px;margin-top:30px;flex-wrap:wrap}
+.btn{font-size:15px;font-weight:800;color:var(--on);background:var(--cyan);padding:14px 26px;border-radius:12px;text-decoration:none}
+.btn:hover{background:var(--cyan2)}
+.btn.ghost{background:#12263f;color:var(--cyan2);border:1px solid rgba(124,220,245,.28)}
+.f{margin-top:30px;font-size:12.5px;color:var(--faint);line-height:1.6}
+@media(max-width:560px){.hero{padding:40px 0 24px}}
+.demo{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:22px;margin-top:14px}
+.posb{font-size:13.5px;font-weight:800;color:var(--on);background:var(--cyan);border:none;border-radius:10px;padding:11px 16px;cursor:pointer;font-family:inherit;margin:4px 8px 4px 0}
+.posb:hover{background:var(--cyan2)}
+.resetb{font-size:13.5px;font-weight:800;color:var(--cyan2);background:#12263f;border:1px solid rgba(124,220,245,.28);border-radius:10px;padding:11px 16px;cursor:pointer;font-family:inherit;margin:4px 8px 4px 0}
+.resetb:hover{background:#16304f}
+.buildstatus{margin-top:12px;font-size:14px;color:var(--cyan2);min-height:22px;line-height:1.5}
+.qinrow{display:flex;gap:10px;align-items:center;margin-top:10px}
+.qlab{font-size:13px;font-weight:800;color:var(--cyan);white-space:nowrap;width:230px}
+.qin{flex:1;font-size:14px;padding:11px 12px;background:#050b14;color:var(--ink);border:1px solid rgba(124,220,245,.28);border-radius:10px;font-family:inherit;min-width:0}
+.qin:focus{outline:2px solid var(--cyan2);outline-offset:2px}
+@media(max-width:640px){.qinrow{flex-direction:column;align-items:stretch}.qlab{width:auto}}
+/* earn strip (3 Nov 2026) */
+
+</style>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+</head>
+
+<div class='topnav'><div class='in'><a class='brand' href='/index.html'><img class='brandlogo' src='/img/logo_dark_header.png' alt='TechClout' style='height:min(30px,6vw);width:auto;display:block'></a><nav><a href='../courses.html'>Courses</a><a href='../library.html'>Library</a></nav></div></div>
+<div class='hero'><div class='wrap'>
+<p class='k'>Lesson 69 lecture note · AI Engineering · FixMyHome</p>
+<h1 class='title'>CNNs and borrowed eyes</h1>
+<p class='lead'>Lesson 69 stacks the stamps into layers and then takes the shortcut most real systems take: transfer learning. Layers of feature finders build from edges to shapes to objects; a pretrained classifier lends its trained eyes, and only the last judgement is retrained. The build runs a pretrained model on five wall photos, fine-tunes nothing, and records the one prediction it got wrong.</p>
+</div></div>
+<div class='main'>
+<div class='sec'>
+<div class='sechead'><span class='num'>01</span><h2>Stacking the stamps</h2></div>
+<figure><img src='note_imgs/l69_teaser.png' alt="A stack of four small brass-framed picture plates on a dark wooden workbench, the lower plates nearly blank and each plate above showing more assembled brass wire shapes, the top plate nearly a finished picture, a brass lamp lighting the stack" loading='lazy'>
+<figcaption>Each layer reads the layer below it. · AI-generated illustration · The TechClout AI course</figcaption></figure>
+<p>Lesson 68 ran one stamp over a grid. A convolutional network is that idea stacked: the first layer of stamps finds edges, the second layer reads the edge maps and finds shapes, the third reads the shapes and finds objects. Each layer's output becomes the next layer's input grid.</p>
+<p>Nobody writes these layers by hand. Training sets the weights, the same way lessons 64 and 65 trained the drawing machine. The structure is the sliding window all the way up; the learning is in the weights.</p>
+</div>
+<div class='sec'>
+<div class='sechead'><span class='num'>02</span><h2>Layers of feature finders</h2></div>
+<figure><img src='note_imgs/l69_stack.png' alt="Three wooden shelves on a dark workshop wall, each holding a small brass machine, thin brass rods carrying small bright beads from the first machine to the second and from the second to the third, the machines growing more complete from left to right, a lamp lighting the top shelf" loading='lazy'>
+<figcaption>Edge finders feed shape finders feed object finders. · AI-generated illustration · The TechClout AI course</figcaption></figure>
+<p>Follow one photograph through the stack. Layer one answers: where does brightness change? Layer two answers: which combinations of those edges look like corners, stripes, curves? Layer three answers: which of those shapes, arranged this way, look like the things we trained it on?</p>
+<p>Each layer sees only what the layer below passed up, so each can be simple and the stack as a whole can be wise. That division of labour is why the architecture generalises: small windows, layered.</p>
+</div>
+<div class='sec'>
+<div class='sechead'><span class='num'>03</span><h2>Borrowing trained eyes</h2></div>
+<figure><img src='note_imgs/l69_borrow.png' alt="One hand passing a pair of brass-framed spectacles resting on a small folded cream cloth to another waiting hand across a dark wooden desk, a brass lamp and a white mug dim in the background, warm lamp glow on the frames" loading='lazy'>
+<figcaption>Trained eyes lent to a trainee. · AI-generated illustration · The TechClout AI course</figcaption></figure>
+<p>Training those bottom layers from scratch costs millions of pictures and days of computing. Transfer learning skips it: take a classifier already trained on a huge image collection, keep its early layers exactly as they are, and borrow the eyes. The spine's words on screen name the deal: borrow the eyes, retrain the judgement.</p>
+<p>The seasoned photographer's eyes are already good at edges and shapes. What they do not know is your verdict: which walls are damp. That judgement is small, cheap and quick to retrain, which is why training time collapses.</p>
+</div>
+<div class='sec'>
+<div class='sechead'><span class='num'>04</span><h2>Retrain only the judgement</h2></div>
+<figure><img src='note_imgs/l69_finetune.png' alt="A tall neat stack of brass-framed picture plates on a dark wooden workbench, the top plate lifted halfway out of the stack by two fingers with faint fresh marks visible only on that lifted plate, every plate below untouched, a brass lamp lighting the stack" loading='lazy'>
+<figcaption>Only the top plate changes; the layers below keep their training. · AI-generated illustration · The TechClout AI course</figcaption></figure>
+<p>Freeze the early layers, and the only trainable part left is the last one: the small layer that turns features into a verdict. It needs a handful of examples instead of millions, trains in minutes instead of days, and inherits every skill the borrowed eyes already have.</p>
+<p>This is the single most practical idea in applied vision, and it is why a student with a laptop and a few hundred labelled photos can build a working classifier. Borrow first, retrain small.</p>
+</div>
+<div class='sec'>
+<div class='sechead'><span class='num'>05</span><h2>The build: five walls, zero training</h2></div>
+<figure><img src='note_imgs/l69_build.png' alt="Five small photographs of walls laid in a row on a dark wooden desk, each showing a different damaged or clean surface, a small brass machine with five narrow slots beside them, one photograph flipped face down at the end of the row, a lamp above" loading='lazy'>
+<figcaption>Five walls, top predictions read, one miss on the record. · AI-generated illustration · The TechClout AI course</figcaption></figure>
+<p>The spine's build: load a pretrained classifier, run it on five wall photos (damp, mould, cracks, stain, clean), and fine-tune nothing: just read the top predictions and note the one it got wrong.</p>
+<p>No training in this build on purpose. The point is to feel what borrowed eyes can already do and where they stop, before any fine-tuning is spent. The miss you record is the lesson: it maps exactly what your retrain would need to fix. The worked example shows the shape.</p>
+</div>
+<div class='sec'>
+<div class='sechead'><span class='num'>06</span><h2>Build 69: the pretrained run</h2></div>
+
+<div class='tm'><div class='walktitle'>The spine's build step, verbatim</div>
+<div class='filebox'><pre>load a pretrained
+classifier, run it on five
+wall photos (damp, mould,
+cracks, stain, clean), and
+fine-tune nothing: just
+read the top predictions
+and note the one it got
+wrong. (45 minutes)</pre></div></div>
+<p>Five photos, five predictions, one honest miss. The card below is the record: the photos, the eyes, the read, the miss and the verdict.</p>
+
+<div class='demo'>
+<div class='walktitle'>The pretrained run, playable</div>
+<div class='walkdesc'>Enter the photos, the eyes, the read, the miss and the verdict. Press build and the log is formatted, dated and ready to file. The worked example shows one run over five walls; yours should carry your own predictions and your own recorded miss.</div>
+<div class='qinrow'><span class='qlab'>the photos</span><input id='ea' class='qin' placeholder="the five wall photos and how each was prepared"></div>
+<div class='qinrow'><span class='qlab'>the eyes</span><input id='eb' class='qin' placeholder="which pretrained classifier you loaded and that nothing was fine-tuned"></div>
+<div class='qinrow'><span class='qlab'>the read</span><input id='ec' class='qin' placeholder="the top prediction for each photo, noted beside it"></div>
+<div class='qinrow'><span class='qlab'>the miss</span><input id='ed' class='qin' placeholder="the one photo it got wrong and what it guessed instead"></div>
+<div class='qinrow'><span class='qlab'>the verdict</span><input id='ee' class='qin' placeholder="are the borrowed eyes good enough as they stand"></div>
+<button class='posb' onclick='buildNote()'>BUILD THE PRETRAINED RUN</button>
+<button class='resetb' onclick='fillExample()'>SHOW A WORKED RUN</button>
+<div class='filebox' id='notebox'><pre>the log waits for the photos, the eyes, the read, the miss and the verdict, then press build</pre></div>
+<div class='buildstatus' id='notestatus'></div>
+</div>
+
+<p>One caution the run teaches: borrowed eyes were trained on other people's pictures, so they read what they were taught to see. A miss on your walls is not a broken model; it is a map of what your retrain would need to teach.</p>
+
+</div>
+<div class='sec'>
+<div class='sechead'><span class='num'>07</span><h2>Where this lands</h2></div>
+<figure><img src='note_imgs/l70_teaser.png' alt="A framed photograph of a plain room interior leaning against a dark brick wall, three small empty brass rectangular frames of different sizes resting on the picture at different spots like found boxes, two more empty frames on the desk in front, a brass lamp lighting the scene" loading='lazy'>
+<figcaption>Next lesson: boxes, paint, tie, read. · AI-generated illustration · The TechClout AI course</figcaption></figure>
+<p>Lesson 70 closes the vision module with the modern toolbox: detection boxes objects, segmentation paints their exact shapes, CLIP ties words to images, attention looks and OCR reads. The deeper material, diffusion vision, 3D and world models, is named here and returns in modules 20 and 24.</p>
+<p>File the pretrained run beside the convolution log. Then open lesson 70 for the last vision lesson of the course spine.</p>
+</div>
+
+<div class='btnrow'><a class='btn' href='../ai-engineering.html'>Back to the course</a></div>
+</div>
+<script>
+var MO = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+function esc(s){
+ return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+}
+function dateline(){
+ var d = new Date();
+ return d.getDate() + ' ' + MO[d.getMonth()] + ' ' + d.getFullYear();
+}
+function buildNote(){
+ var f = ['ea','eb','ec','ed','ee'].map(function(id){ return document.getElementById(id).value.trim(); });
+ if (f.some(function(v){ return !v; })){
+  document.getElementById('notestatus').textContent = 'all five fields need an answer: the photos, the eyes, the read, the miss and the verdict';
+  return;
+ }
+ var t = 'PROJECT CARD · THE PRETRAINED RUN · ' + dateline() + '\n';
+ t += '  the photos .... ' + esc(f[0]) + '\n';
+ t += '  the eyes ...... ' + esc(f[1]) + '\n';
+ t += '  the read ...... ' + esc(f[2]) + '\n';
+ t += '  the miss ...... ' + esc(f[3]) + '\n';
+ t += '  the verdict ... ' + esc(f[4]) + '\n';
+ t += '  borrow the eyes, retrain the judgement';
+ document.getElementById('notebox').innerHTML = '<pre>' + t + '</pre>';
+ document.getElementById('notestatus').textContent = 'the borrowed eyes read five walls; nothing was retrained and the miss is on the record';
+}
+function fillExample(){
+ document.getElementById('ea').value = "the photos: five wall photographs, damp, mould, cracks, stain and clean, nothing labelled";
+ document.getElementById('eb').value = "the eyes: a pretrained classifier, loaded as trained, no fine-tuning";
+ document.getElementById('ec').value = "the read: the top prediction read for each photo and noted beside it";
+ document.getElementById('ed').value = "the miss: one photo misread, recorded with what the model guessed instead";
+ document.getElementById('ee').value = "the verdict: the borrowed eyes work on day one; the misses map what a fine-tune would need to fix";
+ document.getElementById('notestatus').textContent = "this is the shape of a finished run, not yours: replace all five fields with your own predictions and miss";
+}
+</script>
+<script>
+/* tutor dashboard door (3 Nov 2026) */
+(function(){var n=document.querySelector('.topnav nav');if(!n)return;fetch('/api/me',{cache:'no-store'}).then(function(r){return r.json()}).then(function(m){if(m&&m.ok&&m.is_admin&&!n.querySelector('.dashlink')){var a=document.createElement('a');a.href='/admin';a.className='dashlink';a.textContent='Dashboard';n.appendChild(a)}}).catch(function(){})})();
+</script></body>
+</html>

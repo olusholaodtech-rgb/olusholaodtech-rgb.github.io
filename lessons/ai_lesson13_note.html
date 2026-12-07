@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang='en'>
+<head>
+<meta charset='utf-8'>
+<meta name='viewport' content='width=device-width, initial-scale=1'>
+<title>Lines that learn: nobody wrote the rule · TechClout</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<style>
+:root{--bg:#0a1626;--panel:#0f2033;--ink:#f4fbff;--muted:#9dbdd4;--faint:#6d93ab;--cyan:#2cc3ea;--cyan2:#7fdcf5;--line:rgba(124,220,245,.16);--on:#0b1b31}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font-family:-apple-system,'Segoe UI','Trebuchet MS',Verdana,sans-serif;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+.topnav{position:sticky;top:0;z-index:10;background:rgba(10,22,38,.94);border-bottom:1px solid rgba(124,220,245,.12)}
+.topnav .in{max-width:1080px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;padding:18px 24px}
+.brand{font-weight:800;font-size:17px;color:var(--ink);text-decoration:none;letter-spacing:.02em}
+.brand i{display:inline-block;width:10px;height:10px;border-radius:3px;background:var(--cyan);margin-right:9px}
+.topnav nav a{color:var(--muted);font-size:14px;font-weight:600;text-decoration:none;margin-left:24px}
+.topnav nav a:hover{color:var(--cyan2)}
+a:focus-visible{outline:2px solid var(--cyan2);outline-offset:3px;border-radius:6px}
+.hero{padding:56px 0 34px}
+.main{max-width:900px;margin:0 auto;padding:0 24px 70px}
+.k{font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--cyan)}
+h1.title{font-size:clamp(26px,4.4vw,38px);line-height:1.15;font-weight:800;letter-spacing:-.02em;margin:12px 0 22px;max-width:820px}
+.lead{font-size:17px;color:var(--muted);line-height:1.6;max-width:720px}
+.sec{margin-top:56px}
+.sechead{display:flex;align-items:baseline;gap:14px;margin-bottom:18px}
+.sechead .num{font-size:13px;font-weight:800;color:var(--cyan);letter-spacing:.08em}
+.sechead h2{font-size:24px;font-weight:800;letter-spacing:-.01em}
+.sec p{font-size:16px;color:var(--muted);line-height:1.7;max-width:720px;margin:0 0 16px}
+.sec p code,.sec li code{font-family:'SF Mono',Menlo,Consolas,monospace;font-size:14px;background:#0c1c30;color:var(--cyan2);padding:2px 7px;border-radius:6px;border:1px solid rgba(124,220,245,.18)}
+.sec li{font-size:16px;color:var(--muted);line-height:1.7;margin:0 0 12px;max-width:720px}
+.sec ol{padding-left:22px}
+.sec strong{color:var(--ink);font-weight:700}
+.sec a{color:var(--cyan2);text-decoration:underline}
+figure{margin:20px 0}
+figure img{width:100%;border-radius:14px;display:block;border:1px solid rgba(124,220,245,.14)}
+figcaption{font-size:12.5px;color:var(--faint);margin-top:8px;line-height:1.5}
+.tm{background:#08111f;border:1px solid rgba(124,220,245,.28);border-radius:14px;padding:18px 18px 14px;margin:8px 0 18px;max-width:760px}
+.tmv{display:flex;gap:14px;flex-wrap:wrap;margin-top:10px}
+.tmv button{font-size:13.5px;font-weight:800;color:var(--on);background:var(--cyan);border:none;border-radius:10px;padding:11px 16px;cursor:pointer}
+.tmv button:hover{background:var(--cyan2)}
+.tmv button.ghost{background:#12263f;color:var(--cyan2);border:1px solid rgba(124,220,245,.28)}
+.filebox{font-family:'SF Mono',Menlo,Consolas,monospace;font-size:13.5px;color:#bfeaf6;background:#050b14;border-radius:10px;padding:14px;min-height:96px;line-height:1.7;white-space:pre-wrap;border:1px solid rgba(124,220,245,.12)}
+.walktitle{font-size:15px;font-weight:800;color:var(--cyan2);margin-bottom:6px}
+.walkdesc{font-size:14.5px;color:var(--muted);line-height:1.6}
+.tstatus{font-size:13px;color:var(--faint);margin-top:10px;min-height:18px}
+.btnrow{display:flex;gap:14px;margin-top:30px;flex-wrap:wrap}
+.btn{font-size:15px;font-weight:800;color:var(--on);background:var(--cyan);padding:14px 26px;border-radius:12px;text-decoration:none}
+.btn:hover{background:var(--cyan2)}
+.btn.ghost{background:#12263f;color:var(--cyan2);border:1px solid rgba(124,220,245,.28)}
+.f{margin-top:30px;font-size:12.5px;color:var(--faint);line-height:1.6}
+@media(max-width:560px){.hero{padding:40px 0 24px}}
+</style>
+
+<body>
+<div class='topnav'><div class='in'><a class='brand' href='/index.html'><img class='brandlogo' src='/img/logo_dark_header.png' alt='TechClout' style='height:min(30px,6vw);width:auto;display:block'></a><nav><a href='../courses.html'>Courses</a><a href='../library.html'>Library</a></nav></div></div>
+<div class='main'>
+<div class='hero'>
+<div class='k'>Lesson 13 lecture note · AI Engineering · FixMyHome</div>
+<h1 class='title'>Lines that learn: nobody wrote the rule</h1>
+<p class='lead'>Lesson 13 in one line: machine learning fits a line by showing examples, not by writing rules. By the end you will have fit a line through five points by eye on paper, guessed its slope and cut, then fitted it in the notebook and compared the two answers in one line.</p>
+</div>
+
+<div class='sec'>
+<div class='sechead'><span class='num'>01</span><h2>Examples, not rules</h2></div>
+<figure><img src='note_imgs/l13_hero.jpg' alt="A learner's hands pressing black dot stickers onto graph paper under a brass lamp at night" loading='lazy'><figcaption>The five dots go down first; nobody writes a rule for them. · AI-generated illustration · The TechClout AI course</figcaption></figure>
+<p>Until now, every machine in this course did what you told it: you wrote the rule, the machine followed. But look at the damp readings for the FixMyHome terraces. Nobody handed down a rule that turns a wall's readings into a verdict. What exists is examples: measurements taken, and what turned out to be true. Machine learning is the craft of letting the examples write the rule. You show the machine dots on a page, and it draws the line through them.</p>
+<p>Words on screen for this lesson: <strong>EXAMPLES TEACH LINES</strong>.</p>
+</div>
+
+<div class='sec'>
+<div class='sechead'><span class='num'>02</span><h2>A line slides until it hugs the dots</h2></div>
+<figure><img src='note_imgs/l13_line.jpg' alt='A hand sliding a clear ruler across dot-marked graph paper, drawing a straight pencil line' loading='lazy'><figcaption>Slide the ruler until the total miss is as small as it will go. · AI-generated illustration · The TechClout AI course</figcaption></figure>
+<p>Put five dots on graph paper and lay a ruler across them. Most slides of the ruler miss most of the dots, and you can measure the miss exactly the way lesson 12 measured error: each dot's gap from the line, squared, all five added up. One total number, the <strong>total miss</strong>. Now slide the ruler a little and add again. The line that learns is simply the slide with the smallest total miss, and lesson 12's downhill walk is how the notebook finds it without your hands.</p>
+</div>
+
+<div class='sec'>
+<div class='sechead'><span class='num'>03</span><h2>Two colours and a bend</h2></div>
+<figure><img src='note_imgs/l13_split.jpg' alt='Graph paper with black and copper dot stickers in two groups, a hand drawing a curved line between them' loading='lazy'><figcaption>When a straight line cannot split the colours, a bent line can. · AI-generated illustration · The TechClout AI course</figcaption></figure>
+<p>Straight lines have a limit. Lay the black dots in one quarter and the copper dots in another and no straight ruler can keep every black on one side and every copper on the other. Bend the line and the job becomes easy. The trick that makes this honest is small: feed the dot's own coordinates back in as new inputs, and the same straight line, drawn in the wider space, lands on the paper as a curve. The same trick, scaled up, is what lets a model separate damp from dry across a whole street of terraces.</p>
+</div>
+
+<div class='sec'>
+<div class='sechead'><span class='num'>04</span><h2>Nobody wrote the rule</h2></div>
+<figure><img src='note_imgs/l13_note.jpg' alt='A notebook page with five pencilled dots and a straight line through them beside a laptop chart' loading='lazy'><figcaption>Five dots, one pencil line, and the guess is written down. · AI-generated illustration · The TechClout AI course</figcaption></figure>
+<p>Read the line back and you have something remarkable: a rule nobody wrote. Lesson 11 showed belief being recoloured by evidence; a learning line is that idea drawn in pencil. The five dots are the evidence, the slope and the cut are the belief, and every example nudges both. What the machine ends up with is not a fact someone typed. It is the shape the examples left behind.</p>
+</div>
+
+<div class='sec'>
+<div class='sechead'><span class='num'>05</span><h2>Slide the line here</h2></div>
+<p>Five dots are already on the grid: (0, 2), (1, 4), (2, 3), (3, 6), (4, 7). Start the line flat and low, then pitch and raise it. Watch the total miss as you go.</p>
+<div class='demo'>
+<button class='posb' id='up'>PITCH THE LINE UP</button>
+<button class='posb' id='down'>PITCH THE LINE DOWN</button>
+<button class='posb' id='ra'>RAISE THE LINE</button>
+<button class='posb' id='lo'>LOWER THE LINE</button>
+<button class='resetb' id='rfit'>RESET</button>
+<div class='filebox' id='fbox'>press PITCH THE LINE UP to make the first slide</div>
+<div class='buildstatus' id='fstatus'></div>
+</div>
+</div>
+
+<div class='sec'>
+<div class='sechead'><span class='num'>06</span><h2>Build 13: fit the line by eye, then let the notebook try</h2></div>
+<figure><img src='note_imgs/l13_build.jpg' alt="A learner's hands holding a steel ruler over graph paper with five pencilled dots, laptop showing a fitted line" loading='lazy'><figcaption>Build 13: your eye draws the line, the notebook checks it. · AI-generated illustration · The TechClout AI course</figcaption></figure>
+<p>Pencil and notebook, 30 to 45 minutes.</p>
+<p><strong>1.</strong> On paper, rule off a small grid and mark the same five dots: (0, 2), (1, 4), (2, 3), (3, 6), (4, 7). <strong>2.</strong> Lay the ruler and draw your best straight line through the dots by eye. Write your slope: how many squares the line climbs for every square across. Write your cut: where it crosses the vertical axis. <strong>3.</strong> Go to <strong>colab.research.google.com</strong>, open the notebook you made in lesson 2, click <strong>+ Code</strong> for a fresh cell. <strong>4.</strong> Paste these four lines and run once:</p>
+<pre>1  import numpy as np
+2  x = [0, 1, 2, 3, 4]
+3  y = [2, 4, 3, 6, 7]
+4  m, c = np.polyfit(x, y, 1); print(round(m, 2), round(c, 2))</pre>
+<p><strong>5.</strong> Read the two numbers the notebook prints: its slope is 1.2 and its cut is 2.0. <strong>6.</strong> Compare with your paper guess. Within half a square is a good eye; note which of the two the notebook corrected more. <strong>7.</strong> Write one dated line: what your eye got right, and what the examples settled for it.</p>
+<figure><img src='note_imgs/l13_you.jpg' alt='A young man in a dark green shirt pausing at the workshop desk at night, graph paper in hand' loading='lazy'><figcaption>Five dots by eye, two numbers from the notebook, one comparison. · AI-generated illustration · The TechClout AI course</figcaption></figure>
+<p>That opens the machine-learning module. Next up, lesson 14: trees, neighbours and margins, three more ways to learn from examples.</p>
+</div>
+</div>
+
+<script>
+(function(){
+function el(id){return document.getElementById(id);}
+var m=0.0, c=1.0;
+var px=[0,1,2,3,4], py=[2,4,3,6,7];
+function sse(){var t=0;for(var i=0;i<5;i++){var e=py[i]-(m*px[i]+c);t+=e*e;}return t;}
+function fmt(v){return v.toFixed(3);}
+function show(){
+ el('fbox').textContent='the line: y = '+fmt(m)+'x + '+fmt(c)+'\nthe total miss: '+fmt(sse());
+}
+function guard(){
+ if(m<0)m=0; if(m>2)m=2; if(c<0)c=0; if(c>3)c=3;
+}
+function move(dm,dc,label){
+ var before=sse(); var pm=m,pc=c;
+ m=Math.round((m+dm)*2)/2; c=Math.round((c+dc)*2)/2; guard();
+ if(m===pm&&c===pc){el('fstatus').textContent='the line cannot go further that way; it is at its limit.';return;}
+ show();
+ var after=sse();
+ if(m===1.0&&c===2.0){el('fstatus').textContent=label+' the total miss now '+fmt(after)+': the best line these buttons can reach. the notebook will squeeze the rest.';}
+ else if(after<before){el('fstatus').textContent=label+' the total miss fell to '+fmt(after)+'. keep sliding.';}
+ else{el('fstatus').textContent=label+' the total miss rose to '+fmt(after)+'. that slide was worse; step back or press RESET.';}
+}
+document.getElementById('up').addEventListener('click',function(){move(0.5,0,'pitched up.');});
+document.getElementById('down').addEventListener('click',function(){move(-0.5,0,'pitched down.');});
+document.getElementById('ra').addEventListener('click',function(){move(0,0.5,'raised.');});
+document.getElementById('lo').addEventListener('click',function(){move(0,-0.5,'lowered.');});
+document.getElementById('rfit').addEventListener('click',function(){
+ m=0.0;c=1.0;
+ el('fbox').textContent='press PITCH THE LINE UP to make the first slide';
+ el('fstatus').textContent='';
+});
+})();
+</script>
+</body>
+</html>

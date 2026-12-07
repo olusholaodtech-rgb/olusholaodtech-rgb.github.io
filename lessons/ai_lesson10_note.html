@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang='en'>
+<head>
+<meta charset='utf-8'>
+<meta name='viewport' content='width=device-width, initial-scale=1'>
+<title>Slope hunting: walk downhill on the error · TechClout</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<style>
+:root{--bg:#0a1626;--panel:#0f2033;--ink:#f4fbff;--muted:#9dbdd4;--faint:#6d93ab;--cyan:#2cc3ea;--cyan2:#7fdcf5;--line:rgba(124,220,245,.16);--on:#0b1b31}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font-family:-apple-system,'Segoe UI','Trebuchet MS',Verdana,sans-serif;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+.topnav{position:sticky;top:0;z-index:10;background:rgba(10,22,38,.94);border-bottom:1px solid rgba(124,220,245,.12)}
+.topnav .in{max-width:1080px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;padding:18px 24px}
+.brand{font-weight:800;font-size:17px;color:var(--ink);text-decoration:none;letter-spacing:.02em}
+.brand i{display:inline-block;width:10px;height:10px;border-radius:3px;background:var(--cyan);margin-right:9px}
+.topnav nav a{color:var(--muted);font-size:14px;font-weight:600;text-decoration:none;margin-left:24px}
+.topnav nav a:hover{color:var(--cyan2)}
+a:focus-visible{outline:2px solid var(--cyan2);outline-offset:3px;border-radius:6px}
+.hero{padding:56px 0 34px}
+.main{max-width:900px;margin:0 auto;padding:0 24px 70px}
+.k{font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--cyan)}
+h1.title{font-size:clamp(26px,4.4vw,38px);line-height:1.15;font-weight:800;letter-spacing:-.02em;margin:12px 0 22px;max-width:820px}
+.lead{font-size:17px;color:var(--muted);line-height:1.6;max-width:720px}
+.sec{margin-top:56px}
+.sechead{display:flex;align-items:baseline;gap:14px;margin-bottom:18px}
+.sechead .num{font-size:13px;font-weight:800;color:var(--cyan);letter-spacing:.08em}
+.sechead h2{font-size:24px;font-weight:800;letter-spacing:-.01em}
+.sec p{font-size:16px;color:var(--muted);line-height:1.7;max-width:720px;margin:0 0 16px}
+.sec p code,.sec li code{font-family:'SF Mono',Menlo,Consolas,monospace;font-size:14px;background:#0c1c30;color:var(--cyan2);padding:2px 7px;border-radius:6px;border:1px solid rgba(124,220,245,.18)}
+.sec li{font-size:16px;color:var(--muted);line-height:1.7;margin:0 0 12px;max-width:720px}
+.sec ol{padding-left:22px}
+.sec strong{color:var(--ink);font-weight:700}
+.sec a{color:var(--cyan2);text-decoration:underline}
+figure{margin:20px 0}
+figure img{width:100%;border-radius:14px;display:block;border:1px solid rgba(124,220,245,.14)}
+figcaption{font-size:12.5px;color:var(--faint);margin-top:8px;line-height:1.5}
+.tm{background:#08111f;border:1px solid rgba(124,220,245,.28);border-radius:14px;padding:18px 18px 14px;margin:8px 0 18px;max-width:760px}
+.tmv{display:flex;gap:14px;flex-wrap:wrap;margin-top:10px}
+.tmv button{font-size:13.5px;font-weight:800;color:var(--on);background:var(--cyan);border:none;border-radius:10px;padding:11px 16px;cursor:pointer}
+.tmv button:hover{background:var(--cyan2)}
+.tmv button.ghost{background:#12263f;color:var(--cyan2);border:1px solid rgba(124,220,245,.28)}
+.filebox{font-family:'SF Mono',Menlo,Consolas,monospace;font-size:13.5px;color:#bfeaf6;background:#050b14;border-radius:10px;padding:14px;min-height:96px;line-height:1.7;white-space:pre-wrap;border:1px solid rgba(124,220,245,.12)}
+.walktitle{font-size:15px;font-weight:800;color:var(--cyan2);margin-bottom:6px}
+.walkdesc{font-size:14.5px;color:var(--muted);line-height:1.6}
+.tstatus{font-size:13px;color:var(--faint);margin-top:10px;min-height:18px}
+.btnrow{display:flex;gap:14px;margin-top:30px;flex-wrap:wrap}
+.btn{font-size:15px;font-weight:800;color:var(--on);background:var(--cyan);padding:14px 26px;border-radius:12px;text-decoration:none}
+.btn:hover{background:var(--cyan2)}
+.btn.ghost{background:#12263f;color:var(--cyan2);border:1px solid rgba(124,220,245,.28)}
+.f{margin-top:30px;font-size:12.5px;color:var(--faint);line-height:1.6}
+@media(max-width:560px){.hero{padding:40px 0 24px}}
+</style>
+
+<body>
+<div class='topnav'><div class='in'><a class='brand' href='/index.html'><img class='brandlogo' src='/img/logo_dark_header.png' alt='TechClout' style='height:min(30px,6vw);width:auto;display:block'></a><nav><a href='../courses.html'>Courses</a><a href='../library.html'>Library</a></nav></div></div>
+<div class='main'>
+<div class='hero'>
+<div class='k'>Lesson 10 lecture note · AI Engineering · FixMyHome</div>
+<h1 class='title'>Slope hunting: walk downhill on the error</h1>
+<p class='lead'>Lesson 10 in one line: learning IS walking downhill on error, and the chain rule is how blame travels backwards through the steps. By the end you will have drawn a hill, rolled the ball from three starting points, and verified every next step with a two-line slope calculation.</p>
+</div>
+
+<div class='sec'>
+<div class='sechead'><span class='num'>01</span><h2>Learning is walking downhill</h2></div>
+<figure><img src='note_imgs/l10_hero.jpg' alt='A hand-drawn hill curve on a notebook page with a steel ball resting on its slope' loading='lazy'><figcaption>The ball, the hill, three starting points. This desk is the lesson. · AI-generated illustration · The TechClout AI course</figcaption></figure>
+<p>Every model learns the same way. There is a hill made of error: high ground means wrong answers, the valley floor means right ones. Training is the ball's walk, step after step, always downhill. Nothing clever hides underneath it.</p>
+<p>Words on screen for this lesson: <strong>DOWNHILL IS LEARNING</strong>.</p>
+</div>
+
+<div class='sec'>
+<div class='sechead'><span class='num'>02</span><h2>The valley you can feel</h2></div>
+<figure><img src='note_imgs/l10_ball.jpg' alt='Fingers releasing a steel ball into a curved wooden channel on a workbench' loading='lazy'><figcaption>Release, roll, settle. The valley does the teaching. · AI-generated illustration · The TechClout AI course</figcaption></figure>
+<p>Feel it before you compute it. A ball released on a slope rolls the way the slope leans and settles where the ground is lowest. The steepness at each point decides the next step: steep ground, long step; nearly flat, short step. When the model in lesson 8 answered your letter, somewhere a ball was doing exactly this, in many more dimensions.</p>
+</div>
+
+<div class='sec'>
+<div class='sechead'><span class='num'>03</span><h2>Blame travels backwards</h2></div>
+<figure><img src='note_imgs/l10_blame.jpg' alt='A chain of sticky notes across a desk with red arrows pointing backwards along it' loading='lazy'><figcaption>Blame arrows flow the other way. Each step gets its share. · AI-generated illustration · The TechClout AI course</figcaption></figure>
+<p>A deep model is a row of steps: one box reshapes, the next stretches, the next squashes, and the last one speaks. When the answer comes out wrong, who is to blame? Each step, in reverse order, is told its share, and each adjusts. That backwards walk of blame has a name, the <strong>chain rule</strong>, and it is the machinery that lets deep models learn at all. It returns hands-on in lesson 19; today you only need the picture.</p>
+</div>
+
+<div class='sec'>
+<div class='sechead'><span class='num'>04</span><h2>The maths is the picture</h2></div>
+<figure><img src='note_imgs/l10_slope.jpg' alt='A pencil, set-square and steel ruler measuring the steepness of a drawn hill' loading='lazy'><figcaption>Steepness, measured. The formula says no more than this. · AI-generated illustration · The TechClout AI course</figcaption></figure>
+<p>Slope is just steepness, and you have measured it since school: rise over run. The three-second version every model leans on: take the slope at your point, step that way, scaled down so you cannot overshoot. That is all gradient descent says. The maths is the picture; if you can see the hill, you already have it.</p>
+</div>
+
+<div class='sec'>
+<div class='sechead'><span class='num'>05</span><h2>Watch the three dots step downhill</h2></div>
+<figure><img src='note_imgs/l10_screen.jpg' alt='A laptop screen showing a valley curve with three dots stepping downhill' loading='lazy'><figcaption>Three starting points, one valley. · AI-generated illustration · The TechClout AI course</figcaption></figure>
+<p>The valley below is the error <strong>(point - 3) squared</strong>. Three balls start at 0, 1.2 and 6. Each press of the button takes one downhill step for every ball: step = point minus 0.2 times the slope.</p>
+<div class='demo'>
+<button class='posb' id='stepb'>TAKE ONE STEP</button>
+<button class='resetb' id='rstep'>RESET</button>
+<div class='filebox' id='sbox'>press TAKE ONE STEP to walk all three balls downhill once</div>
+<div class='buildstatus' id='sstatus'></div>
+</div>
+</div>
+
+<div class='sec'>
+<div class='sechead'><span class='num'>06</span><h2>Build 10: hunt the slope</h2></div>
+<figure><img src='note_imgs/l10_build.jpg' alt='Hands writing three pencilled next-steps in a notebook beside a laptop' loading='lazy'><figcaption>Build 10: paper first, notebook second. · AI-generated illustration · The TechClout AI course</figcaption></figure>
+<p>Playground and pencil, 30 to 45 minutes. Paper, a pencil, and the Colab notebook you made in lesson 2.</p>
+<p><strong>1.</strong> On paper, draw one hill: a valley curve, the lowest point in the middle. <strong>2.</strong> Mark three starting points, one steep, one gentle, one on the far side. <strong>3.</strong> For each, draw an arrow showing the next step: downhill, longer on steep ground, shorter on flat. <strong>4.</strong> Go to <strong>colab.research.google.com</strong> and open the notebook you made in lesson 2. Click <strong>+ Code</strong> for a fresh cell. <strong>5.</strong> Paste these three lines and run them once:</p>
+<pre>1  point = 0.0
+2  next_point = point - 0.2 * 2 * (point - 3)   # the two-line slope calculation
+3  print(round((point-3)**2, 2), round((next_point-3)**2, 2))</pre>
+<p><strong>6.</strong> Change line 1 to your other two starting points, 1.2 and 6.0, and run each time. Both printed numbers are errors: the first number is where the ball stood, the second where it stepped. Every run, the second is smaller. <strong>7.</strong> Compare with your paper arrows: same direction, same idea of longer-when-steep. Write one dated line in your notebook: what stayed the same across all three runs.</p>
+<figure><img src='note_imgs/l10_you.jpg' alt='A learner writing at a garden workshop desk at night, rain on the window' loading='lazy'><figcaption>One dated line, next to the hill you drew. · AI-generated illustration · The TechClout AI course</figcaption></figure>
+<p>Next up, lesson 11: the maths of guessing, where the hill stops being one curve and becomes many.</p>
+</div>
+</div>
+
+<script>
+(function(){
+function el(id){return document.getElementById(id);}
+var xs=[0.0,1.2,6.0], steps=0;
+function err(x){return (x-3)*(x-3);}
+function fmt(v){return v.toFixed(2);}
+function show(){
+ var parts=[];
+ for(var i=0;i<3;i++){parts.push('ball '+(i+1)+': at '+fmt(xs[i])+' (error '+fmt(err(xs[i]))+')');}
+ el('sbox').textContent='after '+steps+' step'+(steps===1?'':'s')+':\n'+parts.join('\n');
+}
+document.getElementById('stepb').addEventListener('click',function(){
+ if(steps>=10){el('sstatus').textContent='all three are resting in the valley. press RESET to start again.';return;}
+ for(var i=0;i<3;i++){xs[i]=xs[i]-0.2*2*(xs[i]-3);}
+ steps++; show();
+ el('sstatus').textContent='every ball stepped downhill and every error fell. steep ground, long step.';
+});
+document.getElementById('rstep').addEventListener('click',function(){
+ xs=[0.0,1.2,6.0]; steps=0;
+ el('sbox').textContent='press TAKE ONE STEP to walk all three balls downhill once';
+ el('sstatus').textContent='';
+});
+})();
+</script>
+</body>
+</html>

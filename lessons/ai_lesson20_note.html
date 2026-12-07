@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang='en'>
+<head>
+<meta charset='utf-8'>
+<meta name='viewport' content='width=device-width, initial-scale=1'>
+<title>The dials: the crawler, the lander and the over-shooter · TechClout</title>
+<style>
+:root{--bg:#0a1626;--panel:#0f2033;--ink:#f4fbff;--muted:#9dbdd4;--faint:#6d93ab;--cyan:#2cc3ea;--cyan2:#7fdcf5;--line:rgba(124,220,245,.16);--on:#0b1b31}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font-family:Tahoma,'Segoe UI',Verdana,sans-serif;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+.topnav{position:sticky;top:0;z-index:10;background:rgba(10,22,38,.94);border-bottom:1px solid rgba(124,220,245,.12)}
+.topnav .in{max-width:1080px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;padding:18px 24px}
+.brand{font-weight:800;font-size:17px;color:var(--ink);text-decoration:none;letter-spacing:.02em}
+.brand i{display:inline-block;width:10px;height:10px;border-radius:3px;background:var(--cyan);margin-right:9px}
+.topnav nav a{color:var(--muted);font-size:14px;font-weight:600;text-decoration:none;margin-left:24px}
+.topnav nav a:hover{color:var(--cyan2)}
+a:focus-visible{outline:2px solid var(--cyan2);outline-offset:3px;border-radius:6px}
+.hero{padding:56px 0 34px}
+.main{max-width:900px;margin:0 auto;padding:0 24px 70px}
+.k{font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--cyan)}
+h1.title{font-size:clamp(26px,4.4vw,38px);line-height:1.15;font-weight:800;letter-spacing:-.02em;margin:12px 0 22px;max-width:820px}
+.lead{font-size:17px;color:var(--muted);line-height:1.6;max-width:720px}
+.sec{margin-top:56px}
+.sechead{display:flex;align-items:baseline;gap:14px;margin-bottom:18px}
+.sechead .num{font-size:13px;font-weight:800;color:var(--cyan);letter-spacing:.08em}
+.sechead h2{font-size:24px;font-weight:800;letter-spacing:-.01em}
+.sec p{font-size:16px;color:var(--muted);line-height:1.7;max-width:720px;margin:0 0 16px}
+.sec p code,.sec li code{font-family:'SF Mono',Menlo,Consolas,monospace;font-size:14px;background:#0c1c30;color:var(--cyan2);padding:2px 7px;border-radius:6px;border:1px solid rgba(124,220,245,.18)}
+.sec li{font-size:16px;color:var(--muted);line-height:1.7;margin:0 0 12px;max-width:720px}
+.sec ol{padding-left:22px}
+.sec strong{color:var(--ink);font-weight:700}
+.sec a{color:var(--cyan2);text-decoration:underline}
+figure{margin:20px 0}
+figure img{width:100%;border-radius:14px;display:block;border:1px solid rgba(124,220,245,.14)}
+figcaption{font-size:12.5px;color:var(--faint);margin-top:8px;line-height:1.5}
+.tm{background:#08111f;border:1px solid rgba(124,220,245,.28);border-radius:14px;padding:18px 18px 14px;margin:8px 0 18px;max-width:760px}
+.tmv{display:flex;gap:14px;flex-wrap:wrap;margin-top:10px}
+.tmv button{font-size:13.5px;font-weight:800;color:var(--on);background:var(--cyan);border:none;border-radius:10px;padding:11px 16px;cursor:pointer}
+.tmv button:hover{background:var(--cyan2)}
+.tmv button.ghost{background:#12263f;color:var(--cyan2);border:1px solid rgba(124,220,245,.28)}
+.filebox{font-family:'SF Mono',Menlo,Consolas,monospace;font-size:13.5px;color:#bfeaf6;background:#050b14;border-radius:10px;padding:14px;min-height:96px;line-height:1.7;white-space:pre-wrap;border:1px solid rgba(124,220,245,.12)}
+.walktitle{font-size:15px;font-weight:800;color:var(--cyan2);margin-bottom:6px}
+.walkdesc{font-size:14.5px;color:var(--muted);line-height:1.6}
+.tstatus{font-size:13px;color:var(--faint);margin-top:10px;min-height:18px}
+.btnrow{display:flex;gap:14px;margin-top:30px;flex-wrap:wrap}
+.btn{font-size:15px;font-weight:800;color:var(--on);background:var(--cyan);padding:14px 26px;border-radius:12px;text-decoration:none}
+.btn:hover{background:var(--cyan2)}
+.btn.ghost{background:#12263f;color:var(--cyan2);border:1px solid rgba(124,220,245,.28)}
+.f{margin-top:30px;font-size:12.5px;color:var(--faint);line-height:1.6}
+@media(max-width:560px){.hero{padding:40px 0 24px}}
+.demo{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:22px;margin-top:14px}
+.posb{font-size:13.5px;font-weight:800;color:var(--on);background:var(--cyan);border:none;border-radius:10px;padding:11px 16px;cursor:pointer;font-family:inherit;margin:4px 8px 4px 0}
+.posb:hover{background:var(--cyan2)}
+.posb:disabled{opacity:.35;cursor:default}
+.resetb{font-size:13.5px;font-weight:800;color:var(--cyan2);background:#12263f;border:1px solid rgba(124,220,245,.28);border-radius:10px;padding:11px 16px;cursor:pointer;font-family:inherit;margin:4px 8px 4px 0}
+.resetb:hover{background:#16304f}
+.buildstatus{margin-top:12px;font-size:14px;color:var(--cyan2);min-height:22px;line-height:1.5}
+
+.backbtn{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border:1px solid rgba(124,220,245,.25);border-radius:8px;color:var(--cyan2);font-size:16px;text-decoration:none;flex:none}.backbtn:hover{background:rgba(124,220,245,.08)}.burger{display:none;cursor:pointer;padding:8px 6px;border:1px solid rgba(124,220,245,.25);border-radius:8px;flex:none}.burger span{display:block;width:20px;height:2px;background:var(--cyan2);margin:3px 0;border-radius:2px}#nv{display:none}@media(max-width:560px){.topnav .in{flex-wrap:wrap}.burger{display:block}.topnav nav{display:none;flex-direction:column;align-items:stretch;width:100%;margin-top:12px;padding:6px;background:var(--panel);border:1px solid var(--line);border-radius:10px}.topnav nav a{display:block;margin:0;padding:10px 12px;border-radius:8px;font-size:15px}}#nv:checked ~ nav{display:flex}</style>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon.ico" sizes="32x32"><link rel="apple-touch-icon" href="/apple-touch-icon.png"></head>
+<body>
+<div class='topnav'><div class='in'><a class='backbtn' href='#' aria-label='Go back' onclick='if(document.referrer&&document.referrer.indexOf("techclout")>-1){history.back()}else{location.href="../index.html"};return false'>&larr;</a><a class='brand' href='/index.html'><img class='brandlogo' src='/img/logo_dark_header.png' alt='TechClout' style='height:min(30px,6vw);width:auto;display:block'></a><input type='checkbox' id='nv'><label class='burger' for='nv' aria-label='Open menu'><span></span><span></span><span></span><span></span></label><nav><a href='../courses.html'>Courses</a><a href='../library.html'>Library</a></nav></div></div>
+
+<div class='hero'><div class='wrap'>
+<p class='k'>Lesson 20 lecture note · AI Engineering · FixMyHome</p>
+<h1 class='title'>The dials: the crawler, the lander and the over-shooter</h1>
+<p class='lead'>Lesson 19's stack taught itself in three passes, and one number did all the steering without ever being earned: the step size. Today it becomes the dial above all the other dials. Three settings, the same three passes, and one lands, one crawls, and one slams the needle clean off the scale.</p>
+</div></div>
+<div class='main'>
+<div class='sec'>
+<div class='sechead'><span class='num'>01</span><h2>The dial above the dials</h2></div>
+<figure><img src='note_imgs/l20_dials.png' alt="A bank of brass dials on a worn grey control panel, one dial turned to a new position, lit warmly by a desk lamp" loading='lazy'>
+<figcaption>The dial above all the other dials. Today we test three settings and let the numbers choose. · AI-generated illustration · The TechClout AI course</figcaption></figure>
+<p>Lesson 19 left the FixMyHome stack with dials at <code>0.1795</code> and <code>-0.3205</code>, and a plan for pass four. But look back at that build and you will find a number nobody earned: the <code>1.0</code> we multiplied every share by before nudging. It was a guess. It worked. Nobody checked whether it was the right size.</p>
+<p>That number has a proper name: the <strong>learning rate</strong>. It is the dial that sits above all the other dials. The stamp, the plumbing and the shares decide <em>which way</em> each dial should move; the learning rate decides <em>how far</em>. Turn it down and the crew creeps. Turn it up and the crew overcorrects, swinging past the answer and having to swing back, or worse.</p>
+<p>Today we settle it the way this course settles everything: not with advice, with three runs of the same three passes at three settings, and one unseen report that tells the survivors apart.</p>
+</div>
+
+<div class='sec'>
+<div class='sechead'><span class='num'>02</span><h2>The crawler: step 0.1</h2></div>
+<figure><img src='note_imgs/l20_crawl.png' alt="A brass drum counter with a wooden crank on a workbench, its number wheels barely advanced" loading='lazy'>
+<figcaption>The crawler: the counter turns, and turns, and turns. · AI-generated illustration · The TechClout AI course</figcaption></figure>
+<p>Setting one: <code>0.1</code>. The arithmetic is exactly lesson 19's. Report B, truth routine, starting dials <code>1.0</code> and <code>0.5</code>, blame <code>0.2439</code> on each wire. Nothing changed except the multiplier.</p>
+<p>Pass 1 takes the loss from <code>0.6684</code> to <code>0.6564</code>. Pass 2 reaches <code>0.6439</code>. Pass 3 reaches <code>0.6308</code>. Compare that to step 1.0, which took the loss from 0.6684 to 0.5380 in a single pass. Three careful passes at the small step have covered less ground than one pass at the big one. At this rate the stack would need roughly ten passes to cover the ground the default covered in one.</p>
+<p>Nothing is wrong here. The dials are marching in the right direction, one careful step at a time. That is the whole trade: small steps are safe and slow. The drum counter turns, and turns, and turns.</p>
+</div>
+
+<div class='sec'>
+<div class='sechead'><span class='num'>03</span><h2>The lander: step 1.0</h2></div>
+<figure><img src='note_imgs/l20_lands.png' alt="A round brass gauge with its needle resting in the middle of a painted green band" loading='lazy'>
+<figcaption>The lander: the needle settles in the green. · AI-generated illustration · The TechClout AI course</figcaption></figure>
+<p>Setting two: <code>1.0</code>, the setting lesson 19 used. Pass 1: <code>0.6684</code> to <code>0.5380</code>. Pass 2: <code>0.5380</code> to <code>0.3696</code>. Pass 3: <code>0.3696</code> to <code>0.2161</code>, with the dials closing in at <code>(0.1795, -0.3205)</code>.</p>
+<p>Why does 1.0 behave so well here? Because the loss surface of this little problem is a smooth bowl, and a nudge of this size happens to match its curvature: each pass lands the dials closer without ever jumping across the bowl. On a gentler problem a bigger step would also land. On a steeper one even 1.0 would overshoot. There is no magic in the number 1.0.</p>
+<p>What is real is the test at the end of this lesson: a good step size is one that <strong>lands</strong>, and landing is something you verify, not something you feel.</p>
+</div>
+
+<div class='sec'>
+<div class='sechead'><span class='num'>04</span><h2>The over-shooter: step 10</h2></div>
+<figure><img src='note_imgs/l20_overshoot.png' alt="A brass gauge whose needle is bent past the end of the scale into the red danger zone" loading='lazy'>
+<figcaption>The over-shooter: one pass, and the needle is past the end of the scale. · AI-generated illustration · The TechClout AI course</figcaption></figure>
+<p>Setting three: <code>10</code>. Pass 1 looks like a miracle. The loss collapses from <code>0.6684</code> to <code>0.0011</code> in a single pass, and the dials fly from <code>(1.0, 0.5)</code> to <code>(-1.4388, -1.9388)</code>. The needle does not creep towards zero. It slams past it, off the readable part of the scale.</p>
+<p>What saves the loss number from showing the damage is the squash itself. Both dials now sit deep in the sigmoid's flat tails, so the machine answers almost 0 to report B, and almost 0 is very close to the routine truth. The squash has clipped the overcorrection. Passes 2 and 3 barely move: the blame at the sum has collapsed to nearly nothing, so the nudges are nearly nothing, and the loss looks flat and finished.</p>
+<p>This is the most dangerous kind of wrong. Not a machine that fails loudly. A machine that fails quietly, on the report you were not watching.</p>
+</div>
+
+<div class='sec'>
+<div class='sechead'><span class='num'>05</span><h2>The check that convicts</h2></div>
+<figure><img src='note_imgs/l20_reports.png' alt="Two manila report folders on a scarred desk, one holding a crisp typed report, the other a crumpled scorched pile" loading='lazy'>
+<figcaption>The unseen report convicts: one folder aces it, one is bent, one answers 0.0000 to an urgent job. · AI-generated illustration · The TechClout AI course</figcaption></figure>
+<p>Here is the ruler. Send report A, six days and three rooms, truth urgent, through the dials each setting produced.</p>
+<p>The crawler's dials sit at <code>(0.9252, 0.4252)</code>: report A's sum is <code>6.8272</code>, the machine answers <code>0.9989</code>, and the loss is a hair from zero. What the crawler learned holds up on the report it never saw. The lander's dials give report A a sum of <code>0.1159</code>, an answer of <code>0.5289</code>, loss <code>0.2219</code>. Bent, the same humility lesson 19 already flagged, and fixable with more passes on more reports. The over-shooter's dials give report A a sum of <code>-14.8135</code>. The machine answers <code>0.0000</code> to the most urgent report in the book. Loss: <code>0.999999</code>. It could not be more wrong.</p>
+<p>One report of training, three step sizes, and only the A check tells them apart. Report B alone crowned the over-shooter the winner. That is what the step size is really teaching: fast learning that only fits the reports it saw is not learning, it is memorisation with extra steps.</p>
+</div>
+
+<div class='sec'>
+<div class='sechead'><span class='num'>06</span><h2>Interactive session: turn the dial yourself</h2></div>
+</div>
+<p>Same deal as lessons 18 and 19: the arithmetic runs live in your browser, and it is the same arithmetic you will run by hand in the build.</p>
+<div class='demo'>
+<div class='walktitle'>Run the three step sizes</div>
+<div class='walkdesc'>The two-dial neuron on report B, starting from <code>wd = 1.0</code>, <code>wr = 0.5</code>, lesson 19's blame of <code>0.2439</code> on each wire. Pick a step size and watch its three passes. The stamp, the plumbing and the shares never change; only the multiplier does.</div>
+<div class='tmv' style='margin-top:12px'>
+<button class='posb' id='d1'>RUN STEP 0.1</button>
+<button class='posb' id='d2'>RUN STEP 1.0</button>
+<button class='posb' id='d3'>RUN STEP 10</button>
+<button class='resetb' id='drst'>RESET</button>
+</div>
+<div class='filebox' id='dbox'>pick a step size and watch its three passes run.</div>
+</div>
+<div class='demo'>
+<div class='walktitle'>The unseen report</div>
+<div class='walkdesc'>Report A, six days and three rooms, truth urgent, sent through the dials each step size produced. This is the check report B could not run: it measures whether what the stack learned holds up on a report it never trained on.</div>
+<div class='tmv' style='margin-top:12px'>
+<button class='posb' id='a1'>CHECK A: STEP 0.1</button>
+<button class='posb' id='a2'>CHECK A: STEP 1.0</button>
+<button class='posb' id='a3'>CHECK A: STEP 10</button>
+<button class='resetb' id='arst'>RESET</button>
+</div>
+<div class='filebox' id='abox'>pick a step size above, then send the unseen report through its dials.</div>
+</div>
+
+<div class='sec'>
+<div class='sechead'><span class='num'>07</span><h2>Build 20: three step sizes, three fates</h2></div>
+<figure><img src='note_imgs/l20_build.png' alt="A sheet of graph paper pinned to a desk showing three hand-drawn loss curves, a laptop with code glowing behind" loading='lazy'>
+<figcaption>Three runs, three fates, drawn by hand. · AI-generated illustration · The TechClout AI course</figcaption></figure>
+<p>The spine's build step, in one line: rerun the lesson 19 build under three learning rates, print the loss each pass, and mark which one over-shoots, which crawls, and which lands.</p>
+<p>The notebook cell, exactly as you should run it:</p>
+</div>
+<div class='filebox'>import numpy as np
+
+def sigmoid(x): return 1/(1+np.exp(-x))
+
+b = np.array([1.0, 1.0])      # report B: one day, one room
+a = np.array([6.0, 3.0])      # report A: six days, three rooms
+truth_b, truth_a = 0.0, 1.0   # B routine, A urgent
+
+for lr in (0.1, 1.0, 10.0):   # the three step sizes
+    wd, wr = 1.0, 0.5         # the dials lesson 19 ended its setup on
+    print(f"step {lr}:")
+    for i in (1, 2, 3):
+        z = wd*1.0 + wr*1.0
+        p = sigmoid(z)
+        loss = (p - truth_b)**2
+        stamp = 2*(p - truth_b)
+        slope = p*(1 - p)
+        blame = stamp*slope          # the same blame every time
+        wd -= lr*blame*1.0           # the nudge, scaled by the step
+        wr -= lr*blame*1.0
+        p_next = sigmoid(wd*1.0 + wr*1.0)
+        print(f"   pass {i}: loss={loss:.4f} -> next {p_next**2:.4f}   dials=({wd:.4f},{wr:.4f})")
+    pa = sigmoid(wd*6.0 + wr*3.0)
+    print(f"   report A: sum={wd*6.0+wr*3.0:.4f} answer={pa:.6f} loss={(pa-truth_a)**2:.6f}")
+
+print("verdict: 0.1 crawls, 1.0 lands, 10.0 over-shoots")</div>
+<p>The output you should see, line for line:</p>
+<div class='filebox'>step 0.1:
+   pass 1: loss=0.6684 -> next 0.6564   dials=(0.9756,0.4756)
+   pass 2: loss=0.6564 -> next 0.6439   dials=(0.9507,0.4507)
+   pass 3: loss=0.6439 -> next 0.6308   dials=(0.9252,0.4252)
+   report A: sum=6.8272 answer=0.998917 loss=0.000001
+step 1.0:
+   pass 1: loss=0.6684 -> next 0.5380   dials=(0.7561,0.2561)
+   pass 2: loss=0.5380 -> next 0.3696   dials=(0.4693,-0.0307)
+   pass 3: loss=0.3696 -> next 0.2161   dials=(0.1795,-0.3205)
+   report A: sum=0.1159 answer=0.528933 loss=0.221904
+step 10.0:
+   pass 1: loss=0.6684 -> next 0.0011   dials=(-1.4388,-1.9388)
+   pass 2: loss=0.0011 -> next 0.0010   dials=(-1.4598,-1.9598)
+   pass 3: loss=0.0010 -> next 0.0009   dials=(-1.4793,-1.9793)
+   report A: sum=-14.8135 answer=0.000000 loss=0.999999
+verdict: 0.1 crawls, 1.0 lands, 10.0 over-shoots</div>
+<p>When your paper table matches the notebook line for line, you have measured the one dial no library will choose for you. Every training run you will ever supervise starts with somebody picking a step size and watching the first losses the way an engineer watches a gauge. From today, that somebody is you, and the unseen report is part of the watch.</p>
+
+<div class='sec'>
+<div class='sechead'><span class='num'>08</span><h2>Where this lands</h2></div>
+<figure><img src='note_imgs/l20_next.png' alt="A cork pinboard crammed with pinned report cards, a tangle of red string linking a crowded patch of them" loading='lazy'>
+<figcaption>Memorisation: a board crammed with the reports it has seen, and no room for the ones it has not. · AI-generated illustration · The TechClout AI course</figcaption></figure>
+<p>You now own the training loop with its most important knob. The forward pass guesses, the loss measures the miss, backpropagation shares the blame, and the learning rate decides how far every nudge travels. A step that crawls wastes passes. A step that lands is the one you keep. A step that over-shoots is worse than either, because it can look finished while being catastrophically wrong the moment an unseen report walks in.</p>
+<p>The over-shooter just demonstrated that disease on purpose. Lesson 21 gives it its name, catches it in the act on the FixMyHome triage net, and reaches for the two standard cures: dropout and weight decay. Bring your dials. They are about to learn humility.</p>
+</div>
+<div class='btnrow'><a class='btn' href='../ai-engineering.html'>Back to the course</a></div>
+<p class='f'>Every lesson: one video, one lecture note. The build step lives inside the note. · AI Engineering · FixMyHome · TechClout</p>
+</div>
+<script>
+(function(){
+function el(id){return document.getElementById(id);}
+var passes={
+"0.1":"step 0.1, the crawler. same stamp, same plumbing, same shares (0.2439 on each wire). only the multiplier changes.\n\n   pass 1: loss=0.6684 -> next 0.6564   dials=(0.9756,0.4756)\n   pass 2: loss=0.6564 -> next 0.6439   dials=(0.9507,0.4507)\n   pass 3: loss=0.6439 -> next 0.6308   dials=(0.9252,0.4252)\n\nthree passes covered less ground than one pass at step 1.0. safe, and slow: roughly ten passes to do what the default did in one.",
+"1.0":"step 1.0, the lander (lesson 19's setting).\n\n   pass 1: loss=0.6684 -> next 0.5380   dials=(0.7561,0.2561)\n   pass 2: loss=0.5380 -> next 0.3696   dials=(0.4693,-0.0307)\n   pass 3: loss=0.3696 -> next 0.2161   dials=(0.1795,-0.3205)\n\neach pass lands closer without jumping across the bowl. this is the setting you keep, pending the unseen report.",
+"10.0":"step 10.0, the over-shooter.\n\n   pass 1: loss=0.6684 -> next 0.0011   dials=(-1.4388,-1.9388)\n   pass 2: loss=0.0011 -> next 0.0010   dials=(-1.4598,-1.9598)\n   pass 3: loss=0.0010 -> next 0.0009   dials=(-1.4793,-1.9793)\n\none pass and the needle slams past the end of the scale. the squash clips the damage, so the loss looks finished. press THE UNSEEN REPORT before you believe it."};
+function run(k){el('dbox').textContent=passes[k];}
+el('d1').addEventListener('click',function(){run("0.1");});
+el('d2').addEventListener('click',function(){run("1.0");});
+el('d3').addEventListener('click',function(){run("10.0");});
+el('drst').addEventListener('click',function(){el('dbox').textContent="pick a step size and watch its three passes run.";});
+var achk={
+"0.1":"crawler dials (0.9252, 0.4252):\n\n   report A: sum=6.8272 answer=0.998917 loss=0.000001\n\nverdict: SAFE. what the crawler learned holds up on the unseen report.",
+"1.0":"lander dials (0.1795, -0.3205):\n\n   report A: sum=0.1159 answer=0.528933 loss=0.221904\n\nverdict: BENT. three passes on one report is not enough; more passes on more reports will straighten it.",
+"10.0":"over-shooter dials (-1.4793, -1.9793):\n\n   report A: sum=-14.8135 answer=0.000000 loss=0.999999\n\nverdict: BROKEN. the machine answers 0.0000 to the most urgent report in the book. report B alone called this stack the winner."};
+el('a1').addEventListener('click',function(){el('abox').textContent=achk["0.1"];});
+el('a2').addEventListener('click',function(){el('abox').textContent=achk["1.0"];});
+el('a3').addEventListener('click',function(){el('abox').textContent=achk["10.0"];});
+el('arst').addEventListener('click',function(){el('abox').textContent="pick a step size above, then send the unseen report through its dials.";});
+})();
+</script>
+<script>
+/* tutor dashboard door (3 Nov 2026) */
+(function(){var n=document.querySelector('.topnav nav');if(!n)return;fetch('/api/me',{cache:'no-store'}).then(function(r){return r.json()}).then(function(m){if(m&&m.ok&&m.is_admin&&!n.querySelector('.dashlink')){var a=document.createElement('a');a.href='/admin';a.className='dashlink';a.textContent='Dashboard';n.appendChild(a)}}).catch(function(){})})();
+</script></body>
+</html>

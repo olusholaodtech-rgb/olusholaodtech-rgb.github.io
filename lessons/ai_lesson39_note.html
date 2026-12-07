@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang='en'>
+<head>
+<meta charset='utf-8'>
+<meta name='viewport' content='width=device-width, initial-scale=1'>
+<meta name='description' content="Lesson 39 of the TechClout AI Engineering course: the AI judge on the line, a second model grading against the rubric, spot-checks every tenth badge, and the agreement rate as FixMyHome’s first quality number.">
+<title>The AI judge on the line · TechClout</title>
+<style>
+:root{--bg:#0a1626;--panel:#0f2033;--ink:#f4fbff;--muted:#9dbdd4;--faint:#6d93ab;--cyan:#2cc3ea;--cyan2:#7fdcf5;--line:rgba(124,220,245,.16);--on:#0b1b31}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font-family:Tahoma,'Segoe UI',Verdana,sans-serif;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+.topnav{position:sticky;top:0;z-index:10;background:rgba(10,22,38,.94);border-bottom:1px solid rgba(124,220,245,.12)}
+.topnav .in{max-width:1080px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;padding:18px 24px}
+.brand{font-weight:800;font-size:17px;color:var(--ink);text-decoration:none;letter-spacing:.02em}
+.brand i{display:inline-block;width:10px;height:10px;border-radius:3px;background:var(--cyan);margin-right:9px}
+.topnav nav a{color:var(--muted);font-size:14px;font-weight:600;text-decoration:none;margin-left:24px}
+.topnav nav a:hover{color:var(--cyan2)}
+a:focus-visible{outline:2px solid var(--cyan2);outline-offset:3px;border-radius:6px}
+.hero{padding:56px 0 34px}
+.main{max-width:900px;margin:0 auto;padding:0 24px 70px}
+.k{font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--cyan)}
+h1.title{font-size:clamp(26px,4.4vw,38px);line-height:1.15;font-weight:800;letter-spacing:-.02em;margin:12px 0 22px;max-width:820px}
+.lead{font-size:17px;color:var(--muted);line-height:1.6;max-width:720px}
+.sec{margin-top:56px}
+.sechead{display:flex;align-items:baseline;gap:14px;margin-bottom:18px}
+.sechead .num{font-size:13px;font-weight:800;color:var(--cyan);letter-spacing:.08em}
+.sechead h2{font-size:24px;font-weight:800;letter-spacing:-.01em}
+.sec p{font-size:16px;color:var(--muted);line-height:1.7;max-width:720px;margin:0 0 16px}
+.sec p code,.sec li code{font-family:'SF Mono',Menlo,Consolas,monospace;font-size:14px;background:#0c1c30;color:var(--cyan2);padding:2px 7px;border-radius:6px;border:1px solid rgba(124,220,245,.18)}
+.sec li{font-size:16px;color:var(--muted);line-height:1.7;margin:0 0 12px;max-width:720px}
+.sec ol{padding-left:22px}
+.sec strong{color:var(--ink);font-weight:700}
+.sec a{color:var(--cyan2);text-decoration:underline}
+figure{margin:20px 0}
+figure img{width:100%;border-radius:14px;display:block;border:1px solid rgba(124,220,245,.14)}
+figcaption{font-size:12.5px;color:var(--faint);margin-top:8px;line-height:1.5}
+.tm{background:#08111f;border:1px solid rgba(124,220,245,.28);border-radius:14px;padding:18px 18px 14px;margin:8px 0 18px;max-width:760px}
+.filebox{font-family:'SF Mono',Menlo,Consolas,monospace;font-size:13.5px;color:#bfeaf6;background:#050b14;border-radius:10px;padding:14px;min-height:96px;line-height:1.7;white-space:pre-wrap;border:1px solid rgba(124,220,245,.12)}
+.walktitle{font-size:15px;font-weight:800;color:var(--cyan2);margin-bottom:6px}
+.walkdesc{font-size:14.5px;color:var(--muted);line-height:1.6}
+.btnrow{display:flex;gap:14px;margin-top:30px;flex-wrap:wrap}
+.btn{font-size:15px;font-weight:800;color:var(--on);background:var(--cyan);padding:14px 26px;border-radius:12px;text-decoration:none}
+.btn:hover{background:var(--cyan2)}
+.btn.ghost{background:#12263f;color:var(--cyan2);border:1px solid rgba(124,220,245,.28)}
+.f{margin-top:30px;font-size:12.5px;color:var(--faint);line-height:1.6}
+@media(max-width:560px){.hero{padding:40px 0 24px}}
+.demo{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:22px;margin-top:14px}
+.posb{font-size:13.5px;font-weight:800;color:var(--on);background:var(--cyan);border:none;border-radius:10px;padding:11px 16px;cursor:pointer;font-family:inherit;margin:4px 8px 4px 0}
+.posb:hover{background:var(--cyan2)}
+.resetb{font-size:13.5px;font-weight:800;color:var(--cyan2);background:#12263f;border:1px solid rgba(124,220,245,.28);border-radius:10px;padding:11px 16px;cursor:pointer;font-family:inherit;margin:4px 8px 4px 0}
+.resetb:hover{background:#16304f}
+.buildstatus{margin-top:12px;font-size:14px;color:var(--cyan2);min-height:22px;line-height:1.5}
+.qinrow{display:flex;gap:10px;align-items:center;margin-top:10px}
+.qlab{font-size:13px;font-weight:800;color:var(--cyan);white-space:nowrap;width:230px}
+.qin{flex:1;font-size:14px;padding:11px 12px;background:#050b14;color:var(--ink);border:1px solid rgba(124,220,245,.28);border-radius:10px;font-family:inherit;min-width:0}
+.qin:focus{outline:2px solid var(--cyan2);outline-offset:2px}
+@media(max-width:640px){.qinrow{flex-direction:column;align-items:stretch}.qlab{width:auto}}
+
+.backbtn{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border:1px solid rgba(124,220,245,.25);border-radius:8px;color:var(--cyan2);font-size:16px;text-decoration:none;flex:none}.backbtn:hover{background:rgba(124,220,245,.08)}.burger{display:none;cursor:pointer;padding:8px 6px;border:1px solid rgba(124,220,245,.25);border-radius:8px;flex:none}.burger span{display:block;width:20px;height:2px;background:var(--cyan2);margin:3px 0;border-radius:2px}#nv{display:none}@media(max-width:560px){.topnav .in{flex-wrap:wrap}.burger{display:block}.topnav nav{display:none;flex-direction:column;align-items:stretch;width:100%;margin-top:12px;padding:6px;background:var(--panel);border:1px solid var(--line);border-radius:10px}.topnav nav a{display:block;margin:0;padding:10px 12px;border-radius:8px;font-size:15px}}#nv:checked ~ nav{display:flex}</style>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon.ico" sizes="32x32"><link rel="apple-touch-icon" href="/apple-touch-icon.png"></head>
+
+<body>
+<div class='topnav'><div class='in'><a class='backbtn' href='#' aria-label='Go back' onclick='if(document.referrer&&document.referrer.indexOf("techclout")>-1){history.back()}else{location.href="../index.html"};return false'>&larr;</a><a class='brand' href='/index.html'><img class='brandlogo' src='/img/logo_dark_header.png' alt='TechClout' style='height:min(30px,6vw);width:auto;display:block'></a><input type='checkbox' id='nv'><label class='burger' for='nv' aria-label='Open menu'><span></span><span></span><span></span><span></span></label><nav><a href='../courses.html'>Courses</a><a href='../library.html'>Library</a></nav></div></div>
+
+<div class='hero'><div class='wrap'>
+<p class='k'>Lesson 39 lecture note · AI Engineering · FixMyHome</p>
+<h1 class='title'>The AI judge on the line</h1>
+<p class='lead'>Grading every answer by hand was the honest bottleneck. Lesson 39 puts a second model on the line: a conveyor of answers passes under a scanner, each leaves with a score badge, and a hand spot-checks every tenth badge, because automatic needs a spot-check. The build runs the judge over FixMyHome's L16 baseline answers and writes the agreement rate on the project card as the project's first quality number.</p>
+</div></div>
+<div class='main'>
+<div class='sec'>
+<div class='sechead'><span class='num'>01</span><h2>The judge on the line</h2></div>
+<figure><img src='note_imgs/l39_teaser.png' alt="A short conveyor belt carrying small printed cards with tiny coloured badges clipped to their corners, passing under a boxy scanner light, a gloved hand lifting one badge-bearing card off the belt" loading='lazy'>
+<figcaption>The answerer writes; the judge scores; the hand spot-checks every tenth. · AI-generated illustration · The TechClout AI course</figcaption></figure>
+<p>Every grade so far was yours: you read the answer, you applied the rubric, you felt the verdict. It was accurate and slow, exactly as lesson 37 said. Lesson 39 keeps the human as the standard and adds speed: a second model, the judge, reads every answer and scores it against the same rubric. The screen's words are automatic, but spot-checked.</p><p>The judge is not a better brain than yours; it is a faster pair of hands. Its whole job is to apply the rubric you wrote at the speed of the machine, and to earn your trust one spot-check at a time.</p>
+</div>
+<div class='sec'>
+<div class='sechead'><span class='num'>02</span><h2>Why a second model</h2></div>
+<figure><img src='note_imgs/l39_scanner.png' alt="A close-up of a boxy grey scanner machine with a glowing blue slit over a dark conveyor belt, a small cream card passing beneath the slit and the same card emerging with a tiny coloured badge clipped to its corner" loading='lazy'>
+<figcaption>Under the scanner: the answer goes in, the badge comes out. · AI-generated illustration · The TechClout AI course</figcaption></figure>
+<p>Why not one model good enough to need no grading? Because good enough is exactly what the test set from lesson 38 exists to check. You need answers fast and grades honest, and one model cannot honestly grade itself: it would mark its own homework.</p><p>So the line splits. The answerer model writes; the judge model scores what it wrote against the rubric lines. Two roles, one rubric, and the glass case from lesson 38 stands untouched between them: the judge sees the rubric and the answer, never the answer key's reasoning.</p>
+</div>
+<div class='sec'>
+<div class='sechead'><span class='num'>03</span><h2>The score badge</h2></div>
+<figure><img src='note_imgs/l39_spotcheck.png' alt="A hand holding a small cream card with a tiny coloured badge clipped to its corner, comparing it against an open small paper ledger on the workbench beside the conveyor belt" loading='lazy'>
+<figcaption>A badge is a verdict plus one line of why, small enough to re-check in seconds. · AI-generated illustration · The TechClout AI course</figcaption></figure>
+<p>The judge's output is deliberately small: a badge. For each answer it returns a verdict against the rubric line, like a stamp clipped to the corner: met, partially met, or missed, plus one sentence of why. A grade plus a reason is something a human can re-check in seconds.</p><p>This is where the rubric from lesson 37 pays its rent. A rubric is a checklist, and a checklist is the one shape both a model and a human can apply the same way. Vague rate-this-out-of-ten prompts drift; rubric lines hold still.</p>
+</div>
+<div class='sec'>
+<div class='sechead'><span class='num'>04</span><h2>Every tenth badge</h2></div>
+<figure><img src='note_imgs/l39_mismatch.png' alt="A neat row of small cream cards each with a tiny coloured badge clipped to its corner on a dark workbench, one card set apart at the end of the row with a pencil mark struck through its badge" loading='lazy'>
+<figcaption>One mismatch pulled off the line: the guardrail working, not failing. · AI-generated illustration · The TechClout AI course</figcaption></figure>
+<p>The spot-check is the guardrail. Every tenth badge, a human hand pulls the card off the line and reads it against the rubric: did the judge get this one right? In the lesson's animation, one mismatch is found and corrected. That correction is not a failure; it is the system working.</p><p>Why every tenth and not every one? Because the arithmetic has to close. A human grading every answer is lesson 37's bottleneck again. A human grading one in ten stays ahead of the line while still catching drift early, and the mismatches it finds tell you exactly how much trust the other nine deserve.</p>
+</div>
+<div class='sec'>
+<div class='sechead'><span class='num'>05</span><h2>The agreement rate</h2></div>
+<figure><img src='note_imgs/l39_agreement.png' alt="A gridded paper score sheet on a dark workbench with rows of small pencil ticks and a couple of pencil crosses, a sharpened pencil lying on the sheet" loading='lazy'>
+<figcaption>The tally: ticks are agreements, crosses are mismatches. The rate is the first quality number. · AI-generated illustration · The TechClout AI course</figcaption></figure>
+<p>Spot-checks produce the first real number of the project: the agreement rate. Run the judge over answers humans have already graded, and count how often the badge matches the human verdict. Nine matches in ten is 0.9; on the tally sheet, ticks are agreements and crosses are mismatches.</p><p>The agreement rate is not the model's quality score; it is the judge's accuracy at doing your grading job. Once it is high and stable, the judge's badges count for the whole line, and the test-set score from lesson 38 can be computed on every change without you in the loop. That is the road from minutes per answer to numbers on demand.</p>
+</div>
+<div class='sec'>
+<div class='sechead'><span class='num'>06</span><h2>The build: the first quality number</h2></div>
+<figure><img src='note_imgs/l39_build.png' alt="Hands at an open laptop in a dim workshop, a neat stack of printed answer sheets beside the laptop, a pencil and a small paper tally sheet with tick marks, a mug of tea at the edge" loading='lazy'>
+<figcaption>The judge scores the L16 baseline; the agreement rate lands on the card. · AI-generated illustration · The TechClout AI course</figcaption></figure>
+<p>The spine's build makes it real. Let the judge model score FixMyHome's L16 baseline answers, the answers humans already graded in lesson 16, compute the agreement rate against the human grades, and write the first quality number on the project card.</p><p>Give the build forty-five minutes. The deliverable is one number with its provenance: which judge, which rubric, which answers, how many agreements, which date. When the number moves after a change to the answerer, you will know whether quality moved or the judge did.</p>
+</div>
+<div class='sec'>
+<div class='sechead'><span class='num'>07</span><h2>Build 39: the quality card</h2></div>
+<div class='tm'><div class='walktitle'>The spine's build step, verbatim</div>
+<div class='filebox'><pre>let the judge model score
+FixMyHome's L16 baseline answers,
+compute the agreement rate against
+the human grades, and write the
+first quality number on the project
+card.
+(45 minutes)</pre></div></div>
+<p>One number, one provenance line, one rota. The card below holds the record: which model grades, against which rubric, over which answers, who checks what, and the number itself with its date.</p>
+
+<div class='demo'>
+<div class='walktitle'>The quality card, playable</div>
+<div class='walkdesc'>Enter the judge, the rubric it grades against, the answers it scores, the spot-check rota, and the agreement rate with its date. Press build and the card is formatted, dated and ready to pin. The worked example shows the shape; yours should carry your own judge and number.</div>
+<div class='qinrow'><span class='qlab'>the judge</span><input id='ja' class='qin' placeholder="which model grades, and how it is prompted"></div>
+<div class='qinrow'><span class='qlab'>the rubric</span><input id='jr' class='qin' placeholder="which rubric lines it scores against"></div>
+<div class='qinrow'><span class='qlab'>the baseline</span><input id='jb' class='qin' placeholder="which answers it scores, already graded by hand"></div>
+<div class='qinrow'><span class='qlab'>the spot-check</span><input id='jc' class='qin' placeholder="who checks which badges, and what they found"></div>
+<div class='qinrow'><span class='qlab'>the number</span><input id='jn' class='qin' placeholder="the agreement rate and its date"></div>
+<button class='posb' onclick='buildNote()'>BUILD THE QUALITY CARD</button>
+<button class='resetb' onclick='fillExample()'>SHOW A WORKED CARD</button>
+<div class='filebox' id='notebox'><pre>the card waits for the judge, the rubric, the baseline, the spot-check and the number, then press build</pre></div>
+<div class='buildstatus' id='notestatus'></div>
+</div>
+
+<p>One boundary from lesson 38 applies here with a new name: the L16 baseline is fair practice ground, the frozen ten are not. Never tune the judge on the test set's answers, that is the peek wearing a judge's coat. If the agreement rate comes back low, pull the mismatched badges and read them yourself, then fix the rubric line first: the rubric is cheap to change and the test set is frozen.</p>
+</div>
+<div class='sec'>
+<div class='sechead'><span class='num'>08</span><h2>Where this lands</h2></div>
+<figure><img src='note_imgs/l40_teaser.png' alt="A vintage wooden mixing desk with exactly four long faders side by side, a hand pushing one fader up, a small blank screen mounted above the faders glowing softly" loading='lazy'>
+<figcaption>Next lesson: the mixing desk with four faders, on purpose. · AI-generated illustration · The TechClout AI course</figcaption></figure>
+<p>The line now runs itself: the answerer writes, the judge scores, the spot-check guards, and the test set keeps the score honest. Lesson 40 turns to the prompt itself. A mixing desk with four faders labelled role, task, examples and shape; each fader move visibly changes the answer on the screen above.</p><p>Pin the quality card. Then open lesson 40, because prompt engineering is the next dial you will turn to move that number, and it is four dials, on purpose.</p>
+</div>
+<div class='btnrow'><a class='btn' href='../ai-engineering.html'>Back to the course</a></div>
+</div>
+<script>
+var MO = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+function esc(s){
+ return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+}
+function dateline(){
+ var d = new Date();
+ return d.getDate() + ' ' + MO[d.getMonth()] + ' ' + d.getFullYear();
+}
+function buildNote(){
+ var f = ['ja','jr','jb','jc','jn'].map(function(id){ return document.getElementById(id).value.trim(); });
+ if (f.some(function(v){ return !v; })){
+  document.getElementById('notestatus').textContent = 'all five fields need an answer: the judge, the rubric, the baseline, the spot-check and the number';
+  return;
+ }
+ var t = 'PROJECT CARD · FIRST QUALITY NUMBER · ' + dateline() + '\n';
+ t += '  the judge ....... ' + esc(f[0]) + '\n';
+ t += '  the rubric ...... ' + esc(f[1]) + '\n';
+ t += '  the baseline .... ' + esc(f[2]) + '\n';
+ t += '  the spot-check .. ' + esc(f[3]) + '\n';
+ t += '  the number ...... ' + esc(f[4]) + '\n';
+ t += '  automatic, but spot-checked';
+ document.getElementById('notebox').innerHTML = '<pre>' + t + '</pre>';
+ document.getElementById('notestatus').textContent = 'card built: pin it beside the test-set card; the trend line has its first point';
+}
+function fillExample(){
+ document.getElementById('ja').value = "the judge: the same local model, re-prompted to grade instead of answer, run on the laptop";
+ document.getElementById('jr').value = "the rubric: the five lines from lesson 37, one per card, pasted into the grade prompt";
+ document.getElementById('jb').value = "the baseline: FixMyHome's L16 answers, ten of them, already graded by hand in lesson 16";
+ document.getElementById('jc').value = "the check: every tenth badge re-read by a human; one mismatch on entry 7, corrected 3 Nov";
+ document.getElementById('jn').value = "the number: agreement 8 of 10 = 0.80, logged on the project card 3 Nov";
+ document.getElementById('notestatus').textContent = "this is the shape of a finished card, not yours: replace all five fields with your own judge and number";
+}
+</script>
+<script>
+/* tutor dashboard door (3 Nov 2026) */
+(function(){var n=document.querySelector('.topnav nav');if(!n)return;fetch('/api/me',{cache:'no-store'}).then(function(r){return r.json()}).then(function(m){if(m&&m.ok&&m.is_admin&&!n.querySelector('.dashlink')){var a=document.createElement('a');a.href='/admin';a.className='dashlink';a.textContent='Dashboard';n.appendChild(a)}}).catch(function(){})})();
+</script></body>
+</html>

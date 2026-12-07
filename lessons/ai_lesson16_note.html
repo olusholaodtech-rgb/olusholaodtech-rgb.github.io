@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang='en'>
+<head>
+<meta charset='utf-8'>
+<meta name='viewport' content='width=device-width, initial-scale=1'>
+<title>Judging classic models: accuracy, recall and drift · TechClout</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<style>
+:root{--bg:#0a1626;--panel:#0f2033;--ink:#f4fbff;--muted:#9dbdd4;--faint:#6d93ab;--cyan:#2cc3ea;--cyan2:#7fdcf5;--line:rgba(124,220,245,.16);--on:#0b1b31}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font-family:-apple-system,'Segoe UI','Trebuchet MS',Verdana,sans-serif;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+.topnav{position:sticky;top:0;z-index:10;background:rgba(10,22,38,.94);border-bottom:1px solid rgba(124,220,245,.12)}
+.topnav .in{max-width:1080px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;padding:18px 24px}
+.brand{font-weight:800;font-size:17px;color:var(--ink);text-decoration:none;letter-spacing:.02em}
+.brand i{display:inline-block;width:10px;height:10px;border-radius:3px;background:var(--cyan);margin-right:9px}
+.topnav nav a{color:var(--muted);font-size:14px;font-weight:600;text-decoration:none;margin-left:24px}
+.topnav nav a:hover{color:var(--cyan2)}
+a:focus-visible{outline:2px solid var(--cyan2);outline-offset:3px;border-radius:6px}
+.hero{padding:56px 0 34px}
+.main{max-width:900px;margin:0 auto;padding:0 24px 70px}
+.k{font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--cyan)}
+h1.title{font-size:clamp(26px,4.4vw,38px);line-height:1.15;font-weight:800;letter-spacing:-.02em;margin:12px 0 22px;max-width:820px}
+.lead{font-size:17px;color:var(--muted);line-height:1.6;max-width:720px}
+.sec{margin-top:56px}
+.sechead{display:flex;align-items:baseline;gap:14px;margin-bottom:18px}
+.sechead .num{font-size:13px;font-weight:800;color:var(--cyan);letter-spacing:.08em}
+.sechead h2{font-size:24px;font-weight:800;letter-spacing:-.01em}
+.sec p{font-size:16px;color:var(--muted);line-height:1.7;max-width:720px;margin:0 0 16px}
+.sec p code,.sec li code{font-family:'SF Mono',Menlo,Consolas,monospace;font-size:14px;background:#0c1c30;color:var(--cyan2);padding:2px 7px;border-radius:6px;border:1px solid rgba(124,220,245,.18)}
+.sec li{font-size:16px;color:var(--muted);line-height:1.7;margin:0 0 12px;max-width:720px}
+.sec ol{padding-left:22px}
+.sec strong{color:var(--ink);font-weight:700}
+.sec a{color:var(--cyan2);text-decoration:underline}
+figure{margin:20px 0}
+figure img{width:100%;border-radius:14px;display:block;border:1px solid rgba(124,220,245,.14)}
+figcaption{font-size:12.5px;color:var(--faint);margin-top:8px;line-height:1.5}
+.tm{background:#08111f;border:1px solid rgba(124,220,245,.28);border-radius:14px;padding:18px 18px 14px;margin:8px 0 18px;max-width:760px}
+.tmv{display:flex;gap:14px;flex-wrap:wrap;margin-top:10px}
+.tmv button{font-size:13.5px;font-weight:800;color:var(--on);background:var(--cyan);border:none;border-radius:10px;padding:11px 16px;cursor:pointer}
+.tmv button:hover{background:var(--cyan2)}
+.tmv button.ghost{background:#12263f;color:var(--cyan2);border:1px solid rgba(124,220,245,.28)}
+.filebox{font-family:'SF Mono',Menlo,Consolas,monospace;font-size:13.5px;color:#bfeaf6;background:#050b14;border-radius:10px;padding:14px;min-height:96px;line-height:1.7;white-space:pre-wrap;border:1px solid rgba(124,220,245,.12)}
+.walktitle{font-size:15px;font-weight:800;color:var(--cyan2);margin-bottom:6px}
+.walkdesc{font-size:14.5px;color:var(--muted);line-height:1.6}
+.tstatus{font-size:13px;color:var(--faint);margin-top:10px;min-height:18px}
+.btnrow{display:flex;gap:14px;margin-top:30px;flex-wrap:wrap}
+.btn{font-size:15px;font-weight:800;color:var(--on);background:var(--cyan);padding:14px 26px;border-radius:12px;text-decoration:none}
+.btn:hover{background:var(--cyan2)}
+.btn.ghost{background:#12263f;color:var(--cyan2);border:1px solid rgba(124,220,245,.28)}
+.f{margin-top:30px;font-size:12.5px;color:var(--faint);line-height:1.6}
+@media(max-width:560px){.hero{padding:40px 0 24px}}
+
+.demo{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:22px;margin-top:14px}
+.posb{font-size:13.5px;font-weight:800;color:var(--on);background:var(--cyan);border:none;border-radius:10px;padding:11px 16px;cursor:pointer;font-family:inherit;margin:4px 8px 4px 0}
+.posb:hover{background:var(--cyan2)}
+.posb:disabled{opacity:.35;cursor:default}
+.resetb{font-size:13.5px;font-weight:800;color:var(--cyan2);background:#12263f;border:1px solid rgba(124,220,245,.28);border-radius:10px;padding:11px 16px;cursor:pointer;font-family:inherit;margin:4px 8px 4px 0}
+.resetb:hover{background:#16304f}
+.buildstatus{margin-top:12px;font-size:14px;color:var(--cyan2);min-height:22px;line-height:1.5}
+</style>
+<body>
+<div class='topnav'><div class='in'><a class='brand' href='/index.html'><img class='brandlogo' src='/img/logo_dark_header.png' alt='TechClout' style='height:min(30px,6vw);width:auto;display:block'></a><nav><a href='../courses.html'>Courses</a><a href='../library.html'>Library</a></nav></div></div>
+<div class='hero'><div class='wrap'>
+<p class='k'>Lesson 16 lecture note · AI Engineering · FixMyHome</p>
+<h1 class='title'>Judging classic models: accuracy, recall and drift</h1>
+<p class='lead'>Lessons 8 to 15 each ended with a number on the project card: an api call made, a line fitted, a pile drawn. This lesson asks the question the number hides: how do you know the model is any good? A sorter can score ninety percent and still miss the one report that matters. By the end you will have graded three sorters on the same twenty cards, watched a model fade across a year, and set FixMyHome's first honest baseline: an accuracy and a recall that every later module must beat.</p>
+</div></div>
+<div class='main'>
+
+<div class='sec'>
+<div class='sechead'><span class='num'>01</span><h2>A sheepdog that scores 99 percent</h2></div>
+<figure><img src='note_imgs/l16_sheep.jpg' alt="A sheepdog asleep by a pen of sheep while a dark shape slips along the hedge behind it" loading='lazy'><figcaption>The flock looks perfect. One sheep leaves every night. · AI-generated illustration · The TechClout AI course</figcaption></figure>
+<p>The animation opens on a farm at dusk. A sheepdog lies by the pen, eyes half shut. In the morning the farmer counts the flock: ninety-nine sheep out of a hundred. Ninety-nine percent. The dog is a marvel. It is also asleep, and the fox in the hedge took the hundredth sheep on its way out.</p>
+<p>FixMyHome has the same trap waiting. Suppose one hundred tenant reports arrive in a week and ninety-five of them are routine: a parking question, a rent receipt, a boiler service booked for spring. Only five are urgent. A triage sorter that answers <code>routine</code> to every single report is right ninety-five times out of a hundred. Accuracy: 95%. Caught urgent reports: zero. Five tenants with real damp sat in a queue all week while the model collected its excellent score.</p>
+</div>
+
+<div class='sec'>
+<div class='sechead'><span class='num'>02</span><h2>Why accuracy lies</h2></div>
+<figure><img src='note_imgs/l16_hero.jpg' alt="A learner at a lamplit workbench reading report slips with a laptop open beside him" loading='lazy'><figcaption>Grading the sorters by hand before trusting any number. · AI-generated illustration · The TechClout AI course</figcaption></figure>
+<p>Accuracy is right answers divided by all answers. On balanced data, half urgent and half routine, that is a fair judge. On skewed data, ninety-five routine to five urgent, it flatters the laziest model in the room, because the big class does all the scoring. The words on the screen say it plainly: <strong>accuracy can lie</strong>.</p>
+<p>The lie is not a bug in the maths. It is a mismatch between the question the score asks (how often is it right?) and the question you care about (did the urgent ones get caught?). A triage model can fail in two directions that accuracy blends together: it misses an urgent report, and it raises a false alarm on a routine one. Those two failures cost different things. A miss leaves a home getting worse. A false alarm spends a surveyor's afternoon. Accuracy charges them the same price, which is no price at all.</p>
+</div>
+
+<div class='sec'>
+<div class='sechead'><span class='num'>03</span><h2>The four boxes</h2></div>
+<figure><img src='note_imgs/l16_grid.jpg' alt="A hand drawing a two-by-two grid in pencil on squared paper" loading='lazy'><figcaption>Four boxes, drawn by hand, before any library is trusted. · AI-generated illustration · The TechClout AI course</figcaption></figure>
+<p>Put a pencil to it. Draw a two-by-two grid on paper. One side says what the report truly was, urgent or routine. The other side says what the sorter said. Every graded report falls into exactly one box.</p>
+<p>Box one: truly urgent, called urgent. That is a catch. Box two: truly urgent, called routine. That is the fox in the hedge, the miss that hurts people. Box three: truly routine, called urgent. A false alarm that costs time. Box four: truly routine, called routine. A quiet, correct answer. The always-fine sorter fills box four with 95 reports and box two with 5, leaving the other two boxes empty. Now the 95% accuracy has a shape you can see: everything it got right was the easy half.</p>
+</div>
+
+<div class='sec'>
+<div class='sechead'><span class='num'>04</span><h2>Two scores that tell the truth</h2></div>
+<figure><img src='note_imgs/l16_cards.jpg' alt="Hands sorting paper slips into two wooden trays with one slip set apart" loading='lazy'><figcaption>Twenty cards, two trays, and the misses kept in view. · AI-generated illustration · The TechClout AI course</figcaption></figure>
+<p>Two scores read the grid honestly. <strong>Recall</strong> looks down the urgent row: of the urgent reports, how many did the sorter catch? <strong>Precision</strong> looks down the flagged column: of the reports the sorter shouted urgent at, how many really were? Recall protects the tenant's home. Precision protects the surveyor's time. A model strong on one and weak on the other is a different tool than its accuracy suggests.</p>
+<p>Work twenty report cards by hand: four urgent, sixteen routine. A keyword sorter catches three of the four urgent and raises two false alarms. Its accuracy is 17 of 20, a modest 85%. Its recall is 3 of 4, 75%. Its precision is 3 of 5, 60%. Now compare the always-fine sorter on the same twenty cards: 80% accuracy, and recall zero. The keyword sorter scores five points higher and is the only one of the two that ever caught anything. The five points were never the story.</p>
+</div>
+
+<div class='sec'>
+<div class='sechead'><span class='num'>05</span><h2>The world moves</h2></div>
+<figure><img src='note_imgs/l16_drift.jpg' alt="A wall calendar with pages flipped open above a laptop in a lamplit workshop" loading='lazy'><figcaption>The calendar keeps turning. The model does not know that. · AI-generated illustration · The TechClout AI course</figcaption></figure>
+<p>Beat two of the animation: a calendar flips, month after month, and the model's answers fade at the edges. This is drift. The model was trained on January's reports, and January's reports did not contain February's problems: a new landlord policy, a cold snap that changes what tenants write, a form that gets reworded. The weights never heard about any of it. The score on fresh data slides, quietly, because nothing forces it to be measured again.</p>
+<figure><img src='note_imgs/l16_monitor.jpg' alt="A learner glancing up at a small wall-mounted screen showing a simple line graph" loading='lazy'><figcaption>A monitor on the wall, watching the pipe, so the fade gets noticed. · AI-generated illustration · The TechClout AI course</figcaption></figure>
+<p>Beat three: dirty data flows through a pipe and comes out as clean predictions, and a monitor on the wall watches the pipe. That is a pipeline in one picture: the same cleaning steps run every time, in the same order, and one number comes out the far end each week. When the number slides, somebody notices in days, not quarters. A model is not a plaque bolted to the wall. It is a blade that needs regrinding, and the monitor is how you know when.</p>
+</div>
+
+<div class='sec'>
+<div class='sechead'><span class='num'>06</span><h2>Try it here: grade the sorter, then turn the year</h2></div>
+<p><strong>Grade the sorter.</strong> Twenty report cards, four of them urgent, sixteen routine. Three sorters offer to grade them. Press each one and read the whole verdict, not just the headline accuracy.</p>
+<div class='demo'>
+<button class='posb' id='af'>ALWAYS FINE</button>
+<button class='posb' id='au'>ALWAYS URGENT</button>
+<button class='posb' id='ks'>KEYWORD SORTER</button>
+<button class='resetb' id='rg'>RESET</button>
+<div class='filebox' id='gbox'>twenty report cards, four of them urgent. choose a sorter and grade it.</div>
+</div>
+<p style='margin-top:26px'><strong>Then turn the year.</strong> The same model, the same survey. Only the month changes. Watch what the world does to a score nobody re-measures.</p>
+<div class='demo'>
+<button class='posb' id='jan'>JANUARY</button>
+<button class='posb' id='apr'>APRIL</button>
+<button class='posb' id='jul'>JULY</button>
+<button class='posb' id='oct'>OCTOBER</button>
+<button class='posb' id='retr'>RETRAIN</button>
+<button class='resetb' id='ryr'>RESET</button>
+<div class='filebox' id='ybox'>one model, one score. choose a month, or retrain it.</div>
+</div>
+</div>
+
+<div class='sec'>
+<div class='sechead'><span class='num'>07</span><h2>Build 16: grade the keyword sorter</h2></div>
+<figure><img src='note_imgs/l16_build.jpg' alt="Hands at a laptop beside a notebook with a hand-drawn pencil grid" loading='lazy'><figcaption>The baseline goes on the project card, dated, before any fancier model. · AI-generated illustration · The TechClout AI course</figcaption></figure>
+<p>FixMyHome gets its classic baseline this week: a keyword sorter that triages ten sample reports into urgent and routine, graded by hand first and by the script second. The score you log today is the number every later module has to beat. Thirty to forty-five minutes.</p>
+<ol>
+<li>Open the lesson notebook at <code>colab.research.google.com</code>, the one you made in lesson 2, click <code>+ Code</code> for a fresh cell.</li>
+<li>Grade by hand first. The ten reports below carry their truth labels. For each one, decide urgent or routine using only this word list: damp, mould, leak, collapse, gas, urgent. Write your ten marks on paper before any code runs.</li>
+<li>Paste these lines and run once:</li>
+</ol>
+<div class='filebox'>reports = [
+    ("the damp readings rise", "urgent"),
+    ("tenant asks about parking", "routine"),
+    ("mould spreads behind the wardrobe", "urgent"),
+    ("boiler service booked for spring", "routine"),
+    ("ceiling leak drips onto the electrics", "urgent"),
+    ("rent receipt requested", "routine"),
+    ("window seal failing, drafts reported", "routine"),
+    ("wall collapsed in the back bedroom", "urgent"),
+    ("garden hedge overgrowing the path", "routine"),
+    ("gas smell reported by the tenant", "urgent")]
+urgent_words = ["damp", "mould", "leak", "collapse", "gas", "urgent"]
+right = 0
+for i, (text, truth) in enumerate(reports):
+    words = text.lower().replace(",", "").split()
+    guess = "urgent" if any(w in words for w in urgent_words) else "routine"
+    mark = "OK " if guess == truth else "MISS"
+    right += (guess == truth)
+    print(i + 1, mark, "predicted", guess, "| truth", truth)
+print("accuracy:", right, "of", len(reports))</div>
+<ol start='4'>
+<li>Read the printout: nine <code>OK</code>, one <code>MISS</code>, accuracy 9 of 10. Check your paper marks against it line by line.</li>
+<li>Find the miss. Report 8 says <code>collapsed</code> and the word list holds <code>collapse</code>. The keyword never fires, the sorter answers routine, and a wall collapse walks out of the queue as routine. One word-form, and the headline 90% was never the score that mattered.</li>
+<li>Grade it the honest way. The sorter caught urgent reports 1, 3, 5 and 10 and missed report 8, with no false alarms: recall 4 of 5 (80%), precision 4 of 4 (100%), accuracy 9 of 10 (90%). Notice what the numbers do: a perfect precision while a wall collapsed. That is lesson 16 in one line of output.</li>
+<li>Write one dated line on the project card: keyword baseline, accuracy 90%, recall 80%, one urgent missed. Every later module must beat this number, and the beat has to show in recall, not just accuracy.</li>
+</ol>
+</div>
+
+<div class='sec'>
+<div class='sechead'><span class='num'>08</span><h2>Where this lands</h2></div>
+<p>The baseline you logged is now the floor of the whole course. Every model that follows gets graded the same way: four boxes drawn, accuracy stated, recall stated, and the misses named out loud, because a score that hides its misses is the sheepdog all over again. Drift means the grading never stops either: a later module's score is measured on fresh reports, not the ones it learned from, and the monitor on the wall is the habit of asking.</p>
+<p>Everything so far was a hand-made rule: a keyword list, a nearest neighbour, a margin. Lesson 17 builds the smallest machine that learns instead: one fake neuron. Two inputs, two dials, a sum, a squash. The words on the screen will say <strong>weights are dials</strong>, and you will flip one dial by hand and watch a decision flip with it.</p>
+</div>
+</div>
+
+<script>
+(function(){ function el(id){return document.getElementById(id);}
+el('af').addEventListener('click',function(){el('gbox').textContent="twenty cards graded.\nalways fine: accuracy 16 of 20 (80%).\nurgent caught: 0 of 4.\nfalse alarms: 0.\nverdict: the dog is asleep. 80% accuracy and not one urgent report touched.";});
+el('au').addEventListener('click',function(){el('gbox').textContent="twenty cards graded.\nalways urgent: accuracy 4 of 20 (20%).\nurgent caught: 4 of 4.\nfalse alarms: 16.\nverdict: everything shouts. the surveyor drowns in flags and stops trusting them.";});
+el('ks').addEventListener('click',function(){el('gbox').textContent="twenty cards graded.\nkeyword sorter: accuracy 17 of 20 (85%).\nurgent caught: 3 of 4 (recall 75%).\nfalse alarms: 2 (precision 3 of 5, 60%).\nverdict: the best of the three, and it still missed one urgent report. that miss is the score that matters.";});
+el('rg').addEventListener('click',function(){el('gbox').textContent="twenty report cards, four of them urgent. choose a sorter and grade it.";});
+el('jan').addEventListener('click',function(){el('ybox').textContent="january. accuracy on fresh reports: 92%. the model was trained on january. the world has not moved yet.";});
+el('apr').addEventListener('click',function(){el('ybox').textContent="april. accuracy: 85%. new tenancy patterns creep in. nobody noticed.";});
+el('jul').addEventListener('click',function(){el('ybox').textContent="july. accuracy: 71%. the model keeps answering january questions.";});
+el('oct').addEventListener('click',function(){el('ybox').textContent="october. accuracy: 63%. no retrain, no monitor. a number that fades quietly is worse than one that fails loudly.";});
+el('retr').addEventListener('click',function(){el('ybox').textContent="retrained on the autumn batch. accuracy back to 92%. until the world moves again.";});
+el('ryr').addEventListener('click',function(){el('ybox').textContent="one model, one score. choose a month, or retrain it.";});
+})();
+</script>
+</body>
+</html>

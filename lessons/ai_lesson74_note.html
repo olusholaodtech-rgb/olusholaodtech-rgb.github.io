@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang='en'>
+<head>
+<meta charset='utf-8'>
+<meta name='viewport' content='width=device-width, initial-scale=1'>
+<meta name='description' content="Lesson 74 of the TechClout AI Engineering course: omni models and multimodal RAG. Any-to-any models speak picture, voice and page alike, multimodal retrieval fetches across senses, and agents learn to use a computer; the build wires the L70 photo assessment through the RAG stack so the citation list names the image and the page.">
+<title>Omni models and multimodal RAG · TechClout</title>
+<style>
+:root{--bg:#0a1626;--panel:#0f2033;--ink:#f4fbff;--muted:#9dbdd4;--faint:#6d93ab;--cyan:#2cc3ea;--cyan2:#7fdcf5;--line:rgba(124,220,245,.16);--on:#0b1b31}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font-family:-apple-system,'Segoe UI','Trebuchet MS',Verdana,sans-serif;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+.topnav{position:sticky;top:0;z-index:10;background:rgba(10,22,38,.94);border-bottom:1px solid rgba(124,220,245,.12)}
+.topnav .in{max-width:1080px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;padding:18px 24px}
+.brand{font-weight:800;font-size:17px;color:var(--ink);text-decoration:none;letter-spacing:.02em}
+.brand i{display:inline-block;width:10px;height:10px;border-radius:3px;background:var(--cyan);margin-right:9px}
+.topnav nav a{color:var(--muted);font-size:14px;font-weight:600;text-decoration:none;margin-left:24px}
+.topnav nav a:hover{color:var(--cyan2)}
+a:focus-visible{outline:2px solid var(--cyan2);outline-offset:3px;border-radius:6px}
+.hero{padding:56px 0 34px}
+.main{max-width:900px;margin:0 auto;padding:0 24px 70px}
+.k{font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--cyan)}
+h1.title{font-size:clamp(26px,4.4vw,38px);line-height:1.15;font-weight:800;letter-spacing:-.02em;margin:12px 0 22px;max-width:820px}
+.lead{font-size:17px;color:var(--muted);line-height:1.6;max-width:720px}
+.sec{margin-top:56px}
+.sechead{display:flex;align-items:baseline;gap:14px;margin-bottom:18px}
+.sechead .num{font-size:13px;font-weight:800;color:var(--cyan);letter-spacing:.08em}
+.sechead h2{font-size:24px;font-weight:800;letter-spacing:-.01em}
+.sec p{font-size:16px;color:var(--muted);line-height:1.7;max-width:720px;margin:0 0 16px}
+.sec p code,.sec li code{font-family:'SF Mono',Menlo,Consolas,monospace;font-size:14px;background:#0c1c30;color:var(--cyan2);padding:2px 7px;border-radius:6px;border:1px solid rgba(124,220,245,.18)}
+.sec li{font-size:16px;color:var(--muted);line-height:1.7;margin:0 0 12px;max-width:720px}
+.sec ol{padding-left:22px}
+.sec strong{color:var(--ink);font-weight:700}
+.sec a{color:var(--cyan2);text-decoration:underline}
+figure{margin:20px 0}
+figure img{width:100%;border-radius:14px;display:block;border:1px solid rgba(124,220,245,.14)}
+figcaption{font-size:12.5px;color:var(--faint);margin-top:8px;line-height:1.5}
+.tm{background:#08111f;border:1px solid rgba(124,220,245,.28);border-radius:14px;padding:18px 18px 14px;margin:8px 0 18px;max-width:760px}
+.filebox{font-family:'SF Mono',Menlo,Consolas,monospace;font-size:13.5px;color:#bfeaf6;background:#050b14;border-radius:10px;padding:14px;min-height:96px;line-height:1.7;white-space:pre-wrap;border:1px solid rgba(124,220,245,.12)}
+.walktitle{font-size:15px;font-weight:800;color:var(--cyan2);margin-bottom:6px}
+.walkdesc{font-size:14.5px;color:var(--muted);line-height:1.6}
+.btnrow{display:flex;gap:14px;margin-top:30px;flex-wrap:wrap}
+.btn{font-size:15px;font-weight:800;color:var(--on);background:var(--cyan);padding:14px 26px;border-radius:12px;text-decoration:none}
+.btn:hover{background:var(--cyan2)}
+.btn.ghost{background:#12263f;color:var(--cyan2);border:1px solid rgba(124,220,245,.28)}
+.f{margin-top:30px;font-size:12.5px;color:var(--faint);line-height:1.6}
+@media(max-width:560px){.hero{padding:40px 0 24px}}
+.demo{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:22px;margin-top:14px}
+.posb{font-size:13.5px;font-weight:800;color:var(--on);background:var(--cyan);border:none;border-radius:10px;padding:11px 16px;cursor:pointer;font-family:inherit;margin:4px 8px 4px 0}
+.posb:hover{background:var(--cyan2)}
+.resetb{font-size:13.5px;font-weight:800;color:var(--cyan2);background:#12263f;border:1px solid rgba(124,220,245,.28);border-radius:10px;padding:11px 16px;cursor:pointer;font-family:inherit;margin:4px 8px 4px 0}
+.resetb:hover{background:#16304f}
+.buildstatus{margin-top:12px;font-size:14px;color:var(--cyan2);min-height:22px;line-height:1.5}
+.qinrow{display:flex;gap:10px;align-items:center;margin-top:10px}
+.qlab{font-size:13px;font-weight:800;color:var(--cyan);white-space:nowrap;width:230px}
+.qin{flex:1;font-size:14px;padding:11px 12px;background:#050b14;color:var(--ink);border:1px solid rgba(124,220,245,.28);border-radius:10px;font-family:inherit;min-width:0}
+.qin:focus{outline:2px solid var(--cyan2);outline-offset:2px}
+@media(max-width:640px){.qinrow{flex-direction:column;align-items:stretch}.qlab{width:auto}}
+/* earn strip (3 Nov 2026) */
+
+</style>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+</head>
+
+<div class='topnav'><div class='in'><a class='brand' href='/index.html'><img class='brandlogo' src='/img/logo_dark_header.png' alt='TechClout' style='height:min(30px,6vw);width:auto;display:block'></a><nav><a href='../courses.html'>Courses</a><a href='../library.html'>Library</a></nav></div></div>
+<div class='hero'><div class='wrap'>
+<p class='k'>Lesson 74 lecture note · AI Engineering · FixMyHome</p>
+<h1 class='title'>Omni models and multimodal RAG</h1>
+<p class='lead'>Lesson 74 closes module 21. Lesson 73 built the bridge between pictures and words; this one widens it. An omni model speaks picture, voice and page alike, multimodal retrieval fetches across senses, and agents learn to use a computer. The build wires the lesson 70 photo assessment through the RAG stack so one answer cites both an image and a page.</p>
+</div></div>
+<div class='main'>
+<div class='sec'>
+<div class='sechead'><span class='num'>01</span><h2>Every sense, one model</h2></div>
+<figure><img src='note_imgs/l74_teaser.png' alt="Three objects on a dark desk, a small brass magnifying glass, a polished brass ear horn and a small closed hardback book, each resting on its own square of dark felt, a lamp above" loading='lazy'>
+<figcaption>Picture, voice and page, one interpreter. · AI-generated illustration · The TechClout AI course</figcaption></figure>
+<p>The spine's words on screen say it plainly: EVERY SENSE, ONE MODEL. Lesson 73 needed three parts: eyes, a reader, a bridge. An omni model (any-to-any model: one model that takes in and puts out several senses, picture, voice and text, without separate pipelines) folds the three desks into one.</p>
+<p>Three objects sit on the felt squares: the lens for pictures, the ear horn for sound, the book for pages. One interpreter handles all three. That is the shape of the models now arriving, and the reason the rest of this lesson matters to FixMyHome.</p>
+</div>
+<div class='sec'>
+<div class='sechead'><span class='num'>02</span><h2>Any-to-any models</h2></div>
+<figure><img src='note_imgs/l74_any.png' alt="A small antique wooden and brass machine on a dark desk with three intake slots, one holding a photographic print slid halfway in, one a paper page rolled into a tube, and the third fronted by a brass horn grille like an old radio speaker, a lamp above" loading='lazy'>
+<figcaption>Three slots, one machine. · AI-generated illustration · The TechClout AI course</figcaption></figure>
+<p>The machine on the desk has three intake slots: a photograph, a rolled page, and a horn for voice. Everything entering is turned into the same internal currency, tokens (the fixed-size chunks a model reads), and everything leaving is minted back out from it. Ask with a picture, answer in words. Ask by voice, answer with a chart.</p>
+<p>Any-to-any is the practical payoff of lesson 73's bridge: once patch-words and text-words share one vocabulary, the model stops caring which door they came in through. For FixMyHome that means one model can take a tenant's voice note, read the attached wall photo, and write the report.</p>
+</div>
+<div class='sec'>
+<div class='sechead'><span class='num'>03</span><h2>The librarian fetches across senses</h2></div>
+<figure><img src='note_imgs/l74_fetch.png' alt="A shallow wooden card-catalog drawer standing open on a dark desk, full of blank ivory index cards, with one small photographic print of a room and one blank ivory card lying on top of the drawer edge, a lamp above" loading='lazy'>
+<figcaption>One pull, two senses: the drawer fetches the picture and the page together. · AI-generated illustration · The TechClout AI course</figcaption></figure>
+<p>Multimodal retrieval (search that fetches across senses: a question in one sense can pull evidence in another) is lesson 73's shared space put to work as a library. Because pictures and text live in one space, the librarian can file a photograph beside the page that explains it, and one question can fetch both.</p>
+<p>The drawer shows the pull: print and card, out together. This is the RAG stack (retrieval-augmented generation: the model answers from documents fetched at question time, not from memory) from lessons five to eight, now carrying images as first-class evidence instead of text alone.</p>
+</div>
+<div class='sec'>
+<div class='sechead'><span class='num'>04</span><h2>Agents learn to use a computer</h2></div>
+<figure><img src='note_imgs/l74_click.png' alt="A small articulated brass robotic hand built from metal segments and knuckle joints, its finger poised on the button of an ordinary corded computer mouse on a dark desk, a lamp above" loading='lazy'>
+<figcaption>A machine hand on a mouse: the agent that operates a computer. · AI-generated illustration · The TechClout AI course</figcaption></figure>
+<p>The brass hand on the mouse is the third idea: agents that use a computer the way a person does. Give a model eyes on the screen and hands on the controls, and it can file a form, click a button, follow a menu. The agent module (lessons forty-four to fifty-two) already taught planning, budgets and teams; the omni model gives those agents a body.</p>
+<p>For FixMyHome this lands as quiet plumbing: the assessment flows from photo to report to filing without a person shuffling screens. It also raises the stakes of the safety work in module 23, which is exactly why it comes next.</p>
+</div>
+<div class='sec'>
+<div class='sechead'><span class='num'>05</span><h2>The build: an answer that cites both</h2></div>
+<figure><img src='note_imgs/l74_build.png' alt="A small photographic print of a damaged interior wall and a blank ruled page pinned side by side on a dark desk by two brass drawing pins, with a short length of red thread tied between the pins linking them, a lamp above" loading='lazy'>
+<figcaption>Two sources, one thread: the answer cites the image and the page. · AI-generated illustration · The TechClout AI course</figcaption></figure>
+<p>The spine's build: FixMyHome takes an image plus text and cites both. The lesson 70 photo assessment goes through the RAG stack, and the citation list must name the image and the page. The red thread in the picture is the citation: every claim in the answer tied back to at least one of the two sources.</p>
+<p>This is the human-in-the-loop rule from lesson fifteen wearing new clothes: an answer that names its evidence can be checked. An answer that cannot say which photograph or which page it read cannot be trusted on a wall that has to be repaired.</p>
+</div>
+<div class='sec'>
+<div class='sechead'><span class='num'>06</span><h2>Build 74: the two-source answer</h2></div>
+
+<div class='tm'><div class='walktitle'>The spine's build step, verbatim</div>
+<div class='filebox'><pre>FixMyHome takes an
+image plus text and
+cites both: wire the L70
+photo assessment through
+the RAG stack so the
+citation list names the
+image and the page.
+(45 minutes)</pre></div></div>
+<p>One question, two sources, one citation list that names both. The card below is the record: the question, the image, the page, the citations and the verdict.</p>
+
+<div class='demo'>
+<div class='walktitle'>The two-source answer, playable</div>
+<div class='walkdesc'>Enter the question, the image, the page, the citations and the verdict. Press build and the log is formatted, dated and ready to file. The worked example shows one two-source run; yours should carry your own question, your own evidence and your own citation list.</div>
+<div class='qinrow'><span class='qlab'>the question</span><input id='ea' class='qin' placeholder="the question FixMyHome was asked"></div>
+<div class='qinrow'><span class='qlab'>the image</span><input id='eb' class='qin' placeholder="the photograph the answer drew on"></div>
+<div class='qinrow'><span class='qlab'>the page</span><input id='ec' class='qin' placeholder="the page of text the answer drew on"></div>
+<div class='qinrow'><span class='qlab'>the citations</span><input id='ed' class='qin' placeholder="the citation list: does it name the image and the page"></div>
+<div class='qinrow'><span class='qlab'>the verdict</span><input id='ee' class='qin' placeholder="is the two-source answer on the record"></div>
+<button class='posb' onclick='buildNote()'>BUILD THE TWO-SOURCE ANSWER</button>
+<button class='resetb' onclick='fillExample()'>SHOW A WORKED RUN</button>
+<div class='filebox' id='notebox'><pre>the log waits for the question, the image, the page, the citations and the verdict, then press build</pre></div>
+<div class='buildstatus' id='notestatus'></div>
+</div>
+
+</div>
+<div class='sec'>
+<div class='sechead'><span class='num'>07</span><h2>Where this lands</h2></div>
+<figure><img src='note_imgs/l75_teaser.png' alt="A small closed wooden shipping crate with reinforced brass corner brackets on a dark desk, its lid loosely resting on top, straw packing and the brass handle of a small kettle visible through the gap, a lamp above" loading='lazy'>
+<figcaption>Next lesson: pack the kitchen too. · AI-generated illustration · The TechClout AI course</figcaption></figure>
+<p>Module 21 closes here: the bridge built, the senses merged, the evidence doubled. Module 22 turns to production engineering, and lesson 75 opens it with the crate: Docker packs the app and its kitchen into one box that runs anywhere.</p>
+<p>File the two-source answer beside the gold set reports. Then open lesson 75: pack the kitchen too.</p>
+</div>
+
+<div class='btnrow'><a class='btn' href='../ai-engineering.html'>Back to the course</a></div>
+</div>
+<script>
+var MO = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+function esc(s){
+ return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+}
+function dateline(){
+ var d = new Date();
+ return d.getDate() + ' ' + MO[d.getMonth()] + ' ' + d.getFullYear();
+}
+function buildNote(){
+ var f = ['ea','eb','ec','ed','ee'].map(function(id){ return document.getElementById(id).value.trim(); });
+ if (f.some(function(v){ return !v; })){
+  document.getElementById('notestatus').textContent = 'all five fields need an answer: the question, the image, the page, the citations and the verdict';
+  return;
+ }
+ var t = 'PROJECT CARD · THE TWO-SOURCE ANSWER · ' + dateline() + '\n';
+ t += '  the question .. ' + esc(f[0]) + '\n';
+ t += '  the image ..... ' + esc(f[1]) + '\n';
+ t += '  the page ...... ' + esc(f[2]) + '\n';
+ t += '  the citations . ' + esc(f[3]) + '\n';
+ t += '  the verdict ... ' + esc(f[4]) + '\n';
+ t += '  one answer, two sources; the citation list names the image and the page';
+ document.getElementById('notebox').innerHTML = '<pre>' + t + '</pre>';
+ document.getElementById('notestatus').textContent = 'the answer cites both: every claim tied back to the image or the page';
+}
+function fillExample(){
+ document.getElementById('ea').value = "the question: is the wall in this photo repairable, and what does the handbook say";
+ document.getElementById('eb').value = "the image: the tenant's damp-wall photograph, fetched by the retrieval stack";
+ document.getElementById('ec').value = "the page: the handbook section on damp repair, fetched for the same question";
+ document.getElementById('ed').value = "the citations: the list names the image and the page, each claim tied to one";
+ document.getElementById('ee').value = "the verdict: the two-source answer is on the record; nothing rests on memory alone";
+ document.getElementById('notestatus').textContent = "this is the shape of a finished run, not yours: replace all five fields with your own question, evidence and citations";
+}
+</script>
+<script>
+/* tutor dashboard door (3 Nov 2026) */
+(function(){var n=document.querySelector('.topnav nav');if(!n)return;fetch('/api/me',{cache:'no-store'}).then(function(r){return r.json()}).then(function(m){if(m&&m.ok&&m.is_admin&&!n.querySelector('.dashlink')){var a=document.createElement('a');a.href='/admin';a.className='dashlink';a.textContent='Dashboard';n.appendChild(a)}}).catch(function(){})})();
+</script></body>
+</html>
+
+
+
+

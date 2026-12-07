@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang='en'>
+<head>
+<meta charset='utf-8'>
+<meta name='viewport' content='width=device-width, initial-scale=1'>
+<title>Blame flows backwards: the stamp, the plumbing and the shares · TechClout</title>
+<style>
+:root{--bg:#0a1626;--panel:#0f2033;--ink:#f4fbff;--muted:#9dbdd4;--faint:#6d93ab;--cyan:#2cc3ea;--cyan2:#7fdcf5;--line:rgba(124,220,245,.16);--on:#0b1b31}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font-family:Tahoma,'Segoe UI',Verdana,sans-serif;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+.topnav{position:sticky;top:0;z-index:10;background:rgba(10,22,38,.94);border-bottom:1px solid rgba(124,220,245,.12)}
+.topnav .in{max-width:1080px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;padding:18px 24px}
+.brand{font-weight:800;font-size:17px;color:var(--ink);text-decoration:none;letter-spacing:.02em}
+.brand i{display:inline-block;width:10px;height:10px;border-radius:3px;background:var(--cyan);margin-right:9px}
+.topnav nav a{color:var(--muted);font-size:14px;font-weight:600;text-decoration:none;margin-left:24px}
+.topnav nav a:hover{color:var(--cyan2)}
+a:focus-visible{outline:2px solid var(--cyan2);outline-offset:3px;border-radius:6px}
+.hero{padding:56px 0 34px}
+.main{max-width:900px;margin:0 auto;padding:0 24px 70px}
+.k{font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--cyan)}
+h1.title{font-size:clamp(26px,4.4vw,38px);line-height:1.15;font-weight:800;letter-spacing:-.02em;margin:12px 0 22px;max-width:820px}
+.lead{font-size:17px;color:var(--muted);line-height:1.6;max-width:720px}
+.sec{margin-top:56px}
+.sechead{display:flex;align-items:baseline;gap:14px;margin-bottom:18px}
+.sechead .num{font-size:13px;font-weight:800;color:var(--cyan);letter-spacing:.08em}
+.sechead h2{font-size:24px;font-weight:800;letter-spacing:-.01em}
+.sec p{font-size:16px;color:var(--muted);line-height:1.7;max-width:720px;margin:0 0 16px}
+.sec p code,.sec li code{font-family:'SF Mono',Menlo,Consolas,monospace;font-size:14px;background:#0c1c30;color:var(--cyan2);padding:2px 7px;border-radius:6px;border:1px solid rgba(124,220,245,.18)}
+.sec li{font-size:16px;color:var(--muted);line-height:1.7;margin:0 0 12px;max-width:720px}
+.sec ol{padding-left:22px}
+.sec strong{color:var(--ink);font-weight:700}
+.sec a{color:var(--cyan2);text-decoration:underline}
+figure{margin:20px 0}
+figure img{width:100%;border-radius:14px;display:block;border:1px solid rgba(124,220,245,.14)}
+figcaption{font-size:12.5px;color:var(--faint);margin-top:8px;line-height:1.5}
+.tm{background:#08111f;border:1px solid rgba(124,220,245,.28);border-radius:14px;padding:18px 18px 14px;margin:8px 0 18px;max-width:760px}
+.tmv{display:flex;gap:14px;flex-wrap:wrap;margin-top:10px}
+.tmv button{font-size:13.5px;font-weight:800;color:var(--on);background:var(--cyan);border:none;border-radius:10px;padding:11px 16px;cursor:pointer}
+.tmv button:hover{background:var(--cyan2)}
+.tmv button.ghost{background:#12263f;color:var(--cyan2);border:1px solid rgba(124,220,245,.28)}
+.filebox{font-family:'SF Mono',Menlo,Consolas,monospace;font-size:13.5px;color:#bfeaf6;background:#050b14;border-radius:10px;padding:14px;min-height:96px;line-height:1.7;white-space:pre-wrap;border:1px solid rgba(124,220,245,.12)}
+.walktitle{font-size:15px;font-weight:800;color:var(--cyan2);margin-bottom:6px}
+.walkdesc{font-size:14.5px;color:var(--muted);line-height:1.6}
+.tstatus{font-size:13px;color:var(--faint);margin-top:10px;min-height:18px}
+.btnrow{display:flex;gap:14px;margin-top:30px;flex-wrap:wrap}
+.btn{font-size:15px;font-weight:800;color:var(--on);background:var(--cyan);padding:14px 26px;border-radius:12px;text-decoration:none}
+.btn:hover{background:var(--cyan2)}
+.btn.ghost{background:#12263f;color:var(--cyan2);border:1px solid rgba(124,220,245,.28)}
+.f{margin-top:30px;font-size:12.5px;color:var(--faint);line-height:1.6}
+@media(max-width:560px){.hero{padding:40px 0 24px}}
+.demo{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:22px;margin-top:14px}
+.posb{font-size:13.5px;font-weight:800;color:var(--on);background:var(--cyan);border:none;border-radius:10px;padding:11px 16px;cursor:pointer;font-family:inherit;margin:4px 8px 4px 0}
+.posb:hover{background:var(--cyan2)}
+.posb:disabled{opacity:.35;cursor:default}
+.resetb{font-size:13.5px;font-weight:800;color:var(--cyan2);background:#12263f;border:1px solid rgba(124,220,245,.28);border-radius:10px;padding:11px 16px;cursor:pointer;font-family:inherit;margin:4px 8px 4px 0}
+.resetb:hover{background:#16304f}
+.buildstatus{margin-top:12px;font-size:14px;color:var(--cyan2);min-height:22px;line-height:1.5}
+
+.backbtn{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border:1px solid rgba(124,220,245,.25);border-radius:8px;color:var(--cyan2);font-size:16px;text-decoration:none;flex:none}.backbtn:hover{background:rgba(124,220,245,.08)}.burger{display:none;cursor:pointer;padding:8px 6px;border:1px solid rgba(124,220,245,.25);border-radius:8px;flex:none}.burger span{display:block;width:20px;height:2px;background:var(--cyan2);margin:3px 0;border-radius:2px}#nv{display:none}@media(max-width:560px){.topnav .in{flex-wrap:wrap}.burger{display:block}.topnav nav{display:none;flex-direction:column;align-items:stretch;width:100%;margin-top:12px;padding:6px;background:var(--panel);border:1px solid var(--line);border-radius:10px}.topnav nav a{display:block;margin:0;padding:10px 12px;border-radius:8px;font-size:15px}}#nv:checked ~ nav{display:flex}</style>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon.ico" sizes="32x32"><link rel="apple-touch-icon" href="/apple-touch-icon.png"></head>
+<body>
+<div class='topnav'><div class='in'><a class='backbtn' href='#' aria-label='Go back' onclick='if(document.referrer&&document.referrer.indexOf("techclout")>-1){history.back()}else{location.href="../index.html"};return false'>&larr;</a><a class='brand' href='/index.html'><img class='brandlogo' src='/img/logo_dark_header.png' alt='TechClout' style='height:min(30px,6vw);width:auto;display:block'></a><input type='checkbox' id='nv'><label class='burger' for='nv' aria-label='Open menu'><span></span><span></span><span></span><span></span></label><nav><a href='../courses.html'>Courses</a><a href='../library.html'>Library</a></nav></div></div>
+
+<div class='hero'><div class='wrap'>
+<p class='k'>Lesson 19 lecture note · AI Engineering · FixMyHome</p>
+<h1 class='title'>Blame flows backwards: the stamp, the plumbing and the shares</h1>
+<p class='lead'>Lesson 18 put a number on how wrong the stack is. This lesson runs the arithmetic backwards: one pass of multiplications from the loss to every dial, each dial getting its own share of the miss and its own nudge. By the end you will have backpropagated by hand through one layer with two dials for three passes, on paper and in the notebook.</p>
+</div></div>
+<div class='main'>
+<div class='sec'>
+<div class='sechead'><span class='num'>01</span><h2>The miss becomes a message</h2></div>
+<figure><img src='note_imgs/l19_stamp.png' alt="A wooden rubber stamp hovering over a lined ledger card stamped with the word COUNTED in red, a red ink pad and a brass mechanical counter on a worn workbench" loading='lazy'>
+<figcaption>The stamp comes down on the verdict. Now the message has to travel all the way back to the dials. · AI-generated illustration · The TechClout AI course</figcaption></figure>
+<p>Lesson 18's scoreboard changed one thing and only one thing: wrongness became a number. The stack said 0.82 urgent, the truth said routine, the loss read <code>0.6684</code>. An honest number, and completely silent. A scoreboard tells you the team lost. It does not tell the defender what to do differently.</p>
+<p>A human crew gets around this by talking. The supervisor walks back down the line: the verdict went too high because the sum went too high, because the quiet detector kept passing its 1.0 through, because its dial is set too hot. Every station hears its own part. A network has no supervisor and no voice. What it has instead is arithmetic that produces the same walk automatically. That walk is called <strong>backpropagation</strong>: the loss, measured at the very end, is sent <em>backwards</em> through the lattice, and every dial along the way receives its own share of the miss, computed from the numbers the forward pass already produced.</p>
+<p>Nothing new is invented along the way. The forward pass you ran in lesson 18 stored every reading, every squash and every sum. Backpropagation is those same numbers, read in reverse order, multiplied two at a time. The words on the screen for this lesson say it plainly: <strong>blame travels backwards</strong>.</p>
+</div>
+<div class='sec'>
+<div class='sechead'><span class='num'>02</span><h2>The plumbing: the chain rule</h2></div>
+<figure><img src='note_imgs/l19_plumbing.png' alt="Copper pipes and brass valves on a riveted industrial panel, with a section of clear pipe showing water flowing through a valve" loading='lazy'>
+<figcaption>The chain rule is the plumbing: blame flows through each joint, and each joint changes how much arrives at the next. · AI-generated illustration · The TechClout AI course</figcaption></figure>
+<p>The tool that carries blame backwards has a name from lesson 10: <strong>the chain rule</strong>. There it answered one question: when one number moves a little, how much does a number connected to it move? Between the loss and a dial, blame has to cross exactly two joints, and each joint has a slope:</p>
+<ol>
+<li><strong>The squash's slope.</strong> The verdict sum passes through the sigmoid before becoming the answer. Lesson 17 saw the sigmoid's shape: steep in the middle around 0.5, nearly flat at the two ends. Its slope at a point is <code>p × (1 − p)</code>. Near the middle that slope is close to 0.25, its highest. Near 0.99 or 0.01 it is almost zero: a squash sitting at the top of its curve barely reacts when the sum underneath it moves.</li>
+<li><strong>Each wire's share.</strong> The blame that reaches the verdict sum then splits across the wires that fed it. A wire's share is the reading it carried times the blame that arrived. The wire that carried the bigger reading owns the bigger share.</li>
+</ol>
+<p>That is the whole machine. Backpropagation is one multiplication per joint and one multiplication per wire. No magic, no second network watching the first: just the chain rule applied backwards along the path the forward pass laid down.</p>
+</div>
+<div class='sec'>
+<div class='sechead'><span class='num'>03</span><h2>One pass backwards, by hand</h2></div>
+<figure><img src='note_imgs/l19_arrows.png' alt="An old telephone switchboard in the dark, rows of round indicator lamps glowing red and amber behind a tangle of cloth covered patch cords" loading='lazy'>
+<figcaption>Blame flows backwards along the same wires the readings travelled forwards. · AI-generated illustration · The TechClout AI course</figcaption></figure>
+<p>To see every step, shrink the stage. Park the full three-detector stack for the day and take the little urgency neuron from lesson 17: two dials, bias parked, verdict sum straight from the wires. Its settings are the starting ones: <code>wd = 1.0</code> on days waiting, <code>wr = 0.5</code> on rooms affected. The report is lesson 18's report B: 1 day, 1 room, and the truth is routine, label <code>0</code>.</p>
+<p>The forward pass first, in two lines. The verdict sum is <code>1.0×1 + 0.5×1 = 1.5</code>. The squash turns 1.5 into <code>p = 0.8176</code>. The loss, squared against truth 0, is <code>0.8176 × 0.8176 = 0.6684</code>.</p>
+<p>Now backwards, six multiplications:</p>
+<ol>
+<li><strong>The stamp.</strong> The miss doubled: <code>2 × 0.8176 = 1.6351</code>. That is how hard the loss pulls on the answer itself.</li>
+<li><strong>Through the squash.</strong> Its slope here is <code>p × (1 − p) = 0.8176 × 0.1824 = 0.1491</code>. Blame at the sum: <code>1.6351 × 0.1491 = 0.2439</code>. The squash is sitting high on its curve, so it passes much less blame than it received.</li>
+<li><strong>Across the wires.</strong> The days wire carried reading 1, so its share is <code>1 × 0.2439 = 0.2439</code>. The rooms wire carried reading 1, so its share is <code>1 × 0.2439 = 0.2439</code>.</li>
+<li><strong>The nudge.</strong> Every dial moves down by its share, times the step size. Today the step size is <code>1.0</code>, the simplest choice; lesson 20 makes the size of the step its own lesson. Days: <code>1.0 − 0.2439 = 0.7561</code>. Rooms: <code>0.5 − 0.2439 = 0.2561</code>.</li>
+</ol>
+<p>Check it the only way that counts: run the forward pass again on the new dials. The verdict sum is <code>0.7561 + 0.2561 = 1.0122</code>, the squash gives <code>0.7335</code>, and the loss is <code>0.5380</code>. The miss fell from <code>0.6684</code> to <code>0.5380</code>, because the arithmetic said it should, not by luck.</p>
+<p>If your pencil rounds differently in the fourth decimal, that is rounding, not error.</p>
+</div>
+<div class='sec'>
+<div class='sechead'><span class='num'>04</span><h2>The blame law: share equals reading times blame</h2></div>
+<figure><img src='note_imgs/l19_share.png' alt="A wall of small brass tags hung on wires in neat rows, one tag lit warmly brighter than the rest" loading='lazy'>
+<figcaption>Every wire hangs a tag on the blame it carried. One multiplication decides how big its tag reads. · AI-generated illustration · The TechClout AI course</figcaption></figure>
+<p>Both wires carried reading 1, so both got the same share, <code>0.2439</code>. That coincidence is the law in plain sight: a wire's share is the reading it carried times the blame that arrives. Report B hides it because its readings happen to match. Report A shows it.</p>
+<p>Report A is 6 days waiting and 3 rooms affected, and the truth is urgent, label <code>1</code>. Same starting dials, <code>wd = 1.0</code> and <code>wr = 0.5</code>. The verdict sum is <code>1.0×6 + 0.5×3 = 7.5</code>. The squash turns 7.5 into <code>0.9994</code>, almost perfect against truth 1. The loss is a sliver, <code>0.9989</code> squared against 1 minus... no, keep it exact: the miss is <code>(0.9994 − 1)² = 0.0000003</code>, effectively nothing. But watch what the machinery does with a confident answer when you still run it backwards:</p>
+<ol>
+<li>The stamp is <code>2 × (0.9994 − 1) = −0.0011</code>: a whisper of blame in the other direction, the neuron answering a touch too high against a truth of 1.</li>
+<li>Through the squash: its slope at <code>0.9994</code> is <code>0.9994 × 0.0006 = 0.00055</code>. Pinned at the very top of its curve, the squash passes almost nothing. Blame at the sum: <code>−0.0011 × 0.00055 ≈ −0.0000006</code>.</li>
+<li>Across the wires: the days wire carried 6, so its share is <code>6 × −0.0000006 = −0.0000037</code>. The rooms wire carried 3, so its share is half of that.</li>
+</ol>
+<p>Two lessons sit in those three lines. First, the law itself: at the same blame, a wire carrying 6 owns six times what a wire carrying 1 owns. The bigger reading takes the bigger share. Second, something deeper: where the squash sits decides how much blame arrives at all. A confident wrong answer deep in the flat top of the sigmoid barely blames anything, which is one reason real networks choose their squashes carefully. You have now seen both faces of the same plumbing.</p>
+</div>
+<div class='sec'>
+<div class='sechead'><span class='num'>05</span><h2>Three passes: the stack teaches itself</h2></div>
+<figure><img src='note_imgs/l19_tally.png' alt="An old mechanical tally board with rows of numbered counter flags in a workshop, a red lever at the side" loading='lazy'>
+<figcaption>The tally falls with every pass: 0.6684, 0.5380, 0.3696. · AI-generated illustration · The TechClout AI course</figcaption></figure>
+<p>Run the same six multiplications again on the new dials, and again after that. Three passes on report B:</p>
+<ol>
+<li><strong>Pass 1.</strong> Sum <code>1.5000</code>, answer <code>0.8176</code>, loss <code>0.6684</code>. Shares <code>0.2439</code> and <code>0.2439</code>. Dials after: <code>0.7561</code>, <code>0.2561</code>. Next loss <code>0.5380</code>.</li>
+<li><strong>Pass 2.</strong> Sum <code>1.0122</code>, answer <code>0.7335</code>, loss <code>0.5380</code>. Blame at the sum <code>0.2868</code>, shares <code>0.2868</code> and <code>0.2868</code>. Dials after: <code>0.4693</code>, <code>−0.0307</code>. Next loss <code>0.3696</code>.</li>
+<li><strong>Pass 3.</strong> Sum <code>0.4387</code>, answer <code>0.6079</code>, loss <code>0.3696</code>. Blame at the sum <code>0.2898</code>, shares <code>0.2898</code> and <code>0.2898</code>. Dials after: <code>0.1795</code>, <code>−0.3205</code>. Next loss <code>0.2161</code>.</li>
+</ol>
+<figure><img src='note_imgs/l19_nudge.png' alt="A gloved hand turning a brass knob on an industrial control box with five round indicator lamps, two glowing red and two amber" loading='lazy'>
+<figcaption>Every dial turns by its own share. The nudge is one multiplication per dial. · AI-generated illustration · The TechClout AI course</figcaption></figure>
+<p>Watch the rooms dial across those three passes: <code>0.5</code>, then <code>0.2561</code>, then <code>−0.0307</code>, then <code>−0.3205</code>. It crossed zero. Nobody told the machine that rooms do not push urgency on this report. The arithmetic decided it, one share at a time, because the days wire kept carrying the bigger case for blame. That is the difference between lesson 17 and this lesson: in lesson 17 you tuned the dials by hand and felt for better numbers. Here the machine tunes itself, and the direction it takes comes from the miss, not from you.</p>
+<p>One honest caveat before the build. One report is not a curriculum. Three passes on one report will happily slide the dials somewhere that fits report B and nothing else; it will take hundreds of reports, each adding its own stamp and its own shares, before the dials mean something general. Today's point is the mechanics, and the mechanics are complete.</p>
+</div>
+<div class='sec'>
+<div class='sechead'><span class='num'>06</span><h2>Interactive session: run the blame backwards yourself</h2></div>
+<p>Same deal as lesson 18: the arithmetic on this page runs live in your browser, and it is the same arithmetic you will run by hand.</p>
+<div class='demo'>
+<div class='walktitle'>Run the passes</div>
+<div class='walkdesc'>The two-dial neuron on report B, starting from <code>wd = 1.0</code>, <code>wr = 0.5</code>. Press a pass to run the forward pass, the backwards pass and the nudge. Passes build on each other; reset to start over.</div>
+<div class='tmv' style='margin-top:12px'>
+<button class='posb' id='p1'>RUN PASS 1</button>
+<button class='posb' id='p2' disabled>RUN PASS 2</button>
+<button class='posb' id='p3' disabled>RUN PASS 3</button>
+<button class='resetb' id='prst'>RESET</button>
+</div>
+<div class='filebox' id='pbox'>press RUN PASS 1 to backpropagate for the first time.</div>
+</div>
+<div class='demo'>
+<div class='walktitle'>See the blame chain</div>
+<div class='walkdesc'>The chain rule, joint by joint, for pass 1 on report B. Then press the second button to send report A through the same dials and watch a confident answer deep in the squash's flat top blame almost nothing.</div>
+<div class='tmv' style='margin-top:12px'>
+<button class='posb' id='c1'>SHOW THE CHAIN</button>
+<button class='posb' id='c2'>A 6-DAY READING</button>
+<button class='resetb' id='crst'>RESET</button>
+</div>
+<div class='filebox' id='cbox'>press SHOW THE CHAIN to follow the stamp from the loss back to the dials.</div>
+</div>
+</div>
+<div class='sec'>
+<div class='sechead'><span class='num'>07</span><h2>Build 19: backpropagate by hand, then verify</h2></div>
+<figure><img src='note_imgs/l19_build.png' alt="A desk lamp over a notepad with pencil arithmetic, a laptop showing code blurred in the background and a ceramic mug on the desk" loading='lazy'>
+<figcaption>Paper first: every share worked out by hand. Then the notebook checks your pencil. · AI-generated illustration · The TechClout AI course</figcaption></figure>
+<p><strong>On paper, about 25 minutes.</strong> Take the two-dial neuron with its starting settings, <code>wd = 1.0</code> and <code>wr = 0.5</code>, and report B: 1 day, 1 room, truth 0, step size 1.0. Run three passes, every step by hand, and fill a table with one row per pass: verdict sum, probability, loss, stamp, squash slope, blame at the sum, the two shares, and the two dials after the nudge. Then run one fourth forward pass with your final dials and write down the loss. Your last number should read <code>0.2161</code>, and your rooms dial should have gone negative somewhere in pass 2. If it did not, the likeliest slip is the squash slope: it is <code>p × (1 − p)</code>, not <code>p × p</code>.</p>
+<p><strong>In the notebook, about 20 minutes.</strong> This cell is the same three passes in code. It prints the chain at every step so you can set it beside your table line by line:</p>
+<div class='filebox'>import numpy as np
+
+def sigmoid(x): return 1/(1+np.exp(-x))
+
+wd, wr = 1.0, 0.5              # the two dials from lesson 17, start settings
+x1, x2, label = 1.0, 1.0, 0.0  # report B: 1 day, 1 room, truth routine
+lr = 1.0                       # step size for today; lesson 20 makes it its own lesson
+
+for i in range(1, 4):
+    z = wd*x1 + wr*x2
+    p = sigmoid(z)
+    loss = (p - label)**2
+    stamp = 2*(p - label)      # dL/dp: the miss, doubled
+    slope = p*(1-p)            # dp/dz: the squash's slope here
+    blame = stamp*slope        # dL/dz: how much the sum is to blame
+    sd = blame*x1              # days wire's share: reading x blame
+    sr = blame*x2
+    print(f"pass {i}: z={z:.4f} p={p:.4f} loss={loss:.4f}")
+    print(f"   stamp={stamp:.4f} slope={slope:.4f} blame={blame:.4f} shares=({sd:.4f},{sr:.4f})")
+    wd -= lr*sd
+    wr -= lr*sr
+    p_next = sigmoid(wd*x1 + wr*x2)
+    print(f"   after nudge: days={wd:.4f} rooms={wr:.4f} next loss={p_next*p_next:.4f}")</div>
+<p>The output you should see, line for line:</p>
+<div class='filebox'>pass 1: z=1.5000 p=0.8176 loss=0.6684
+   stamp=1.6351 slope=0.1491 blame=0.2439 shares=(0.2439,0.2439)
+   after nudge: days=0.7561 rooms=0.2561 next loss=0.5380
+pass 2: z=1.0122 p=0.7335 loss=0.5380
+   stamp=1.4669 slope=0.1955 blame=0.2868 shares=(0.2868,0.2868)
+   after nudge: days=0.4693 rooms=-0.0307 next loss=0.3696
+pass 3: z=0.4387 p=0.6079 loss=0.3696
+   stamp=1.2159 slope=0.2383 blame=0.2898 shares=(0.2898,0.2898)
+   after nudge: days=0.1795 rooms=-0.3205 next loss=0.2161</div>
+<p>When your paper table and the notebook agree on all three rows, you have done by hand what every deep learning library does in a blink. That is the standard this course keeps: never trust a routine you could not run on paper at least once.</p>
+</div>
+<div class='sec'>
+<div class='sechead'><span class='num'>08</span><h2>Where this lands</h2></div>
+<p>You now own the whole loop. The forward pass makes a guess. The loss measures the miss. Backpropagation hands every dial its share of the miss, one multiplication per joint and one per wire. The nudge applies the shares. Run that loop over and over and the dials tune themselves: that loop is <strong>training</strong>. Every deep network in the world, however many millions of dials it holds, is this exact arithmetic fanned out across more wires.</p>
+<p>One number in today's build was smuggled in without a defence: the step size, <code>1.0</code>. The words on the screen for lesson 20 say <strong>the dials</strong>, and it earns them. You will rerun these same three passes under three different step sizes, watch one overshoot, one crawl, and one land, and learn the dial that sits above all the other dials.</p>
+</div>
+</div>
+<div class='btnrow'><a class='btn' href='../ai-engineering.html'>Back to the course</a></div>
+<p class='f'>Every lesson: one video, one lecture note. The build step lives inside the note. · AI Engineering · FixMyHome · TechClout</p>
+</div>
+<script>
+(function(){
+function el(id){return document.getElementById(id);}
+function sig(x){return 1/(1+Math.exp(-x));}
+var wd=1.0, wr=0.5, passn=0;
+function reset(){wd=1.0;wr=0.5;passn=0;el('p1').disabled=false;el('p2').disabled=true;el('p3').disabled=true;
+el('pbox').textContent="dials back at the start: wd = 1.0000, wr = 0.5000.\npress RUN PASS 1 to backpropagate for the first time.";}
+function runpass(){
+  passn++;
+  var z=wd*1.0+wr*1.0, p=sig(z), L=(p-0)*(p-0);
+  var stamp=2*(p-0), slope=p*(1-p), blame=stamp*slope;
+  var sd=blame*1.0, sr=blame*1.0;
+  el('pbox').textContent="pass "+passn+": verdict sum "+z.toFixed(4)+", the neuron answers "+p.toFixed(4)+" against truth 0.\n"
+    +"loss: "+L.toFixed(4)+"\n"
+    +"stamp (the miss, doubled): "+stamp.toFixed(4)+"\n"
+    +"squash slope here (p x (1-p)): "+slope.toFixed(4)+"\n"
+    +"blame at the sum: "+blame.toFixed(4)+"\n"
+    +"shares: days wire "+sd.toFixed(4)+", rooms wire "+sr.toFixed(4)+"\n"
+    +"after the nudge: days "+wd.toFixed(4)+" -> "+(wd-1.0*sd).toFixed(4)+", rooms "+wr.toFixed(4)+" -> "+(wr-1.0*sr).toFixed(4);
+  wd-=1.0*sd; wr-=1.0*sr;
+  var p2=sig(wd+wr);
+  el('pbox').textContent+="\nnext pass loss: "+(p2*p2).toFixed(4);
+  if(passn<3){el('p'+(passn+1)).disabled=false;}
+  if(passn===3){el('pbox').textContent+="\nthree passes done: the rooms dial has crossed zero. reset to run again.";}
+}
+el('p1').addEventListener('click',runpass);
+el('p2').addEventListener('click',runpass);
+el('p3').addEventListener('click',runpass);
+el('prst').addEventListener('click',reset);
+function chain(){
+  el('cbox').textContent="report B (1 day, 1 room, truth routine), dials 1.0 and 0.5:\n"
+    +"forward: sum 1.5000 -> squash 0.8176 -> loss 0.6684\n"
+    +"1. the stamp: 2 x 0.8176 = 1.6351\n"
+    +"2. through the squash: slope 0.8176 x 0.1824 = 0.1491\n"
+    +"   blame at the sum: 1.6351 x 0.1491 = 0.2439\n"
+    +"3. across the wires: 1 x 0.2439 and 1 x 0.2439\n"
+    +"4. the nudge: days 0.7561, rooms 0.2561. next loss 0.5380.";
+}
+function reportA(){
+  var z=7.5, p=sig(z), stamp=2*(p-1), slope=p*(1-p), blame=stamp*slope;
+  el('cbox').textContent="report A (6 days, 3 rooms, truth urgent), same dials:\n"
+    +"forward: sum "+z.toFixed(2)+" -> squash "+p.toFixed(4)+" -> loss "+(Math.pow(p-1,2)).toFixed(8)+"\n"
+    +"the stamp: 2 x (0.9994 - 1) = "+stamp.toFixed(4)+"\n"
+    +"through the squash: slope "+p.toFixed(4)+" x "+(1-p).toFixed(4)+" = "+slope.toFixed(5)+"\n"
+    +"blame at the sum: "+blame.toFixed(8)+"\n"
+    +"shares: days wire "+(6*blame).toFixed(8)+", rooms wire "+(3*blame).toFixed(8)+"\n"
+    +"a confident answer deep in the flat top of the squash\n"
+    +"blames almost nothing: where the squash sits decides\n"
+    +"how much blame arrives at all.";
+}
+el('c1').addEventListener('click',chain);
+el('c2').addEventListener('click',reportA);
+el('crst').addEventListener('click',function(){el('cbox').textContent="press SHOW THE CHAIN to follow the stamp from the loss back to the dials.";});
+})();
+</script>
+<script>
+/* tutor dashboard door (3 Nov 2026) */
+(function(){var n=document.querySelector('.topnav nav');if(!n)return;fetch('/api/me',{cache:'no-store'}).then(function(r){return r.json()}).then(function(m){if(m&&m.ok&&m.is_admin&&!n.querySelector('.dashlink')){var a=document.createElement('a');a.href='/admin';a.className='dashlink';a.textContent='Dashboard';n.appendChild(a)}}).catch(function(){})})();
+</script></body>
+</html>

@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang='en'>
+<head>
+<meta charset='utf-8'>
+<meta name='viewport' content='width=device-width, initial-scale=1'>
+<meta name='description' content="Lesson 24 of the TechClout AI Engineering course: how a language model is born, from the river of books to the charm school, the knowledge cutoff, and the model interview build.">
+<title>Why transformers won: the queue, the circle and the flat line · TechClout</title>
+<style>
+:root{--bg:#0a1626;--panel:#0f2033;--ink:#f4fbff;--muted:#9dbdd4;--faint:#6d93ab;--cyan:#2cc3ea;--cyan2:#7fdcf5;--line:rgba(124,220,245,.16);--on:#0b1b31}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font-family:Tahoma,'Segoe UI',Verdana,sans-serif;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+.topnav{position:sticky;top:0;z-index:10;background:rgba(10,22,38,.94);border-bottom:1px solid rgba(124,220,245,.12)}
+.topnav .in{max-width:1080px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;padding:18px 24px}
+.brand{font-weight:800;font-size:17px;color:var(--ink);text-decoration:none;letter-spacing:.02em}
+.brand i{display:inline-block;width:10px;height:10px;border-radius:3px;background:var(--cyan);margin-right:9px}
+.topnav nav a{color:var(--muted);font-size:14px;font-weight:600;text-decoration:none;margin-left:24px}
+.topnav nav a:hover{color:var(--cyan2)}
+a:focus-visible{outline:2px solid var(--cyan2);outline-offset:3px;border-radius:6px}
+.hero{padding:56px 0 34px}
+.main{max-width:900px;margin:0 auto;padding:0 24px 70px}
+.k{font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--cyan)}
+h1.title{font-size:clamp(26px,4.4vw,38px);line-height:1.15;font-weight:800;letter-spacing:-.02em;margin:12px 0 22px;max-width:820px}
+.lead{font-size:17px;color:var(--muted);line-height:1.6;max-width:720px}
+.sec{margin-top:56px}
+.sechead{display:flex;align-items:baseline;gap:14px;margin-bottom:18px}
+.sechead .num{font-size:13px;font-weight:800;color:var(--cyan);letter-spacing:.08em}
+.sechead h2{font-size:24px;font-weight:800;letter-spacing:-.01em}
+.sec p{font-size:16px;color:var(--muted);line-height:1.7;max-width:720px;margin:0 0 16px}
+.sec p code,.sec li code{font-family:'SF Mono',Menlo,Consolas,monospace;font-size:14px;background:#0c1c30;color:var(--cyan2);padding:2px 7px;border-radius:6px;border:1px solid rgba(124,220,245,.18)}
+.sec li{font-size:16px;color:var(--muted);line-height:1.7;margin:0 0 12px;max-width:720px}
+.sec ol{padding-left:22px}
+.sec strong{color:var(--ink);font-weight:700}
+.sec a{color:var(--cyan2);text-decoration:underline}
+figure{margin:20px 0}
+figure img{width:100%;border-radius:14px;display:block;border:1px solid rgba(124,220,245,.14)}
+figcaption{font-size:12.5px;color:var(--faint);margin-top:8px;line-height:1.5}
+.tm{background:#08111f;border:1px solid rgba(124,220,245,.28);border-radius:14px;padding:18px 18px 14px;margin:8px 0 18px;max-width:760px}
+.filebox{font-family:'SF Mono',Menlo,Consolas,monospace;font-size:13.5px;color:#bfeaf6;background:#050b14;border-radius:10px;padding:14px;min-height:96px;line-height:1.7;white-space:pre-wrap;border:1px solid rgba(124,220,245,.12)}
+.walktitle{font-size:15px;font-weight:800;color:var(--cyan2);margin-bottom:6px}
+.walkdesc{font-size:14.5px;color:var(--muted);line-height:1.6}
+.btnrow{display:flex;gap:14px;margin-top:30px;flex-wrap:wrap}
+.btn{font-size:15px;font-weight:800;color:var(--on);background:var(--cyan);padding:14px 26px;border-radius:12px;text-decoration:none}
+.btn:hover{background:var(--cyan2)}
+.btn.ghost{background:#12263f;color:var(--cyan2);border:1px solid rgba(124,220,245,.28)}
+.f{margin-top:30px;font-size:12.5px;color:var(--faint);line-height:1.6}
+@media(max-width:560px){.hero{padding:40px 0 24px}}
+.demo{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:22px;margin-top:14px}
+.posb{font-size:13.5px;font-weight:800;color:var(--on);background:var(--cyan);border:none;border-radius:10px;padding:11px 16px;cursor:pointer;font-family:inherit;margin:4px 8px 4px 0}
+.posb:hover{background:var(--cyan2)}
+.resetb{font-size:13.5px;font-weight:800;color:var(--cyan2);background:#12263f;border:1px solid rgba(124,220,245,.28);border-radius:10px;padding:11px 16px;cursor:pointer;font-family:inherit;margin:4px 8px 4px 0}
+.resetb:hover{background:#16304f}
+.buildstatus{margin-top:12px;font-size:14px;color:var(--cyan2);min-height:22px;line-height:1.5}
+.qinrow{display:flex;gap:10px;align-items:center;margin-top:10px}
+.qlab{font-size:13px;font-weight:800;color:var(--cyan);white-space:nowrap;width:230px}
+.qin{flex:1;font-size:14px;padding:11px 12px;background:#050b14;color:var(--ink);border:1px solid rgba(124,220,245,.28);border-radius:10px;font-family:inherit;min-width:0}
+.qin:focus{outline:2px solid var(--cyan2);outline-offset:2px}
+@media(max-width:640px){.qinrow{flex-direction:column;align-items:stretch}.qlab{width:auto}}
+
+.backbtn{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border:1px solid rgba(124,220,245,.25);border-radius:8px;color:var(--cyan2);font-size:16px;text-decoration:none;flex:none}.backbtn:hover{background:rgba(124,220,245,.08)}.burger{display:none;cursor:pointer;padding:8px 6px;border:1px solid rgba(124,220,245,.25);border-radius:8px;flex:none}.burger span{display:block;width:20px;height:2px;background:var(--cyan2);margin:3px 0;border-radius:2px}#nv{display:none}@media(max-width:560px){.topnav .in{flex-wrap:wrap}.burger{display:block}.topnav nav{display:none;flex-direction:column;align-items:stretch;width:100%;margin-top:12px;padding:6px;background:var(--panel);border:1px solid var(--line);border-radius:10px}.topnav nav a{display:block;margin:0;padding:10px 12px;border-radius:8px;font-size:15px}}#nv:checked ~ nav{display:flex}</style>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon.ico" sizes="32x32"><link rel="apple-touch-icon" href="/apple-touch-icon.png"></head>
+<body>
+<div class='topnav'><div class='in'><a class='backbtn' href='#' aria-label='Go back' onclick='if(document.referrer&&document.referrer.indexOf("techclout")>-1){history.back()}else{location.href="../index.html"};return false'>&larr;</a><a class='brand' href='/index.html'><img class='brandlogo' src='/img/logo_dark_header.png' alt='TechClout' style='height:min(30px,6vw);width:auto;display:block'></a><input type='checkbox' id='nv'><label class='burger' for='nv' aria-label='Open menu'><span></span><span></span><span></span><span></span></label><nav><a href='../courses.html'>Courses</a><a href='../library.html'>Library</a></nav></div></div>
+
+<div class='hero'><div class='wrap'>
+<p class='k'>Lesson 27 lecture note · AI Engineering · FixMyHome</p>
+<h1 class='title'>Why transformers won: the queue, the circle and the flat line</h1>
+<p class='lead'>Yesterday you hired a model. Today you open module 6 and see what the thing you hired is built on, and why one design beat every rival so completely that almost every model on the shelf is now its descendant. The spine's answer has two halves: attention reads everything at once, and it scales cleanly. Both halves fit in one workshop picture, and the build proves the second half with your own stopwatch.</p>
+</div></div>
+<div class='main'>
+
+<div class='sec'>
+<div class='sechead'><span class='num'>01</span><h2>The queue: one book, passed down the line</h2></div>
+<figure><img src='note_imgs/l27_queue.png' alt="A long line of small robots stretching back across a dark workshop floor, passing one worn book hand to hand down the line, the queue fading into shadow" loading='lazy'>
+<figcaption>Beat one: a queue of readers passing one book down the line, slowing as it grows. · AI-generated illustration · The TechClout AI course</figcaption></figure>
+<p>The old way of teaching a machine language was a queue. Each word was read, passed to the next stage, which read the next word, passed it on, and so on, one book travelling down a line of hands. Every word had to wait its turn, and every reader at the end of the line had to wait for everyone before it to finish before it could see what the sentence said.</p>
+<p>Two costs follow, and both get worse as the sentence grows. The reading is slow, because the work is serial: word two cannot start until word one is done. And the memory of the start of the sentence fades by the time the end arrives, because each hand-off is a chance to lose detail. Long documents meant long queues and forgetful readers, which is exactly where the older designs struggled and why you spent lesson 24 hearing about context limits.</p>
+<p>Watch the picture again: the queue stretches back into shadow, and the robots at the far end are the ones giving up. That is what scaling used to look like.</p>
+</div>
+
+<div class='sec'>
+<div class='sechead'><span class='num'>02</span><h2>The circle: everyone reads at once</h2></div>
+<figure><img src='note_imgs/l27_circle.png' alt="Eight small robots of mixed sizes seated in a circle around a low round table, one large open book lit at the centre by a hanging lamp" loading='lazy'>
+<figcaption>Beat two: a circle of readers who all see every page at once. · AI-generated illustration · The TechClout AI course</figcaption></figure>
+<p>The transformer threw out the queue. Its design, attention, puts every word at the same table: each word looks directly at every other word in one pass, no hand-offs, no waiting your turn. In the picture there is no line at all, just a circle of readers and one book, lit, that every seat can see at the same moment.</p>
+<p>This is what "attention reads everything at once, in parallel" means in workshop terms. When the model reads your FixMyHome report, no word is processed before another word finishes; the whole passage is worked in the same instant, each word weighing its relevance to each other word. There is no far end of the queue to forget the beginning, because there is no queue: every reader holds every page simultaneously.</p>
+<p>And because the readers sit in a circle rather than a line, the work spreads across many processors at once, which is why the whole trick also runs fast on real hardware, not just on paper.</p>
+</div>
+
+<div class='sec'>
+<div class='sechead'><span class='num'>03</span><h2>The circle doubles, and nothing slows down</h2></div>
+<figure><img src='note_imgs/l27_scale.png' alt="A wider circle of sixteen robots standing around the same round table, the open book still lit at the centre, spare stools and a second lamp waiting" loading='lazy'>
+<figcaption>The circle doubles with no slowdown; the second lamp is still waiting. · AI-generated illustration · The TechClout AI course</figcaption></figure>
+<p>Here is the part that won the war. Take the queue and double its length: the last reader now waits twice as long, the pass-it-on chain doubles, and the whole thing bogs down. Take the circle and double it: sixteen readers instead of eight, still one book, still one simultaneous glance. The circle does not slow down as it grows; it just gets wider.</p>
+<p>That is "scales cleanly" in the spine's words. A design that slows less as it grows can simply be made bigger, and bigger turned out to be better: more readers around the table meant more pattern, more nuance, more capability, bought by adding seats rather than by rethinking the room. Every scaling story you have heard since 2017, models with a trillion weights, million-word contexts, is this property cashed in, over and over.</p>
+<p>The rivals could not follow. They were queues, and queues cannot be made wider, only longer. So the transformer did not merely win on quality; it won on the one axis that mattered, the ability to grow.</p>
+</div>
+
+<div class='sec'>
+<div class='sechead'><span class='num'>04</span><h2>What the words on screen say</h2></div>
+<p>The script's screen carries four words: everyone reads at once. Keep them as the compression of all three sections: the queue is gone, the table is round, and growth is a wider circle, not a longer wait.</p>
+<p>One honest footnote, because this course never sells you a fairy tale. Attention's cost between words grows with the square of the text length, so the circle is not literally free as it doubles; modern tricks, some of which you will meet in lesson 32, exist precisely to keep that bill tame. The claim the spine makes is comparative and true: the transformer scales far more cleanly than what it replaced, which is why it could be scaled at all.</p>
+</div>
+
+<div class='sec'>
+<div class='sechead'><span class='num'>05</span><h2>The timed run: short first</h2></div>
+<figure><img src='note_imgs/l27_short.png' alt="A hand stopping a brass stopwatch beside an open laptop whose screen shows a short block of unreadable text" loading='lazy'>
+<figcaption>Run one: a short paragraph, a stopwatch, a summary. · AI-generated illustration · The TechClout AI course</figcaption></figure>
+<p>The build turns the claim into a number you own. You will summarise a short paragraph and a long one, with the same model and the same instruction, and time both runs. If the flat-line claim is true, the long one should cost only a little more than the short one, nowhere near a proportional jump.</p>
+<p>Start with the short run. Take a paragraph of forty or fifty words from one of your FixMyHome reports, ask the model to summarise it in two sentences, and start the stopwatch when the prompt is sent. Stop when the summary finishes and write the seconds down. Note the word count too; you will need it for the comparison.</p>
+</div>
+
+<div class='sec'>
+<div class='sechead'><span class='num'>06</span><h2>The long paragraph</h2></div>
+<figure><img src='note_imgs/l27_long.png' alt="An open laptop with a long wall of unreadable text on its screen, a tall stack of printed report pages rising beside it, a brass stopwatch at the keyboard" loading='lazy'>
+<figcaption>Run two: many times the words, one stopwatch. · AI-generated illustration · The TechClout AI course</figcaption></figure>
+<p>Now the long run. Take a section of six hundred or more words from the same report family, ask for the same two-sentence summary, and time it the same way. Same model, same instruction, same stopwatch discipline, so the only thing that changes is length.</p>
+<p>Then divide. Your observation is the ratio: how many times more words did you feed it, and how many times more seconds did it cost? A queue would charge you roughly by the word. Attention charges you a small fraction of that, because the reading all happened in the same pass regardless of how many seats the circle needed.</p>
+</div>
+
+<div class='sec'>
+<div class='sechead'><span class='num'>07</span><h2>Build 27: the one-line observation</h2></div>
+<div class='tm'><div class='walktitle'>The spine's build step, verbatim</div>
+<div class='filebox'><pre>run the same summarisation on a short and a long
+paragraph and time both; write the one-line
+observation about what does not slow down.</pre></div></div>
+<p>One line, written by you, from your own two timings. The line is the receipt for the lesson's whole claim, and the card below formats it dated and ready for the corkboard.</p>
+
+<div class='demo'>
+<div class='walktitle'>The observation card, playable</div>
+<div class='walkdesc'>Enter each run's word count and stopwatch seconds, then your one-line observation. Press build and the card is formatted, dated and ready to pin. The worked example button shows the shape, but yours should carry your own two timings.</div>
+<div class='qinrow'><span class='qlab'>short run · words in</span><input id='sw' class='qin' placeholder="word count of the short paragraph"></div>
+<div class='qinrow'><span class='qlab'>short run · seconds</span><input id='st' class='qin' placeholder="stopwatch reading, e.g. 0.8"></div>
+<div class='qinrow'><span class='qlab'>long run · words in</span><input id='lw' class='qin' placeholder="word count of the long section"></div>
+<div class='qinrow'><span class='qlab'>long run · seconds</span><input id='lt' class='qin' placeholder="stopwatch reading, e.g. 1.1"></div>
+<div class='qinrow'><span class='qlab'>the observation · one line</span><input id='ob' class='qin' placeholder="what did not slow down, in your own words"></div>
+<button class='posb' onclick='buildNote()'>BUILD THE OBSERVATION CARD</button>
+<button class='resetb' onclick='fillExample()'>SHOW A WORKED CARD</button>
+<div class='filebox' id='notebox'><pre>the observation card waits for both timed runs, then press build</pre></div>
+<div class='buildstatus' id='notestatus'></div>
+</div>
+
+<p>Notice what a good observation refuses to say. It does not say "transformers are magic"; it names the number: sixteen times the words cost half a second more. And if your long run came back dramatically slower, that is a finding too, and worth one honest line rather than a fudge, because next lesson you start looking inside the circle at exactly how each word weighs its neighbours.</p>
+</div>
+
+<div class='sec'>
+<div class='sechead'><span class='num'>08</span><h2>Where this lands</h2></div>
+<figure><img src='note_imgs/l28_teaser.png' alt="One small robot standing under a spotlight, beams of light reaching out to scattered wooden blocks, thicker toward the nearest blocks" loading='lazy'>
+<figcaption>Next lesson: one word under a spotlight, and the lines it sends to every other word. · AI-generated illustration · The TechClout AI course</figcaption></figure>
+<p>Module 6 opened with the victory and its arithmetic. The next three lessons go inside the circle. Lesson 28 is self-attention itself: each word asks every other word how relevant it is, then absorbs the answer, and the screen will say attention is relevance. The spotlight in the picture is a word calling out, and the thickness of each light beam is how much that word cares about the one it reaches.</p>
+<p>Pin your observation card next to the hiring note. Then open lesson 28, because the flat line you just measured has a mechanism, and you are about to watch it work word by word.</p>
+</div>
+
+<div class='btnrow'><a class='btn' href='../ai-engineering.html'>Back to the course</a></div>
+</div>
+
+<script>
+var MO = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+function esc(s){
+ return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+}
+function dateline(){
+ var d = new Date();
+ return d.getDate() + ' ' + MO[d.getMonth()] + ' ' + d.getFullYear();
+}
+function buildNote(){
+ var f = ['sw','st','lw','lt','ob'].map(function(id){ return document.getElementById(id).value.trim(); });
+ if (f.some(function(v){ return !v; })){
+  document.getElementById('notestatus').textContent = 'all five fields need an answer: both timed runs with word counts, then the one-line observation';
+  return;
+ }
+ var t = 'PROJECT CARD · SCALING OBSERVATION · ' + dateline() + '\n';
+ t += '  short run ..... ' + esc(f[0]) + ' words in ' + esc(f[1]) + ' s\n';
+ t += '  long run ...... ' + esc(f[2]) + ' words in ' + esc(f[3]) + ' s\n';
+ t += '  observation ... ' + esc(f[4]) + '\n';
+ t += '  same model, same instruction, one stopwatch · what does not slow down';
+ document.getElementById('notebox').innerHTML = '<pre>' + t + '</pre>';
+ document.getElementById('notestatus').textContent = 'card built: pin it beside the hiring note; it is your first measured receipt for why the circle beats the queue';
+}
+function fillExample(){
+ document.getElementById('sw').value = "48";
+ document.getElementById('st').value = "0.8";
+ document.getElementById('lw').value = "620";
+ document.getElementById('lt').value = "1.1";
+ document.getElementById('ob').value = "thirteen times the words cost three tenths of a second more, not thirteen times the time: the read barely slowed as the text grew";
+ document.getElementById('notestatus').textContent = "this is the shape of a finished card, not yours: replace all five fields with your own two timings";
+}
+</script>
+<script>
+/* tutor dashboard door (3 Nov 2026) */
+(function(){var n=document.querySelector('.topnav nav');if(!n)return;fetch('/api/me',{cache:'no-store'}).then(function(r){return r.json()}).then(function(m){if(m&&m.ok&&m.is_admin&&!n.querySelector('.dashlink')){var a=document.createElement('a');a.href='/admin';a.className='dashlink';a.textContent='Dashboard';n.appendChild(a)}}).catch(function(){})})();
+</script></body>
+</html>

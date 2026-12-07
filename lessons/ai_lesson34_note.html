@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang='en'>
+<head>
+<meta charset='utf-8'>
+<meta name='viewport' content='width=device-width, initial-scale=1'>
+<meta name='description' content="Lesson 24 of the TechClout AI Engineering course: how a language model is born, from the river of books to the charm school, the knowledge cutoff, and the model interview build.">
+<title>The classic jobs: small machines, one toolbelt · TechClout</title>
+<style>
+:root{--bg:#0a1626;--panel:#0f2033;--ink:#f4fbff;--muted:#9dbdd4;--faint:#6d93ab;--cyan:#2cc3ea;--cyan2:#7fdcf5;--line:rgba(124,220,245,.16);--on:#0b1b31}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font-family:Tahoma,'Segoe UI',Verdana,sans-serif;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+.topnav{position:sticky;top:0;z-index:10;background:rgba(10,22,38,.94);border-bottom:1px solid rgba(124,220,245,.12)}
+.topnav .in{max-width:1080px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;padding:18px 24px}
+.brand{font-weight:800;font-size:17px;color:var(--ink);text-decoration:none;letter-spacing:.02em}
+.brand i{display:inline-block;width:10px;height:10px;border-radius:3px;background:var(--cyan);margin-right:9px}
+.topnav nav a{color:var(--muted);font-size:14px;font-weight:600;text-decoration:none;margin-left:24px}
+.topnav nav a:hover{color:var(--cyan2)}
+a:focus-visible{outline:2px solid var(--cyan2);outline-offset:3px;border-radius:6px}
+.hero{padding:56px 0 34px}
+.main{max-width:900px;margin:0 auto;padding:0 24px 70px}
+.k{font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--cyan)}
+h1.title{font-size:clamp(26px,4.4vw,38px);line-height:1.15;font-weight:800;letter-spacing:-.02em;margin:12px 0 22px;max-width:820px}
+.lead{font-size:17px;color:var(--muted);line-height:1.6;max-width:720px}
+.sec{margin-top:56px}
+.sechead{display:flex;align-items:baseline;gap:14px;margin-bottom:18px}
+.sechead .num{font-size:13px;font-weight:800;color:var(--cyan);letter-spacing:.08em}
+.sechead h2{font-size:24px;font-weight:800;letter-spacing:-.01em}
+.sec p{font-size:16px;color:var(--muted);line-height:1.7;max-width:720px;margin:0 0 16px}
+.sec p code,.sec li code{font-family:'SF Mono',Menlo,Consolas,monospace;font-size:14px;background:#0c1c30;color:var(--cyan2);padding:2px 7px;border-radius:6px;border:1px solid rgba(124,220,245,.18)}
+.sec li{font-size:16px;color:var(--muted);line-height:1.7;margin:0 0 12px;max-width:720px}
+.sec ol{padding-left:22px}
+.sec strong{color:var(--ink);font-weight:700}
+.sec a{color:var(--cyan2);text-decoration:underline}
+figure{margin:20px 0}
+figure img{width:100%;border-radius:14px;display:block;border:1px solid rgba(124,220,245,.14)}
+figcaption{font-size:12.5px;color:var(--faint);margin-top:8px;line-height:1.5}
+.tm{background:#08111f;border:1px solid rgba(124,220,245,.28);border-radius:14px;padding:18px 18px 14px;margin:8px 0 18px;max-width:760px}
+.filebox{font-family:'SF Mono',Menlo,Consolas,monospace;font-size:13.5px;color:#bfeaf6;background:#050b14;border-radius:10px;padding:14px;min-height:96px;line-height:1.7;white-space:pre-wrap;border:1px solid rgba(124,220,245,.12)}
+.walktitle{font-size:15px;font-weight:800;color:var(--cyan2);margin-bottom:6px}
+.walkdesc{font-size:14.5px;color:var(--muted);line-height:1.6}
+.btnrow{display:flex;gap:14px;margin-top:30px;flex-wrap:wrap}
+.btn{font-size:15px;font-weight:800;color:var(--on);background:var(--cyan);padding:14px 26px;border-radius:12px;text-decoration:none}
+.btn:hover{background:var(--cyan2)}
+.btn.ghost{background:#12263f;color:var(--cyan2);border:1px solid rgba(124,220,245,.28)}
+.f{margin-top:30px;font-size:12.5px;color:var(--faint);line-height:1.6}
+@media(max-width:560px){.hero{padding:40px 0 24px}}
+.demo{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:22px;margin-top:14px}
+.posb{font-size:13.5px;font-weight:800;color:var(--on);background:var(--cyan);border:none;border-radius:10px;padding:11px 16px;cursor:pointer;font-family:inherit;margin:4px 8px 4px 0}
+.posb:hover{background:var(--cyan2)}
+.resetb{font-size:13.5px;font-weight:800;color:var(--cyan2);background:#12263f;border:1px solid rgba(124,220,245,.28);border-radius:10px;padding:11px 16px;cursor:pointer;font-family:inherit;margin:4px 8px 4px 0}
+.resetb:hover{background:#16304f}
+.buildstatus{margin-top:12px;font-size:14px;color:var(--cyan2);min-height:22px;line-height:1.5}
+.qinrow{display:flex;gap:10px;align-items:center;margin-top:10px}
+.qlab{font-size:13px;font-weight:800;color:var(--cyan);white-space:nowrap;width:230px}
+.qin{flex:1;font-size:14px;padding:11px 12px;background:#050b14;color:var(--ink);border:1px solid rgba(124,220,245,.28);border-radius:10px;font-family:inherit;min-width:0}
+.qin:focus{outline:2px solid var(--cyan2);outline-offset:2px}
+@media(max-width:640px){.qinrow{flex-direction:column;align-items:stretch}.qlab{width:auto}}
+
+.backbtn{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border:1px solid rgba(124,220,245,.25);border-radius:8px;color:var(--cyan2);font-size:16px;text-decoration:none;flex:none}.backbtn:hover{background:rgba(124,220,245,.08)}.burger{display:none;cursor:pointer;padding:8px 6px;border:1px solid rgba(124,220,245,.25);border-radius:8px;flex:none}.burger span{display:block;width:20px;height:2px;background:var(--cyan2);margin:3px 0;border-radius:2px}#nv{display:none}@media(max-width:560px){.topnav .in{flex-wrap:wrap}.burger{display:block}.topnav nav{display:none;flex-direction:column;align-items:stretch;width:100%;margin-top:12px;padding:6px;background:var(--panel);border:1px solid var(--line);border-radius:10px}.topnav nav a{display:block;margin:0;padding:10px 12px;border-radius:8px;font-size:15px}}#nv:checked ~ nav{display:flex}</style>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon.ico" sizes="32x32"><link rel="apple-touch-icon" href="/apple-touch-icon.png"></head>
+<body>
+<div class='topnav'><div class='in'><a class='backbtn' href='#' aria-label='Go back' onclick='if(document.referrer&&document.referrer.indexOf("techclout")>-1){history.back()}else{location.href="../index.html"};return false'>&larr;</a><a class='brand' href='/index.html'><img class='brandlogo' src='/img/logo_dark_header.png' alt='TechClout' style='height:min(30px,6vw);width:auto;display:block'></a><input type='checkbox' id='nv'><label class='burger' for='nv' aria-label='Open menu'><span></span><span></span><span></span><span></span></label><nav><a href='../courses.html'>Courses</a><a href='../library.html'>Library</a></nav></div></div>
+
+<div class='hero'><div class='wrap'>
+<p class='k'>Lesson 34 lecture note · AI Engineering · FixMyHome</p>
+<h1 class='title'>The classic jobs: small machines, one toolbelt</h1>
+<p class='lead'>Lesson 33 turned words into numbers. Today the numbers meet the workers. Before the big models arrived, the workshop ran on small machines, one trained job each: a stamp that read a sentence and pressed a verdict, a drawer unit that filed names and dates, a rack that sorted the post. Those machines never left. The big model put them on a belt and calls them as tools, and the build scores one old machine against the model on the same paragraph.</p>
+</div></div>
+<div class='main'>
+<div class='sec'>
+<div class='sechead'><span class='num'>01</span><h2>The workshop floor: one job per machine</h2></div>
+<figure><img src='note_imgs/l34_workshop.png' alt="A long dark workbench lined with four small single-purpose bench machines under warm lamps: a stamp press, a wooden pigeonhole unit of small drawers, a brass dial gauge and a sloped sorting rack, a conveyor strip running between the stations" loading='lazy'>
+<figcaption>A workshop where every machine does exactly one job. · AI-generated illustration · The TechClout AI course</figcaption></figure>
+<p>Before transformers, the workshop looked like this bench: a row of small models, each trained for exactly one task. One stamped a verdict on a sentence, one filed names and dates into drawers, one answered questions about a passage, one sorted incoming text into piles. Each was small enough to train on one machine and good enough at its single job to ship.</p>
+<p>The strength and the limit were the same thing. A machine that only stamps cannot file; a machine that only files cannot stamp. Four jobs meant four machines, four training runs and four things to maintain. The screen's words are many small machines, one toolbelt, and this lesson is the story of how the second phrase absorbed the first.</p>
+</div>
+
+<div class='sec'>
+<div class='sechead'><span class='num'>02</span><h2>The stamp: one verdict, pressed</h2></div>
+<figure><img src='note_imgs/l34_stamp.png' alt="A heavy metal stamp machine pressing onto a small card on a dark workbench, freshly stamped cards fanned in one wooden tray and blank cards waiting in another, a round ink pad beside the press" loading='lazy'>
+<figcaption>One machine, one verdict: the card goes in plain, the tray fills. · AI-generated illustration · The TechClout AI course</figcaption></figure>
+<p>The stamp is sentiment analysis, the oldest trick on the bench. Read a sentence, press one of a few marks: positive, negative, neutral. The stamp models were trained on thousands of pre-marked sentences and pressed with respectable accuracy, and versions of them still route reviews and support tickets today.</p>
+<p>What the stamp cannot do is explain itself or hold two feelings at once. It presses and moves on. That narrowness is worth keeping in your head, because the build will ask which worker you would trust on a real paragraph, and speed and auditability are the stamp's honest case.</p>
+</div>
+
+<div class='sec'>
+<div class='sechead'><span class='num'>03</span><h2>The box: names and dates filed</h2></div>
+<figure><img src='note_imgs/l34_boxes.png' alt="Hands filing a small card into one drawer of a large wooden pigeonhole unit with dozens of small drawers, several drawers half open with cards inside" loading='lazy'>
+<figcaption>Names, dates and places filed into their drawers. · AI-generated illustration · The TechClout AI course</figcaption></figure>
+<p>The filing machine is named-entity recognition: read a paragraph, pull out every name, date, place and amount, and drop each into the right drawer. The classic models were small enough to run on a laptop and precise enough for contracts and invoices, and FixMyHome leans on exactly this job: who reported the leak, when, and for which property.</p>
+<p>Drawers, though, are rigid. A filing machine knows the categories it was trained on and nothing else, so a nickname, a new product or a date written oddly lands on the bench unfiled. The build will hand the same paragraph to the model and count what the drawers missed.</p>
+</div>
+
+<div class='sec'>
+<div class='sechead'><span class='num'>04</span><h2>The where and the mail sort</h2></div>
+<figure><img src='note_imgs/l34_mail.png' alt="A hand dropping a plain white envelope into one slot of a tall wooden sorting rack with many vertical slots, some slots already full of envelopes, a canvas mail bag on the floor beside the bench" loading='lazy'>
+<figcaption>Question answering and classification: the rack that sorts the post. · AI-generated illustration · The TechClout AI course</figcaption></figure>
+<p>Two more machines share the bench. Question answering systems read a passage and answered one kind of question about it: which tenant, what date, how much. Text classification sorted incoming mail into piles: complaint, repair request, general enquiry. Both were the same trick in different clothes, a small model that compresses a paragraph into one answer or one label.</p>
+<p>Together with the stamp and the box, that was the whole workshop, and every workflow was built by hand-wiring the machines in a line. When a new kind of question arrived, a new machine had to be trained, because nothing on this bench could simply be asked.</p>
+</div>
+
+<div class='sec'>
+<div class='sechead'><span class='num'>05</span><h2>The toolbelt: the big model carries the old tools</h2></div>
+<figure><img src='note_imgs/l34_belt.png' alt="A small industrial robot arm lifting a hand tool from a pegboard wall and lowering it toward an empty loop of a worn leather tool belt on a dark workbench" loading='lazy'>
+<figcaption>The robot lifts an old, tested tool onto the big model's belt. · AI-generated illustration · The TechClout AI course</figcaption></figure>
+<p>Then the big models arrived, and what they did first was quieter than replacing anything: they put the old machines on a belt. A large language model can stamp, file, answer and sort inside one set of weights, and when a job needs the old reliability, it calls the classic tool as a function. The robot arm above is that call: a well-tested old tool lifted onto the belt of the new worker.</p>
+<p>So the engineering question is no longer big model versus small model. It is which job goes to which worker: exact, repeated, auditable work often stays with the small machine, and open-ended, ambiguous work goes to the belt. Telling those apart is a skill, and the build exercises it.</p>
+</div>
+
+<div class='sec'>
+<div class='sechead'><span class='num'>06</span><h2>The build: one paragraph, two taggers</h2></div>
+<figure><img src='note_imgs/l34_build.png' alt="Hands at a lamp-lit desk marking two printed pages side by side with pencil circles and underlines in different patterns, a notebook and a mug of tea between them" loading='lazy'>
+<figcaption>Two taggers, one paragraph: the pencil marks compared. · AI-generated illustration · The TechClout AI course</figcaption></figure>
+<p>The spine's build makes the old and new workers compete on the same page. Take one FixMyHome paragraph, run a keyword pass that tags the names and dates in it, then ask the model for the same tags. Log where keyword tagging wins and where the model wins. The two marked pages above are the shape of the answer before you count it.</p>
+<p>Give the build forty-five minutes and pick a paragraph with at least one awkward name and one oddly written date. The deliverable is the scorecard, not an essay: two tag lists and one honest line about which machine you would put on the production line.</p>
+</div>
+<div class='sec'>
+<div class='sechead'><span class='num'>07</span><h2>Build 34: the tagging scorecard</h2></div>
+<div class='tm'><div class='walktitle'>The spine's build step, verbatim</div>
+<div class='filebox'><pre>run a keyword pass that tags names and
+dates in a paragraph, then ask the model
+for the same tags; log where keyword
+tagging wins and where the model wins.
+(45 minutes)</pre></div></div>
+<p>One paragraph, two workers, two tag lists. The card below holds the record: the paragraph you tagged, what each worker caught, and where each one won.</p>
+
+<div class='demo'>
+<div class='walktitle'>The tagging scorecard, playable</div>
+<div class='walkdesc'>Enter the paragraph you tagged twice, what each worker caught, and where each one won. Press build and the card is formatted, dated and ready to pin. The worked example shows the shape; yours should carry your own paragraph and tags.</div>
+<div class='qinrow'><span class='qlab'>the paragraph</span><input id='pp' class='qin' placeholder="the paragraph you tagged twice"></div>
+<div class='qinrow'><span class='qlab'>keyword tags</span><input id='kt' class='qin' placeholder="what the keyword pass tagged"></div>
+<div class='qinrow'><span class='qlab'>model tags</span><input id='mt' class='qin' placeholder="what the model tagged"></div>
+<div class='qinrow'><span class='qlab'>keyword won on</span><input id='kw' class='qin' placeholder="where the keyword pass won"></div>
+<div class='qinrow'><span class='qlab'>model won on</span><input id='mw' class='qin' placeholder="where the model won"></div>
+<button class='posb' onclick='buildNote()'>BUILD THE SCORECARD</button>
+<button class='resetb' onclick='fillExample()'>SHOW A WORKED CARD</button>
+<div class='filebox' id='notebox'><pre>the card waits for the paragraph, both tag lists and the two wins, then press build</pre></div>
+<div class='buildstatus' id='notestatus'></div>
+</div>
+
+<p>If both workers caught the same tags, your paragraph was too easy: obvious names and clean dates get tagged identically. Feed a second paragraph with a nickname or an abbreviation and tag again before logging a tie.</p>
+</div>
+<div class='sec'>
+<div class='sechead'><span class='num'>08</span><h2>Where this lands</h2></div>
+<figure><img src='note_imgs/l35_teaser.png' alt="A canvas bucket slung on a stand with a slow leak dripping onto a dark workbench, a trail of glistening drops leading back across the bench, a flashlight beam sweeping down the bench ahead" loading='lazy'>
+<figcaption>Next lesson: the leaky bucket and the flashlight. · AI-generated illustration · The TechClout AI course</figcaption></figure>
+<p>You can now weigh the old workshop against the new belt and decide, job by job, who works it. Lesson 35 steps back to before the transformer: the machines that read one word at a time and forgot, the leaky memory bucket, and the flashlight trick of attention that grew into the machine you took apart in lessons 27 to 32.</p>
+<p>Pin the scorecard. Then open lesson 35, because the flashlight that became the transformer started as a fix for exactly the forgetting you are about to meet.</p>
+</div>
+<div class='btnrow'><a class='btn' href='../ai-engineering.html'>Back to the course</a></div>
+</div>
+
+<script>
+var MO = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+function esc(s){
+ return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+}
+function dateline(){
+ var d = new Date();
+ return d.getDate() + ' ' + MO[d.getMonth()] + ' ' + d.getFullYear();
+}
+function buildNote(){
+ var f = ['pp','kt','mt','kw','mw'].map(function(id){ return document.getElementById(id).value.trim(); });
+ if (f.some(function(v){ return !v; })){
+  document.getElementById('notestatus').textContent = 'all five fields need an answer: paragraph, both tag lists, and where each worker won';
+  return;
+ }
+ var t = 'PROJECT CARD · TAGGING SCORECARD · ' + dateline() + '\n';
+ t += '  paragraph ........ ' + esc(f[0]) + '\n';
+ t += '  keyword tags ..... ' + esc(f[1]) + '\n';
+ t += '  model tags ....... ' + esc(f[2]) + '\n';
+ t += '  keyword won on ... ' + esc(f[3]) + '\n';
+ t += '  model won on ..... ' + esc(f[4]) + '\n';
+ t += '  meaning, compressed · chips first, coordinates second';
+ document.getElementById('notebox').innerHTML = '<pre>' + t + '</pre>';
+ document.getElementById('notestatus').textContent = 'card built: pin it beside the tokenizer comparison; the scorecard decides which machine to reach for';
+}
+function fillExample(){
+ document.getElementById('pp').value = "the tenant Mr Ibrahim reported the leak on 3 October, and the plumber is booked for Friday";
+ document.getElementById('kt').value = "keyword pass caught: Ibrahim, 3 October, Friday (exact string matches only)";
+ document.getElementById('mt').value = "model pass caught the same three and added the plumber and the leak";
+ document.getElementById('kw').value = "exact matches: it never missed 3 October, however it was written";
+ document.getElementById('mw').value = "vague references: it tied Friday to the booking and knew the plumber is a person";
+ document.getElementById('notestatus').textContent = "this is the shape of a finished card, not yours: replace all five fields with your own paragraph and tags";
+}
+</script>
+<script>
+/* tutor dashboard door (3 Nov 2026) */
+(function(){var n=document.querySelector('.topnav nav');if(!n)return;fetch('/api/me',{cache:'no-store'}).then(function(r){return r.json()}).then(function(m){if(m&&m.ok&&m.is_admin&&!n.querySelector('.dashlink')){var a=document.createElement('a');a.href='/admin';a.className='dashlink';a.textContent='Dashboard';n.appendChild(a)}}).catch(function(){})})();
+</script></body>
+</html>

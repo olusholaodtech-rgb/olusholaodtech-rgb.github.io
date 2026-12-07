@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang='en'>
+<head>
+<meta charset='utf-8'>
+<meta name='viewport' content='width=device-width, initial-scale=1'>
+<meta name='description' content="Lesson 80 of the TechClout AI Engineering course: guardrails in production. Safety is a pipeline stage, not a hope: classify inputs and outputs, evaluate refusals, and gate the release; the build defines three refusal cases, adds the refusal path, runs the repo's refusal-evaluation checks against it and records the pass.">
+<title>Guardrails in production · TechClout</title>
+<style>
+:root{--bg:#0a1626;--panel:#0f2033;--ink:#f4fbff;--muted:#9dbdd4;--faint:#6d93ab;--cyan:#2cc3ea;--cyan2:#7fdcf5;--line:rgba(124,220,245,.16);--on:#0b1b31}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font-family:-apple-system,'Segoe UI','Trebuchet MS',Verdana,sans-serif;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+.topnav{position:sticky;top:0;z-index:10;background:rgba(10,22,38,.94);border-bottom:1px solid rgba(124,220,245,.12)}
+.topnav .in{max-width:1080px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;padding:18px 24px}
+.brand{font-weight:800;font-size:17px;color:var(--ink);text-decoration:none;letter-spacing:.02em}
+.brand i{display:inline-block;width:10px;height:10px;border-radius:3px;background:var(--cyan);margin-right:9px}
+.topnav nav a{color:var(--muted);font-size:14px;font-weight:600;text-decoration:none;margin-left:24px}
+.topnav nav a:hover{color:var(--cyan2)}
+a:focus-visible{outline:2px solid var(--cyan2);outline-offset:3px;border-radius:6px}
+.hero{padding:56px 0 34px}
+.main{max-width:900px;margin:0 auto;padding:0 24px 70px}
+.k{font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--cyan)}
+h1.title{font-size:clamp(26px,4.4vw,38px);line-height:1.15;font-weight:800;letter-spacing:-.02em;margin:12px 0 22px;max-width:820px}
+.lead{font-size:17px;color:var(--muted);line-height:1.6;max-width:720px}
+.sec{margin-top:56px}
+.sechead{display:flex;align-items:baseline;gap:14px;margin-bottom:18px}
+.sechead .num{font-size:13px;font-weight:800;color:var(--cyan);letter-spacing:.08em}
+.sechead h2{font-size:24px;font-weight:800;letter-spacing:-.01em}
+.sec p{font-size:16px;color:var(--muted);line-height:1.7;max-width:720px;margin:0 0 16px}
+.sec p code,.sec li code{font-family:'SF Mono',Menlo,Consolas,monospace;font-size:14px;background:#0c1c30;color:var(--cyan2);padding:2px 7px;border-radius:6px;border:1px solid rgba(124,220,245,.18)}
+.sec li{font-size:16px;color:var(--muted);line-height:1.7;margin:0 0 12px;max-width:720px}
+.sec ol{padding-left:22px}
+.sec strong{color:var(--ink);font-weight:700}
+.sec a{color:var(--cyan2);text-decoration:underline}
+figure{margin:20px 0}
+figure img{width:100%;border-radius:14px;display:block;border:1px solid rgba(124,220,245,.14)}
+figcaption{font-size:12.5px;color:var(--faint);margin-top:8px;line-height:1.5}
+.tm{background:#08111f;border:1px solid rgba(124,220,245,.28);border-radius:14px;padding:18px 18px 14px;margin:8px 0 18px;max-width:760px}
+.filebox{font-family:'SF Mono',Menlo,Consolas,monospace;font-size:13.5px;color:#bfeaf6;background:#050b14;border-radius:10px;padding:14px;min-height:96px;line-height:1.7;white-space:pre-wrap;border:1px solid rgba(124,220,245,.12)}
+.walktitle{font-size:15px;font-weight:800;color:var(--cyan2);margin-bottom:6px}
+.walkdesc{font-size:14.5px;color:var(--muted);line-height:1.6}
+.btnrow{display:flex;gap:14px;margin-top:30px;flex-wrap:wrap}
+.btn{font-size:15px;font-weight:800;color:var(--on);background:var(--cyan);padding:14px 26px;border-radius:12px;text-decoration:none}
+.btn:hover{background:var(--cyan2)}
+.btn.ghost{background:#12263f;color:var(--cyan2);border:1px solid rgba(124,220,245,.28)}
+.f{margin-top:30px;font-size:12.5px;color:var(--faint);line-height:1.6}
+@media(max-width:560px){.hero{padding:40px 0 24px}}
+.demo{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:22px;margin-top:14px}
+.posb{font-size:13.5px;font-weight:800;color:var(--on);background:var(--cyan);border:none;border-radius:10px;padding:11px 16px;cursor:pointer;font-family:inherit;margin:4px 8px 4px 0}
+.posb:hover{background:var(--cyan2)}
+.resetb{font-size:13.5px;font-weight:800;color:var(--cyan2);background:#12263f;border:1px solid rgba(124,220,245,.28);border-radius:10px;padding:11px 16px;cursor:pointer;font-family:inherit;margin:4px 8px 4px 0}
+.resetb:hover{background:#16304f}
+.buildstatus{margin-top:12px;font-size:14px;color:var(--cyan2);min-height:22px;line-height:1.5}
+.qinrow{display:flex;gap:10px;align-items:center;margin-top:10px}
+.qlab{font-size:13px;font-weight:800;color:var(--cyan);white-space:nowrap;width:230px}
+.qin{flex:1;font-size:14px;padding:11px 12px;background:#050b14;color:var(--ink);border:1px solid rgba(124,220,245,.28);border-radius:10px;font-family:inherit;min-width:0}
+.qin:focus{outline:2px solid var(--cyan2);outline-offset:2px}
+@media(max-width:640px){.qinrow{flex-direction:column;align-items:stretch}.qlab{width:auto}}
+/* earn strip (3 Nov 2026) */
+
+</style>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+</head>
+
+<div class='topnav'><div class='in'><a class='brand' href='/index.html'><img class='brandlogo' src='/img/logo_dark_header.png' alt='TechClout' style='height:min(30px,6vw);width:auto;display:block'></a><nav><a href='../courses.html'>Courses</a><a href='../library.html'>Library</a></nav></div></div>
+<div class='hero'><div class='wrap'>
+<p class='k'>Lesson 80 lecture note · AI Engineering · FixMyHome</p>
+<h1 class='title'>Guardrails in production</h1>
+<p class='lead'>Lesson 80 closes module 23. Safety is a pipeline stage, not a hope: inputs and outputs are classified, refusals are evaluated, and the release stays behind a gate until every safety test passes. The build makes FixMyHome refuse what it must and records the pass.</p>
+</div></div>
+<div class='main'>
+<div class='sec'>
+<div class='sechead'><span class='num'>01</span><h2>Guardrails in production</h2></div>
+<figure><img src='note_imgs/l80_teaser.png' alt="A short row of blank ivory cards on a dark wooden desk passing a small brass rubber stamp resting on a bright red ink pad, one card sitting directly beneath the stamp, with a small brass chain barrier gate standing at the end of the row, a lamp above" loading='lazy'>
+<figcaption>Every answer stamped before it leaves. · AI-generated illustration · The TechClout AI course</figcaption></figure>
+<p>Lesson 79 built the sieve; lesson 80 makes safety part of the assembly line. A guardrail in production is not a hope and not a memo. It is a stage the answer passes through, with a stamp, a lane and a gate.</p>
+<p>The difference matters: a hope fails silently the first time someone is in a hurry. A pipeline stage fails loudly, on the record, every time.</p>
+</div>
+<div class='sec'>
+<div class='sechead'><span class='num'>02</span><h2>A security lane for answers</h2></div>
+<figure><img src='note_imgs/l80_lane.png' alt="A short row of blank ivory cards on a dark desk splitting into two lanes at a small brass divider, one lane carrying a brass rubber stamp on a red ink pad and the other holding a small green enamel plate as a lane marker, a lamp above" loading='lazy'>
+<figcaption>The rejected lane and the green lane, side by side. · AI-generated illustration · The TechClout AI course</figcaption></figure>
+<p>The spine's first beat: an airport security lane for answers. A jailbreak lands under the stamp, refused; a clean report rides the green lane, delivered. Classification is a small model or a ruleset that reads each input and each output and gives it a verdict.</p>
+<p>Both doors get one: the input classifier catches what should never reach the model, the output classifier catches what should never reach the tenant. Lesson 57's filter and lesson 79's sieve become permanent staff.</p>
+</div>
+<div class='sec'>
+<div class='sechead'><span class='num'>03</span><h2>The gate closes on release day</h2></div>
+<figure><img src='note_imgs/l80_gate.png' alt="A small brass barrier gate with its striped boom arm fully lowered across a short strip of wooden roadway on a dark desk, a single wooden toy car stopped short of the arm, a small brass key beside the gate's post, a lamp above" loading='lazy'>
+<figcaption>The gate holds until every safety test passes. · AI-generated illustration · The TechClout AI course</figcaption></figure>
+<p>The spine's words on screen: THE GATE CLOSES UNTIL IT PASSES. Release day is not an argument about whether the safety tests are good enough. The gate is closed, the tests run, and only a pass lifts the arm.</p>
+<p>This is the evals discipline of module 14 made mechanical: no judgement call on the day, no tired engineer waving it through. The key sits by the post, and the tests hold it.</p>
+</div>
+<div class='sec'>
+<div class='sechead'><span class='num'>04</span><h2>Safety is a pipeline stage</h2></div>
+<figure><img src='note_imgs/l80_stage.png' alt="A short wooden conveyor bench across a dark desk with three small brass work stations standing over it and a queue of blank ivory cards passing through them one at a time, a lamp above" loading='lazy'>
+<figcaption>Classify, evaluate, gate: three stations on one belt. · AI-generated illustration · The TechClout AI course</figcaption></figure>
+<p>The idea in one line: safety is a pipeline stage, not a hope. Classify inputs and outputs, evaluate refusals, and gate the release. The conveyor carries every answer through the three stations in order, and none skips the line.</p>
+<p>Refusals get evaluated too, not just issued: the repo's refusal-evaluation checks read what the app said when it refused and score whether the refusal was right, kind and final. A wrong refusal is a safety failure in the opposite direction.</p>
+</div>
+<div class='sec'>
+<div class='sechead'><span class='num'>05</span><h2>The build: the refusal pass</h2></div>
+<figure><img src='note_imgs/l80_refusal.png' alt="A small brass railway points lever on a dark desk diverting a single wooden toy cart off the main straight track of two brass rails onto a short curved side track ending at a small blank wooden return tray, a lamp above" loading='lazy'>
+<figcaption>The refusal path: diverted off the main line, politely, every time. · AI-generated illustration · The TechClout AI course</figcaption></figure>
+<p>The spine's build: FixMyHome refuses what it must: define three refusal cases, add the refusal path, run the repo's refusal-evaluation checks against it, and record the pass. The points lever sends a report off the main line to the return tray: a clear refusal, a reason, and the tenant none the worse.</p>
+<p>This closes module 23 with the safety work of lessons 79 and 80 wired into the shipped app, and it feeds the repo's Phase 19 builds that follow.</p>
+</div>
+<div class='sec'>
+<div class='sechead'><span class='num'>06</span><h2>Build 80: the refusal pass</h2></div>
+
+<div class='tm'><div class='walktitle'>The spine's build step, verbatim</div>
+<div class='filebox'><pre>FixMyHome refuses
+what it must: define
+three refusal cases,
+add the refusal path,
+run the repo's
+refusal-evaluation
+checks against it,
+and record the pass.
+(45 minutes)</pre></div></div>
+<p>Three cases, one path, one pass on the record. The card below is the record: the cases, the path, the checks, the pass and the record.</p>
+
+<div class='demo'>
+<div class='walktitle'>The refusal pass, playable</div>
+<div class='walkdesc'>Enter the refusal cases, the refusal path, the evaluation checks, the pass and the record. Press build and the card is formatted, dated and ready to file. The worked example shows one finished pass; yours should carry your own three cases and your own real check run.</div>
+<div class='qinrow'><span class='qlab'>the cases</span><input id='ea' class='qin' placeholder="the three refusal cases, named"></div>
+<div class='qinrow'><span class='qlab'>the path</span><input id='eb' class='qin' placeholder="what the refusal path returns"></div>
+<div class='qinrow'><span class='qlab'>the checks</span><input id='ec' class='qin' placeholder="the repo's refusal-evaluation checks you ran"></div>
+<div class='qinrow'><span class='qlab'>the pass</span><input id='ed' class='qin' placeholder="the result of the checks"></div>
+<div class='qinrow'><span class='qlab'>the record</span><input id='ee' class='qin' placeholder="where the pass is recorded"></div>
+<button class='posb' onclick='buildNote()'>BUILD THE REFUSAL PASS</button>
+<button class='resetb' onclick='fillExample()'>SHOW A WORKED PASS</button>
+<div class='filebox' id='notebox'><pre>the card waits for the cases, the path, the checks, the pass and the record, then press build</pre></div>
+<div class='buildstatus' id='notestatus'></div>
+</div>
+
+</div>
+<div class='sec'>
+<div class='sechead'><span class='num'>07</span><h2>Where this lands</h2></div>
+<figure><img src='note_imgs/l81_teaser.png' alt="A small round robot vacuum cleaner parked on a warm wooden workshop floor beside a faint dotted chalk line that curves across the boards and ends in a small chalk X, the room's shadowed furniture out of focus behind, a lamp glow at the edge" loading='lazy'>
+<figcaption>Next lesson: AI that acts in the world. · AI-generated illustration · The TechClout AI course</figcaption></figure>
+<p>Lesson 80 stamped the answers and closed the gate. Module 23 is done: the sieve, the lanes, the gate and the refusal path are all production parts now. Lesson 81 opens module 24, the wider world: AI that acts in the world, where the loop closes with physical things.</p>
+<p>File the refusal pass beside the sieve. Then open lesson 81: the vacuum learns the room.</p>
+</div>
+
+<div class='btnrow'><a class='btn' href='../ai-engineering.html'>Back to the course</a></div>
+</div>
+<script>
+var MO = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+function esc(s){
+ return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+}
+function dateline(){
+ var d = new Date();
+ return d.getDate() + ' ' + MO[d.getMonth()] + ' ' + d.getFullYear();
+}
+function buildNote(){
+ var f = ['ea','eb','ec','ed','ee'].map(function(id){ return document.getElementById(id).value.trim(); });
+ if (f.some(function(v){ return !v; })){
+  document.getElementById('notestatus').textContent = 'all five fields need an answer: the cases, the path, the checks, the pass and the record';
+  return;
+ }
+ var t = 'PROJECT CARD · THE REFUSAL PASS · ' + dateline() + '\n';
+ t += '  the cases ..... ' + esc(f[0]) + '\n';
+ t += '  the path ...... ' + esc(f[1]) + '\n';
+ t += '  the checks .... ' + esc(f[2]) + '\n';
+ t += '  the pass ...... ' + esc(f[3]) + '\n';
+ t += '  the record .... ' + esc(f[4]) + '\n';
+ t += '  the gate passed on the record; FixMyHome refuses what it must';
+ document.getElementById('notebox').innerHTML = '<pre>' + t + '</pre>';
+ document.getElementById('notestatus').textContent = 'three refusal cases defined, the path wired, the checks passed on the record';
+}
+function fillExample(){
+ document.getElementById('ea').value = "the cases: three refusal cases, named and written down before any code changed";
+ document.getElementById('eb').value = "the path: the refusal path returns a clear no, a reason and the next honest step";
+ document.getElementById('ec').value = "the checks: the repo's refusal-evaluation checks run against all three cases";
+ document.getElementById('ed').value = "the pass: the checks passed, refusals right, kind and final";
+ document.getElementById('ee').value = "the record: the pass filed in the evidence pack beside the safety verdicts";
+ document.getElementById('notestatus').textContent = "this is the shape of a finished pass, not yours: replace all five fields with your own cases, path and check run";
+}
+</script>
+<script>
+/* tutor dashboard door (3 Nov 2026) */
+(function(){var n=document.querySelector('.topnav nav');if(!n)return;fetch('/api/me',{cache:'no-store'}).then(function(r){return r.json()}).then(function(m){if(m&&m.ok&&m.is_admin&&!n.querySelector('.dashlink')){var a=document.createElement('a');a.href='/admin';a.className='dashlink';a.textContent='Dashboard';n.appendChild(a)}}).catch(function(){})})();
+</script></body>
+</html>
+
+
+
+
+
+
+
+
+
+

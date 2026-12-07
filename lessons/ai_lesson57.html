@@ -1,0 +1,60 @@
+<!DOCTYPE html><html lang='en'><head><meta charset='utf-8'>
+<meta name='viewport' content='width=device-width, initial-scale=1'>
+<title>Lesson 57 is being reworked · TechClout</title>
+<style>
+:root{--bg:#0a1626;--panel:#0f2033;--ink:#f4fbff;--muted:#9dbdd4;--faint:#6d93ab;--cyan:#2cc3ea;--cyan2:#7fdcf5;--line:rgba(124,220,245,.16);--on:#0b1b31}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font-family:Tahoma,'Segoe UI',Verdana,sans-serif;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+.topnav{position:sticky;top:0;z-index:10;background:rgba(10,22,38,.94);border-bottom:1px solid rgba(124,220,245,.12)}
+.topnav .in{max-width:1080px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;padding:18px 24px}
+.brand{font-weight:800;font-size:17px;color:var(--ink);text-decoration:none;letter-spacing:.02em}
+.brand i{display:inline-block;width:10px;height:10px;border-radius:3px;background:var(--cyan);margin-right:9px}
+.topnav nav a{color:var(--muted);font-size:14px;font-weight:600;text-decoration:none;margin-left:24px}
+.topnav nav a:hover{color:var(--cyan2)}
+a:focus-visible{outline:2px solid var(--cyan2);outline-offset:3px;border-radius:6px}
+.hero{padding:92px 0 68px}
+.k{font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--cyan)}
+h1{font-size:clamp(36px,6vw,56px);line-height:1.08;font-weight:800;letter-spacing:-.02em;margin:16px 0 18px;max-width:780px}
+.sub{font-size:19px;color:var(--muted);line-height:1.55;max-width:660px}
+.cta-row{display:flex;gap:14px;margin-top:36px;flex-wrap:wrap}
+.btn{font-size:15px;font-weight:800;color:var(--on);background:var(--cyan);padding:14px 26px;border-radius:12px;text-decoration:none}
+.btn:hover{background:var(--cyan2)}
+.btn.ghost{background:#12263f;color:var(--cyan2);border:1px solid rgba(124,220,245,.28)}
+.shelf{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin:26px 0 8px}
+.card{display:flex;flex-direction:column;gap:9px;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:28px 26px;text-decoration:none;color:var(--ink);transition:border-color .15s ease,transform .15s ease}
+.card:hover{border-color:rgba(124,220,245,.45);transform:translateY(-2px)}
+.card .t{font-size:18px;font-weight:700;line-height:1.3}
+.card .d{font-size:14.5px;color:var(--muted);line-height:1.55}
+.card .go{margin-top:auto;padding-top:10px;font-size:13px;font-weight:800;color:var(--cyan);letter-spacing:.02em}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.lesson{display:flex;gap:12px;align-items:baseline;background:var(--panel);border:1px solid rgba(124,220,245,.14);border-radius:12px;padding:16px 18px;text-decoration:none;color:var(--ink)}
+.lesson:hover{border-color:rgba(124,220,245,.45)}
+.lesson .n{font-size:12px;font-weight:800;color:var(--cyan);min-width:24px}
+.lesson .t{font-size:15px;font-weight:600;line-height:1.4}
+.lesson .go{margin-left:auto;font-size:12.5px;font-weight:800;color:var(--cyan2);white-space:nowrap}
+h2.sec{font-size:26px;font-weight:800;letter-spacing:-.01em;margin:64px 0 8px}
+.psec{color:var(--muted);font-size:15.5px;margin:0 0 24px;line-height:1.6;max-width:680px}
+.note{font-size:14px;color:var(--faint);margin-top:26px}
+footer{border-top:1px solid rgba(124,220,245,.12);margin-top:92px;padding:30px 0 52px;color:var(--faint);font-size:13.5px}
+footer a{color:#8fb3c9;text-decoration:none;margin-right:20px}
+footer a:hover{color:var(--cyan2)}
+@media(max-width:560px){.hero{padding:64px 0 48px}.topnav nav a{margin-left:14px;font-size:13px}}
+
+.hero{padding:56px 0 34px}
+.main{max-width:900px;margin:0 auto;padding:0 24px 70px}
+.k{font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--cyan)}
+h1.title{font-size:clamp(26px,4.4vw,38px);line-height:1.15;font-weight:800;letter-spacing:-.02em;margin:12px 0 22px;max-width:820px}
+video.vid{width:100%;border-radius:16px;display:block;background:#000;border:1px solid rgba(124,220,245,.18)}
+.btnrow{display:flex;gap:14px;margin-top:22px;flex-wrap:wrap}
+.steps{display:flex;justify-content:space-between;gap:10px;margin-top:34px;flex-wrap:wrap}
+.steps a{font-size:13px;font-weight:800;color:var(--cyan2);background:#0f2033;border:1px solid rgba(124,220,245,.2);padding:11px 16px;border-radius:10px;text-decoration:none}
+.steps a.off{opacity:.35;pointer-events:none}
+.f{margin-top:30px;font-size:12.5px;color:var(--faint);line-height:1.6}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:34px 30px}
+.panel p{font-size:16px;color:var(--muted);line-height:1.65;max-width:640px}
+
+.backbtn{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border:1px solid rgba(124,220,245,.25);border-radius:8px;color:var(--cyan2);font-size:16px;text-decoration:none;flex:none}.backbtn:hover{background:rgba(124,220,245,.08)}.burger{display:none;cursor:pointer;padding:8px 6px;border:1px solid rgba(124,220,245,.25);border-radius:8px;flex:none}.burger span{display:block;width:20px;height:2px;background:var(--cyan2);margin:3px 0;border-radius:2px}#nv{display:none}@media(max-width:560px){.topnav .in{flex-wrap:wrap}.burger{display:block}.topnav nav{display:none;flex-direction:column;align-items:stretch;width:100%;margin-top:12px;padding:6px;background:var(--panel);border:1px solid var(--line);border-radius:10px}.topnav nav a{display:block;margin:0;padding:10px 12px;border-radius:8px;font-size:15px}}#nv:checked ~ nav{display:flex}</style>
+<style>
+</style>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon.ico" sizes="32x32"><link rel="apple-touch-icon" href="/apple-touch-icon.png"></head><body><div class='topnav'><div class='in'><a class='brand' href='/index.html'><img class='brandlogo' src='/img/logo_dark_header.png' alt='TechClout' style='height:min(30px,6vw);width:auto;display:block'></a><nav><a href='../courses.html'>Courses</a><a href='../library.html'>Library</a></nav></div></div><div class='main'><div class='hero'><div class='k'>AI Engineering · FixMyHome</div><h1 class='title'>Lesson 57 is being reworked</h1></div><div class='panel'><p>The lecture note is live now. The video is being rebuilt to the new standard and will appear here as soon as it is ready.</p><div class='btnrow' style='margin-top:6px'><a class='btn' href='ai_lesson57_note.html'>Open the lecture note</a><a class='btn ghost' href='../ai-engineering.html'>AI Engineering course</a></div></div><div class='steps'><a class='' href='ai_lesson56.html'>&larr; Previous</a><a class='' href='ai_lesson58.html'>Next lesson &rarr;</a></div><div class='f'>Every lesson: one video, one lecture note. The build step lives inside the note.</div></div></body></html>

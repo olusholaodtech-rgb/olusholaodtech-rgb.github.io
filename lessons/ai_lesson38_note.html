@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang='en'>
+<head>
+<meta charset='utf-8'>
+<meta name='viewport' content='width=device-width, initial-scale=1'>
+<meta name='description' content="Lesson 38 of the TechClout AI Engineering course: the test set, frozen before the peek, the answer key outside the case, and the build that turns ten graded answers into FixMyHome’s test-set file.">
+<title>The test set: frozen before the peek · TechClout</title>
+<style>
+:root{--bg:#0a1626;--panel:#0f2033;--ink:#f4fbff;--muted:#9dbdd4;--faint:#6d93ab;--cyan:#2cc3ea;--cyan2:#7fdcf5;--line:rgba(124,220,245,.16);--on:#0b1b31}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font-family:Tahoma,'Segoe UI',Verdana,sans-serif;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+.topnav{position:sticky;top:0;z-index:10;background:rgba(10,22,38,.94);border-bottom:1px solid rgba(124,220,245,.12)}
+.topnav .in{max-width:1080px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;padding:18px 24px}
+.brand{font-weight:800;font-size:17px;color:var(--ink);text-decoration:none;letter-spacing:.02em}
+.brand i{display:inline-block;width:10px;height:10px;border-radius:3px;background:var(--cyan);margin-right:9px}
+.topnav nav a{color:var(--muted);font-size:14px;font-weight:600;text-decoration:none;margin-left:24px}
+.topnav nav a:hover{color:var(--cyan2)}
+a:focus-visible{outline:2px solid var(--cyan2);outline-offset:3px;border-radius:6px}
+.hero{padding:56px 0 34px}
+.main{max-width:900px;margin:0 auto;padding:0 24px 70px}
+.k{font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--cyan)}
+h1.title{font-size:clamp(26px,4.4vw,38px);line-height:1.15;font-weight:800;letter-spacing:-.02em;margin:12px 0 22px;max-width:820px}
+.lead{font-size:17px;color:var(--muted);line-height:1.6;max-width:720px}
+.sec{margin-top:56px}
+.sechead{display:flex;align-items:baseline;gap:14px;margin-bottom:18px}
+.sechead .num{font-size:13px;font-weight:800;color:var(--cyan);letter-spacing:.08em}
+.sechead h2{font-size:24px;font-weight:800;letter-spacing:-.01em}
+.sec p{font-size:16px;color:var(--muted);line-height:1.7;max-width:720px;margin:0 0 16px}
+.sec p code,.sec li code{font-family:'SF Mono',Menlo,Consolas,monospace;font-size:14px;background:#0c1c30;color:var(--cyan2);padding:2px 7px;border-radius:6px;border:1px solid rgba(124,220,245,.18)}
+.sec li{font-size:16px;color:var(--muted);line-height:1.7;margin:0 0 12px;max-width:720px}
+.sec ol{padding-left:22px}
+.sec strong{color:var(--ink);font-weight:700}
+.sec a{color:var(--cyan2);text-decoration:underline}
+figure{margin:20px 0}
+figure img{width:100%;border-radius:14px;display:block;border:1px solid rgba(124,220,245,.14)}
+figcaption{font-size:12.5px;color:var(--faint);margin-top:8px;line-height:1.5}
+.tm{background:#08111f;border:1px solid rgba(124,220,245,.28);border-radius:14px;padding:18px 18px 14px;margin:8px 0 18px;max-width:760px}
+.filebox{font-family:'SF Mono',Menlo,Consolas,monospace;font-size:13.5px;color:#bfeaf6;background:#050b14;border-radius:10px;padding:14px;min-height:96px;line-height:1.7;white-space:pre-wrap;border:1px solid rgba(124,220,245,.12)}
+.walktitle{font-size:15px;font-weight:800;color:var(--cyan2);margin-bottom:6px}
+.walkdesc{font-size:14.5px;color:var(--muted);line-height:1.6}
+.btnrow{display:flex;gap:14px;margin-top:30px;flex-wrap:wrap}
+.btn{font-size:15px;font-weight:800;color:var(--on);background:var(--cyan);padding:14px 26px;border-radius:12px;text-decoration:none}
+.btn:hover{background:var(--cyan2)}
+.btn.ghost{background:#12263f;color:var(--cyan2);border:1px solid rgba(124,220,245,.28)}
+.f{margin-top:30px;font-size:12.5px;color:var(--faint);line-height:1.6}
+@media(max-width:560px){.hero{padding:40px 0 24px}}
+.demo{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:22px;margin-top:14px}
+.posb{font-size:13.5px;font-weight:800;color:var(--on);background:var(--cyan);border:none;border-radius:10px;padding:11px 16px;cursor:pointer;font-family:inherit;margin:4px 8px 4px 0}
+.posb:hover{background:var(--cyan2)}
+.resetb{font-size:13.5px;font-weight:800;color:var(--cyan2);background:#12263f;border:1px solid rgba(124,220,245,.28);border-radius:10px;padding:11px 16px;cursor:pointer;font-family:inherit;margin:4px 8px 4px 0}
+.resetb:hover{background:#16304f}
+.buildstatus{margin-top:12px;font-size:14px;color:var(--cyan2);min-height:22px;line-height:1.5}
+.qinrow{display:flex;gap:10px;align-items:center;margin-top:10px}
+.qlab{font-size:13px;font-weight:800;color:var(--cyan);white-space:nowrap;width:230px}
+.qin{flex:1;font-size:14px;padding:11px 12px;background:#050b14;color:var(--ink);border:1px solid rgba(124,220,245,.28);border-radius:10px;font-family:inherit;min-width:0}
+.qin:focus{outline:2px solid var(--cyan2);outline-offset:2px}
+@media(max-width:640px){.qinrow{flex-direction:column;align-items:stretch}.qlab{width:auto}}
+
+.backbtn{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border:1px solid rgba(124,220,245,.25);border-radius:8px;color:var(--cyan2);font-size:16px;text-decoration:none;flex:none}.backbtn:hover{background:rgba(124,220,245,.08)}.burger{display:none;cursor:pointer;padding:8px 6px;border:1px solid rgba(124,220,245,.25);border-radius:8px;flex:none}.burger span{display:block;width:20px;height:2px;background:var(--cyan2);margin:3px 0;border-radius:2px}#nv{display:none}@media(max-width:560px){.topnav .in{flex-wrap:wrap}.burger{display:block}.topnav nav{display:none;flex-direction:column;align-items:stretch;width:100%;margin-top:12px;padding:6px;background:var(--panel);border:1px solid var(--line);border-radius:10px}.topnav nav a{display:block;margin:0;padding:10px 12px;border-radius:8px;font-size:15px}}#nv:checked ~ nav{display:flex}</style>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon.ico" sizes="32x32"><link rel="apple-touch-icon" href="/apple-touch-icon.png"></head>
+
+<body>
+<div class='topnav'><div class='in'><a class='backbtn' href='#' aria-label='Go back' onclick='if(document.referrer&&document.referrer.indexOf("techclout")>-1){history.back()}else{location.href="../index.html"};return false'>&larr;</a><a class='brand' href='/index.html'><img class='brandlogo' src='/img/logo_dark_header.png' alt='TechClout' style='height:min(30px,6vw);width:auto;display:block'></a><input type='checkbox' id='nv'><label class='burger' for='nv' aria-label='Open menu'><span></span><span></span><span></span><span></span></label><nav><a href='../courses.html'>Courses</a><a href='../library.html'>Library</a></nav></div></div>
+
+<div class='hero'><div class='wrap'>
+<p class='k'>Lesson 38 lecture note · AI Engineering · FixMyHome</p>
+<h1 class='title'>The test set: frozen before the peek</h1>
+<p class='lead'>A test you can peek at is not a test. Lesson 38 builds the honest one: ten question cards slide into a glass case, frozen before anyone can peek, and the key labelled answers hangs on a hook outside it. The build turns the ten graded answers from lessons 36 and 37 into FixMyHome's test-set file, the code can read, and writes the rule that keeps it frozen.</p>
+</div></div>
+<div class='main'>
+<div class='sec'>
+<div class='sechead'><span class='num'>01</span><h2>The test set</h2></div>
+<figure><img src='note_imgs/l38_teaser.png' alt="A small glass display case on a dark workbench holding ten cream question cards arranged in two neat rows, a small brass key hanging on a hook beside the case, outside the glass" loading='lazy'>
+<figcaption>Ten question cards in the case; the key with the answers stays on its hook outside. · AI-generated illustration · The TechClout AI course</figcaption></figure>
+<p>Every score so far was earned on questions you also helped write, and that generosity has a price: a test you can peek at is not a test. Lesson 38 builds the honest one. Ten question cards slide into a glass case, frozen before anyone can peek, and the small key labelled answers hangs on a hook outside it. The screen's words are frozen before the peek.</p><p>The rule sounds bureaucratic until you see what it prevents. If you tune the model while looking at the test, the score stops measuring the model and starts measuring how well you copied the answers. Freezing is what makes a number comparable across weeks of work.</p>
+</div>
+<div class='sec'>
+<div class='sechead'><span class='num'>02</span><h2>The peek problem</h2></div>
+<figure><img src='note_imgs/l38_peek.png' alt="A hand lifting the lid of a small glass display case on a dark workbench, ten cream cards arranged in two neat rows inside, the gesture caught mid-lift" loading='lazy'>
+<figcaption>The lid is about to come off; every score earned after this one is suspect. · AI-generated illustration · The TechClout AI course</figcaption></figure>
+<p>Here is the failure in slow motion. You run the model on the ten answers, it scores badly, you adjust the prompt, it scores better. Progress, it seems. But if those ten were the test, you just fitted the test: the improvement is real on those ten and means nothing on the next tenant's complaint.</p><p>Machine learning has a name for this, overfitting, and every course in this program warns about it on training data. It is quieter with evaluation sets, because the peeking feels like diligence. The glass case is not decoration; it is the only thing standing between your score and your own good intentions.</p>
+</div>
+<div class='sec'>
+<div class='sechead'><span class='num'>03</span><h2>What goes inside the case</h2></div>
+<figure><img src='note_imgs/l38_cards.png' alt="Ten cream cards laid out in two neat rows on a dark workbench beside an open glass display case, the hand placing the last card inside, a pencil and a small paper ledger beside" loading='lazy'>
+<figcaption>Three things per card: the report, the expected answer, the rubric line. · AI-generated illustration · The TechClout AI course</figcaption></figure>
+<p>The case holds ten question cards, and each card carries three things: the report or question, the expected answer, and the rubric line it is graded against. Card one might read: report, the tenant reported the leak on 3 October; expected, the tags Ibrahim, 3 October, Friday; graded on, cites a logged fact.</p><p>Notice what is deliberately inside: questions drawn from real work, expected answers written before the model saw them, and the rubric from lesson 37 as the grading stick. Notice what is deliberately outside: anything the model produced. The case holds the questions and the truth, never the guesses.</p>
+</div>
+<div class='sec'>
+<div class='sechead'><span class='num'>04</span><h2>The key stays outside</h2></div>
+<figure><img src='note_imgs/l38_key.png' alt="A small brass key hanging on a short string from a hook screwed into the leg of a dark workbench, a blank paper tag tied to the key with twine, a closed glass display case blurred in the background" loading='lazy'>
+<figcaption>The answer key hangs outside the case, within reach of the grader, out of reach of the model. · AI-generated illustration · The TechClout AI course</figcaption></figure>
+<p>The expected answers are the key, and the key stays outside the case where the grading code can reach it and the thing being graded cannot. In practice the test file and the answer key live apart: the model sees questions, the grader sees answers, and no prompt ever mixes them. The exam means nothing if the answers are in the room.</p><p>The other half of the rule is the lock itself: never edit a card again without writing down why. A dated note, one line, in the file. That note is what keeps the score comparable across months, because a test that quietly changes is a test you cannot trust twice.</p>
+</div>
+<div class='sec'>
+<div class='sechead'><span class='num'>05</span><h2>The exam routine</h2></div>
+<figure><img src='note_imgs/l38_routine.png' alt="A closed glass display case on a dark workbench under a lamp, a printed gridded score sheet and a pencil beside it, a hand ticking one row on the sheet, a small brass key hanging outside the case on its hook" loading='lazy'>
+<figcaption>After every change worth keeping: run the ten, grade against the key, log the score. · AI-generated illustration · The TechClout AI course</figcaption></figure>
+<p>A frozen test only pays if it is run. The routine is small: after every change worth keeping, the model runs the ten cards, the grader compares against the key, and the score lands on the project card next to the date. Ten questions take minutes; the discipline is the part that needs the rota from lesson 37.</p><p>What the routine buys is the first honest trend line of the project. Not ten separate numbers but one number over time, and any change that moved it is a change you can defend. When the score dips, the case tells you whether the model got worse or the world did.</p>
+</div>
+<div class='sec'>
+<div class='sechead'><span class='num'>06</span><h2>The build: the test-set file</h2></div>
+<figure><img src='note_imgs/l38_build.png' alt="Hands at an open laptop in a dim workshop, a stack of ten cream cards beside the laptop with one card held up, a small paper ledger and pencil between, a mug of tea at the edge" loading='lazy'>
+<figcaption>Ten cards become one file the code can read, then the lid closes. · AI-generated illustration · The TechClout AI course</figcaption></figure>
+<p>The spine's build makes it real. Turn the ten graded answers from lessons 36 and 37 into FixMyHome's test-set file, the code can read: report or question, expected answer, rubric line, ten entries. Save it, and never edit it again without writing down why.</p><p>Give the build forty-five minutes. The deliverable is a file and a rule, not an essay: the file your grader reads forever, and the one-line edit note that keeps it honest. When lesson 39's judge model joins the line, this file is the exam it sits.</p>
+</div>
+<div class='sec'>
+<div class='sechead'><span class='num'>07</span><h2>Build 38: the test-set card</h2></div>
+<div class='tm'><div class='walktitle'>The spine's build step, verbatim</div>
+<div class='filebox'><pre>turn the ten graded answers into
+FixMyHome's test-set file, the code
+can read (report or question, expected
+answer, rubric line), save it, and
+never edit it again without writing
+down why.
+(45 minutes)</pre></div></div>
+<p>Ten entries, one file, one rule. The card below holds the record: where the file lives, what the entries look like, where the key is kept, and the edit rule that keeps the exam honest.</p>
+
+<div class='demo'>
+<div class='walktitle'>The test-set card, playable</div>
+<div class='walkdesc'>Enter where the file lives, how the ten entries are shaped, where the answer key is kept, your edit rule, and the one-line purpose. Press build and the card is formatted, dated and ready to pin. The worked example shows the shape; yours should carry your own file and entries.</div>
+<div class='qinrow'><span class='qlab'>the file</span><input id='tf' class='qin' placeholder="where the test-set file lives"></div>
+<div class='qinrow'><span class='qlab'>the entries</span><input id='tc' class='qin' placeholder="how the ten entries are shaped: question, expected, rubric line"></div>
+<div class='qinrow'><span class='qlab'>the key</span><input id='tk' class='qin' placeholder="where the expected answers are kept"></div>
+<div class='qinrow'><span class='qlab'>the edit rule</span><input id='tw' class='qin' placeholder="what would count as a reason to edit a card"></div>
+<div class='qinrow'><span class='qlab'>the purpose</span><input id='ty' class='qin' placeholder="one line: what this test set is for"></div>
+<button class='posb' onclick='buildNote()'>BUILD THE TEST-SET CARD</button>
+<button class='resetb' onclick='fillExample()'>SHOW A WORKED CARD</button>
+<div class='filebox' id='notebox'><pre>the card waits for the file, the ten entries, the key, the edit rule and the purpose, then press build</pre></div>
+<div class='buildstatus' id='notestatus'></div>
+</div>
+
+<p>If an entry's expected answer was written after the model had already answered it, the card is contaminated: rewrite the expected answer from the source report or drop the card and say so in the edit note. A clean file of eight beats a tidy file of ten.</p>
+</div>
+<div class='sec'>
+<div class='sechead'><span class='num'>08</span><h2>Where this lands</h2></div>
+<figure><img src='note_imgs/l39_teaser.png' alt="A short conveyor belt carrying small printed cards with tiny coloured badges clipped to their corners, passing under a boxy scanner light, a gloved hand lifting one badge-bearing card off the belt" loading='lazy'>
+<figcaption>Next lesson: the conveyor of answers, scored automatically, spot-checked every tenth. · AI-generated illustration · The TechClout AI course</figcaption></figure>
+<p>The exam is now official: ten frozen questions, an answer key outside the case, an edit rule with teeth. Lesson 39 puts the judge on the line. A conveyor belt of answers passes under a scanner, each leaves with a score badge, and a hand spot-checks every tenth badge, because automatic needs a spot-check.</p><p>Pin the test-set card. Then open lesson 39, because the file you just froze is exactly what the judge will be graded against, and the agreement rate you compute there becomes the project's first quality number.</p>
+</div>
+<div class='btnrow'><a class='btn' href='../ai-engineering.html'>Back to the course</a></div>
+</div>
+<script>
+var MO = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+function esc(s){
+ return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+}
+function dateline(){
+ var d = new Date();
+ return d.getDate() + ' ' + MO[d.getMonth()] + ' ' + d.getFullYear();
+}
+function buildNote(){
+ var f = ['tf','tc','tk','tw','ty'].map(function(id){ return document.getElementById(id).value.trim(); });
+ if (f.some(function(v){ return !v; })){
+  document.getElementById('notestatus').textContent = 'all five fields need an answer: the file, the entries, the key, the edit rule and the purpose';
+  return;
+ }
+ var t = 'PROJECT CARD · TEST-SET SHEET · ' + dateline() + '\n';
+ t += '  the file ....... ' + esc(f[0]) + '\n';
+ t += '  the entries .... ' + esc(f[1]) + '\n';
+ t += '  the key ........ ' + esc(f[2]) + '\n';
+ t += '  the edit rule .. ' + esc(f[3]) + '\n';
+ t += '  the purpose .... ' + esc(f[4]) + '\n';
+ t += '  frozen before the peek · the key stays outside';
+ document.getElementById('notebox').innerHTML = '<pre>' + t + '</pre>';
+ document.getElementById('notestatus').textContent = 'card built: pin it beside the rubric verdict; the exam is now official';
+}
+function fillExample(){
+ document.getElementById('tf').value = "the file: test_set.json in the fixmyhome folder, ten entries";
+ document.getElementById('tc').value = "entry 1: report 'tenant Mr Ibrahim reported the leak on 3 October', expects tags Ibrahim, 3 October, Friday, graded on rubric line 'cites a logged fact'";
+ document.getElementById('tk').value = "the key: expected answers live in answers.json, read by the grader, never by the model being tested";
+ document.getElementById('tw').value = "edit rule: no changes without a dated note saying why; one entry reworded 3 Nov, ambiguity, note in the file";
+ document.getElementById('ty').value = "purpose: one frozen score for FixMyHome quality, comparable across every future change";
+ document.getElementById('notestatus').textContent = "this is the shape of a finished card, not yours: replace all five fields with your own file and entries";
+}
+</script>
+<script>
+/* tutor dashboard door (3 Nov 2026) */
+(function(){var n=document.querySelector('.topnav nav');if(!n)return;fetch('/api/me',{cache:'no-store'}).then(function(r){return r.json()}).then(function(m){if(m&&m.ok&&m.is_admin&&!n.querySelector('.dashlink')){var a=document.createElement('a');a.href='/admin';a.className='dashlink';a.textContent='Dashboard';n.appendChild(a)}}).catch(function(){})})();
+</script></body>
+</html>

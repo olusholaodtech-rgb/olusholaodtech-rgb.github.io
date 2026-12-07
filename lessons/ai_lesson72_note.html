@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang='en'>
+<head>
+<meta charset='utf-8'>
+<meta name='viewport' content='width=device-width, initial-scale=1'>
+<meta name='description' content="Lesson 72 of the TechClout AI Engineering course: creating with control. Conditioning steers the painter with LoRA and ControlNet, judges grade the gallery with FID and CLIP score, and the trick extends to video, audio and 3D; the build generates one image under two prompts with the same seed and picks the one FixMyHome could use.">
+<title>Creating with control · TechClout</title>
+<style>
+:root{--bg:#0a1626;--panel:#0f2033;--ink:#f4fbff;--muted:#9dbdd4;--faint:#6d93ab;--cyan:#2cc3ea;--cyan2:#7fdcf5;--line:rgba(124,220,245,.16);--on:#0b1b31}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font-family:-apple-system,'Segoe UI','Trebuchet MS',Verdana,sans-serif;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+.topnav{position:sticky;top:0;z-index:10;background:rgba(10,22,38,.94);border-bottom:1px solid rgba(124,220,245,.12)}
+.topnav .in{max-width:1080px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;padding:18px 24px}
+.brand{font-weight:800;font-size:17px;color:var(--ink);text-decoration:none;letter-spacing:.02em}
+.brand i{display:inline-block;width:10px;height:10px;border-radius:3px;background:var(--cyan);margin-right:9px}
+.topnav nav a{color:var(--muted);font-size:14px;font-weight:600;text-decoration:none;margin-left:24px}
+.topnav nav a:hover{color:var(--cyan2)}
+a:focus-visible{outline:2px solid var(--cyan2);outline-offset:3px;border-radius:6px}
+.hero{padding:56px 0 34px}
+.main{max-width:900px;margin:0 auto;padding:0 24px 70px}
+.k{font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--cyan)}
+h1.title{font-size:clamp(26px,4.4vw,38px);line-height:1.15;font-weight:800;letter-spacing:-.02em;margin:12px 0 22px;max-width:820px}
+.lead{font-size:17px;color:var(--muted);line-height:1.6;max-width:720px}
+.sec{margin-top:56px}
+.sechead{display:flex;align-items:baseline;gap:14px;margin-bottom:18px}
+.sechead .num{font-size:13px;font-weight:800;color:var(--cyan);letter-spacing:.08em}
+.sechead h2{font-size:24px;font-weight:800;letter-spacing:-.01em}
+.sec p{font-size:16px;color:var(--muted);line-height:1.7;max-width:720px;margin:0 0 16px}
+.sec p code,.sec li code{font-family:'SF Mono',Menlo,Consolas,monospace;font-size:14px;background:#0c1c30;color:var(--cyan2);padding:2px 7px;border-radius:6px;border:1px solid rgba(124,220,245,.18)}
+.sec li{font-size:16px;color:var(--muted);line-height:1.7;margin:0 0 12px;max-width:720px}
+.sec ol{padding-left:22px}
+.sec strong{color:var(--ink);font-weight:700}
+.sec a{color:var(--cyan2);text-decoration:underline}
+figure{margin:20px 0}
+figure img{width:100%;border-radius:14px;display:block;border:1px solid rgba(124,220,245,.14)}
+figcaption{font-size:12.5px;color:var(--faint);margin-top:8px;line-height:1.5}
+.tm{background:#08111f;border:1px solid rgba(124,220,245,.28);border-radius:14px;padding:18px 18px 14px;margin:8px 0 18px;max-width:760px}
+.filebox{font-family:'SF Mono',Menlo,Consolas,monospace;font-size:13.5px;color:#bfeaf6;background:#050b14;border-radius:10px;padding:14px;min-height:96px;line-height:1.7;white-space:pre-wrap;border:1px solid rgba(124,220,245,.12)}
+.walktitle{font-size:15px;font-weight:800;color:var(--cyan2);margin-bottom:6px}
+.walkdesc{font-size:14.5px;color:var(--muted);line-height:1.6}
+.btnrow{display:flex;gap:14px;margin-top:30px;flex-wrap:wrap}
+.btn{font-size:15px;font-weight:800;color:var(--on);background:var(--cyan);padding:14px 26px;border-radius:12px;text-decoration:none}
+.btn:hover{background:var(--cyan2)}
+.btn.ghost{background:#12263f;color:var(--cyan2);border:1px solid rgba(124,220,245,.28)}
+.f{margin-top:30px;font-size:12.5px;color:var(--faint);line-height:1.6}
+@media(max-width:560px){.hero{padding:40px 0 24px}}
+.demo{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:22px;margin-top:14px}
+.posb{font-size:13.5px;font-weight:800;color:var(--on);background:var(--cyan);border:none;border-radius:10px;padding:11px 16px;cursor:pointer;font-family:inherit;margin:4px 8px 4px 0}
+.posb:hover{background:var(--cyan2)}
+.resetb{font-size:13.5px;font-weight:800;color:var(--cyan2);background:#12263f;border:1px solid rgba(124,220,245,.28);border-radius:10px;padding:11px 16px;cursor:pointer;font-family:inherit;margin:4px 8px 4px 0}
+.resetb:hover{background:#16304f}
+.buildstatus{margin-top:12px;font-size:14px;color:var(--cyan2);min-height:22px;line-height:1.5}
+.qinrow{display:flex;gap:10px;align-items:center;margin-top:10px}
+.qlab{font-size:13px;font-weight:800;color:var(--cyan);white-space:nowrap;width:230px}
+.qin{flex:1;font-size:14px;padding:11px 12px;background:#050b14;color:var(--ink);border:1px solid rgba(124,220,245,.28);border-radius:10px;font-family:inherit;min-width:0}
+.qin:focus{outline:2px solid var(--cyan2);outline-offset:2px}
+@media(max-width:640px){.qinrow{flex-direction:column;align-items:stretch}.qlab{width:auto}}
+/* earn strip (3 Nov 2026) */
+
+</style>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+</head>
+
+<div class='topnav'><div class='in'><a class='brand' href='/index.html'><img class='brandlogo' src='/img/logo_dark_header.png' alt='TechClout' style='height:min(30px,6vw);width:auto;display:block'></a><nav><a href='../courses.html'>Courses</a><a href='../library.html'>Library</a></nav></div></div>
+<div class='hero'><div class='wrap'>
+<p class='k'>Lesson 72 lecture note · AI Engineering · FixMyHome</p>
+<h1 class='title'>Creating with control</h1>
+<p class='lead'>Lesson 72 closes the generative module. Lesson 71 mapped three engines; this one puts reins on them. Conditioning steers the painter, judges grade the gallery, and the same trick carries past stills into video, sound and 3D. The build generates one image under two different prompts with the same seed and writes which one FixMyHome could actually use.</p>
+</div></div>
+<div class='main'>
+<div class='sec'>
+<div class='sechead'><span class='num'>01</span><h2>Steer, then judge</h2></div>
+<figure><img src='note_imgs/l72_reins.png' alt="A wooden painter's brush lying across a photographic print on a dark desk, two thin leather reins tied around the brush handle with their loose ends draped toward a small brass ring set into the desk edge, a lamp above" loading='lazy'>
+<figcaption>Reins on the brush, then a ruler on the gallery. · AI-generated illustration · The TechClout AI course</figcaption></figure>
+<p>The spine's words on screen say this lesson in three words: STEER, THEN JUDGE. A generative model left alone makes whatever it likes. The first half of the lesson teaches the reins: how to tell the painter what to paint. The second half teaches the ruler: how to grade what comes back.</p>
+<p>Three beats carry it. A brush pulled gently to one side: the same model, steered to a style. A judge with a ruler walking a row of pictures. Then the trick outgrowing stills: frames flip into video, notes flow into sound, a flat sketch stands up into 3D.</p>
+</div>
+<div class='sec'>
+<div class='sechead'><span class='num'>02</span><h2>Reins on the painter: conditioning</h2></div>
+<figure><img src='note_imgs/l72_style.png' alt="Two photographic prints of the same mountain valley side by side on a dark desk, the left in soft muted watercolour tones and the right in crisp dark high-contrast tones, a lamp above" loading='lazy'>
+<figcaption>Same scene, two styles: the model steered. · AI-generated illustration · The TechClout AI course</figcaption></figure>
+<p>Conditioning (any extra information handed to the model alongside the prompt that changes what it paints) is the formal name for the reins. The prompt is the lightest form. The strong forms are trained in. A LoRA (low-rank adaptation: a small add-on file that teaches an existing model a new style or subject without retraining the whole model) bolts a new skill onto the painter. A ControlNet (a helper network that hands the model a plan, an outline or a layout it must paint inside) puts the drawing itself on rails.</p>
+<p>The two prints say it plainly: one scene, two styles, and the model underneath never changed. That is what control buys. For FixMyHome it means one illustration job can come back as a watercolour explainer or a crisp technical drawing without a second model in the building.</p>
+</div>
+<div class='sec'>
+<div class='sechead'><span class='num'>03</span><h2>A judge walks the gallery</h2></div>
+<figure><img src='note_imgs/l72_judge.png' alt="A long brass ruler laid flat in front of a row of five small framed prints standing on a dark desk like a tiny gallery wall, a jeweller's loupe resting at one end of the ruler, a lamp above" loading='lazy'>
+<figcaption>A judge with a ruler grades every picture on the wall. · AI-generated illustration · The TechClout AI course</figcaption></figure>
+<p>Once pictures are made by the thousand, somebody has to grade them. FID (Frechet inception distance: a score that compares the statistics of a batch of generated pictures against a batch of real ones; lower is better) measures how close the gallery sits to reality. The CLIP score measures fit: it uses the shared words-and-pictures space from lesson 70 to grade how well a generated picture matches the prompt that made it.</p>
+<p>The judge is not decoration. Production pipelines generate many candidates and keep the highest scorer. FixMyHome will need exactly that discipline the day a hazard illustration must actually show the hazard in the report, not something that merely looks plausible.</p>
+</div>
+<div class='sec'>
+<div class='sechead'><span class='num'>04</span><h2>Beyond stills: video, sound, 3D</h2></div>
+<figure><img src='note_imgs/l72_beyond.png' alt="A short strip of photographic film frames, a brass harmonica lying beside it, and a flat paper landscape sketch propped upright like a tent on a dark desk, a lamp above" loading='lazy'>
+<figcaption>Frames flip, notes flow, sketches stand up. · AI-generated illustration · The TechClout AI course</figcaption></figure>
+<p>Conditioning is the trick that scales. Condition a diffusion model on the frames that came before and it makes video. Condition it on sound and it scores music. Hand a flat sketch depth as its plan and the sketch extrudes into 3D. One engine, three exports, the same reins.</p>
+<p>That is why this module matters beyond pictures: the same steer-then-judge loop runs everywhere generative work happens. Learn it once here and video, audio and 3D are new dials on the same machine.</p>
+</div>
+<div class='sec'>
+<div class='sechead'><span class='num'>05</span><h2>The build: two prompts, one seed</h2></div>
+<figure><img src='note_imgs/l72_build.png' alt="Two photographic prints of the same small bedroom side by side on a dark desk, the left one neat and tidy and the right one carrying a dark water stain on its wall, an open blank notebook and a pencil in front, a lamp above" loading='lazy'>
+<figcaption>One seed held steady; the difference is the prompt's doing. · AI-generated illustration · The TechClout AI course</figcaption></figure>
+<p>The spine's build: generate one image under two different prompts with the same seed, compare them side by side, and write which one better fits a hazard-explainer illustration FixMyHome could use. The seed (the starting noise the generator begins from) is the point of the exercise. Same seed, same starting noise, so the only difference between the two pictures is the words. Any change you see is the prompt's doing, and the comparison is honest.</p>
+</div>
+<div class='sec'>
+<div class='sechead'><span class='num'>06</span><h2>Build 72: the seeded pair</h2></div>
+
+<div class='tm'><div class='walktitle'>The spine's build step, verbatim</div>
+<div class='filebox'><pre>generate one image
+under two different
+prompts with the same
+seed, compare them side
+by side, and write which
+one better fits a
+hazard-explainer
+illustration FixMyHome
+could use.
+(45 minutes)</pre></div></div>
+<p>Two prompts, one seed, one honest comparison. The card below is the record: the seed, the prompts, the pair, the fit and the verdict.</p>
+
+<div class='demo'>
+<div class='walktitle'>The seeded pair, playable</div>
+<div class='walkdesc'>Enter the seed, the prompts, the pair, the fit and the verdict. Press build and the log is formatted, dated and ready to file. The worked example shows one comparison over one room; yours should carry your own seed, your own prompts and your own verdict.</div>
+<div class='qinrow'><span class='qlab'>the seed</span><input id='ea' class='qin' placeholder="the one seed both generations shared"></div>
+<div class='qinrow'><span class='qlab'>the prompts</span><input id='eb' class='qin' placeholder="the two prompts, written out beside each image"></div>
+<div class='qinrow'><span class='qlab'>the pair</span><input id='ec' class='qin' placeholder="the two images side by side, what changed between them"></div>
+<div class='qinrow'><span class='qlab'>the fit</span><input id='ed' class='qin' placeholder="which one fits a hazard-explainer illustration and why"></div>
+<div class='qinrow'><span class='qlab'>the verdict</span><input id='ee' class='qin' placeholder="is the comparison on the record"></div>
+<button class='posb' onclick='buildNote()'>BUILD THE SEEDED PAIR</button>
+<button class='resetb' onclick='fillExample()'>SHOW A WORKED RUN</button>
+<div class='filebox' id='notebox'><pre>the log waits for the seed, the prompts, the pair, the fit and the verdict, then press build</pre></div>
+<div class='buildstatus' id='notestatus'></div>
+</div>
+
+</div>
+<div class='sec'>
+<div class='sechead'><span class='num'>07</span><h2>Where this lands</h2></div>
+<figure><img src='note_imgs/l73_teaser.png' alt="Two small stacks on a dark desk, one of photographic prints and one of blank ivory cards, a tiny arched brass bridge spanning the gap between them, a lamp above" loading='lazy'>
+<figcaption>Next lesson: patches are words. · AI-generated illustration · The TechClout AI course</figcaption></figure>
+<p>Lesson 72 closes module 20: three engines mapped, then steered and judged. Lesson 73 opens module 21, seeing and hearing together: two rivers of pictures and words joined by a bridge built from paired examples, and image patches entering a language model as foreign words.</p>
+<p>File the seeded pair beside the denoising run. Then open lesson 73: the bridge between senses.</p>
+</div>
+
+<div class='btnrow'><a class='btn' href='../ai-engineering.html'>Back to the course</a></div>
+</div>
+<script>
+var MO = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+function esc(s){
+ return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+}
+function dateline(){
+ var d = new Date();
+ return d.getDate() + ' ' + MO[d.getMonth()] + ' ' + d.getFullYear();
+}
+function buildNote(){
+ var f = ['ea','eb','ec','ed','ee'].map(function(id){ return document.getElementById(id).value.trim(); });
+ if (f.some(function(v){ return !v; })){
+  document.getElementById('notestatus').textContent = 'all five fields need an answer: the seed, the prompts, the pair, the fit and the verdict';
+  return;
+ }
+ var t = 'PROJECT CARD · THE SEEDED PAIR · ' + dateline() + '\n';
+ t += '  the seed ...... ' + esc(f[0]) + '\n';
+ t += '  the prompts ... ' + esc(f[1]) + '\n';
+ t += '  the pair ...... ' + esc(f[2]) + '\n';
+ t += '  the fit ....... ' + esc(f[3]) + '\n';
+ t += '  the verdict ... ' + esc(f[4]) + '\n';
+ t += '  one seed, two prompts, a comparison on the record';
+ document.getElementById('notebox').innerHTML = '<pre>' + t + '</pre>';
+ document.getElementById('notestatus').textContent = 'one seed held steady; the difference is the prompt\'s doing';
+}
+function fillExample(){
+ document.getElementById('ea').value = "the seed: one fixed seed shared by both runs, written on the card";
+ document.getElementById('eb').value = "the prompts: two different prompts, one asking for a tidy room, one for a damaged wall";
+ document.getElementById('ec').value = "the pair: two images side by side; the composition held, the details changed";
+ document.getElementById('ed').value = "the fit: the stained-wall image, because a hazard explainer needs the hazard visible";
+ document.getElementById('ee').value = "the verdict: the comparison is on the record; the honest prompt won";
+ document.getElementById('notestatus').textContent = "this is the shape of a finished run, not yours: replace all five fields with your own seed, prompts and verdict";
+}
+</script>
+<script>
+/* tutor dashboard door (3 Nov 2026) */
+(function(){var n=document.querySelector('.topnav nav');if(!n)return;fetch('/api/me',{cache:'no-store'}).then(function(r){return r.json()}).then(function(m){if(m&&m.ok&&m.is_admin&&!n.querySelector('.dashlink')){var a=document.createElement('a');a.href='/admin';a.className='dashlink';a.textContent='Dashboard';n.appendChild(a)}}).catch(function(){})})();
+</script></body>
+</html>
+
+

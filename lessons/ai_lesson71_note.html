@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang='en'>
+<head>
+<meta charset='utf-8'>
+<meta name='viewport' content='width=device-width, initial-scale=1'>
+<meta name='description' content="Lesson 71 of the TechClout AI Engineering course: the zoo mapped. Three ways to make new pictures: VAEs compress and imagine, GANs forge and detect, diffusion de-noises step by step, and the build runs a tiny diffusion demo, saving frames 1, 10 and 20 as noise becomes picture.">
+<title>The zoo mapped · TechClout</title>
+<style>
+:root{--bg:#0a1626;--panel:#0f2033;--ink:#f4fbff;--muted:#9dbdd4;--faint:#6d93ab;--cyan:#2cc3ea;--cyan2:#7fdcf5;--line:rgba(124,220,245,.16);--on:#0b1b31}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font-family:-apple-system,'Segoe UI','Trebuchet MS',Verdana,sans-serif;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+.topnav{position:sticky;top:0;z-index:10;background:rgba(10,22,38,.94);border-bottom:1px solid rgba(124,220,245,.12)}
+.topnav .in{max-width:1080px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;padding:18px 24px}
+.brand{font-weight:800;font-size:17px;color:var(--ink);text-decoration:none;letter-spacing:.02em}
+.brand i{display:inline-block;width:10px;height:10px;border-radius:3px;background:var(--cyan);margin-right:9px}
+.topnav nav a{color:var(--muted);font-size:14px;font-weight:600;text-decoration:none;margin-left:24px}
+.topnav nav a:hover{color:var(--cyan2)}
+a:focus-visible{outline:2px solid var(--cyan2);outline-offset:3px;border-radius:6px}
+.hero{padding:56px 0 34px}
+.main{max-width:900px;margin:0 auto;padding:0 24px 70px}
+.k{font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--cyan)}
+h1.title{font-size:clamp(26px,4.4vw,38px);line-height:1.15;font-weight:800;letter-spacing:-.02em;margin:12px 0 22px;max-width:820px}
+.lead{font-size:17px;color:var(--muted);line-height:1.6;max-width:720px}
+.sec{margin-top:56px}
+.sechead{display:flex;align-items:baseline;gap:14px;margin-bottom:18px}
+.sechead .num{font-size:13px;font-weight:800;color:var(--cyan);letter-spacing:.08em}
+.sechead h2{font-size:24px;font-weight:800;letter-spacing:-.01em}
+.sec p{font-size:16px;color:var(--muted);line-height:1.7;max-width:720px;margin:0 0 16px}
+.sec p code,.sec li code{font-family:'SF Mono',Menlo,Consolas,monospace;font-size:14px;background:#0c1c30;color:var(--cyan2);padding:2px 7px;border-radius:6px;border:1px solid rgba(124,220,245,.18)}
+.sec li{font-size:16px;color:var(--muted);line-height:1.7;margin:0 0 12px;max-width:720px}
+.sec ol{padding-left:22px}
+.sec strong{color:var(--ink);font-weight:700}
+.sec a{color:var(--cyan2);text-decoration:underline}
+figure{margin:20px 0}
+figure img{width:100%;border-radius:14px;display:block;border:1px solid rgba(124,220,245,.14)}
+figcaption{font-size:12.5px;color:var(--faint);margin-top:8px;line-height:1.5}
+.tm{background:#08111f;border:1px solid rgba(124,220,245,.28);border-radius:14px;padding:18px 18px 14px;margin:8px 0 18px;max-width:760px}
+.filebox{font-family:'SF Mono',Menlo,Consolas,monospace;font-size:13.5px;color:#bfeaf6;background:#050b14;border-radius:10px;padding:14px;min-height:96px;line-height:1.7;white-space:pre-wrap;border:1px solid rgba(124,220,245,.12)}
+.walktitle{font-size:15px;font-weight:800;color:var(--cyan2);margin-bottom:6px}
+.walkdesc{font-size:14.5px;color:var(--muted);line-height:1.6}
+.btnrow{display:flex;gap:14px;margin-top:30px;flex-wrap:wrap}
+.btn{font-size:15px;font-weight:800;color:var(--on);background:var(--cyan);padding:14px 26px;border-radius:12px;text-decoration:none}
+.btn:hover{background:var(--cyan2)}
+.btn.ghost{background:#12263f;color:var(--cyan2);border:1px solid rgba(124,220,245,.28)}
+.f{margin-top:30px;font-size:12.5px;color:var(--faint);line-height:1.6}
+@media(max-width:560px){.hero{padding:40px 0 24px}}
+.demo{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:22px;margin-top:14px}
+.posb{font-size:13.5px;font-weight:800;color:var(--on);background:var(--cyan);border:none;border-radius:10px;padding:11px 16px;cursor:pointer;font-family:inherit;margin:4px 8px 4px 0}
+.posb:hover{background:var(--cyan2)}
+.resetb{font-size:13.5px;font-weight:800;color:var(--cyan2);background:#12263f;border:1px solid rgba(124,220,245,.28);border-radius:10px;padding:11px 16px;cursor:pointer;font-family:inherit;margin:4px 8px 4px 0}
+.resetb:hover{background:#16304f}
+.buildstatus{margin-top:12px;font-size:14px;color:var(--cyan2);min-height:22px;line-height:1.5}
+.qinrow{display:flex;gap:10px;align-items:center;margin-top:10px}
+.qlab{font-size:13px;font-weight:800;color:var(--cyan);white-space:nowrap;width:230px}
+.qin{flex:1;font-size:14px;padding:11px 12px;background:#050b14;color:var(--ink);border:1px solid rgba(124,220,245,.28);border-radius:10px;font-family:inherit;min-width:0}
+.qin:focus{outline:2px solid var(--cyan2);outline-offset:2px}
+@media(max-width:640px){.qinrow{flex-direction:column;align-items:stretch}.qlab{width:auto}}
+/* earn strip (3 Nov 2026) */
+
+</style>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+</head>
+
+<div class='topnav'><div class='in'><a class='brand' href='/index.html'><img class='brandlogo' src='/img/logo_dark_header.png' alt='TechClout' style='height:min(30px,6vw);width:auto;display:block'></a><nav><a href='../courses.html'>Courses</a><a href='../library.html'>Library</a></nav></div></div>
+<div class='hero'><div class='wrap'>
+<p class='k'>Lesson 71 lecture note · AI Engineering · FixMyHome</p>
+<h1 class='title'>The zoo mapped</h1>
+<p class='lead'>Lesson 71 opens the generative zoo: three ways to make new pictures. VAEs compress and imagine, GANs forge and detect, and diffusion de-noises step by step. The build runs a tiny diffusion demo in the notebook and watches one image climb out of the noise in twenty steps.</p>
+</div></div>
+<div class='main'>
+<div class='sec'>
+<div class='sechead'><span class='num'>01</span><h2>The zoo mapped</h2></div>
+<figure><img src='note_imgs/l71_zoo.png' alt="Three small glass display cases in a row on a dark wooden desk under a lamp, each holding one photographic print: a tiny thumbnail beside a larger print of the same scene, a print lying beside a jeweller's loupe, and a print half covered in grey static grain and half resolved into a landscape" loading='lazy'>
+<figcaption>Three engines, one job: make a picture. · AI-generated illustration · The TechClout AI course</figcaption></figure>
+<p>Everything the course has built so far looks at pictures: it classifies them, boxes them, reads them. Module 20 turns the lens around. From here the machines make pictures of their own, and the spine's words on screen name the whole trick: NOISE INTO PICTURE.</p>
+<p>The zoo holds three engines, and the three cages say how each one works. One restores a picture from a thumbnail: compress and imagine. One pairs a forger with a detective: forge and detect. One clears static away a blur at a time: de-noise step by step. Same destination, three different roads, and each road has a name you will meet in job adverts: VAE, GAN and diffusion.</p>
+</div>
+<div class='sec'>
+<div class='sechead'><span class='num'>02</span><h2>Compress and imagine: VAEs</h2></div>
+<figure><img src='note_imgs/l71_vae.png' alt="A tiny blurred thumbnail print and a larger crisp print of the same mountain landscape side by side on a dark wooden desk, a round brass magnifier lying between them, a lamp above" loading='lazy'>
+<figcaption>Squeeze the picture down, then imagine it back. · AI-generated illustration · The TechClout AI course</figcaption></figure>
+<p>A VAE (variational autoencoder: a model that squeezes a picture into a short list of numbers, then learns to rebuild a picture from that list) is the first cage. The squeezing half is the encoder, the rebuilding half is the decoder, and the short list in between is called the latent space, the compressed idea of the picture.</p>
+<p>Because the decoder rebuilds instead of stores, the picture that comes back is never the exact original: it is the model's imagined version of what those numbers mean. Feed it the numbers behind a thumbnail and it restores a full picture, the way the first cage shows. The trade: rebuilt pictures can come out soft, because the model is always averaging its way back to what it believes should be there.</p>
+</div>
+<div class='sec'>
+<div class='sechead'><span class='num'>03</span><h2>Forge and detect: GANs</h2></div>
+<figure><img src='note_imgs/l71_gan.png' alt="Two small brass machines facing each other on a workbench, the left one stamping out photographic prints and the right one holding a jeweller's loupe over a print as if inspecting it, scattered prints between them" loading='lazy'>
+<figcaption>A forger and a detective, each making the other better. · AI-generated illustration · The TechClout AI course</figcaption></figure>
+<p>A GAN (generative adversarial network: two networks trained against each other, one making pictures and one judging whether each picture is real or forged) is the second cage. The forger makes pictures from scratch; the detective sees thousands of real photos and thousands of forgeries, and learns to tell them apart.</p>
+<p>The sparring is the engine. Every catch teaches the forger something new; every improvement forces the detective to look closer. Run that loop long enough and the forgeries get good enough to fool a trained eye. The catch is the same sparring: the loop can wobble, and a tired forger can give up and print the same picture over and over.</p>
+</div>
+<div class='sec'>
+<div class='sechead'><span class='num'>04</span><h2>De-noise step by step: diffusion</h2></div>
+<figure><img src='note_imgs/l71_diffusion.png' alt="A wide soft brush lying across a large photographic print on a dark desk, the half behind the brush showing a clear landscape and the half in front still covered in coarse grey grain, a lamp above" loading='lazy'>
+<figcaption>Noise into picture, one small removal at a time. · AI-generated illustration · The TechClout AI course</figcaption></figure>
+<p>A diffusion model is the third cage: static resolving into a picture one blur less at a time. Training teaches it by the reverse road: take a real picture, add a little noise, then ask the model to remove exactly that noise. Do this across millions of pictures at every level of noise, and the model learns what noise looks like at every stage.</p>
+<p>Generation is that loop run backwards. Start from pure static, ask the model to remove a little of it, repeat, and a picture surfaces. This is the engine behind today's image generators, and the spine's words on screen, NOISE INTO PICTURE, are not a slogan here: they are the literal steps of the process.</p>
+</div>
+<div class='sec'>
+<div class='sechead'><span class='num'>05</span><h2>The build: noise into picture</h2></div>
+<figure><img src='note_imgs/l71_build.png' alt="Three photographic prints standing in a row behind an open notebook on a dark wooden desk, the first almost all grey grain, the second half resolved, the third nearly clear, a pencil lying on the open page" loading='lazy'>
+<figcaption>Frames 1, 10 and 20: the climb out of the noise. · AI-generated illustration · The TechClout AI course</figcaption></figure>
+<p>The spine's build: run a tiny diffusion demo in the notebook, twenty denoising steps on one noisy image, and save frames 1, 10 and 20 along the way. The three frames are the lesson. Frame 1 is layout: the big shapes get decided early. Frame 10 is structure: the picture commits to what things are. Frame 20 is finish: fine detail lands last, which is why the last five steps are where the model still gets things wrong, and why the build asks you to write down exactly what it is still smudging.</p>
+</div>
+<div class='sec'>
+<div class='sechead'><span class='num'>06</span><h2>Build 71: the denoising run</h2></div>
+
+<div class='tm'><div class='walktitle'>The spine's build step, verbatim</div>
+<div class='filebox'><pre>run a tiny diffusion demo in the
+notebook: twenty denoising steps
+on one noisy image, save frames
+1, 10 and 20, and write what the
+last five steps are still getting
+wrong.
+(45 minutes)</pre></div></div>
+<p>Twenty steps, three frames, one honest note about what is still wrong. The card below is the record: the start, the steps, the frames, the misses and the verdict.</p>
+
+<div class='demo'>
+<div class='walktitle'>The denoising run, playable</div>
+<div class='walkdesc'>Enter the start, the steps, the frames, the misses and the verdict. Press build and the log is formatted, dated and ready to file. The worked example shows one run over one noisy image; yours should carry your own seed, your own frames and your own misses.</div>
+<div class='qinrow'><span class='qlab'>the start</span><input id='ea' class='qin' placeholder="the one noisy image you started from and its seed"></div>
+<div class='qinrow'><span class='qlab'>the steps</span><input id='eb' class='qin' placeholder="how you ran twenty denoising steps in the notebook"></div>
+<div class='qinrow'><span class='qlab'>the frames</span><input id='ec' class='qin' placeholder="frames 1, 10 and 20, described beside each"></div>
+<div class='qinrow'><span class='qlab'>the misses</span><input id='ed' class='qin' placeholder="what the last five steps are still getting wrong"></div>
+<div class='qinrow'><span class='qlab'>the verdict</span><input id='ee' class='qin' placeholder="is the run worth keeping or worth another seed"></div>
+<button class='posb' onclick='buildNote()'>BUILD THE DENOISING RUN</button>
+<button class='resetb' onclick='fillExample()'>SHOW A WORKED RUN</button>
+<div class='filebox' id='notebox'><pre>the log waits for the start, the steps, the frames, the misses and the verdict, then press build</pre></div>
+<div class='buildstatus' id='notestatus'></div>
+</div>
+
+</div>
+<div class='sec'>
+<div class='sechead'><span class='num'>07</span><h2>Where this lands</h2></div>
+<figure><img src='note_imgs/l72_teaser.png' alt="A brass painter's stencil held above a photographic print on a dark desk, a thin brush touching the print through one cut-out shape, a small jar of ink beside it, a lamp above" loading='lazy'>
+<figcaption>Next lesson: steer, then judge. · AI-generated illustration · The TechClout AI course</figcaption></figure>
+<p>Lesson 71 maps the zoo: three engines, one job. The map keeps growing past this spine's sight line: the control tricks that steer a painter, and the judges that grade a gallery, are named here and taught hands-on in the next lesson.</p>
+<p>File the denoising run beside the grounded look. Then open lesson 72: reins on the painter, a ruler on the gallery, and the first steered generation of the course.</p>
+</div>
+
+<div class='btnrow'><a class='btn' href='../ai-engineering.html'>Back to the course</a></div>
+</div>
+<script>
+var MO = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+function esc(s){
+ return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+}
+function dateline(){
+ var d = new Date();
+ return d.getDate() + ' ' + MO[d.getMonth()] + ' ' + d.getFullYear();
+}
+function buildNote(){
+ var f = ['ea','eb','ec','ed','ee'].map(function(id){ return document.getElementById(id).value.trim(); });
+ if (f.some(function(v){ return !v; })){
+  document.getElementById('notestatus').textContent = 'all five fields need an answer: the start, the steps, the frames, the misses and the verdict';
+  return;
+ }
+ var t = 'PROJECT CARD · THE DENOISING RUN · ' + dateline() + '\n';
+ t += '  the start ..... ' + esc(f[0]) + '\n';
+ t += '  the steps ..... ' + esc(f[1]) + '\n';
+ t += '  the frames .... ' + esc(f[2]) + '\n';
+ t += '  the misses .... ' + esc(f[3]) + '\n';
+ t += '  the verdict ... ' + esc(f[4]) + '\n';
+ t += '  twenty steps: noise into picture';
+ document.getElementById('notebox').innerHTML = '<pre>' + t + '</pre>';
+ document.getElementById('notestatus').textContent = 'three frames saved; the misses from the last five steps are on the record';
+}
+function fillExample(){
+ document.getElementById('ea').value = "the start: one pure-noise image, seed written on the card, nothing else given";
+ document.getElementById('eb').value = "the steps: twenty denoising steps in the notebook, nothing changed mid-run";
+ document.getElementById('ec').value = "the frames: frame 1 all static, frame 10 half resolved, frame 20 nearly clear";
+ document.getElementById('ed').value = "the misses: the last five steps still smudge the fine edges; recorded verbatim";
+ document.getElementById('ee').value = "the verdict: the run is worth keeping; a second seed will show what repeats";
+ document.getElementById('notestatus').textContent = "this is the shape of a finished run, not yours: replace all five fields with your own seed, frames and misses";
+}
+</script>
+<script>
+/* tutor dashboard door (3 Nov 2026) */
+(function(){var n=document.querySelector('.topnav nav');if(!n)return;fetch('/api/me',{cache:'no-store'}).then(function(r){return r.json()}).then(function(m){if(m&&m.ok&&m.is_admin&&!n.querySelector('.dashlink')){var a=document.createElement('a');a.href='/admin';a.className='dashlink';a.textContent='Dashboard';n.appendChild(a)}}).catch(function(){})})();
+</script></body>
+</html>
+

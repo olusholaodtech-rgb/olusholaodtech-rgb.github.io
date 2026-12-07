@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang='en'>
+<head>
+<meta charset='utf-8'>
+<meta name='viewport' content='width=device-width, initial-scale=1'>
+<meta name='description' content="Lesson 51 of the TechClout AI Engineering course: tokenizers from scratch, BPE learns vocabulary by merging frequent pairs, the dictionary is built not given, and the build that trains a tiny BPE tokenizer on your own text and logs its first twenty merges.">
+<title>Tokenizers from scratch · TechClout</title>
+<style>
+:root{--bg:#0a1626;--panel:#0f2033;--ink:#f4fbff;--muted:#9dbdd4;--faint:#6d93ab;--cyan:#2cc3ea;--cyan2:#7fdcf5;--line:rgba(124,220,245,.16);--on:#0b1b31}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font-family:Tahoma,'Segoe UI',Verdana,sans-serif;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+.topnav{position:sticky;top:0;z-index:10;background:rgba(10,22,38,.94);border-bottom:1px solid rgba(124,220,245,.12)}
+.topnav .in{max-width:1080px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;padding:18px 24px}
+.brand{font-weight:800;font-size:17px;color:var(--ink);text-decoration:none;letter-spacing:.02em}
+.brand i{display:inline-block;width:10px;height:10px;border-radius:3px;background:var(--cyan);margin-right:9px}
+.topnav nav a{color:var(--muted);font-size:14px;font-weight:600;text-decoration:none;margin-left:24px}
+.topnav nav a:hover{color:var(--cyan2)}
+a:focus-visible{outline:2px solid var(--cyan2);outline-offset:3px;border-radius:6px}
+.hero{padding:56px 0 34px}
+.main{max-width:900px;margin:0 auto;padding:0 24px 70px}
+.k{font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--cyan)}
+h1.title{font-size:clamp(26px,4.4vw,38px);line-height:1.15;font-weight:800;letter-spacing:-.02em;margin:12px 0 22px;max-width:820px}
+.lead{font-size:17px;color:var(--muted);line-height:1.6;max-width:720px}
+.sec{margin-top:56px}
+.sechead{display:flex;align-items:baseline;gap:14px;margin-bottom:18px}
+.sechead .num{font-size:13px;font-weight:800;color:var(--cyan);letter-spacing:.08em}
+.sechead h2{font-size:24px;font-weight:800;letter-spacing:-.01em}
+.sec p{font-size:16px;color:var(--muted);line-height:1.7;max-width:720px;margin:0 0 16px}
+.sec p code,.sec li code{font-family:'SF Mono',Menlo,Consolas,monospace;font-size:14px;background:#0c1c30;color:var(--cyan2);padding:2px 7px;border-radius:6px;border:1px solid rgba(124,220,245,.18)}
+.sec li{font-size:16px;color:var(--muted);line-height:1.7;margin:0 0 12px;max-width:720px}
+.sec ol{padding-left:22px}
+.sec strong{color:var(--ink);font-weight:700}
+.sec a{color:var(--cyan2);text-decoration:underline}
+figure{margin:20px 0}
+figure img{width:100%;border-radius:14px;display:block;border:1px solid rgba(124,220,245,.14)}
+figcaption{font-size:12.5px;color:var(--faint);margin-top:8px;line-height:1.5}
+.tm{background:#08111f;border:1px solid rgba(124,220,245,.28);border-radius:14px;padding:18px 18px 14px;margin:8px 0 18px;max-width:760px}
+.filebox{font-family:'SF Mono',Menlo,Consolas,monospace;font-size:13.5px;color:#bfeaf6;background:#050b14;border-radius:10px;padding:14px;min-height:96px;line-height:1.7;white-space:pre-wrap;border:1px solid rgba(124,220,245,.12)}
+.walktitle{font-size:15px;font-weight:800;color:var(--cyan2);margin-bottom:6px}
+.walkdesc{font-size:14.5px;color:var(--muted);line-height:1.6}
+.btnrow{display:flex;gap:14px;margin-top:30px;flex-wrap:wrap}
+.btn{font-size:15px;font-weight:800;color:var(--on);background:var(--cyan);padding:14px 26px;border-radius:12px;text-decoration:none}
+.btn:hover{background:var(--cyan2)}
+.btn.ghost{background:#12263f;color:var(--cyan2);border:1px solid rgba(124,220,245,.28)}
+.f{margin-top:30px;font-size:12.5px;color:var(--faint);line-height:1.6}
+@media(max-width:560px){.hero{padding:40px 0 24px}}
+.demo{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:22px;margin-top:14px}
+.posb{font-size:13.5px;font-weight:800;color:var(--on);background:var(--cyan);border:none;border-radius:10px;padding:11px 16px;cursor:pointer;font-family:inherit;margin:4px 8px 4px 0}
+.posb:hover{background:var(--cyan2)}
+.resetb{font-size:13.5px;font-weight:800;color:var(--cyan2);background:#12263f;border:1px solid rgba(124,220,245,.28);border-radius:10px;padding:11px 16px;cursor:pointer;font-family:inherit;margin:4px 8px 4px 0}
+.resetb:hover{background:#16304f}
+.buildstatus{margin-top:12px;font-size:14px;color:var(--cyan2);min-height:22px;line-height:1.5}
+.qinrow{display:flex;gap:10px;align-items:center;margin-top:10px}
+.qlab{font-size:13px;font-weight:800;color:var(--cyan);white-space:nowrap;width:230px}
+.qin{flex:1;font-size:14px;padding:11px 12px;background:#050b14;color:var(--ink);border:1px solid rgba(124,220,245,.28);border-radius:10px;font-family:inherit;min-width:0}
+.qin:focus{outline:2px solid var(--cyan2);outline-offset:2px}
+@media(max-width:640px){.qinrow{flex-direction:column;align-items:stretch}.qlab{width:auto}}
+</style>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon.ico" sizes="32x32"><link rel="apple-touch-icon" href="/apple-touch-icon.png"></head>
+<div class='topnav'><div class='in'><a class='backbtn' href='#' aria-label='Go back' onclick='if(document.referrer&&document.referrer.indexOf("techclout")>-1){history.back()}else{location.href="../index.html"};return false'>&larr;</a><a class='brand' href='/index.html'><img class='brandlogo' src='/img/logo_dark_header.png' alt='TechClout' style='height:min(30px,6vw);width:auto;display:block'></a><input type='checkbox' id='nv'><label class='burger' for='nv' aria-label='Open menu'><span></span><span></span><span></span><span></span></label><nav><a href='../courses.html'>Courses</a><a href='../library.html'>Library</a></nav></div></div>
+<div class='hero'><div class='wrap'>
+<p class='k'>Lesson 51 lecture note · AI Engineering · FixMyHome</p>
+<h1 class='title'>Tokenizers from scratch</h1>
+<p class='lead'>Before a model reads a word, something has already cut it into pieces. Lesson 51 opens module thirteen with the tokenizer: BPE learns its dictionary by merging the most frequent pairs, and the dictionary is built, not given.</p>
+</div></div>
+<div class='main'>
+<div class='sec'>
+<div class='sechead'><span class='num'>01</span><h2>Tokenizers from scratch</h2></div>
+<figure><img src='note_imgs/l51_teaser.png' alt="Close view of a wooden letterpress composing tray holding rows of small brass letter tiles, among them double-wide tiles that are two letters fused into one piece, a hand placing a fused pair with tweezers under lamp light" loading='lazy'>
+<figcaption>The dictionary learns itself: frequent pairs fuse into single pieces, merge by merge. · AI-generated illustration · The TechClout AI course</figcaption></figure>
+<p>A model never reads letters. It reads numbers, and something has to turn your text into those numbers first: the tokenizer. It holds a dictionary of pieces, each piece with its own number, and every sentence you type is chopped into pieces from that dictionary before the model sees it.</p>
+<p>The surprise is where the dictionary comes from. Nobody writes it. BPE, byte pair encoding, starts with plain single characters and builds its own vocabulary by watching which pairs of pieces sit next to each other most often, then fusing them. The dictionary is built, not given, and what it is built from is your text.</p>
+</div>
+<div class='sec'>
+<div class='sechead'><span class='num'>02</span><h2>The pairs are counted, not chosen</h2></div>
+<figure><img src='note_imgs/l51_dancers.png' alt="Dozens of small cream paper letter shapes standing upright in facing pairs across a dark wooden desk like dancers paired for a dance, two pairs already slid together touching, a hand nudging one pair together beside a wooden tray" loading='lazy'>
+<figcaption>The pairs are counted first; the most frequent couple is the one the room already knows. · AI-generated illustration · The TechClout AI course</figcaption></figure>
+<p>The spine's animation shows the first step as dancers: every piece in the text pairs up with its neighbour, and the pairs are counted. The most frequent couple is the one the room already knows by heart.</p>
+<p>Counting before fusing is the whole trick. No opinion, no grammar, no dictionary bought from anywhere: just frequency, measured on the actual text the tokenizer will have to read. Whatever shows up together most in your letters is what gets learned first.</p>
+</div>
+<div class='sec'>
+<div class='sechead'><span class='num'>03</span><h2>The most frequent pair fuses</h2></div>
+<figure><img src='note_imgs/l51_fuse.png' alt="A hand pressing two small blank wooden tiles edge to edge on a dark wooden desk until they sit fused as one double-wide tile, an unlabelled dropper bottle and a loose single tile nearby" loading='lazy'>
+<figcaption>Two tiles pressed into one: the most frequent pair fuses, then the counting runs again. · AI-generated illustration · The TechClout AI course</figcaption></figure>
+<p>Then the fusion: the most frequent pair is pressed into one new piece with its own number, and the text is rewritten with the pair replaced everywhere it appears. Two tiles become one tile.</p>
+<p>Then the counting runs again, on the rewritten text, because the merge changed the frequencies. Fuse, recount, fuse again. Twenty rounds of this build a dictionary that reads your sample back with far fewer pieces than the letters it started with.</p>
+</div>
+<div class='sec'>
+<div class='sechead'><span class='num'>04</span><h2>The dictionary fills merge by merge</h2></div>
+<figure><img src='note_imgs/l51_ledger.png' alt="A hand stamping small blank brass chips row by row onto a cream ledger page ruled with faint lines on a dark wooden desk, an ink pad and a dish of brass chips beside it" loading='lazy'>
+<figcaption>The dictionary page fills merge by merge, one decision at a time. · AI-generated illustration · The TechClout AI course</figcaption></figure>
+<p>The dictionary page fills merge by merge, and each entry is a decision about your text rather than a fact about language. A tokenizer trained on legal letters grows legal vocabulary; one trained on chat grows chat.</p>
+<p>This is why the lesson says the dictionary learns itself: the vocabulary is a portrait of whatever it was fed. Which is also the warning: feed the wrong text and the portrait is of the wrong room.</p>
+</div>
+<div class='sec'>
+<div class='sechead'><span class='num'>05</span><h2>The build: twenty merges</h2></div>
+<figure><img src='note_imgs/l51_build.png' alt="A hand marking tally lines in pencil on a cream worksheet ruled with faint rows on a dark wooden desk, a shallow wooden tray of small brass letter chips and a brass lamp at the edges" loading='lazy'>
+<figcaption>Twenty merges logged by hand; the surprises matter more than the list. · AI-generated illustration · The TechClout AI course</figcaption></figure>
+<p>The spine's build trains a tiny BPE tokenizer on your own sample text, prints its first twenty merges, and writes which pairs it learned that surprised you.</p>
+<p>Give the build forty-five minutes. A few hundred words of your own writing is enough sample for the merges to mean something, and the printed merge list is the payoff: twenty lines showing exactly what the machine decided was worth remembering. The surprise list matters more than the list itself, because the surprises are where your intuition about your own text is wrong.</p>
+</div>
+<div class='sec'>
+<div class='sechead'><span class='num'>06</span><h2>Build 51: the merge log card</h2></div>
+
+<div class='tm'><div class='walktitle'>The spine's build step, verbatim</div>
+<div class='filebox'><pre>train a tiny BPE
+tokenizer on your own
+sample text, print its
+first twenty merges, and
+write which pairs it
+learned that surprised you.
+(45 minutes)</pre></div></div>
+<p>One sample, twenty merges, one verdict. The card below holds the record: the sample, the merges, the surprises, the shapes and the verdict.</p>
+
+<div class='demo'>
+<div class='walktitle'>The merge log card, playable</div>
+<div class='walkdesc'>Enter the sample, the merges, the surprises, the shapes and the verdict. Press build and the card is formatted, dated and ready to pin. The worked example shows the shape; yours should carry your own sample and your own merge count.</div>
+<div class='qinrow'><span class='qlab'>the sample</span><input id='ea' class='qin' placeholder="the text fed to the tokenizer, and roughly how many words"></div>
+<div class='qinrow'><span class='qlab'>the merges</span><input id='eb' class='qin' placeholder="the first twenty merges, in the order they were learned"></div>
+<div class='qinrow'><span class='qlab'>the surprises</span><input id='ec' class='qin' placeholder="the pairs it learned that surprised you"></div>
+<div class='qinrow'><span class='qlab'>the shapes</span><input id='ed' class='qin' placeholder="the pieces the dictionary now holds that surprise you most"></div>
+<div class='qinrow'><span class='qlab'>the verdict</span><input id='ee' class='qin' placeholder="what the dictionary says about your text, and the date"></div>
+<button class='posb' onclick='buildNote()'>BUILD THE MERGE LOG CARD</button>
+<button class='resetb' onclick='fillExample()'>SHOW A WORKED CARD</button>
+<div class='filebox' id='notebox'><pre>the card waits for the sample, the merges, the surprises, the shapes and the verdict, then press build</pre></div>
+<div class='buildstatus' id='notestatus'></div>
+</div>
+
+<p>One caution the card teaches: a tokenizer trained on the wrong text builds the wrong dictionary. If your sample was three paragraphs of your own writing, say so on the card; the merges you see are the shape of that sample, not of the letters your users will send. The fix is cheap: feed a bigger, truer sample and print the merges again.</p>
+
+</div>
+<div class='sec'>
+<div class='sechead'><span class='num'>07</span><h2>Where this lands</h2></div>
+<figure><img src='note_imgs/l52_teaser.png' alt="Twenty small gold coins stacked in neat columns inside a small open wooden strongbox with brass hinges on a dark wooden desk, a hand resting on the half-closed lid beside a folded cream card" loading='lazy'>
+<figcaption>Next lesson: twenty coins, one standard. The gold set goes in the vault. · AI-generated illustration · The TechClout AI course</figcaption></figure>
+<p>The merge log is written and the dictionary is on record. Lesson 52 returns to the dataset with the course's highest standard: the gold set, twenty perfect example pairs that every future change must beat before it ships.</p>
+<p>Pin the merge log beside the dataset brief. Then open lesson 52, because a dataset with a brief is good, and a dataset with a gold set is defended.</p>
+</div>
+
+<div class='btnrow'><a class='btn' href='../ai-engineering.html'>Back to the course</a></div>
+</div>
+<script>
+var MO = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+function esc(s){
+ return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+}
+function dateline(){
+ var d = new Date();
+ return d.getDate() + ' ' + MO[d.getMonth()] + ' ' + d.getFullYear();
+}
+function buildNote(){
+ var f = ['ea','eb','ec','ed','ee'].map(function(id){ return document.getElementById(id).value.trim(); });
+ if (f.some(function(v){ return !v; })){
+  document.getElementById('notestatus').textContent = 'all five fields need an answer: the sample, the merges, the surprises, the shapes and the verdict';
+  return;
+ }
+ var t = 'PROJECT CARD · THE MERGE LOG · ' + dateline() + '\n';
+ t += '  the sample ..... ' + esc(f[0]) + '\n';
+ t += '  the merges ..... ' + esc(f[1]) + '\n';
+ t += '  the surprises .. ' + esc(f[2]) + '\n';
+ t += '  the shapes ..... ' + esc(f[3]) + '\n';
+ t += '  the verdict .... ' + esc(f[4]) + '\n';
+ t += '  the dictionary learns itself';
+ document.getElementById('notebox').innerHTML = '<pre>' + t + '</pre>';
+ document.getElementById('notestatus').textContent = 'card built: pin it beside the dataset brief; the dictionary is on record with its first twenty merges';
+}
+function fillExample(){
+ document.getElementById('ea').value = "the sample: three weeks of FixMyHome letters pasted into one file, about four thousand words";
+ document.getElementById('eb').value = "the merges: the first twenty printed in order, common pairs first, rare letters last";
+ document.getElementById('ec').value = "the surprises: the letter pair that opens the council's name fused in the first five, and a date pattern fused whole";
+ document.getElementById('ed').value = "the shapes: whole phrases from the letters now sit as single chips in the dictionary";
+ document.getElementById('ee').value = "the verdict: the dictionary is a portrait of the text; the everyday words fused first, dated 4 Nov";
+ document.getElementById('notestatus').textContent = "this is the shape of a finished card, not yours: replace all five fields with your own sample and merges";
+}
+</script>
+<script>
+/* tutor dashboard door (3 Nov 2026) */
+(function(){var n=document.querySelector('.topnav nav');if(!n)return;fetch('/api/me',{cache:'no-store'}).then(function(r){return r.json()}).then(function(m){if(m&&m.ok&&m.is_admin&&!n.querySelector('.dashlink')){var a=document.createElement('a');a.href='/admin';a.className='dashlink';a.textContent='Dashboard';n.appendChild(a)}}).catch(function(){})})();
+</script></body>
+</html>

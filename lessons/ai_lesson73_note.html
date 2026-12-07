@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang='en'>
+<head>
+<meta charset='utf-8'>
+<meta name='viewport' content='width=device-width, initial-scale=1'>
+<meta name='description' content="Lesson 73 of the TechClout AI Engineering course: bridging senses. CLIP aligns picture-text pairs into one shared space, image patches enter a language model as foreign words, and a projector teaches the model to see; the build drafts three photo reports that read the wall, name the hazard and spot the error, and adds them to the FixMyHome gold set.">
+<title>Bridging senses · TechClout</title>
+<style>
+:root{--bg:#0a1626;--panel:#0f2033;--ink:#f4fbff;--muted:#9dbdd4;--faint:#6d93ab;--cyan:#2cc3ea;--cyan2:#7fdcf5;--line:rgba(124,220,245,.16);--on:#0b1b31}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font-family:-apple-system,'Segoe UI','Trebuchet MS',Verdana,sans-serif;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+.topnav{position:sticky;top:0;z-index:10;background:rgba(10,22,38,.94);border-bottom:1px solid rgba(124,220,245,.12)}
+.topnav .in{max-width:1080px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;padding:18px 24px}
+.brand{font-weight:800;font-size:17px;color:var(--ink);text-decoration:none;letter-spacing:.02em}
+.brand i{display:inline-block;width:10px;height:10px;border-radius:3px;background:var(--cyan);margin-right:9px}
+.topnav nav a{color:var(--muted);font-size:14px;font-weight:600;text-decoration:none;margin-left:24px}
+.topnav nav a:hover{color:var(--cyan2)}
+a:focus-visible{outline:2px solid var(--cyan2);outline-offset:3px;border-radius:6px}
+.hero{padding:56px 0 34px}
+.main{max-width:900px;margin:0 auto;padding:0 24px 70px}
+.k{font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--cyan)}
+h1.title{font-size:clamp(26px,4.4vw,38px);line-height:1.15;font-weight:800;letter-spacing:-.02em;margin:12px 0 22px;max-width:820px}
+.lead{font-size:17px;color:var(--muted);line-height:1.6;max-width:720px}
+.sec{margin-top:56px}
+.sechead{display:flex;align-items:baseline;gap:14px;margin-bottom:18px}
+.sechead .num{font-size:13px;font-weight:800;color:var(--cyan);letter-spacing:.08em}
+.sechead h2{font-size:24px;font-weight:800;letter-spacing:-.01em}
+.sec p{font-size:16px;color:var(--muted);line-height:1.7;max-width:720px;margin:0 0 16px}
+.sec p code,.sec li code{font-family:'SF Mono',Menlo,Consolas,monospace;font-size:14px;background:#0c1c30;color:var(--cyan2);padding:2px 7px;border-radius:6px;border:1px solid rgba(124,220,245,.18)}
+.sec li{font-size:16px;color:var(--muted);line-height:1.7;margin:0 0 12px;max-width:720px}
+.sec ol{padding-left:22px}
+.sec strong{color:var(--ink);font-weight:700}
+.sec a{color:var(--cyan2);text-decoration:underline}
+figure{margin:20px 0}
+figure img{width:100%;border-radius:14px;display:block;border:1px solid rgba(124,220,245,.14)}
+figcaption{font-size:12.5px;color:var(--faint);margin-top:8px;line-height:1.5}
+.tm{background:#08111f;border:1px solid rgba(124,220,245,.28);border-radius:14px;padding:18px 18px 14px;margin:8px 0 18px;max-width:760px}
+.filebox{font-family:'SF Mono',Menlo,Consolas,monospace;font-size:13.5px;color:#bfeaf6;background:#050b14;border-radius:10px;padding:14px;min-height:96px;line-height:1.7;white-space:pre-wrap;border:1px solid rgba(124,220,245,.12)}
+.walktitle{font-size:15px;font-weight:800;color:var(--cyan2);margin-bottom:6px}
+.walkdesc{font-size:14.5px;color:var(--muted);line-height:1.6}
+.btnrow{display:flex;gap:14px;margin-top:30px;flex-wrap:wrap}
+.btn{font-size:15px;font-weight:800;color:var(--on);background:var(--cyan);padding:14px 26px;border-radius:12px;text-decoration:none}
+.btn:hover{background:var(--cyan2)}
+.btn.ghost{background:#12263f;color:var(--cyan2);border:1px solid rgba(124,220,245,.28)}
+.f{margin-top:30px;font-size:12.5px;color:var(--faint);line-height:1.6}
+@media(max-width:560px){.hero{padding:40px 0 24px}}
+.demo{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:22px;margin-top:14px}
+.posb{font-size:13.5px;font-weight:800;color:var(--on);background:var(--cyan);border:none;border-radius:10px;padding:11px 16px;cursor:pointer;font-family:inherit;margin:4px 8px 4px 0}
+.posb:hover{background:var(--cyan2)}
+.resetb{font-size:13.5px;font-weight:800;color:var(--cyan2);background:#12263f;border:1px solid rgba(124,220,245,.28);border-radius:10px;padding:11px 16px;cursor:pointer;font-family:inherit;margin:4px 8px 4px 0}
+.resetb:hover{background:#16304f}
+.buildstatus{margin-top:12px;font-size:14px;color:var(--cyan2);min-height:22px;line-height:1.5}
+.qinrow{display:flex;gap:10px;align-items:center;margin-top:10px}
+.qlab{font-size:13px;font-weight:800;color:var(--cyan);white-space:nowrap;width:230px}
+.qin{flex:1;font-size:14px;padding:11px 12px;background:#050b14;color:var(--ink);border:1px solid rgba(124,220,245,.28);border-radius:10px;font-family:inherit;min-width:0}
+.qin:focus{outline:2px solid var(--cyan2);outline-offset:2px}
+@media(max-width:640px){.qinrow{flex-direction:column;align-items:stretch}.qlab{width:auto}}
+/* earn strip (3 Nov 2026) */
+
+</style>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+</head>
+
+<div class='topnav'><div class='in'><a class='brand' href='/index.html'><img class='brandlogo' src='/img/logo_dark_header.png' alt='TechClout' style='height:min(30px,6vw);width:auto;display:block'></a><nav><a href='../courses.html'>Courses</a><a href='../library.html'>Library</a></nav></div></div>
+<div class='hero'><div class='wrap'>
+<p class='k'>Lesson 73 lecture note · AI Engineering · FixMyHome</p>
+<h1 class='title'>Bridging senses</h1>
+<p class='lead'>Lesson 73 opens module 21, seeing and hearing together. Two rivers run through computing so far: pictures and words. CLIP poured both into one shared space, image patches became the vocabulary of vision, and a projector taught a language model to see. The build drafts three photo reports for the FixMyHome gold set: read the wall photo, name the hazard, spot the error.</p>
+</div></div>
+<div class='main'>
+<div class='sec'>
+<div class='sechead'><span class='num'>01</span><h2>Two rivers, one bridge</h2></div>
+<figure><img src='note_imgs/l73_teaser.png' alt="Two small stacks on a dark desk, one of photographic prints and one of blank ivory cards, a tiny arched brass bridge spanning the gap between them, a lamp above" loading='lazy'>
+<figcaption>Two rivers joined by a bridge built from paired examples. · AI-generated illustration · The TechClout AI course</figcaption></figure>
+<p>Everything so far ran down two separate rivers. The vision lessons (sixty-eight to seventy) taught machines to look. The language lessons taught machines to read. The generative module turned words into pictures. But the rivers never met: a model could look or read, rarely both.</p>
+<p>The bridge is built from paired examples: the same moment captured twice, once as a picture and once as words. Lesson 70 met this idea through the words-and-pictures space. Lesson 73 shows how that space is built and how a picture crosses it.</p>
+</div>
+<div class='sec'>
+<div class='sechead'><span class='num'>02</span><h2>One shared space: CLIP</h2></div>
+<figure><img src='note_imgs/l73_bridge.png' alt="Three separate pairs laid in a row on a dark desk, each pair one small photographic print and one blank ivory card clamped together by a tiny brass binder clip, a lamp above" loading='lazy'>
+<figcaption>Paired examples, clamped together, lesson by lesson. · AI-generated illustration · The TechClout AI course</figcaption></figure>
+<p>CLIP (contrastive language-image pre-training: a model trained on millions of picture-and-caption pairs pulled from the web) built the bridge. Its training rule is simple. Show the model a batch of pairs and teach it to pull each picture's true caption closer than every wrong one. Picture and caption end up side by side in one shared space, and the same space answers new questions: which caption fits this photo, which photo fits this caption.</p>
+<p>The desk shows the training set: print and card, clamped, again and again. For FixMyHome this is the engine behind the photo assessment from lesson seventy: the model reads a wall photograph because picture and words share one space.</p>
+</div>
+<div class='sec'>
+<div class='sechead'><span class='num'>03</span><h2>Patches are words</h2></div>
+<figure><img src='note_imgs/l73_patches.png' alt="A photographic print of a bedroom sliced into a neat grid of small square tiles on a dark desk, a few tiles lifted and slightly askew, a lamp above" loading='lazy'>
+<figcaption>The picture cut into a grid, ready to enter as foreign words. · AI-generated illustration · The TechClout AI course</figcaption></figure>
+<p>The spine's words on screen say it plainly: PATCHES ARE WORDS. Cut a picture into a grid of small squares and each square becomes a token (a fixed-size chunk, the same unit a language model reads text in). The image enters the model as a sentence of foreign words, each patch one word it has never seen.</p>
+<p>Who teaches the model those words? A translator, a small extra layer trained to turn each patch into something the language model's own vocabulary can hold. The print on the desk shows the cut: the bedroom became a grid, the grid became a sentence.</p>
+</div>
+<div class='sec'>
+<div class='sechead'><span class='num'>04</span><h2>A projector teaches the model to see</h2></div>
+<figure><img src='note_imgs/l73_projector.png' alt="A small antique brass magic-lantern projector on a dark desk casting a warm circle of light onto a blank canvas on a tiny easel, a glass lantern slide resting beside it, a lamp above" loading='lazy'>
+<figcaption>A projector turns patch-language into sight. · AI-generated illustration · The TechClout AI course</figcaption></figure>
+<p>The projector in the metaphor is a vision encoder (the small network that reads a picture and emits its patch tokens). It is trained separately, then attached to a frozen language model, and a short bridging training teaches the language model to read the incoming patch-words. The language model never retrains; it simply learns a new language.</p>
+<p>That is the whole recipe behind the vision-language models the course met in lesson seventy, and the reason one model can now caption a photograph, answer questions about a floor plan, and read a damaged wall. The parts stay separate: one pair of eyes, one reader, one bridge.</p>
+</div>
+<div class='sec'>
+<div class='sechead'><span class='num'>05</span><h2>The build: three photo reports</h2></div>
+<figure><img src='note_imgs/l73_build.png' alt="Three photographic prints of damaged interior walls in a row on a dark desk beside an open ruled notebook with a pencil and a small brass weight, a lamp above" loading='lazy'>
+<figcaption>Three reports, one gold set. · AI-generated illustration · The TechClout AI course</figcaption></figure>
+<p>The spine's build: photo reports enter FixMyHome's gold set. Draft three report types that use an image, one reading the wall photo, one naming the hazard, one spotting the error, and add them to the behaviour list. The gold set (the fixed collection of questions with known-good answers the product is judged against) grows here for the first time in pictures as well as words.</p>
+<p>Each report type is a promise the product must keep on camera: given a photograph, the answer cites the wall, names what is wrong, and refuses to invent. The notebook on the desk is where those promises get written down.</p>
+</div>
+<div class='sec'>
+<div class='sechead'><span class='num'>06</span><h2>Build 73: the gold set reports</h2></div>
+
+<div class='tm'><div class='walktitle'>The spine's build step, verbatim</div>
+<div class='filebox'><pre>photo reports enter
+FixMyHome's gold set:
+draft three report types
+that use an image (read
+the wall photo, name the
+hazard, spot the error)
+and add them to the
+behaviour list.
+(45 minutes)</pre></div></div>
+<p>Three report types, each one answerable only from the photograph. The card below is the record: the photo, the reading, the hazard, the error and the gold set.</p>
+
+<div class='demo'>
+<div class='walktitle'>The gold set reports, playable</div>
+<div class='walkdesc'>Enter the photo, the reading, the hazard, the error and the gold set. Press build and the log is formatted, dated and ready to file. The worked example shows one report type; yours should carry all three of yours, each pinned to a real photograph.</div>
+<div class='qinrow'><span class='qlab'>the photo</span><input id='ea' class='qin' placeholder="the photograph each report type is judged against"></div>
+<div class='qinrow'><span class='qlab'>the reading</span><input id='eb' class='qin' placeholder="report type one: what the wall photo shows"></div>
+<div class='qinrow'><span class='qlab'>the hazard</span><input id='ec' class='qin' placeholder="report type two: what the hazard is"></div>
+<div class='qinrow'><span class='qlab'>the error</span><input id='ed' class='qin' placeholder="report type three: what the error is"></div>
+<div class='qinrow'><span class='qlab'>the gold set</span><input id='ee' class='qin' placeholder="the three types added to the behaviour list"></div>
+<button class='posb' onclick='buildNote()'>BUILD THE GOLD SET REPORTS</button>
+<button class='resetb' onclick='fillExample()'>SHOW A WORKED RUN</button>
+<div class='filebox' id='notebox'><pre>the log waits for the photo, the reading, the hazard, the error and the gold set, then press build</pre></div>
+<div class='buildstatus' id='notestatus'></div>
+</div>
+
+</div>
+<div class='sec'>
+<div class='sechead'><span class='num'>07</span><h2>Where this lands</h2></div>
+<figure><img src='note_imgs/l74_teaser.png' alt="Three objects on a dark desk, a small brass magnifying glass, a polished brass ear horn and a small closed hardback book, each resting on its own square of dark felt, a lamp above" loading='lazy'>
+<figcaption>Next lesson: every sense, one model. · AI-generated illustration · The TechClout AI course</figcaption></figure>
+<p>Lesson 73 built the bridge and put the first photographs in the gold set. Lesson 74 widens it into omni models: any-to-any models that speak picture, voice and page alike, and multimodal retrieval that fetches across senses.</p>
+<p>File the three reports beside the seeded pair. Then open lesson 74: every sense, one model.</p>
+</div>
+
+<div class='btnrow'><a class='btn' href='../ai-engineering.html'>Back to the course</a></div>
+</div>
+<script>
+var MO = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+function esc(s){
+ return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+}
+function dateline(){
+ var d = new Date();
+ return d.getDate() + ' ' + MO[d.getMonth()] + ' ' + d.getFullYear();
+}
+function buildNote(){
+ var f = ['ea','eb','ec','ed','ee'].map(function(id){ return document.getElementById(id).value.trim(); });
+ if (f.some(function(v){ return !v; })){
+  document.getElementById('notestatus').textContent = 'all five fields need an answer: the photo, the reading, the hazard, the error and the gold set';
+  return;
+ }
+ var t = 'PROJECT CARD · THE GOLD SET REPORTS · ' + dateline() + '\n';
+ t += '  the photo ..... ' + esc(f[0]) + '\n';
+ t += '  the reading ... ' + esc(f[1]) + '\n';
+ t += '  the hazard .... ' + esc(f[2]) + '\n';
+ t += '  the error ..... ' + esc(f[3]) + '\n';
+ t += '  the gold set .. ' + esc(f[4]) + '\n';
+ t += '  three photo reports drafted; the gold set carries them';
+ document.getElementById('notebox').innerHTML = '<pre>' + t + '</pre>';
+ document.getElementById('notestatus').textContent = 'three report types on the behaviour list; each one answerable only from the photograph';
+}
+function fillExample(){
+ document.getElementById('ea').value = "the photo: one damp-wall photograph from the workshop set, fixed for every report";
+ document.getElementById('eb').value = "the reading: the report states what the wall shows: staining, flaking paint, no structural claim";
+ document.getElementById('ec').value = "the hazard: the report names the hazard visible in the photo and refuses to name one it cannot see";
+ document.getElementById('ed').value = "the error: the report spots the mistake in a drafted assessment and quotes the wall as evidence";
+ document.getElementById('ee').value = "the gold set: all three types added to the behaviour list, each answerable only from its photo";
+ document.getElementById('notestatus').textContent = "this is the shape of a finished run, not yours: replace all five fields with your own photo, reports and gold set";
+}
+</script>
+<script>
+/* tutor dashboard door (3 Nov 2026) */
+(function(){var n=document.querySelector('.topnav nav');if(!n)return;fetch('/api/me',{cache:'no-store'}).then(function(r){return r.json()}).then(function(m){if(m&&m.ok&&m.is_admin&&!n.querySelector('.dashlink')){var a=document.createElement('a');a.href='/admin';a.className='dashlink';a.textContent='Dashboard';n.appendChild(a)}}).catch(function(){})})();
+</script></body>
+</html>
+
+
+

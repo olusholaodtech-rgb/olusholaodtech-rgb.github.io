@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang='en'>
+<head>
+<meta charset='utf-8'>
+<meta name='viewport' content='width=device-width, initial-scale=1'>
+<meta name='description' content="Lesson 41 of the TechClout AI Engineering course: show, don’t tell, two worked examples beating a paragraph of instruction, and the build that adds two example pairs to version 1 and diffs the outputs.">
+<title>Advanced RAG · TechClout</title>
+<style>
+:root{--bg:#0a1626;--panel:#0f2033;--ink:#f4fbff;--muted:#9dbdd4;--faint:#6d93ab;--cyan:#2cc3ea;--cyan2:#7fdcf5;--line:rgba(124,220,245,.16);--on:#0b1b31}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font-family:Tahoma,'Segoe UI',Verdana,sans-serif;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+.topnav{position:sticky;top:0;z-index:10;background:rgba(10,22,38,.94);border-bottom:1px solid rgba(124,220,245,.12)}
+.topnav .in{max-width:1080px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;padding:18px 24px}
+.brand{font-weight:800;font-size:17px;color:var(--ink);text-decoration:none;letter-spacing:.02em}
+.brand i{display:inline-block;width:10px;height:10px;border-radius:3px;background:var(--cyan);margin-right:9px}
+.topnav nav a{color:var(--muted);font-size:14px;font-weight:600;text-decoration:none;margin-left:24px}
+.topnav nav a:hover{color:var(--cyan2)}
+a:focus-visible{outline:2px solid var(--cyan2);outline-offset:3px;border-radius:6px}
+.hero{padding:56px 0 34px}
+.main{max-width:900px;margin:0 auto;padding:0 24px 70px}
+.k{font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--cyan)}
+h1.title{font-size:clamp(26px,4.4vw,38px);line-height:1.15;font-weight:800;letter-spacing:-.02em;margin:12px 0 22px;max-width:820px}
+.lead{font-size:17px;color:var(--muted);line-height:1.6;max-width:720px}
+.sec{margin-top:56px}
+.sechead{display:flex;align-items:baseline;gap:14px;margin-bottom:18px}
+.sechead .num{font-size:13px;font-weight:800;color:var(--cyan);letter-spacing:.08em}
+.sechead h2{font-size:24px;font-weight:800;letter-spacing:-.01em}
+.sec p{font-size:16px;color:var(--muted);line-height:1.7;max-width:720px;margin:0 0 16px}
+.sec p code,.sec li code{font-family:'SF Mono',Menlo,Consolas,monospace;font-size:14px;background:#0c1c30;color:var(--cyan2);padding:2px 7px;border-radius:6px;border:1px solid rgba(124,220,245,.18)}
+.sec li{font-size:16px;color:var(--muted);line-height:1.7;margin:0 0 12px;max-width:720px}
+.sec ol{padding-left:22px}
+.sec strong{color:var(--ink);font-weight:700}
+.sec a{color:var(--cyan2);text-decoration:underline}
+figure{margin:20px 0}
+figure img{width:100%;border-radius:14px;display:block;border:1px solid rgba(124,220,245,.14)}
+figcaption{font-size:12.5px;color:var(--faint);margin-top:8px;line-height:1.5}
+.tm{background:#08111f;border:1px solid rgba(124,220,245,.28);border-radius:14px;padding:18px 18px 14px;margin:8px 0 18px;max-width:760px}
+.filebox{font-family:'SF Mono',Menlo,Consolas,monospace;font-size:13.5px;color:#bfeaf6;background:#050b14;border-radius:10px;padding:14px;min-height:96px;line-height:1.7;white-space:pre-wrap;border:1px solid rgba(124,220,245,.12)}
+.walktitle{font-size:15px;font-weight:800;color:var(--cyan2);margin-bottom:6px}
+.walkdesc{font-size:14.5px;color:var(--muted);line-height:1.6}
+.btnrow{display:flex;gap:14px;margin-top:30px;flex-wrap:wrap}
+.btn{font-size:15px;font-weight:800;color:var(--on);background:var(--cyan);padding:14px 26px;border-radius:12px;text-decoration:none}
+.btn:hover{background:var(--cyan2)}
+.btn.ghost{background:#12263f;color:var(--cyan2);border:1px solid rgba(124,220,245,.28)}
+.f{margin-top:30px;font-size:12.5px;color:var(--faint);line-height:1.6}
+@media(max-width:560px){.hero{padding:40px 0 24px}}
+.demo{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:22px;margin-top:14px}
+.posb{font-size:13.5px;font-weight:800;color:var(--on);background:var(--cyan);border:none;border-radius:10px;padding:11px 16px;cursor:pointer;font-family:inherit;margin:4px 8px 4px 0}
+.posb:hover{background:var(--cyan2)}
+.resetb{font-size:13.5px;font-weight:800;color:var(--cyan2);background:#12263f;border:1px solid rgba(124,220,245,.28);border-radius:10px;padding:11px 16px;cursor:pointer;font-family:inherit;margin:4px 8px 4px 0}
+.resetb:hover{background:#16304f}
+.buildstatus{margin-top:12px;font-size:14px;color:var(--cyan2);min-height:22px;line-height:1.5}
+.qinrow{display:flex;gap:10px;align-items:center;margin-top:10px}
+.qlab{font-size:13px;font-weight:800;color:var(--cyan);white-space:nowrap;width:230px}
+.qin{flex:1;font-size:14px;padding:11px 12px;background:#050b14;color:var(--ink);border:1px solid rgba(124,220,245,.28);border-radius:10px;font-family:inherit;min-width:0}
+.qin:focus{outline:2px solid var(--cyan2);outline-offset:2px}
+@media(max-width:640px){.qinrow{flex-direction:column;align-items:stretch}.qlab{width:auto}}
+</style>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon.ico" sizes="32x32"><link rel="apple-touch-icon" href="/apple-touch-icon.png"></head>
+<div class='topnav'><div class='in'><a class='backbtn' href='#' aria-label='Go back' onclick='if(document.referrer&&document.referrer.indexOf("techclout")>-1){history.back()}else{location.href="../index.html"};return false'>&larr;</a><a class='brand' href='/index.html'><img class='brandlogo' src='/img/logo_dark_header.png' alt='TechClout' style='height:min(30px,6vw);width:auto;display:block'></a><input type='checkbox' id='nv'><label class='burger' for='nv' aria-label='Open menu'><span></span><span></span><span></span><span></span></label><nav><a href='../courses.html'>Courses</a><a href='../library.html'>Library</a></nav></div></div>
+<div class='hero'><div class='wrap'>
+<p class='k'>Lesson 46 lecture note · AI Engineering · FixMyHome</p>
+<h1 class='title'>Advanced RAG</h1>
+<p class='lead'>Lesson 45's fetch worked. Lesson 46 makes it fetch wide and rank strict: two searches running at once, a strict reranker sorting the pile, the question rewritten before the hunt, and an honest look at when a very long prompt beats retrieval altogether. The build runs both searches side by side and logs which combination wins.</p>
+</div></div>
+<div class='main'>
+<div class='sec'>
+<div class='sechead'><span class='num'>01</span><h2>Advanced RAG</h2></div>
+<figure><img src='note_imgs/l46_teaser.png' alt="Two dogs in a warm wooden corridor, one sniffing low among scattered paper sheets, the other walking ahead carrying a folded sheet of cream paper in its mouth" loading='lazy'>
+<figcaption>Two searches fetch together: one sniffs exact words, the other follows meaning. · AI-generated illustration · The TechClout AI course</figcaption></figure>
+<p>The basic RAG loop from lessons 44 and 45 is one searcher following one map. It misses things. A question asking about a section number gets answered well by exact word matching and badly by the meaning map; a question asked in different words than the source uses gets answered well by the meaning map and missed by exact matching.</p>
+<p>Advanced RAG is a set of upgrades, each earning its place by fixing a named failure. This lesson takes four: fetch wide with two searches, rank strict with a reranker, rewrite the question first, and know when the whole retrieval apparatus should be skipped because one long prompt does the job better.</p>
+</div>
+<div class='sec'>
+<div class='sechead'><span class='num'>02</span><h2>Two searches, one fetch</h2></div>
+<figure><img src='note_imgs/l46_two.png' alt="Two hands over a dark wooden desk, one holding a brass magnifying glass low over a printed card-catalogue index, the other pointing at brass map pins on a sheet of graph paper" loading='lazy'>
+<figcaption>Keyword and meaning, searching at the same time over the same shelf. · AI-generated illustration · The TechClout AI course</figcaption></figure>
+<p>Hybrid search means both searches run at once. Keyword search is the magnifying glass in the picture: it matches the exact words in the question against the exact words in the chunks, which makes it superb at section numbers, defined terms and anything quoted verbatim. It is blind to paraphrase: ask about damp and it will not find the chunk that says condensation.</p>
+<p>Dense retrieval is the pin map, lesson 45's machinery: it matches meaning, so reworded questions still find their chunks, but it can drift past a clause whose exact wording matters. Run both, and each covers the other's blind spot. That is fetch wide.</p>
+</div>
+<div class='sec'>
+<div class='sechead'><span class='num'>03</span><h2>The butler ranks the pile</h2></div>
+<figure><img src='note_imgs/l46_butler.png' alt="A hand arranging a strict, neat vertical column of cream index cards beside a brass letter tray, five rejected cards laid face-down apart" loading='lazy'>
+<figcaption>A strict second pass ranks the merged pile before anything is handed over. · AI-generated illustration · The TechClout AI course</figcaption></figure>
+<p>Fetching wide produces a bigger pile, and not all of it deserves the model's attention. The reranker is the butler in the spine's animation: a stricter, slower second pass that reads the merged candidates properly and sorts them before delivery. The first search can be sloppy and fast because the reranker is neither.</p>
+<p>The reranker reads the question and each candidate together and scores how well they actually fit, not just how near their coordinates sit or how many words they share. The top few survive; the rest are set face-down. Rank strict is what turns a wide fetch from a flood into a hand-over.</p>
+</div>
+<div class='sec'>
+<div class='sechead'><span class='num'>04</span><h2>Rewrite the question first</h2></div>
+<figure><img src='note_imgs/l46_rewrite.png' alt="A pencil hovering over a crumpled, heavily creased draft page on a dark wooden desk, a clean short card of cream paper lying ready beside it" loading='lazy'>
+<figcaption>The question is rewritten before the hunt: shorter, clearer, search-friendly. · AI-generated illustration · The TechClout AI course</figcaption></figure>
+<p>Real users type bad questions. They ramble, they carry context in their heads that never reaches the page, they use words the documents never use. Before the dogs are sent out, the question gets rewritten: shortened, made self-contained, with the aliases a search might need added alongside.</p>
+<p>In the spine's animation the rewritten question is what the dogs actually receive. In the build this is one line of work: take the question as asked, write the version a searcher would want, and run the search on the rewrite. Lesson 45's grade card is the evidence for whether it helped.</p>
+</div>
+<div class='sec'>
+<div class='sechead'><span class='num'>05</span><h2>When long context wins</h2></div>
+<figure><img src='note_imgs/l46_long.png' alt="A very long printed paper feed unrolled across a dark wooden desk, spilling off all three edges onto the floor, one hand at the centre pressing down a single small cream card on the last clear patch of desk" loading='lazy'>
+<figcaption>The very long table reaches the model and eats its attention; one small card keeps its place. · AI-generated illustration · The TechClout AI course</figcaption></figure>
+<p>Modern models can swallow enormous prompts, which raises the honest question: why retrieve at all? Stuff the whole filing cabinet into one long prompt and the model can read everything. Sometimes that genuinely wins: a single document, a question that spans all of it, no reason to pay for fetching machinery.</p>
+<p>But the spine's animation shows the cost. The very long table reaches the model and visibly eats its attention: the middle of a long prompt gets read loosely, details slip, and the model has more room to drift. Long context is a tool with a price, not a free upgrade. The craft is knowing which questions are one-long-document questions and which are fetch-and-rank questions.</p>
+</div>
+<div class='sec'>
+<div class='sechead'><span class='num'>06</span><h2>The build: run both searches side by side</h2></div>
+<figure><img src='note_imgs/l46_build.png' alt="Hands typing on an open laptop at a dark wooden desk, a wooden card index box with one drawer open and a sheet of graph paper dotted with brass map pins beside it, a blank tally card and pencil between them" loading='lazy'>
+<figcaption>Keyword and dense, the same three questions, the tally card keeping the score. · AI-generated illustration · The TechClout AI course</figcaption></figure>
+<p>The spine's build makes the comparison real. Run keyword search and dense retrieval side by side on the same three questions, merge and rerank, and log which combination found the right page most often.</p>
+<p>Give the build forty-five minutes. The three questions come from lesson 45's grade card, so the baseline is already graded and the upgrade has something to beat. Each run gets its verdict by hand, right page or not, and the tally card decides: keyword alone, dense alone, or the two together.</p>
+</div>
+<div class='sec'>
+<div class='sechead'><span class='num'>07</span><h2>Build 46: the fetch log card</h2></div>
+
+<div class='tm'><div class='walktitle'>The spine's build step, verbatim</div>
+<div class='filebox'><pre>run keyword search and dense
+retrieval side by side on the
+same three questions, merge
+and rerank, and log which
+combination found the right
+page most often.
+(45 minutes)</pre></div></div>
+<p>Same questions, two searches, one merged and reranked pile. The card below holds the record: the questions, what each search returned, how the merge went, and the tally's verdict.</p>
+
+<div class='demo'>
+<div class='walktitle'>The fetch log card, playable</div>
+<div class='walkdesc'>Enter the questions, the keyword fetch, the dense fetch, the merge and the tally. Press build and the card is formatted, dated and ready to pin. The worked example shows the shape; yours should carry your own searches and verdicts.</div>
+<div class='qinrow'><span class='qlab'>the questions</span><input id='ea' class='qin' placeholder="the three questions, re-run from the grade card"></div>
+<div class='qinrow'><span class='qlab'>the keyword fetch</span><input id='eb' class='qin' placeholder="what exact-word matching returned"></div>
+<div class='qinrow'><span class='qlab'>the dense fetch</span><input id='ec' class='qin' placeholder="what the meaning map returned"></div>
+<div class='qinrow'><span class='qlab'>the merge</span><input id='ed' class='qin' placeholder="how the lists merged and reranked"></div>
+<div class='qinrow'><span class='qlab'>the tally</span><input id='ee' class='qin' placeholder="which combination found the right page most often"></div>
+<button class='posb' onclick='buildNote()'>BUILD THE FETCH LOG CARD</button>
+<button class='resetb' onclick='fillExample()'>SHOW A WORKED CARD</button>
+<div class='filebox' id='notebox'><pre>the card waits for the questions, the keyword fetch, the dense fetch, the merge and the tally, then press build</pre></div>
+<div class='buildstatus' id='notestatus'></div>
+</div>
+
+<p>One caution the tally teaches: the winning combination on nine runs is a small sample. Log the wins, keep the tally card, and keep grading new questions by hand as they come, because a fetcher that quietly stopped being right is the failure no dashboard catches.</p>
+
+</div>
+<div class='sec'>
+<div class='sechead'><span class='num'>08</span><h2>Where this lands</h2></div>
+<figure><img src='note_imgs/l47_teaser.png' alt="Two arched doorways seen from a dark hallway: beyond the left one a small study with a wooden desk, a closed textbook under a brass lamp and an open notebook; beyond the right one a small home gym with cast-iron dumbbells and a folded towel on a wooden bench" loading='lazy'>
+<figcaption>Next lesson: facts come from the textbook, habits from the gym. Facts or habits? · AI-generated illustration · The TechClout AI course</figcaption></figure>
+<p>The fetch is now wide, ranked and logged, and the tally knows which combination earns the hand-over. Lesson 47 asks a different question entirely: new facts or new habits? RAG teaches facts, fine-tuning teaches habits, and the one-page decision that separates them is the build.</p>
+<p>Pin the fetch log card beside the retrieval grade card. Then open lesson 47, because FixMyHome's knowledge now has a proper front door, and the next question is whether some of what it needs should live inside the model instead.</p>
+</div>
+
+<div class='btnrow'><a class='btn' href='../ai-engineering.html'>Back to the course</a></div>
+</div>
+<script>
+var MO = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+function esc(s){
+ return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+}
+function dateline(){
+ var d = new Date();
+ return d.getDate() + ' ' + MO[d.getMonth()] + ' ' + d.getFullYear();
+}
+function buildNote(){
+ var f = ['ea','eb','ec','ed','ee'].map(function(id){ return document.getElementById(id).value.trim(); });
+ if (f.some(function(v){ return !v; })){
+  document.getElementById('notestatus').textContent = 'all five fields need an answer: the questions, the keyword fetch, the dense fetch, the merge and the tally';
+  return;
+ }
+ var t = 'PROJECT CARD · THE FETCH LOG · ' + dateline() + '\n';
+ t += '  the questions .. ' + esc(f[0]) + '\n';
+ t += '  the keyword .... ' + esc(f[1]) + '\n';
+ t += '  the dense ...... ' + esc(f[2]) + '\n';
+ t += '  the merge ...... ' + esc(f[3]) + '\n';
+ t += '  the tally ...... ' + esc(f[4]) + '\n';
+ t += '  fetch wide, rank strict';
+ document.getElementById('notebox').innerHTML = '<pre>' + t + '</pre>';
+ document.getElementById('notestatus').textContent = 'card built: pin it beside the retrieval grade card; the fetch log is on record';
+}
+function fillExample(){
+ document.getElementById('ea').value = "the questions: the same three retrieval questions from the grade card, re-run on the chunk store";
+ document.getElementById('eb').value = "the keyword fetch: exact-word hits, strong on section numbers, blind to paraphrases";
+ document.getElementById('ec').value = "the dense fetch: meaning-matched cards, caught paraphrases, missed one exact clause";
+ document.getElementById('ed').value = "the merge: the two lists merged and reranked, the strict top three held back for the hand-over";
+ document.getElementById('ee').value = "the tally: after nine runs keyword and dense together found the right page most often, logged 3 Nov";
+ document.getElementById('notestatus').textContent = "this is the shape of a finished card, not yours: replace all five fields with your own searches and verdicts";
+}
+</script>
+<script>
+/* tutor dashboard door (3 Nov 2026) */
+(function(){var n=document.querySelector('.topnav nav');if(!n)return;fetch('/api/me',{cache:'no-store'}).then(function(r){return r.json()}).then(function(m){if(m&&m.ok&&m.is_admin&&!n.querySelector('.dashlink')){var a=document.createElement('a');a.href='/admin';a.className='dashlink';a.textContent='Dashboard';n.appendChild(a)}}).catch(function(){})})();
+</script></body>
+</html>

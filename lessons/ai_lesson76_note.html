@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang='en'>
+<head>
+<meta charset='utf-8'>
+<meta name='viewport' content='width=device-width, initial-scale=1'>
+<meta name='description' content="Lesson 76 of the TechClout AI Engineering course: watch it. Observability is the black-box recorder: traces capture every step so failures explain themselves, guardrails stand at both doors, and the build turns on tracing for every FixMyHome run with one span per stage, breaks something on purpose, and finds the broken span in the trace.">
+<title>Watch it · TechClout</title>
+<style>
+:root{--bg:#0a1626;--panel:#0f2033;--ink:#f4fbff;--muted:#9dbdd4;--faint:#6d93ab;--cyan:#2cc3ea;--cyan2:#7fdcf5;--line:rgba(124,220,245,.16);--on:#0b1b31}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font-family:-apple-system,'Segoe UI','Trebuchet MS',Verdana,sans-serif;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+.topnav{position:sticky;top:0;z-index:10;background:rgba(10,22,38,.94);border-bottom:1px solid rgba(124,220,245,.12)}
+.topnav .in{max-width:1080px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;padding:18px 24px}
+.brand{font-weight:800;font-size:17px;color:var(--ink);text-decoration:none;letter-spacing:.02em}
+.brand i{display:inline-block;width:10px;height:10px;border-radius:3px;background:var(--cyan);margin-right:9px}
+.topnav nav a{color:var(--muted);font-size:14px;font-weight:600;text-decoration:none;margin-left:24px}
+.topnav nav a:hover{color:var(--cyan2)}
+a:focus-visible{outline:2px solid var(--cyan2);outline-offset:3px;border-radius:6px}
+.hero{padding:56px 0 34px}
+.main{max-width:900px;margin:0 auto;padding:0 24px 70px}
+.k{font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--cyan)}
+h1.title{font-size:clamp(26px,4.4vw,38px);line-height:1.15;font-weight:800;letter-spacing:-.02em;margin:12px 0 22px;max-width:820px}
+.lead{font-size:17px;color:var(--muted);line-height:1.6;max-width:720px}
+.sec{margin-top:56px}
+.sechead{display:flex;align-items:baseline;gap:14px;margin-bottom:18px}
+.sechead .num{font-size:13px;font-weight:800;color:var(--cyan);letter-spacing:.08em}
+.sechead h2{font-size:24px;font-weight:800;letter-spacing:-.01em}
+.sec p{font-size:16px;color:var(--muted);line-height:1.7;max-width:720px;margin:0 0 16px}
+.sec p code,.sec li code{font-family:'SF Mono',Menlo,Consolas,monospace;font-size:14px;background:#0c1c30;color:var(--cyan2);padding:2px 7px;border-radius:6px;border:1px solid rgba(124,220,245,.18)}
+.sec li{font-size:16px;color:var(--muted);line-height:1.7;margin:0 0 12px;max-width:720px}
+.sec ol{padding-left:22px}
+.sec strong{color:var(--ink);font-weight:700}
+.sec a{color:var(--cyan2);text-decoration:underline}
+figure{margin:20px 0}
+figure img{width:100%;border-radius:14px;display:block;border:1px solid rgba(124,220,245,.14)}
+figcaption{font-size:12.5px;color:var(--faint);margin-top:8px;line-height:1.5}
+.tm{background:#08111f;border:1px solid rgba(124,220,245,.28);border-radius:14px;padding:18px 18px 14px;margin:8px 0 18px;max-width:760px}
+.filebox{font-family:'SF Mono',Menlo,Consolas,monospace;font-size:13.5px;color:#bfeaf6;background:#050b14;border-radius:10px;padding:14px;min-height:96px;line-height:1.7;white-space:pre-wrap;border:1px solid rgba(124,220,245,.12)}
+.walktitle{font-size:15px;font-weight:800;color:var(--cyan2);margin-bottom:6px}
+.walkdesc{font-size:14.5px;color:var(--muted);line-height:1.6}
+.btnrow{display:flex;gap:14px;margin-top:30px;flex-wrap:wrap}
+.btn{font-size:15px;font-weight:800;color:var(--on);background:var(--cyan);padding:14px 26px;border-radius:12px;text-decoration:none}
+.btn:hover{background:var(--cyan2)}
+.btn.ghost{background:#12263f;color:var(--cyan2);border:1px solid rgba(124,220,245,.28)}
+.f{margin-top:30px;font-size:12.5px;color:var(--faint);line-height:1.6}
+@media(max-width:560px){.hero{padding:40px 0 24px}}
+.demo{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:22px;margin-top:14px}
+.posb{font-size:13.5px;font-weight:800;color:var(--on);background:var(--cyan);border:none;border-radius:10px;padding:11px 16px;cursor:pointer;font-family:inherit;margin:4px 8px 4px 0}
+.posb:hover{background:var(--cyan2)}
+.resetb{font-size:13.5px;font-weight:800;color:var(--cyan2);background:#12263f;border:1px solid rgba(124,220,245,.28);border-radius:10px;padding:11px 16px;cursor:pointer;font-family:inherit;margin:4px 8px 4px 0}
+.resetb:hover{background:#16304f}
+.buildstatus{margin-top:12px;font-size:14px;color:var(--cyan2);min-height:22px;line-height:1.5}
+.qinrow{display:flex;gap:10px;align-items:center;margin-top:10px}
+.qlab{font-size:13px;font-weight:800;color:var(--cyan);white-space:nowrap;width:230px}
+.qin{flex:1;font-size:14px;padding:11px 12px;background:#050b14;color:var(--ink);border:1px solid rgba(124,220,245,.28);border-radius:10px;font-family:inherit;min-width:0}
+.qin:focus{outline:2px solid var(--cyan2);outline-offset:2px}
+@media(max-width:640px){.qinrow{flex-direction:column;align-items:stretch}.qlab{width:auto}}
+/* earn strip (3 Nov 2026) */
+
+</style>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+</head>
+
+<div class='topnav'><div class='in'><a class='brand' href='/index.html'><img class='brandlogo' src='/img/logo_dark_header.png' alt='TechClout' style='height:min(30px,6vw);width:auto;display:block'></a><nav><a href='../courses.html'>Courses</a><a href='../library.html'>Library</a></nav></div></div>
+<div class='hero'><div class='wrap'>
+<p class='k'>Lesson 76 lecture note · AI Engineering · FixMyHome</p>
+<h1 class='title'>Watch it</h1>
+<p class='lead'>Lesson 76 puts the black-box recorder under the app. Observability is the habit of instrumenting every step so a failure explains itself instead of being guessed at, and guardrails stand at both doors. The build turns on tracing for every FixMyHome run, one span per stage, then breaks something on purpose and finds the broken span in the trace.</p>
+</div></div>
+<div class='main'>
+<div class='sec'>
+<div class='sechead'><span class='num'>01</span><h2>The black-box recorder</h2></div>
+<figure><img src='note_imgs/l76_teaser.png' alt="A small orange flight data recorder box with brushed brass fittings and a stubby antenna lying on its side on a dark desk beside a tightly rolled paper chart tied with cotton string, a lamp above" loading='lazy'>
+<figcaption>Every flight ends with the recorder on the desk. · AI-generated illustration · The TechClout AI course</figcaption></figure>
+<p>Planes carry a flight recorder for one reason: when something goes wrong, the tape says exactly what happened, in order, with timings. Nobody reconstructs a crash from memory. Software earns the same privilege with observability (the practice of instrumenting a system so its behaviour can be read from the outside after the fact).</p>
+<p>The crate from lesson 75 now flies. Lesson 76 screws the recorder underneath it, so that every run leaves a tape behind.</p>
+</div>
+<div class='sec'>
+<div class='sechead'><span class='num'>02</span><h2>The recorder screws under the app</h2></div>
+<figure><img src='note_imgs/l76_recorder.png' alt="A small orange flight data recorder box with brushed brass fittings bolted flat against the underside of a sturdy wooden shelf, a tiny brass screwdriver lying on the desk below, a lamp above" loading='lazy'>
+<figcaption>The recorder bolted under the app, out of the way, always on. · AI-generated illustration · The TechClout AI course</figcaption></figure>
+<p>Instrumentation belongs under the floorboards: it watches everything and gets in nobody's way. The unit of recording is the trace, and its parts are spans: a span (one timed step inside a run, with a start, an end and whatever that step read or wrote) is one paragraph of the tape. A whole run is the stack of its spans.</p>
+<p>Without traces, a failure is an argument. With them, a failure is a reading exercise, and arguments cost more than screws.</p>
+</div>
+<div class='sec'>
+<div class='sechead'><span class='num'>03</span><h2>Failures explain themselves</h2></div>
+<figure><img src='note_imgs/l76_replay.png' alt="A strip of photographic film frames laid in a row on a dark desk, a brass magnifying glass resting over one early frame and a brass pin with a bright red glass head marking a frame near the end, a lamp above" loading='lazy'>
+<figcaption>The run replayed frame by frame; the culprit carries the red pin. · AI-generated illustration · The TechClout AI course</figcaption></figure>
+<p>The spine's words on screen say it: FAILURES EXPLAIN THEMSELVES. When a run fails, you open its trace and read it back frame by frame: intake, retrieval, drafting, judge. Somewhere along the strip one frame is wrong, and the magnifier finds it. The red pin marks the culprit stage, and no one had to guess.</p>
+<p>This is the evals discipline from module 14 pointed at live failures instead of test sets: the same habit of asking what happened, in what order, with what evidence.</p>
+</div>
+<div class='sec'>
+<div class='sechead'><span class='num'>04</span><h2>Guardrails at both doors</h2></div>
+<figure><img src='note_imgs/l76_doors.png' alt="A short queue of blank ivory envelopes on a dark desk approaching a small brass gate arch, with a small brass hand-stamp resting on a dark ink pad at the far end, a lamp above" loading='lazy'>
+<figcaption>A bouncer at the entrance, a stamp at the exit. · AI-generated illustration · The TechClout AI course</figcaption></figure>
+<p>The recorder explains failures; guardrails prevent the obvious ones. At the entrance stands the bouncer: an input filter that checks what arrives before the model reads it, the same filter lesson 57 taught. At the exit stands the spellchecker: an output guard that checks what leaves before the user sees it.</p>
+<p>Two doors, two checks, and every run passes through both. The envelopes queue politely at the gate, and nothing unstamped leaves the desk.</p>
+</div>
+<div class='sec'>
+<div class='sechead'><span class='num'>05</span><h2>The build: one span per stage</h2></div>
+<figure><img src='note_imgs/l76_spans.png' alt="A long strip of plain paper tape unrolled across a dark desk with four small brass pocket stopwatches lying along it at even intervals, one per segment, a lamp above" loading='lazy'>
+<figcaption>Four stopwatches, one per stage: the run as a strip of spans. · AI-generated illustration · The TechClout AI course</figcaption></figure>
+<p>The spine's build: turn on tracing for every FixMyHome run, one span per stage: intake, retrieval, drafting, judge. Then break something on purpose, and find the broken span in the trace. The four stopwatches on the tape are the four stages; each one times its own stretch and records what passed through.</p>
+<p>Breaking it on purpose is the point. A trace that has only ever recorded success proves nothing; you trust a recorder you have watched catch a real failure. This extends the observability layer of the five-layer design spine and the guardrails from lesson 57.</p>
+</div>
+<div class='sec'>
+<div class='sechead'><span class='num'>06</span><h2>Build 76: the broken span</h2></div>
+
+<div class='tm'><div class='walktitle'>The spine's build step, verbatim</div>
+<div class='filebox'><pre>turn on tracing for
+every FixMyHome run
+(one span per stage:
+intake, retrieval,
+drafting, judge), break
+something on purpose,
+and find the broken span
+in the trace.
+(45 minutes)</pre></div></div>
+<p>Instrument, break, find. The card below is the record: the spans, the break, the trace, the culprit and the verdict.</p>
+
+<div class='demo'>
+<div class='walktitle'>The broken span, playable</div>
+<div class='walkdesc'>Enter the spans, the break, the trace, the culprit and the verdict. Press build and the log is formatted, dated and ready to file. The worked example shows one broken run; yours should carry your own four spans and your own deliberately broken step.</div>
+<div class='qinrow'><span class='qlab'>the spans</span><input id='ea' class='qin' placeholder="the four spans now recorded on every run"></div>
+<div class='qinrow'><span class='qlab'>the break</span><input id='eb' class='qin' placeholder="what you broke on purpose"></div>
+<div class='qinrow'><span class='qlab'>the trace</span><input id='ec' class='qin' placeholder="what the trace showed when the run failed"></div>
+<div class='qinrow'><span class='qlab'>the culprit</span><input id='ed' class='qin' placeholder="which span carried the failure"></div>
+<div class='qinrow'><span class='qlab'>the verdict</span><input id='ee' class='qin' placeholder="is the broken span on the record"></div>
+<button class='posb' onclick='buildNote()'>BUILD THE BROKEN SPAN</button>
+<button class='resetb' onclick='fillExample()'>SHOW A WORKED RUN</button>
+<div class='filebox' id='notebox'><pre>the log waits for the spans, the break, the trace, the culprit and the verdict, then press build</pre></div>
+<div class='buildstatus' id='notestatus'></div>
+</div>
+
+</div>
+<div class='sec'>
+<div class='sechead'><span class='num'>07</span><h2>Where this lands</h2></div>
+<figure><img src='note_imgs/l77_teaser.png' alt="A closed wooden crate with brass corner brackets on a dark desk, a neat dark fabric bow tied around its middle, beside a small brass signpost on a round base holding a single blank enamel plate, a lamp above" loading='lazy'>
+<figcaption>Next lesson: the link is the launch. · AI-generated illustration · The TechClout AI course</figcaption></figure>
+<p>Lesson 76 bolted the recorder under the crate and proved it catches real failures. Lesson 77 ships: the app wraps in an API, deploys to a public address, and one real user gets the link.</p>
+<p>File the broken span beside the first crate. Then open lesson 77: the link is the launch.</p>
+</div>
+
+<div class='btnrow'><a class='btn' href='../ai-engineering.html'>Back to the course</a></div>
+</div>
+<script>
+var MO = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+function esc(s){
+ return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+}
+function dateline(){
+ var d = new Date();
+ return d.getDate() + ' ' + MO[d.getMonth()] + ' ' + d.getFullYear();
+}
+function buildNote(){
+ var f = ['ea','eb','ec','ed','ee'].map(function(id){ return document.getElementById(id).value.trim(); });
+ if (f.some(function(v){ return !v; })){
+  document.getElementById('notestatus').textContent = 'all five fields need an answer: the spans, the break, the trace, the culprit and the verdict';
+  return;
+ }
+ var t = 'PROJECT CARD · THE BROKEN SPAN · ' + dateline() + '\n';
+ t += '  the spans ..... ' + esc(f[0]) + '\n';
+ t += '  the break ..... ' + esc(f[1]) + '\n';
+ t += '  the trace ..... ' + esc(f[2]) + '\n';
+ t += '  the culprit ... ' + esc(f[3]) + '\n';
+ t += '  the verdict ... ' + esc(f[4]) + '\n';
+ t += '  the broken span found in the trace; failures explain themselves';
+ document.getElementById('notebox').innerHTML = '<pre>' + t + '</pre>';
+ document.getElementById('notestatus').textContent = 'tracing on, one span per stage; the deliberate failure was caught on the tape';
+}
+function fillExample(){
+ document.getElementById('ea').value = "the spans: intake, retrieval, drafting, judge; one timed span per stage on every run";
+ document.getElementById('eb').value = "the break: the retrieval stage pointed at an empty index, on purpose";
+ document.getElementById('ec').value = "the trace: the run failed; the tape showed three healthy spans and one empty one";
+ document.getElementById('ed').value = "the culprit: retrieval, carrying the failure and the red pin";
+ document.getElementById('ee').value = "the verdict: the broken span is on the record; the recorder caught what memory could not";
+ document.getElementById('notestatus').textContent = "this is the shape of a finished run, not yours: replace all five fields with your own spans, break and verdict";
+}
+</script>
+<script>
+/* tutor dashboard door (3 Nov 2026) */
+(function(){var n=document.querySelector('.topnav nav');if(!n)return;fetch('/api/me',{cache:'no-store'}).then(function(r){return r.json()}).then(function(m){if(m&&m.ok&&m.is_admin&&!n.querySelector('.dashlink')){var a=document.createElement('a');a.href='/admin';a.className='dashlink';a.textContent='Dashboard';n.appendChild(a)}}).catch(function(){})})();
+</script></body>
+</html>
+
+
+
+
+
+

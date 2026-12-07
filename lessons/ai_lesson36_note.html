@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang='en'>
+<head>
+<meta charset='utf-8'>
+<meta name='viewport' content='width=device-width, initial-scale=1'>
+<meta name='description' content="Lesson 36 of the TechClout AI Engineering course: no more 2+2, where exact answers still tick, where judgement begins, and how a rubric turns shades into gradable bands, with a feel-grade build on the ten logged answers.">
+<title>No more 2+2: when there is no single right answer · TechClout</title>
+<style>
+:root{--bg:#0a1626;--panel:#0f2033;--ink:#f4fbff;--muted:#9dbdd4;--faint:#6d93ab;--cyan:#2cc3ea;--cyan2:#7fdcf5;--line:rgba(124,220,245,.16);--on:#0b1b31}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font-family:Tahoma,'Segoe UI',Verdana,sans-serif;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+.topnav{position:sticky;top:0;z-index:10;background:rgba(10,22,38,.94);border-bottom:1px solid rgba(124,220,245,.12)}
+.topnav .in{max-width:1080px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;padding:18px 24px}
+.brand{font-weight:800;font-size:17px;color:var(--ink);text-decoration:none;letter-spacing:.02em}
+.brand i{display:inline-block;width:10px;height:10px;border-radius:3px;background:var(--cyan);margin-right:9px}
+.topnav nav a{color:var(--muted);font-size:14px;font-weight:600;text-decoration:none;margin-left:24px}
+.topnav nav a:hover{color:var(--cyan2)}
+a:focus-visible{outline:2px solid var(--cyan2);outline-offset:3px;border-radius:6px}
+.hero{padding:56px 0 34px}
+.main{max-width:900px;margin:0 auto;padding:0 24px 70px}
+.k{font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--cyan)}
+h1.title{font-size:clamp(26px,4.4vw,38px);line-height:1.15;font-weight:800;letter-spacing:-.02em;margin:12px 0 22px;max-width:820px}
+.lead{font-size:17px;color:var(--muted);line-height:1.6;max-width:720px}
+.sec{margin-top:56px}
+.sechead{display:flex;align-items:baseline;gap:14px;margin-bottom:18px}
+.sechead .num{font-size:13px;font-weight:800;color:var(--cyan);letter-spacing:.08em}
+.sechead h2{font-size:24px;font-weight:800;letter-spacing:-.01em}
+.sec p{font-size:16px;color:var(--muted);line-height:1.7;max-width:720px;margin:0 0 16px}
+.sec p code,.sec li code{font-family:'SF Mono',Menlo,Consolas,monospace;font-size:14px;background:#0c1c30;color:var(--cyan2);padding:2px 7px;border-radius:6px;border:1px solid rgba(124,220,245,.18)}
+.sec li{font-size:16px;color:var(--muted);line-height:1.7;margin:0 0 12px;max-width:720px}
+.sec ol{padding-left:22px}
+.sec strong{color:var(--ink);font-weight:700}
+.sec a{color:var(--cyan2);text-decoration:underline}
+figure{margin:20px 0}
+figure img{width:100%;border-radius:14px;display:block;border:1px solid rgba(124,220,245,.14)}
+figcaption{font-size:12.5px;color:var(--faint);margin-top:8px;line-height:1.5}
+.tm{background:#08111f;border:1px solid rgba(124,220,245,.28);border-radius:14px;padding:18px 18px 14px;margin:8px 0 18px;max-width:760px}
+.filebox{font-family:'SF Mono',Menlo,Consolas,monospace;font-size:13.5px;color:#bfeaf6;background:#050b14;border-radius:10px;padding:14px;min-height:96px;line-height:1.7;white-space:pre-wrap;border:1px solid rgba(124,220,245,.12)}
+.walktitle{font-size:15px;font-weight:800;color:var(--cyan2);margin-bottom:6px}
+.walkdesc{font-size:14.5px;color:var(--muted);line-height:1.6}
+.btnrow{display:flex;gap:14px;margin-top:30px;flex-wrap:wrap}
+.btn{font-size:15px;font-weight:800;color:var(--on);background:var(--cyan);padding:14px 26px;border-radius:12px;text-decoration:none}
+.btn:hover{background:var(--cyan2)}
+.btn.ghost{background:#12263f;color:var(--cyan2);border:1px solid rgba(124,220,245,.28)}
+.f{margin-top:30px;font-size:12.5px;color:var(--faint);line-height:1.6}
+@media(max-width:560px){.hero{padding:40px 0 24px}}
+.demo{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:22px;margin-top:14px}
+.posb{font-size:13.5px;font-weight:800;color:var(--on);background:var(--cyan);border:none;border-radius:10px;padding:11px 16px;cursor:pointer;font-family:inherit;margin:4px 8px 4px 0}
+.posb:hover{background:var(--cyan2)}
+.resetb{font-size:13.5px;font-weight:800;color:var(--cyan2);background:#12263f;border:1px solid rgba(124,220,245,.28);border-radius:10px;padding:11px 16px;cursor:pointer;font-family:inherit;margin:4px 8px 4px 0}
+.resetb:hover{background:#16304f}
+.buildstatus{margin-top:12px;font-size:14px;color:var(--cyan2);min-height:22px;line-height:1.5}
+.qinrow{display:flex;gap:10px;align-items:center;margin-top:10px}
+.qlab{font-size:13px;font-weight:800;color:var(--cyan);white-space:nowrap;width:230px}
+.qin{flex:1;font-size:14px;padding:11px 12px;background:#050b14;color:var(--ink);border:1px solid rgba(124,220,245,.28);border-radius:10px;font-family:inherit;min-width:0}
+.qin:focus{outline:2px solid var(--cyan2);outline-offset:2px}
+@media(max-width:640px){.qinrow{flex-direction:column;align-items:stretch}.qlab{width:auto}}
+
+.backbtn{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border:1px solid rgba(124,220,245,.25);border-radius:8px;color:var(--cyan2);font-size:16px;text-decoration:none;flex:none}.backbtn:hover{background:rgba(124,220,245,.08)}.burger{display:none;cursor:pointer;padding:8px 6px;border:1px solid rgba(124,220,245,.25);border-radius:8px;flex:none}.burger span{display:block;width:20px;height:2px;background:var(--cyan2);margin:3px 0;border-radius:2px}#nv{display:none}@media(max-width:560px){.topnav .in{flex-wrap:wrap}.burger{display:block}.topnav nav{display:none;flex-direction:column;align-items:stretch;width:100%;margin-top:12px;padding:6px;background:var(--panel);border:1px solid var(--line);border-radius:10px}.topnav nav a{display:block;margin:0;padding:10px 12px;border-radius:8px;font-size:15px}}#nv:checked ~ nav{display:flex}</style>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon.ico" sizes="32x32"><link rel="apple-touch-icon" href="/apple-touch-icon.png"></head>
+
+<body>
+<div class='topnav'><div class='in'><a class='backbtn' href='#' aria-label='Go back' onclick='if(document.referrer&&document.referrer.indexOf("techclout")>-1){history.back()}else{location.href="../index.html"};return false'>&larr;</a><a class='brand' href='/index.html'><img class='brandlogo' src='/img/logo_dark_header.png' alt='TechClout' style='height:min(30px,6vw);width:auto;display:block'></a><input type='checkbox' id='nv'><label class='burger' for='nv' aria-label='Open menu'><span></span><span></span><span></span><span></span></label><nav><a href='../courses.html'>Courses</a><a href='../library.html'>Library</a></nav></div></div>
+
+<div class='hero'><div class='wrap'>
+<p class='k'>Lesson 36 lecture note · AI Engineering · FixMyHome</p>
+<h1 class='title'>No more 2+2: when there is no single right answer</h1>
+<p class='lead'>Every grade so far had a right answer hiding in it. Today the right answers run out. A maths worksheet still ticks green, but an essay melts into fog and the ruler gives up. The fix is not a better ruler, it is a rubric: three bands written down before you grade, so shades become gradable. The build grades the ten answers you logged in lesson 25 by feel alone and keeps them unmarked, the before-picture for lesson 37's rubric.</p>
+</div></div>
+<div class='main'>
+<div class='sec'>
+<div class='sechead'><span class='num'>01</span><h2>No more 2+2</h2></div>
+<figure><img src='note_imgs/l36_teaser.png' alt="A printed worksheet covered with small green tick marks beside a page hidden behind frosted glass that blurs its contents, and a plain card divided by two lines into three empty bands, a steel ruler resting beside it" loading='lazy'>
+<figcaption>The worksheet, the fog and the ruler that gives up: three objects, one problem. · AI-generated illustration · The TechClout AI course</figcaption></figure>
+<p>Every grade you have given so far had a right answer hiding in it: the accuracy chart, the retrieval hits, the sentiment stamp. Today the worksheet runs out. The machine's output is no longer a number to compare but a shade to judge, and a shade cannot be ticked. The screen's words are shades need rubrics, and a rubric is a ruler for shades: three bands, written down, so that two people grading the same answer land close together.</p><p>The three objects on the bench are the whole lesson. The worksheet ticks green because exact answers grade themselves. The fogged page is the essay whose quality is real but unmeasurable. The banded card is the rubric, the tool that turns the fog into gradable bands. Build the picture, then take the tools in order.</p>
+</div>
+<div class='sec'>
+<div class='sechead'><span class='num'>02</span><h2>The worksheet still ticks: where right answers live</h2></div>
+<figure><img src='note_imgs/l36_ticks.png' alt="A printed worksheet lying flat on a dark workbench, densely covered with small green tick marks in neat columns, a green ballpoint pen resting beside it under a desk lamp" loading='lazy'>
+<figcaption>Beat one: exact answers still tick green. · AI-generated illustration · The TechClout AI course</figcaption></figure>
+<p>Some tasks never left school. If the question has one right answer, grading is arithmetic: extraction asks which tenant and what date, classification asks which pile, and the maths problems tick themselves. These were the jobs the old machines in lesson 34 were built for, and their grades are still honest numbers.</p><p>FixMyHome keeps a whole shelf of tickable questions: how many leaks were reported in October, which property, was the reply sent inside the deadline. When you can restate a fuzzy question as one of these, do it; every tickable question you carve out of a judgement problem is a grade you never have to argue about.</p>
+</div>
+<div class='sec'>
+<div class='sechead'><span class='num'>03</span><h2>The essay melts into fog</h2></div>
+<figure><img src='note_imgs/l36_fog.png' alt="A printed page lying under a pane of frosted glass on a dark workbench, its contents blurred beyond reading into soft grey fog, a desk lamp at the edge of the frame" loading='lazy'>
+<figcaption>Beat two: the open-ended answer has quality but no measure. · AI-generated illustration · The TechClout AI course</figcaption></figure>
+<p>Then the answer is a paragraph. Is the fix advice good? Is the summary fair to the tenant? These questions have no single right answer, only better and worse, and the page under the frosted glass is the honest picture: the words are all there, and nothing on the page tells you whether they are right.</p><p>Worse, there are many good answers and many bad ones, and they do not sort by length, politeness or confidence. Two summaries can share every fact and differ in fairness; two replies can be equally helpful in different words. The fog is not a missing document, it is the true shape of an open-ended answer.</p>
+</div>
+<div class='sec'>
+<div class='sechead'><span class='num'>04</span><h2>The ruler gives up</h2></div>
+<figure><img src='note_imgs/l36_ruler.png' alt="A hand sliding a steel ruler across a frosted-glass page on a dark workbench, the ruler measuring nothing it can read" loading='lazy'>
+<figcaption>The ruler measures length, not quality; it gives up. · AI-generated illustration · The TechClout AI course</figcaption></figure>
+<p>The first instinct is to reach for a proxy: grade by word count, by politeness, by how confident the answer sounds. Lesson 25 already showed where confidence lands, and the proxy rulers fail the same way. A machine can write a long, polite, confident answer to the wrong question, and every proxy on the bench will tick it.</p><p>So the ruler gives up, and that is the lesson's turning point: quality has no direct measure, and pretending otherwise produces numbers that lie. What survives is judgement, and unaided judgement has its own failure, drift: the same person grades the same answer differently on Tuesday. The next section is the fix for that.</p>
+</div>
+<div class='sec'>
+<div class='sechead'><span class='num'>05</span><h2>The rubric: three bands, and the fog resolves</h2></div>
+<figure><img src='note_imgs/l36_bands.png' alt="Two hands holding a plain cream card divided by two horizontal lines into three empty bands above a frosted-glass page, the bands lined up over the blur below" loading='lazy'>
+<figcaption>Beat three: the rubric lays out three bands and the fog resolves. · AI-generated illustration · The TechClout AI course</figcaption></figure>
+<p>A rubric is three bands written down before any answer is read: what the top band requires, what the bottom band means, and what separates the middle from both. With the card held over the page, the fog resolves: every answer lands in a band, and the band is the grade. Judgement is still doing the work, but it is now judgement against a fixed card, not a moving mood.</p><p>The quiet benefit is agreement. Two graders with the same rubric land on the same band far more often than two graders with only their feel, and the disagreement itself becomes information: when they split, the rubric line that divides them is the thing to sharpen. That is how production AI systems are actually evaluated, one band at a time.</p>
+</div>
+<div class='sec'>
+<div class='sechead'><span class='num'>06</span><h2>The build: grade the ten by feel</h2></div>
+<figure><img src='note_imgs/l36_build.png' alt="A hand lowering a printed page into the middle of three empty wooden trays on a dark workbench, ten printed pages in a loose row behind, a mug of tea and a pencil beside" loading='lazy'>
+<figcaption>Ten answers, three trays, one hand: the feel-grade. · AI-generated illustration · The TechClout AI course</figcaption></figure>
+<p>The spine's build reaches back to lesson 25. In your notebook, open the ten logged answers from build 25 and grade them by feel alone: three piles, pass, middle and fail, no criteria, no scores, no second pass. The three trays in the picture are the whole exercise; the hand is yours.</p><p>Give the build forty-five minutes and keep the grades unmarked, exactly as they fell. They are the before-picture for lesson 37's rubric, which will re-grade the same ten answers against written bands. The value of today's sheet is that nobody wrote the bands first; that is the difference the comparison will show.</p>
+</div>
+<div class='sec'>
+<div class='sechead'><span class='num'>07</span><h2>Build 36: the feel-grade card</h2></div>
+<div class='tm'><div class='walktitle'>The spine's build step, verbatim</div>
+<div class='filebox'><pre>grade the ten logged answers from L25
+by feel alone; keep the grades
+unmarked, they are the before-picture
+for L37's rubric.
+(45 minutes)</pre></div></div>
+<p>Ten answers, three piles, one rule: feel only. The card below holds the record: which answers you graded, where each pile landed, and the answer your judgement hesitated over.</p>
+
+<div class='demo'>
+<div class='walktitle'>The feel-grade card, playable</div>
+<div class='walkdesc'>Enter which ten answers you graded, what each pile caught, and the muddiest answer with your one line of doubt. Press build and the card is formatted, dated and ready to pin. The worked example shows the shape; yours should carry your own piles from the notebook.</div>
+<div class='qinrow'><span class='qlab'>the answers</span><input id='as' class='qin' placeholder="which logged answers you graded"></div>
+<div class='qinrow'><span class='qlab'>the pass pile</span><input id='p1' class='qin' placeholder="how many passed, and what they had in common"></div>
+<div class='qinrow'><span class='qlab'>the middle pile</span><input id='p2' class='qin' placeholder="how many sat in the middle, and why"></div>
+<div class='qinrow'><span class='qlab'>the fail pile</span><input id='p3' class='qin' placeholder="how many failed, and what sank them"></div>
+<div class='qinrow'><span class='qlab'>the muddiest</span><input id='md' class='qin' placeholder="the one answer you hesitated over, and your doubt"></div>
+<button class='posb' onclick='buildNote()'>BUILD THE FEEL-GRADE CARD</button>
+<button class='resetb' onclick='fillExample()'>SHOW A WORKED CARD</button>
+<div class='filebox' id='notebox'><pre>the card waits for the ten answers, the three piles and the muddiest, then press build</pre></div>
+<div class='buildstatus' id='notestatus'></div>
+</div>
+
+<p>Grade by feel and stop there: no criteria, no scores, no second pass. If every answer lands in one pile, your feel has not been tested; reread the two you were most sure about and ask what would move them. The point of today is the record, not the verdict.</p>
+</div>
+<div class='sec'>
+<div class='sechead'><span class='num'>08</span><h2>Where this lands</h2></div>
+<figure><img src='note_imgs/l37_teaser.png' alt="A long row of printed answer pages across a dark workbench, most bearing a single green tick mark, a flashlight beam resting on one ticked page while the rest sit in shadow" loading='lazy'>
+<figcaption>Next lesson: fast needs checking. · AI-generated illustration · The TechClout AI course</figcaption></figure>
+<p>You now hold the testing problem's first half: exact answers tick, shades need a card, and a rubric is judgement written down where it can be checked. Lesson 37 adds the judge. A human grader is accurate and slow; an AI judge is fast and needs supervision, and the beam in the picture is resting on the one tick the fast judge got wrong.</p><p>Pin the feel-grade card and keep it visible. In lesson 37 you will write the five-line rubric, re-grade the same ten answers against it, and circle every answer where feel and rubric disagree.</p>
+</div>
+<div class='btnrow'><a class='btn' href='../ai-engineering.html'>Back to the course</a></div>
+</div>
+<script>
+var MO = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+function esc(s){
+ return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+}
+function dateline(){
+ var d = new Date();
+ return d.getDate() + ' ' + MO[d.getMonth()] + ' ' + d.getFullYear();
+}
+function buildNote(){
+ var f = ['as','p1','p2','p3','md'].map(function(id){ return document.getElementById(id).value.trim(); });
+ if (f.some(function(v){ return !v; })){
+  document.getElementById('notestatus').textContent = 'all five fields need an answer: which answers, all three piles, and the muddiest';
+  return;
+ }
+ var t = 'PROJECT CARD · FEEL-GRADE SHEET · ' + dateline() + '\n';
+ t += '  the answers ..... ' + esc(f[0]) + '\n';
+ t += '  the pass pile ... ' + esc(f[1]) + '\n';
+ t += '  the middle pile . ' + esc(f[2]) + '\n';
+ t += '  the fail pile ... ' + esc(f[3]) + '\n';
+ t += '  the muddiest .... ' + esc(f[4]) + '\n';
+ t += '  feel first · the rubric comes in lesson 37';
+ document.getElementById('notebox').innerHTML = '<pre>' + t + '</pre>';
+ document.getElementById('notestatus').textContent = 'card built: keep it unmarked; it is the before-picture for lesson 37\u2019s rubric';
+}
+function fillExample(){
+ document.getElementById('as').value = "the ten logged answers from build 25";
+ document.getElementById('p1').value = "pass pile, 4 answers: each names the leak source and a next step";
+ document.getElementById('p2').value = "middle pile, 4 answers: useful, but each misses the cause";
+ document.getElementById('p3').value = "fail pile, 2 answers: confident, no evidence";
+ document.getElementById('md').value = "the muddiest: answer 7, sounds expert and checks nothing; my doubt was whether expert-sounding counts";
+ document.getElementById('notestatus').textContent = "this is the shape of a finished card, not yours: replace all five fields with your own piles from the notebook";
+}
+</script>
+<script>
+/* tutor dashboard door (3 Nov 2026) */
+(function(){var n=document.querySelector('.topnav nav');if(!n)return;fetch('/api/me',{cache:'no-store'}).then(function(r){return r.json()}).then(function(m){if(m&&m.ok&&m.is_admin&&!n.querySelector('.dashlink')){var a=document.createElement('a');a.href='/admin';a.className='dashlink';a.textContent='Dashboard';n.appendChild(a)}}).catch(function(){})})();
+</script></body>
+</html>

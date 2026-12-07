@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang='en'>
+<head>
+<meta charset='utf-8'>
+<meta name='viewport' content='width=device-width, initial-scale=1'>
+<meta name='description' content="Lesson 24 of the TechClout AI Engineering course: how a language model is born, from the river of books to the charm school, the knowledge cutoff, and the model interview build.">
+<title>Self-attention: every word asks every other word · TechClout</title>
+<style>
+:root{--bg:#0a1626;--panel:#0f2033;--ink:#f4fbff;--muted:#9dbdd4;--faint:#6d93ab;--cyan:#2cc3ea;--cyan2:#7fdcf5;--line:rgba(124,220,245,.16);--on:#0b1b31}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font-family:Tahoma,'Segoe UI',Verdana,sans-serif;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+.topnav{position:sticky;top:0;z-index:10;background:rgba(10,22,38,.94);border-bottom:1px solid rgba(124,220,245,.12)}
+.topnav .in{max-width:1080px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;padding:18px 24px}
+.brand{font-weight:800;font-size:17px;color:var(--ink);text-decoration:none;letter-spacing:.02em}
+.brand i{display:inline-block;width:10px;height:10px;border-radius:3px;background:var(--cyan);margin-right:9px}
+.topnav nav a{color:var(--muted);font-size:14px;font-weight:600;text-decoration:none;margin-left:24px}
+.topnav nav a:hover{color:var(--cyan2)}
+a:focus-visible{outline:2px solid var(--cyan2);outline-offset:3px;border-radius:6px}
+.hero{padding:56px 0 34px}
+.main{max-width:900px;margin:0 auto;padding:0 24px 70px}
+.k{font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--cyan)}
+h1.title{font-size:clamp(26px,4.4vw,38px);line-height:1.15;font-weight:800;letter-spacing:-.02em;margin:12px 0 22px;max-width:820px}
+.lead{font-size:17px;color:var(--muted);line-height:1.6;max-width:720px}
+.sec{margin-top:56px}
+.sechead{display:flex;align-items:baseline;gap:14px;margin-bottom:18px}
+.sechead .num{font-size:13px;font-weight:800;color:var(--cyan);letter-spacing:.08em}
+.sechead h2{font-size:24px;font-weight:800;letter-spacing:-.01em}
+.sec p{font-size:16px;color:var(--muted);line-height:1.7;max-width:720px;margin:0 0 16px}
+.sec p code,.sec li code{font-family:'SF Mono',Menlo,Consolas,monospace;font-size:14px;background:#0c1c30;color:var(--cyan2);padding:2px 7px;border-radius:6px;border:1px solid rgba(124,220,245,.18)}
+.sec li{font-size:16px;color:var(--muted);line-height:1.7;margin:0 0 12px;max-width:720px}
+.sec ol{padding-left:22px}
+.sec strong{color:var(--ink);font-weight:700}
+.sec a{color:var(--cyan2);text-decoration:underline}
+figure{margin:20px 0}
+figure img{width:100%;border-radius:14px;display:block;border:1px solid rgba(124,220,245,.14)}
+figcaption{font-size:12.5px;color:var(--faint);margin-top:8px;line-height:1.5}
+.tm{background:#08111f;border:1px solid rgba(124,220,245,.28);border-radius:14px;padding:18px 18px 14px;margin:8px 0 18px;max-width:760px}
+.filebox{font-family:'SF Mono',Menlo,Consolas,monospace;font-size:13.5px;color:#bfeaf6;background:#050b14;border-radius:10px;padding:14px;min-height:96px;line-height:1.7;white-space:pre-wrap;border:1px solid rgba(124,220,245,.12)}
+.walktitle{font-size:15px;font-weight:800;color:var(--cyan2);margin-bottom:6px}
+.walkdesc{font-size:14.5px;color:var(--muted);line-height:1.6}
+.btnrow{display:flex;gap:14px;margin-top:30px;flex-wrap:wrap}
+.btn{font-size:15px;font-weight:800;color:var(--on);background:var(--cyan);padding:14px 26px;border-radius:12px;text-decoration:none}
+.btn:hover{background:var(--cyan2)}
+.btn.ghost{background:#12263f;color:var(--cyan2);border:1px solid rgba(124,220,245,.28)}
+.f{margin-top:30px;font-size:12.5px;color:var(--faint);line-height:1.6}
+@media(max-width:560px){.hero{padding:40px 0 24px}}
+.demo{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:22px;margin-top:14px}
+.posb{font-size:13.5px;font-weight:800;color:var(--on);background:var(--cyan);border:none;border-radius:10px;padding:11px 16px;cursor:pointer;font-family:inherit;margin:4px 8px 4px 0}
+.posb:hover{background:var(--cyan2)}
+.resetb{font-size:13.5px;font-weight:800;color:var(--cyan2);background:#12263f;border:1px solid rgba(124,220,245,.28);border-radius:10px;padding:11px 16px;cursor:pointer;font-family:inherit;margin:4px 8px 4px 0}
+.resetb:hover{background:#16304f}
+.buildstatus{margin-top:12px;font-size:14px;color:var(--cyan2);min-height:22px;line-height:1.5}
+.qinrow{display:flex;gap:10px;align-items:center;margin-top:10px}
+.qlab{font-size:13px;font-weight:800;color:var(--cyan);white-space:nowrap;width:230px}
+.qin{flex:1;font-size:14px;padding:11px 12px;background:#050b14;color:var(--ink);border:1px solid rgba(124,220,245,.28);border-radius:10px;font-family:inherit;min-width:0}
+.qin:focus{outline:2px solid var(--cyan2);outline-offset:2px}
+@media(max-width:640px){.qinrow{flex-direction:column;align-items:stretch}.qlab{width:auto}}
+
+.backbtn{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border:1px solid rgba(124,220,245,.25);border-radius:8px;color:var(--cyan2);font-size:16px;text-decoration:none;flex:none}.backbtn:hover{background:rgba(124,220,245,.08)}.burger{display:none;cursor:pointer;padding:8px 6px;border:1px solid rgba(124,220,245,.25);border-radius:8px;flex:none}.burger span{display:block;width:20px;height:2px;background:var(--cyan2);margin:3px 0;border-radius:2px}#nv{display:none}@media(max-width:560px){.topnav .in{flex-wrap:wrap}.burger{display:block}.topnav nav{display:none;flex-direction:column;align-items:stretch;width:100%;margin-top:12px;padding:6px;background:var(--panel);border:1px solid var(--line);border-radius:10px}.topnav nav a{display:block;margin:0;padding:10px 12px;border-radius:8px;font-size:15px}}#nv:checked ~ nav{display:flex}</style>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon.ico" sizes="32x32"><link rel="apple-touch-icon" href="/apple-touch-icon.png"></head>
+<body>
+<div class='topnav'><div class='in'><a class='backbtn' href='#' aria-label='Go back' onclick='if(document.referrer&&document.referrer.indexOf("techclout")>-1){history.back()}else{location.href="../index.html"};return false'>&larr;</a><a class='brand' href='/index.html'><img class='brandlogo' src='/img/logo_dark_header.png' alt='TechClout' style='height:min(30px,6vw);width:auto;display:block'></a><input type='checkbox' id='nv'><label class='burger' for='nv' aria-label='Open menu'><span></span><span></span><span></span><span></span></label><nav><a href='../courses.html'>Courses</a><a href='../library.html'>Library</a></nav></div></div>
+
+<div class='hero'><div class='wrap'>
+<p class='k'>Lesson 28 lecture note · AI Engineering · FixMyHome</p>
+<h1 class='title'>Self-attention: every word asks every other word</h1>
+<p class='lead'>Lesson 27 proved the circle scales. Today you go inside it and watch the mechanism that gives the transformer its name: attention. One word calls out, every other word answers with a beam of relevance, the calling word absorbs what arrives and walks away changed. Then you compute a whole set of attention weights by hand, on five words of a real tenant complaint, and check yourself against the repo's walkthrough.</p>
+</div></div>
+<div class='main'>
+
+<div class='sec'>
+<div class='sechead'><span class='num'>01</span><h2>The word under the spotlight</h2></div>
+<figure><img src='note_imgs/l28_teaser.png' alt="One small robot standing under a spotlight, beams of light reaching out to scattered wooden blocks, thicker toward the nearest blocks" loading='lazy'>
+<figcaption>Beat one: one word calls out, and every other word answers. · AI-generated illustration · The TechClout AI course</figcaption></figure>
+<p>Pick any word in a sentence and put it under a spotlight. That word has a question it needs answered before it can mean anything precise: which of the other words am I actually about? In the animation it stands lit at the centre of the workshop and calls out, and lines of light shoot from it to every other word on the table at once.</p>
+<p>This asking step is the first half of self-attention, and "self" is the important word: the sentence does its own asking and its own answering. No outside reader supplies relevance; every word works it out against every other word in the same passage, all in one pass. In the circle picture of lesson 27, this is what the readers were actually doing all along.</p>
+</div>
+
+<div class='sec'>
+<div class='sechead'><span class='num'>02</span><h2>Lines of light, and thickness is relevance</h2></div>
+<figure><img src='note_imgs/l28_beams.png' alt="Wooden blocks scattered on a dark workshop floor, each struck by a warm beam of light of clearly different thickness, one beam fat and bright, one barely a thread" loading='lazy'>
+<figcaption>Thickness is relevance: the fat beam is the word it cares about. · AI-generated illustration · The TechClout AI course</figcaption></figure>
+<p>Every word gets a beam, but not the same beam. The thickness of each line of light is the attention weight: how relevant that other word is to the word asking. A fat beam means the answer matters enormously; a thread means the connection is barely there. Nothing is ever exactly zero, which is why every word receives some light: the model is never certain a connection is worthless, only confident about which ones matter.</p>
+<p>Read the picture as a sentence about your own FixMyHome work: when the word "cold" asks the sentence what it is about, the beam to "tenant" and the beam to "flat" arrive fat, because a cold complaint is about a person and a room. The beam to a polite filler word arrives thin. That distribution of thickness is the model's first real understanding, and it happens for every word in turn, thousands of times per sentence.</p>
+</div>
+
+<div class='sec'>
+<div class='sechead'><span class='num'>03</span><h2>Absorb, and become context-aware</h2></div>
+<figure><img src='note_imgs/l28_absorb.png' alt="A single wooden block standing in a pool of lamplight on a dark workbench, glowing faintly from within as beams of warm light fade into its surface, its neighbours in shadow" loading='lazy'>
+<figcaption>Beat two: the word absorbs the light and walks away changed. · AI-generated illustration · The TechClout AI course</figcaption></figure>
+<p>Now the second half. The spotlight word takes everything that arrived down its beams and absorbs it, weighted: fat beams contribute a lot, threads contribute little. What walks out of that pool of light is not the same word that walked in. It is the same token, but its meaning has been rewritten by the company it found.</p>
+<p>This is what "the word absorbs the light and becomes context-aware" means concretely. The word "bank" under a spotlight absorbs a fat beam from "river" and comes out meaning the edge of water; absorbs a fat beam from "account" and comes out meaning money. Nothing about the token changed; everything about its representation did. Every word in every sentence you paste into a model has just done this.</p>
+</div>
+
+<div class='sec'>
+<div class='sechead'><span class='num'>04</span><h2>The pronoun finds its owner</h2></div>
+<figure><img src='note_imgs/l28_pronoun.png' alt="A row of five worn wooden blocks on a dark workshop table like words in a sentence, one warm thread of light arcing from the last block back to the second block, a chalk ring around both" loading='lazy'>
+<figcaption>The arc from the last block back to the second: "it" has found its owner. · AI-generated illustration · The TechClout AI course</figcaption></figure>
+<p>The animation's payoff shot shows why this matters. In the picture a row of blocks sits like a sentence, and one thin arc of light travels from the last block back to the second, which sits inside a chalk ring. That arc is a pronoun resolving. The sentence says something like "the tenant reported the damp and the landlord promised to fix it", and the word "it" has just thrown its beam backward and found "damp".</p>
+<p>Before attention, a model had to guess at that from position alone, and older designs lost the beginning of the sentence by the time they reached the end. Now the connection is a straight line, drawn in one pass, no matter how far back the owner sits. Every long document a model reads correctly, every instruction it follows across paragraphs, rests on arcs exactly like this one.</p>
+</div>
+
+<div class='sec'>
+<div class='sechead'><span class='num'>05</span><h2>What the words on screen say</h2></div>
+<p>The script's screen carries three words: attention is relevance. Keep them as the whole lesson in one line. The asking is a question about relevance, the beams are relevance measured, the absorption is relevance spent, and the changed word at the end is what relevance buys.</p>
+<p>One mechanical footnote before you compute any yourself. In the real model the raw scores get squashed into a proper set of shares that add up to one, so every word's light sums to a whole beam. Your hand version will do the same at small scale, and the shared total is what makes one word's weights comparable to another's.</p>
+</div>
+
+<div class='sec'>
+<div class='sechead'><span class='num'>06</span><h2>The by-hand build: five words, one tiny table</h2></div>
+<figure><img src='note_imgs/l28_table.png' alt="A hand with a pencil filling a small hand-drawn grid of five columns with pencil fractions on squared paper, a wooden ruler and an open notebook beside it" loading='lazy'>
+<figcaption>Run one: five words, five raw scores, pencil arithmetic. · AI-generated illustration · The TechClout AI course</figcaption></figure>
+<p>The spine's build is deliberately small: five words of a tenant complaint, scores you assign by hand, arithmetic you can do in your head. The point is not statistical rigour; it is that you should never again treat attention as a magic word. You will have drawn its whole mechanism on one sheet of paper.</p>
+<p>Take five words from a real complaint, something like "tenant says the flat is cold". Put one word in the spotlight; "cold" is the natural first pick. For each of the five words, including itself, write a raw score from nought to one for how relevant it is to "cold": high for "flat" and "tenant", low for filler. That raw column is your beam thickness, before anyone makes the shares add up.</p>
+</div>
+
+<div class='sec'>
+<div class='sechead'><span class='num'>07</span><h2>Build 28: the attention weights card</h2></div>
+<div class='tm'><div class='walktitle'>The spine's build step, verbatim</div>
+<div class='filebox'><pre>compute attention weights by hand for five words
+of a tenant complaint using a tiny table of scores,
+then verify against the repo's attention walkthrough;
+draw the light lines on paper.</pre></div></div>
+<p>Three moves: score, share, draw. The card below formats your table dated and ready to pin; the shares column it prints is the same squash-and-sum the real model performs, just at five-words scale.</p>
+
+<div class='demo'>
+<div class='walktitle'>The attention card, playable</div>
+<div class='walkdesc'>Enter the five words, the word you put in the spotlight, and their five raw scores as comma-separated numbers from 0 to 1. Press build and the card prints your weights as shares of a whole beam, then names where the fattest beam went. The worked example shows the shape; yours should carry your own complaint and scores.</div>
+<div class='qinrow'><span class='qlab'>the five words · in order</span><input id='fw' class='qin' placeholder="five words, comma separated"></div>
+<div class='qinrow'><span class='qlab'>the spotlight word</span><input id='sp' class='qin' placeholder="the word asking the question"></div>
+<div class='qinrow'><span class='qlab'>the five raw scores · 0 to 1</span><input id='sc' class='qin' placeholder="five numbers, comma separated"></div>
+<div class='qinrow'><span class='qlab'>the fattest beam goes to</span><input id='fb' class='qin' placeholder="which word the spotlight word is really about"></div>
+<div class='qinrow'><span class='qlab'>your one-line reading</span><input id='rd' class='qin' placeholder="what the beams say the sentence is about"></div>
+<button class='posb' onclick='buildNote()'>BUILD THE ATTENTION CARD</button>
+<button class='resetb' onclick='fillExample()'>SHOW A WORKED CARD</button>
+<div class='filebox' id='notebox'><pre>the attention card waits for the five words and five scores, then press build</pre></div>
+<div class='buildstatus' id='notestatus'></div>
+</div>
+
+<figure><img src='note_imgs/l28_paper.png' alt="A sheet of paper on a dark workbench with five hand-drawn circles in a row and pencil arcs over them, one arc thick and dark, one thin and faint, a pencil and brass compass beside it" loading='lazy'>
+<figcaption>The finished paper: five words, five arcs, thickness proportional to the scores. · AI-generated illustration · The TechClout AI course</figcaption></figure>
+<p>Then close the loop the spine asks for. Draw the five words as circles on paper and sketch the light arcs from the spotlight word to each, pressing hard where the share is big and barely touching the page where it is small. Compare your paper with the repo's attention walkthrough: not for identical numbers, which depend on how each of you scored, but for the same shape, the fat arc landing on the complaint's real subject.</p>
+</div>
+
+<div class='sec'>
+<div class='sechead'><span class='num'>08</span><h2>Where this lands</h2></div>
+<figure><img src='note_imgs/l29_teaser.png' alt="Three adjustable workshop lamps on clamps all aimed at the same spot on a dark workbench where a short row of wooden blocks lies, their cones of warm light overlapping" loading='lazy'>
+<figcaption>Next lesson: three lamps on one sentence, each asking a different question. · AI-generated illustration · The TechClout AI course</figcaption></figure>
+<p>One spotlight word asking one question is the unit. Real transformers run many of these at once, several heads per layer, each free to care about a different kind of relevance, and lesson 29 opens that cabinet: many heads that see different things, plus the positional trick that lets a circle of parallel readers still know which word came first. The three lamps in the picture are three heads, and the blocks beneath them are the same sentence, read three ways at once.</p>
+<p>Pin your attention card beside the observation card from lesson 27. Then open lesson 29, because you have now built the transformer's atom by hand, and the next step is watching the atoms multiply.</p>
+</div>
+
+<div class='btnrow'><a class='btn' href='../ai-engineering.html'>Back to the course</a></div>
+</div>
+
+<script>
+var MO = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+function esc(s){
+ return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+}
+function dateline(){
+ var d = new Date();
+ return d.getDate() + ' ' + MO[d.getMonth()] + ' ' + d.getFullYear();
+}
+function buildNote(){
+ var f = ['fw','sp','sc','fb','rd'].map(function(id){ return document.getElementById(id).value.trim(); });
+ if (f.some(function(v){ return !v; })){
+  document.getElementById('notestatus').textContent = 'all five fields need an answer: the five words, the spotlight word, five raw scores, the fattest beam, your one-line reading';
+  return;
+ }
+ var raw = f[2].split(',').map(function(x){ return parseFloat(x.trim()); });
+ if (raw.length !== 5 || raw.some(function(x){ return isNaN(x) || x < 0 || x > 1; })){
+  document.getElementById('notestatus').textContent = 'the scores must be five numbers from 0 to 1, comma separated';
+  return;
+ }
+ var tot = raw.reduce(function(a,b){ return a + b; }, 0);
+ var shares = raw.map(function(x){ return (x / tot).toFixed(2); });
+ var t = 'PROJECT CARD · ATTENTION WEIGHTS · ' + dateline() + '\n';
+ t += '  words ......... ' + esc(f[0]) + '\n';
+ t += '  spotlight ..... ' + esc(f[1]) + '\n';
+ t += '  raw scores .... ' + raw.map(function(x){ return x.toFixed(1); }).join(' · ') + '\n';
+ t += '  beam shares ... ' + shares.join(' · ') + '  (sum = 1.00)\n';
+ t += '  fattest beam .. ' + esc(f[3]) + '\n';
+ t += '  reading ....... ' + esc(f[4]) + '\n';
+ t += '  five words, one spotlight, scores by hand · attention is relevance';
+ document.getElementById('notebox').innerHTML = '<pre>' + t + '</pre>';
+ document.getElementById('notestatus').textContent = 'weights built: draw the five arcs on paper, thick where the share is big, then check the shape against the repo walkthrough';
+}
+function fillExample(){
+ document.getElementById('fw').value = "tenant, says, flat, is, cold";
+ document.getElementById('sp').value = "cold";
+ document.getElementById('sc').value = "0.9, 0.1, 0.7, 0.1, 0.2";
+ document.getElementById('fb').value = "tenant, with the flat a close second";
+ document.getElementById('rd').value = "the beams say the sentence is about a person and a room, which is exactly where the fix must land";
+ document.getElementById('notestatus').textContent = "this is the shape of a finished card, not yours: replace all five fields with your own complaint and scores";
+}
+</script>
+<script>
+/* tutor dashboard door (3 Nov 2026) */
+(function(){var n=document.querySelector('.topnav nav');if(!n)return;fetch('/api/me',{cache:'no-store'}).then(function(r){return r.json()}).then(function(m){if(m&&m.ok&&m.is_admin&&!n.querySelector('.dashlink')){var a=document.createElement('a');a.href='/admin';a.className='dashlink';a.textContent='Dashboard';n.appendChild(a)}}).catch(function(){})})();
+</script></body>
+</html>

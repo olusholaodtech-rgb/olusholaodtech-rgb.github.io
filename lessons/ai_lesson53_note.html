@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang='en'>
+<head>
+<meta charset='utf-8'>
+<meta name='viewport' content='width=device-width, initial-scale=1'>
+<meta name='description' content="Lesson 53 of the TechClout AI Engineering course: the agent loop, think, act, look at the result, repeat, the two-step tool loop written in code on one FixMyHome task, and the stop that is the goal, not tiredness.">
+<title>The agent loop · TechClout</title>
+<style>
+:root{--bg:#0a1626;--panel:#0f2033;--ink:#f4fbff;--muted:#9dbdd4;--faint:#6d93ab;--cyan:#2cc3ea;--cyan2:#7fdcf5;--line:rgba(124,220,245,.16);--on:#0b1b31}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font-family:Tahoma,'Segoe UI',Verdana,sans-serif;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+.topnav{position:sticky;top:0;z-index:10;background:rgba(10,22,38,.94);border-bottom:1px solid rgba(124,220,245,.12)}
+.topnav .in{max-width:1080px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;padding:18px 24px}
+.brand{font-weight:800;font-size:17px;color:var(--ink);text-decoration:none;letter-spacing:.02em}
+.brand i{display:inline-block;width:10px;height:10px;border-radius:3px;background:var(--cyan);margin-right:9px}
+.topnav nav a{color:var(--muted);font-size:14px;font-weight:600;text-decoration:none;margin-left:24px}
+.topnav nav a:hover{color:var(--cyan2)}
+a:focus-visible{outline:2px solid var(--cyan2);outline-offset:3px;border-radius:6px}
+.hero{padding:56px 0 34px}
+.main{max-width:900px;margin:0 auto;padding:0 24px 70px}
+.k{font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--cyan)}
+h1.title{font-size:clamp(26px,4.4vw,38px);line-height:1.15;font-weight:800;letter-spacing:-.02em;margin:12px 0 22px;max-width:820px}
+.lead{font-size:17px;color:var(--muted);line-height:1.6;max-width:720px}
+.sec{margin-top:56px}
+.sechead{display:flex;align-items:baseline;gap:14px;margin-bottom:18px}
+.sechead .num{font-size:13px;font-weight:800;color:var(--cyan);letter-spacing:.08em}
+.sechead h2{font-size:24px;font-weight:800;letter-spacing:-.01em}
+.sec p{font-size:16px;color:var(--muted);line-height:1.7;max-width:720px;margin:0 0 16px}
+.sec p code,.sec li code{font-family:'SF Mono',Menlo,Consolas,monospace;font-size:14px;background:#0c1c30;color:var(--cyan2);padding:2px 7px;border-radius:6px;border:1px solid rgba(124,220,245,.18)}
+.sec li{font-size:16px;color:var(--muted);line-height:1.7;margin:0 0 12px;max-width:720px}
+.sec ol{padding-left:22px}
+.sec strong{color:var(--ink);font-weight:700}
+.sec a{color:var(--cyan2);text-decoration:underline}
+figure{margin:20px 0}
+figure img{width:100%;border-radius:14px;display:block;border:1px solid rgba(124,220,245,.14)}
+figcaption{font-size:12.5px;color:var(--faint);margin-top:8px;line-height:1.5}
+.tm{background:#08111f;border:1px solid rgba(124,220,245,.28);border-radius:14px;padding:18px 18px 14px;margin:8px 0 18px;max-width:760px}
+.filebox{font-family:'SF Mono',Menlo,Consolas,monospace;font-size:13.5px;color:#bfeaf6;background:#050b14;border-radius:10px;padding:14px;min-height:96px;line-height:1.7;white-space:pre-wrap;border:1px solid rgba(124,220,245,.12)}
+.walktitle{font-size:15px;font-weight:800;color:var(--cyan2);margin-bottom:6px}
+.walkdesc{font-size:14.5px;color:var(--muted);line-height:1.6}
+.btnrow{display:flex;gap:14px;margin-top:30px;flex-wrap:wrap}
+.btn{font-size:15px;font-weight:800;color:var(--on);background:var(--cyan);padding:14px 26px;border-radius:12px;text-decoration:none}
+.btn:hover{background:var(--cyan2)}
+.btn.ghost{background:#12263f;color:var(--cyan2);border:1px solid rgba(124,220,245,.28)}
+.f{margin-top:30px;font-size:12.5px;color:var(--faint);line-height:1.6}
+@media(max-width:560px){.hero{padding:40px 0 24px}}
+.demo{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:22px;margin-top:14px}
+.posb{font-size:13.5px;font-weight:800;color:var(--on);background:var(--cyan);border:none;border-radius:10px;padding:11px 16px;cursor:pointer;font-family:inherit;margin:4px 8px 4px 0}
+.posb:hover{background:var(--cyan2)}
+.resetb{font-size:13.5px;font-weight:800;color:var(--cyan2);background:#12263f;border:1px solid rgba(124,220,245,.28);border-radius:10px;padding:11px 16px;cursor:pointer;font-family:inherit;margin:4px 8px 4px 0}
+.resetb:hover{background:#16304f}
+.buildstatus{margin-top:12px;font-size:14px;color:var(--cyan2);min-height:22px;line-height:1.5}
+.qinrow{display:flex;gap:10px;align-items:center;margin-top:10px}
+.qlab{font-size:13px;font-weight:800;color:var(--cyan);white-space:nowrap;width:230px}
+.qin{flex:1;font-size:14px;padding:11px 12px;background:#050b14;color:var(--ink);border:1px solid rgba(124,220,245,.28);border-radius:10px;font-family:inherit;min-width:0}
+.qin:focus{outline:2px solid var(--cyan2);outline-offset:2px}
+@media(max-width:640px){.qinrow{flex-direction:column;align-items:stretch}.qlab{width:auto}}
+</style>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon.ico" sizes="32x32"><link rel="apple-touch-icon" href="/apple-touch-icon.png"></head>
+<div class='topnav'><div class='in'><a class='backbtn' href='#' aria-label='Go back' onclick='if(document.referrer&&document.referrer.indexOf("techclout")>-1){history.back()}else{location.href="../index.html"};return false'>&larr;</a><a class='brand' href='/index.html'><img class='brandlogo' src='/img/logo_dark_header.png' alt='TechClout' style='height:min(30px,6vw);width:auto;display:block'></a><input type='checkbox' id='nv'><label class='burger' for='nv' aria-label='Open menu'><span></span><span></span><span></span><span></span></label><nav><a href='../courses.html'>Courses</a><a href='../library.html'>Library</a></nav></div></div>
+<div class='hero'><div class='wrap'>
+<p class='k'>Lesson 53 lecture note · AI Engineering · FixMyHome</p>
+<h1 class='title'>The agent loop</h1>
+<p class='lead'>Lesson 53 opens the agents module with the loop that makes an agent an agent: think, act, look at the result, repeat. FixMyHome stops being a one-pass text machine and starts checking its own work.</p>
+</div></div>
+<div class='main'>
+<div class='sec'>
+<div class='sechead'><span class='num'>01</span><h2>The agent loop</h2></div>
+<figure><img src='note_imgs/l53_teaser.png' alt="Close view of a hand using a brass drawing compass to draw a full ink circle on a cream desk pad on a dark wooden desk, the compass leg returning to the small ink dot where the circle began, a brass paperweight and lamp base at the edges" loading='lazy'>
+<figcaption>Think, act, look, repeat: the circle closes on itself. · AI-generated illustration · The TechClout AI course</figcaption></figure>
+<p>Everything FixMyHome has done so far has been one pass: a document goes in, an answer comes out. Lesson 53 adds the loop that makes an agent an agent: think, act, look at the result, repeat. The model stops being a text machine and starts being a worker that checks its own work.</p>
+<p>The spine's animation puts the model at a workbench: a thought bubble forms, a hand acts, eyes check the result, and the circle draws itself. The narration carries the lesson's hard rule: stop when the goal is met, not when the loop is tired.</p>
+</div>
+<div class='sec'>
+<div class='sechead'><span class='num'>02</span><h2>Think, act, look, repeat</h2></div>
+<figure><img src='note_imgs/l53_loop.png' alt="A hand with chalk finishing a curved arrow that loops into a full circle on a small dark chalkboard propped on a workbench, spanners and screwdrivers and an oil lamp around it, the arrowhead meeting its own tail" loading='lazy'>
+<figcaption>The loop drawn on the workbench: think, act, look, repeat, then around again. · AI-generated illustration · The TechClout AI course</figcaption></figure>
+<p>Think: the model decides what it needs, say the deadline hidden in one tenant's report. Act: it asks for a tool, and your code runs it. Look: the tool's result goes back in as new context. Repeat: with that result in view, the model decides again, done or another step.</p>
+<p>The difference from everything before is the look step. A plain model never sees what happened after its answer. An agent reads the result of its own action before deciding the next one, and that is the whole trick: the loop turns guessing into checking.</p>
+</div>
+<div class='sec'>
+<div class='sechead'><span class='num'>03</span><h2>The two-step loop in code</h2></div>
+<figure><img src='note_imgs/l53_code.png' alt="Hands typing on the keyboard of an open laptop on a dark wooden desk at night, the screen showing short lines of code rendered too small and soft to read, a mug and a brass lamp beside it" loading='lazy'>
+<figcaption>The loop is small enough to write by hand: ask, run, look, decide again. · AI-generated illustration · The TechClout AI course</figcaption></figure>
+<p>The loop is small enough to write by hand: the model asks for a tool, your code runs it, the result goes back in. Two roles, one round trip. Your code is the hands; the model is the planner that reads the hands' report.</p>
+<p>Keep the loop's shape honest: every step is one of the four words. If a step is neither thinking, acting, looking nor repeating, it is probably a bug hiding as a feature.</p>
+</div>
+<div class='sec'>
+<div class='sechead'><span class='num'>04</span><h2>Stop when the goal is met</h2></div>
+<figure><img src='note_imgs/l53_goal.png' alt="A hand sliding a finished cream card into the last empty slot of a small wooden pigeonhole letter rack on a dark wooden desk, the other slots already holding cards, a brass lamp glowing above" loading='lazy'>
+<figcaption>Done is a slot that fills: the loop ends when the goal is met, not when it is tired. · AI-generated illustration · The TechClout AI course</figcaption></figure>
+<p>The loop needs a stop, and "tired" is not one. The stop is the goal, stated in advance: the deadline is found, the letter is answered, the standard is met. When the check passes, the loop ends, even if more ideas are left on the bench.</p>
+<p>This is where the gold set from lesson 52 pays its first rent: the goal check can be a weigh-in against the vault. The loop stops when the twenty coins say so, not when the model runs out of things to try.</p>
+</div>
+<div class='sec'>
+<div class='sechead'><span class='num'>05</span><h2>The build: run the loop twice</h2></div>
+<figure><img src='note_imgs/l53_build.png' alt="A small dot-matrix printer on a dark wooden desk printing a sheet of paper marked with a few short printed lines, a hand reaching to pull the emerging page, brass lamp glow" loading='lazy'>
+<figcaption>Print each step, not just the end: the trace is the loop's story. · AI-generated illustration · The TechClout AI course</figcaption></figure>
+<p>The spine's build writes the two-step loop in code: the model asks for a tool, your code runs it, the result goes back in; run it twice on one FixMyHome task (look up the deadline for one report) and print each step.</p>
+<p>Print each step, do not just print the end. The printed trace is the loop's story: what it thought, what it did, what came back. When a loop misbehaves later, the trace is what you will read.</p>
+</div>
+<div class='sec'>
+<div class='sechead'><span class='num'>06</span><h2>Build 53: the agent loop card</h2></div>
+
+<div class='tm'><div class='walktitle'>The spine's build step, verbatim</div>
+<div class='filebox'><pre>write the two-step loop
+in code: the model asks
+for a tool, your code
+runs it, the result goes
+back in; run it twice on
+one FixMyHome task (look
+up the deadline for one
+report) and print each
+step.
+(45 minutes)</pre></div></div>
+<p>Four words, one stop, one printed trace. The card below holds the record: the think, the act, the look, the repeat and the stop.</p>
+
+<div class='demo'>
+<div class='walktitle'>The agent loop card, playable</div>
+<div class='walkdesc'>Enter the think, the act, the look, the repeat and the stop. Press build and the card is formatted, dated and ready to file. The worked example shows one loop that ran twice; yours should carry your own steps and your own stop.</div>
+<div class='qinrow'><span class='qlab'>the think</span><input id='ea' class='qin' placeholder="the task and what the model decided it needed"></div>
+<div class='qinrow'><span class='qlab'>the act</span><input id='eb' class='qin' placeholder="the tool the model asked for, and your code running it"></div>
+<div class='qinrow'><span class='qlab'>the look</span><input id='ec' class='qin' placeholder="the result that went back in, and what the model read"></div>
+<div class='qinrow'><span class='qlab'>the repeat</span><input id='ed' class='qin' placeholder="what changed on the second pass, and why"></div>
+<div class='qinrow'><span class='qlab'>the stop</span><input id='ee' class='qin' placeholder="the goal check that ended the loop, and the pass it passed on"></div>
+<button class='posb' onclick='buildNote()'>BUILD THE AGENT LOOP CARD</button>
+<button class='resetb' onclick='fillExample()'>SHOW A WORKED CARD</button>
+<div class='filebox' id='notebox'><pre>the card waits for the think, the act, the look, the repeat and the stop, then press build</pre></div>
+<div class='buildstatus' id='notestatus'></div>
+</div>
+
+<p>One caution the card teaches: a loop with no honest stop runs forever and burns your budget. Before the first run, write the goal check in one sentence and make the loop read it every pass; an agent that cannot say what done means cannot know when to stop.</p>
+
+</div>
+<div class='sec'>
+<div class='sechead'><span class='num'>07</span><h2>Where this lands</h2></div>
+<figure><img src='note_imgs/l54_teaser.png' alt="Close overhead view of a hand filling one box of a plain cream paper form with a fountain pen, the sheet carrying only empty rectangular boxes, ruled lines and small tick squares, an ink pot and brass lamp at the desk edges" loading='lazy'>
+<figcaption>Next lesson: tools are order forms the model fills and your code executes. · AI-generated illustration · The TechClout AI course</figcaption></figure>
+<p>The loop is real and printed its own trace. Lesson 54 gives the model its first real tool, and the shape tools take: an order form with named fields the model fills and your code executes. Tools are order forms.</p>
+<p>Pin the agent loop card beside the gold set card. Then open lesson 54, because the first tool is where the loop stops being a demo and starts being FixMyHome.</p>
+</div>
+
+<div class='btnrow'><a class='btn' href='../ai-engineering.html'>Back to the course</a></div>
+</div>
+<script>
+var MO = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+function esc(s){
+ return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+}
+function dateline(){
+ var d = new Date();
+ return d.getDate() + ' ' + MO[d.getMonth()] + ' ' + d.getFullYear();
+}
+function buildNote(){
+ var f = ['ea','eb','ec','ed','ee'].map(function(id){ return document.getElementById(id).value.trim(); });
+ if (f.some(function(v){ return !v; })){
+  document.getElementById('notestatus').textContent = 'all five fields need an answer: the think, the act, the look, the repeat and the stop';
+  return;
+ }
+ var t = 'PROJECT CARD · THE AGENT LOOP · ' + dateline() + '\n';
+ t += '  the think ...... ' + esc(f[0]) + '\n';
+ t += '  the act ........ ' + esc(f[1]) + '\n';
+ t += '  the look ....... ' + esc(f[2]) + '\n';
+ t += '  the repeat ..... ' + esc(f[3]) + '\n';
+ t += '  the stop ....... ' + esc(f[4]) + '\n';
+ t += '  think, act, look, repeat';
+ document.getElementById('notebox').innerHTML = '<pre>' + t + '</pre>';
+ document.getElementById('notestatus').textContent = 'card built: the loop ran and stopped on the goal, not on tired';
+}
+function fillExample(){
+ document.getElementById('ea').value = "the think: the task is one repair deadline; the model decides it needs the agreement tool";
+ document.getElementById('eb').value = "the act: the model asks for the agreement tool; the script runs it and hands back the clause";
+ document.getElementById('ec').value = "the look: the clause text goes back in; the model reads it before deciding anything else";
+ document.getElementById('ed').value = "the repeat: pass two finds the clause short of the deadline, so it asks again with a narrower read";
+ document.getElementById('ee').value = "the stop: the deadline is found on pass two; the goal is met, so the loop ends with the answer printed";
+ document.getElementById('notestatus').textContent = "this is the shape of a finished card, not yours: replace all five fields with your own steps and stop";
+}
+</script>
+<script>
+/* tutor dashboard door (3 Nov 2026) */
+(function(){var n=document.querySelector('.topnav nav');if(!n)return;fetch('/api/me',{cache:'no-store'}).then(function(r){return r.json()}).then(function(m){if(m&&m.ok&&m.is_admin&&!n.querySelector('.dashlink')){var a=document.createElement('a');a.href='/admin';a.className='dashlink';a.textContent='Dashboard';n.appendChild(a)}}).catch(function(){})})();
+</script></body>
+</html>

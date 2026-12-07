@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang='en'>
+<head>
+<meta charset='utf-8'>
+<meta name='viewport' content='width=device-width, initial-scale=1'>
+<meta name='description' content="Lesson 60 of the TechClout AI Engineering course: what fast and cheap mean. Latency is the wait, throughput is the crowd, tokens are the meter, and you name all three or optimise the wrong one. The build measures FixMyHome's cost per run and response time and writes both on the project card as the numbers to beat.">
+<title>What fast and cheap mean · TechClout</title>
+<style>
+:root{--bg:#0a1626;--panel:#0f2033;--ink:#f4fbff;--muted:#9dbdd4;--faint:#6d93ab;--cyan:#2cc3ea;--cyan2:#7fdcf5;--line:rgba(124,220,245,.16);--on:#0b1b31}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font-family:-apple-system,'Segoe UI','Trebuchet MS',Verdana,sans-serif;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+.topnav{position:sticky;top:0;z-index:10;background:rgba(10,22,38,.94);border-bottom:1px solid rgba(124,220,245,.12)}
+.topnav .in{max-width:1080px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;padding:18px 24px}
+.brand{font-weight:800;font-size:17px;color:var(--ink);text-decoration:none;letter-spacing:.02em}
+.brand i{display:inline-block;width:10px;height:10px;border-radius:3px;background:var(--cyan);margin-right:9px}
+.topnav nav a{color:var(--muted);font-size:14px;font-weight:600;text-decoration:none;margin-left:24px}
+.topnav nav a:hover{color:var(--cyan2)}
+a:focus-visible{outline:2px solid var(--cyan2);outline-offset:3px;border-radius:6px}
+.hero{padding:56px 0 34px}
+.main{max-width:900px;margin:0 auto;padding:0 24px 70px}
+.k{font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--cyan)}
+h1.title{font-size:clamp(26px,4.4vw,38px);line-height:1.15;font-weight:800;letter-spacing:-.02em;margin:12px 0 22px;max-width:820px}
+.lead{font-size:17px;color:var(--muted);line-height:1.6;max-width:720px}
+.sec{margin-top:56px}
+.sechead{display:flex;align-items:baseline;gap:14px;margin-bottom:18px}
+.sechead .num{font-size:13px;font-weight:800;color:var(--cyan);letter-spacing:.08em}
+.sechead h2{font-size:24px;font-weight:800;letter-spacing:-.01em}
+.sec p{font-size:16px;color:var(--muted);line-height:1.7;max-width:720px;margin:0 0 16px}
+.sec p code,.sec li code{font-family:'SF Mono',Menlo,Consolas,monospace;font-size:14px;background:#0c1c30;color:var(--cyan2);padding:2px 7px;border-radius:6px;border:1px solid rgba(124,220,245,.18)}
+.sec li{font-size:16px;color:var(--muted);line-height:1.7;margin:0 0 12px;max-width:720px}
+.sec ol{padding-left:22px}
+.sec strong{color:var(--ink);font-weight:700}
+.sec a{color:var(--cyan2);text-decoration:underline}
+figure{margin:20px 0}
+figure img{width:100%;border-radius:14px;display:block;border:1px solid rgba(124,220,245,.14)}
+figcaption{font-size:12.5px;color:var(--faint);margin-top:8px;line-height:1.5}
+.tm{background:#08111f;border:1px solid rgba(124,220,245,.28);border-radius:14px;padding:18px 18px 14px;margin:8px 0 18px;max-width:760px}
+.filebox{font-family:'SF Mono',Menlo,Consolas,monospace;font-size:13.5px;color:#bfeaf6;background:#050b14;border-radius:10px;padding:14px;min-height:96px;line-height:1.7;white-space:pre-wrap;border:1px solid rgba(124,220,245,.12)}
+.walktitle{font-size:15px;font-weight:800;color:var(--cyan2);margin-bottom:6px}
+.walkdesc{font-size:14.5px;color:var(--muted);line-height:1.6}
+.btnrow{display:flex;gap:14px;margin-top:30px;flex-wrap:wrap}
+.btn{font-size:15px;font-weight:800;color:var(--on);background:var(--cyan);padding:14px 26px;border-radius:12px;text-decoration:none}
+.btn:hover{background:var(--cyan2)}
+.btn.ghost{background:#12263f;color:var(--cyan2);border:1px solid rgba(124,220,245,.28)}
+.f{margin-top:30px;font-size:12.5px;color:var(--faint);line-height:1.6}
+@media(max-width:560px){.hero{padding:40px 0 24px}}
+.demo{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:22px;margin-top:14px}
+.posb{font-size:13.5px;font-weight:800;color:var(--on);background:var(--cyan);border:none;border-radius:10px;padding:11px 16px;cursor:pointer;font-family:inherit;margin:4px 8px 4px 0}
+.posb:hover{background:var(--cyan2)}
+.resetb{font-size:13.5px;font-weight:800;color:var(--cyan2);background:#12263f;border:1px solid rgba(124,220,245,.28);border-radius:10px;padding:11px 16px;cursor:pointer;font-family:inherit;margin:4px 8px 4px 0}
+.resetb:hover{background:#16304f}
+.buildstatus{margin-top:12px;font-size:14px;color:var(--cyan2);min-height:22px;line-height:1.5}
+.qinrow{display:flex;gap:10px;align-items:center;margin-top:10px}
+.qlab{font-size:13px;font-weight:800;color:var(--cyan);white-space:nowrap;width:230px}
+.qin{flex:1;font-size:14px;padding:11px 12px;background:#050b14;color:var(--ink);border:1px solid rgba(124,220,245,.28);border-radius:10px;font-family:inherit;min-width:0}
+.qin:focus{outline:2px solid var(--cyan2);outline-offset:2px}
+@media(max-width:640px){.qinrow{flex-direction:column;align-items:stretch}.qlab{width:auto}}
+</style>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon.ico" sizes="32x32"><link rel="apple-touch-icon" href="/apple-touch-icon.png"></head>
+<div class='topnav'><div class='in'><a class='brand' href='/index.html'><img class='brandlogo' src='/img/logo_dark_header.png' alt='TechClout' style='height:min(30px,6vw);width:auto;display:block'></a><nav><a href='../courses.html'>Courses</a><a href='../library.html'>Library</a></nav></div></div>
+<div class='hero'><div class='wrap'>
+<p class='k'>Lesson 60 lecture note · AI Engineering · FixMyHome</p>
+<h1 class='title'>What fast and cheap mean</h1>
+<p class='lead'>Lesson 60 opens the speed and cost module by naming the three numbers: latency is the wait, throughput is the crowd, tokens are the meter. The taxi meter ticks per token while the stopwatch runs and a queue of users waits at the kerb. Name the number first.</p>
+</div></div>
+<div class='main'>
+<div class='sec'>
+<div class='sechead'><span class='num'>01</span><h2>Three numbers, not two words</h2></div>
+<figure><img src='note_imgs/l60_teaser.png' alt="A vintage brass mechanical stopwatch on a dark wooden workbench next to a long curved queue of small brass tokens waiting their turn, a blank paper ticket at the end of the queue, tools and a warm lamp around" loading='lazy'>
+<figcaption>The stopwatch, the queue and the meter: three numbers, one run. · AI-generated illustration · The TechClout AI course</figcaption></figure>
+<p>"Fast" and "cheap" are two words hiding three numbers. The spine's animation shows all three at once: a taxi meter ticks per token while a stopwatch runs and a queue of users waits at the kerb. Its narration is the lesson: name all three or optimise the wrong one.</p>
+<p>Latency is the wait for one run. Throughput is how many runs the crowd gets through. Tokens are what the meter charges. A change that improves one can quietly worsen another, which is why the numbers come before the levers.</p>
+</div>
+<div class='sec'>
+<div class='sechead'><span class='num'>02</span><h2>Latency is the wait</h2></div>
+<figure><img src='note_imgs/l60_wait.png' alt="A close view of a thumb pressing the crown button of a vintage brass mechanical stopwatch lying on a dark wooden workbench, its dial markings softly out of focus, tools and a warm lamp around" loading='lazy'>
+<figcaption>One run, one stopwatch: latency is what a single tenant feels. · AI-generated illustration · The TechClout AI course</figcaption></figure>
+<p>Latency is the wait one person feels: press the button on the letter and count until the draft appears. It is measured with a stopwatch, not a feeling, and it is the number the tenant notices.</p>
+<p>The graph from lesson 59 makes latency easy to reason about: the path a run took is the time it took. A pass that loops through revise twice costs every extra stop twice over, and the printed path shows exactly where the seconds went.</p>
+</div>
+<div class='sec'>
+<div class='sechead'><span class='num'>03</span><h2>Throughput is the crowd</h2></div>
+<figure><img src='note_imgs/l60_crowd.png' alt="A long winding queue of small brass ticket discs laid across a dark wooden desk leading toward a small brass service bell under a lit desk lamp, no people in the frame" loading='lazy'>
+<figcaption>The queue is the crowd; how many runs the desk clears is throughput. · AI-generated illustration · The TechClout AI course</figcaption></figure>
+<p>Throughput is the crowd's number: how many runs the system clears in an hour while tenants wait in the queue. FixMyHome on a quiet street has a short queue; on rent-strike week it has a winding one, and a system tuned only for the single fast run starts to fall behind.</p>
+<p>The two numbers pull against each other. Bigger models answer better but serve fewer runs per hour; batching raises throughput but makes each individual wait longer. Neither is wrong; which one you protect depends on which number you named first.</p>
+</div>
+<div class='sec'>
+<div class='sechead'><span class='num'>04</span><h2>Tokens are the meter</h2></div>
+<figure><img src='note_imgs/l60_meter.png' alt="A hand moving a single brass coin from a tall neat stack onto the pan of a small brass balance scale on a dark wooden desk, warm desk lamp above" loading='lazy'>
+<figcaption>Coins paid one at a time: the meter charges per token. · AI-generated illustration · The TechClout AI course</figcaption></figure>
+<p>The meter charges per token, and tokens arrive in two sizes: the ones you send and the ones the model writes back. A long complaint letter, a bulky system prompt and a looping agent all push the same lever: more tokens, more coins.</p>
+<p>The meter is where lessons 56 and 60 meet. The memory drawer that stops re-reading five old reports is a meter saving, and so is the graph that stops a run looping. Cost work is mostly work you have already learned to do for quality's sake.</p>
+</div>
+<div class='sec'>
+<div class='sechead'><span class='num'>05</span><h2>The build: name the numbers</h2></div>
+<figure><img src='note_imgs/l60_build.png' alt="A hand holding a pencil poised over a blank cream index card on a dark wooden desk beside a vintage brass stopwatch with blurred dial markings and a short stack of brass coins, warm lamp glow" loading='lazy'>
+<figcaption>Two numbers on one card: the baseline the levers must beat. · AI-generated illustration · The TechClout AI course</figcaption></figure>
+<p>The spine's build measures FixMyHome's cost per run and its response time from the API meter and a timer; write both on the project card as the numbers to beat.</p>
+<p>Run the same full pass a few times and take an average, not a best case. The card then holds two honest numbers, and every lever in the next lesson gets judged against them: did it beat 41 seconds, did it beat six pence, and did the gold set from lesson 52 stay passed.</p>
+</div>
+<div class='sec'>
+<div class='sechead'><span class='num'>06</span><h2>Build 60: the numbers card</h2></div>
+
+<div class='tm'><div class='walktitle'>The spine's build step, verbatim</div>
+<div class='filebox'><pre>measure FixMyHome's
+cost per run and its
+response time from
+the API meter and a
+timer; write both on
+the project card as
+the numbers to beat.
+(45 minutes)</pre></div></div>
+<p>One timer, one meter, one card. The card below holds the record: the wait, the crowd, the meter, the run and the card.</p>
+
+<div class='demo'>
+<div class='walktitle'>The numbers card, playable</div>
+<div class='walkdesc'>Enter the wait, the crowd, the meter, the run and the card. Press build and the card is formatted, dated and ready to file. The worked example shows one measured baseline; yours should carry your own runs and your own numbers.</div>
+<div class='qinrow'><span class='qlab'>the wait</span><input id='ea' class='qin' placeholder="how long one full run took, timed"></div>
+<div class='qinrow'><span class='qlab'>the crowd</span><input id='eb' class='qin' placeholder="what the queue looked like while runs went one at a time"></div>
+<div class='qinrow'><span class='qlab'>the meter</span><input id='ec' class='qin' placeholder="how many tokens one run read off the meter"></div>
+<div class='qinrow'><span class='qlab'>the run</span><input id='ed' class='qin' placeholder="cost per run and response time, worked out"></div>
+<div class='qinrow'><span class='qlab'>the card</span><input id='ee' class='qin' placeholder="the two numbers written on the project card as the numbers to beat"></div>
+<button class='posb' onclick='buildNote()'>BUILD THE NUMBERS CARD</button>
+<button class='resetb' onclick='fillExample()'>SHOW A WORKED CARD</button>
+<div class='filebox' id='notebox'><pre>the card waits for the wait, the crowd, the meter, the run and the card, then press build</pre></div>
+<div class='buildstatus' id='notestatus'></div>
+</div>
+
+<p>One caution the card teaches: name all three or optimise the wrong one. A faster model that costs four times the tokens is a worse deal for a queue of one; write the number you actually care about on the card before you touch a lever.</p>
+
+</div>
+<div class='sec'>
+<div class='sechead'><span class='num'>07</span><h2>Where this lands</h2></div>
+<figure><img src='note_imgs/l61_teaser.png' alt="A brass control panel on a dark wooden desk with five plain levers standing in a row, one hand mid-pull on the middle lever, a small round meter dial with blurred markings beside the levers, a red indicator lamp unlit" loading='lazy'>
+<figcaption>Next lesson: the levers; pull one, measure again. · AI-generated illustration · The TechClout AI course</figcaption></figure>
+<p>The numbers are named and the card is written. Lesson 61 turns to the levers: a smaller model, caching, batching, quantisation and routing, five pulls on a control panel where each one visibly drops the taxi meter, and one also drops quality and gets a red flag. Pull one, measure again.</p>
+<p>Pin the numbers card beside the gold set card, because they are read together from here on. Then open lesson 61, where every lever pull ends the same way: back to the meter, back to the stopwatch, back to the gold set.</p>
+</div>
+
+<div class='btnrow'><a class='btn' href='../ai-engineering.html'>Back to the course</a></div>
+</div>
+<script>
+var MO = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+function esc(s){
+ return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+}
+function dateline(){
+ var d = new Date();
+ return d.getDate() + ' ' + MO[d.getMonth()] + ' ' + d.getFullYear();
+}
+function buildNote(){
+ var f = ['ea','eb','ec','ed','ee'].map(function(id){ return document.getElementById(id).value.trim(); });
+ if (f.some(function(v){ return !v; })){
+  document.getElementById('notestatus').textContent = 'all five fields need an answer: the wait, the crowd, the meter, the run and the card';
+  return;
+ }
+ var t = 'PROJECT CARD · THE NUMBERS · ' + dateline() + '\n';
+ t += '  the wait ....... ' + esc(f[0]) + '\n';
+ t += '  the crowd ...... ' + esc(f[1]) + '\n';
+ t += '  the meter ...... ' + esc(f[2]) + '\n';
+ t += '  the run ........ ' + esc(f[3]) + '\n';
+ t += '  the card ....... ' + esc(f[4]) + '\n';
+ t += '  name the number first';
+ document.getElementById('notebox').innerHTML = '<pre>' + t + '</pre>';
+ document.getElementById('notestatus').textContent = 'card built: the wait, the crowd and the meter are named; now the levers can be judged';
+}
+function fillExample(){
+ document.getElementById('ea').value = "the wait: a full draft run took 41 seconds from letter to draft, timed with a stopwatch";
+ document.getElementById('eb').value = "the crowd: one run at a time means one tenant waits while the agent works; three queued runs waited 2 minutes";
+ document.getElementById('ec').value = "the meter: one run read 12,400 tokens from the API meter, coins paid one at a time";
+ document.getElementById('ed').value = "the run: cost per run worked out to 6 pence at the meter's rate, response time 41 seconds";
+ document.getElementById('ee').value = "the card: both numbers written on the project card as the numbers to beat: 6p and 41s";
+ document.getElementById('notestatus').textContent = "this is the shape of a finished card, not yours: replace all five fields with your own runs and numbers";
+}
+</script>
+<script>
+/* tutor dashboard door (3 Nov 2026) */
+(function(){var n=document.querySelector('.topnav nav');if(!n)return;fetch('/api/me',{cache:'no-store'}).then(function(r){return r.json()}).then(function(m){if(m&&m.ok&&m.is_admin&&!n.querySelector('.dashlink')){var a=document.createElement('a');a.href='/admin';a.className='dashlink';a.textContent='Dashboard';n.appendChild(a)}}).catch(function(){})})();
+</script></body>
+</html>

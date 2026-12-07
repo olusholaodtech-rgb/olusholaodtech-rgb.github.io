@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang='en'>
+<head>
+<meta charset='utf-8'>
+<meta name='viewport' content='width=device-width, initial-scale=1'>
+<meta name='description' content="Lesson 35 of the TechClout AI Engineering course: before transformers, the leaky memory bucket of the runner, seq2seq carrying meaning across, attention as the flashlight, and a word2vec neighbourhood build on two housing seeds.">
+<title>Before transformers: the bucket and the flashlight · TechClout</title>
+<style>
+:root{--bg:#0a1626;--panel:#0f2033;--ink:#f4fbff;--muted:#9dbdd4;--faint:#6d93ab;--cyan:#2cc3ea;--cyan2:#7fdcf5;--line:rgba(124,220,245,.16);--on:#0b1b31}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font-family:Tahoma,'Segoe UI',Verdana,sans-serif;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+.topnav{position:sticky;top:0;z-index:10;background:rgba(10,22,38,.94);border-bottom:1px solid rgba(124,220,245,.12)}
+.topnav .in{max-width:1080px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;padding:18px 24px}
+.brand{font-weight:800;font-size:17px;color:var(--ink);text-decoration:none;letter-spacing:.02em}
+.brand i{display:inline-block;width:10px;height:10px;border-radius:3px;background:var(--cyan);margin-right:9px}
+.topnav nav a{color:var(--muted);font-size:14px;font-weight:600;text-decoration:none;margin-left:24px}
+.topnav nav a:hover{color:var(--cyan2)}
+a:focus-visible{outline:2px solid var(--cyan2);outline-offset:3px;border-radius:6px}
+.hero{padding:56px 0 34px}
+.main{max-width:900px;margin:0 auto;padding:0 24px 70px}
+.k{font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--cyan)}
+h1.title{font-size:clamp(26px,4.4vw,38px);line-height:1.15;font-weight:800;letter-spacing:-.02em;margin:12px 0 22px;max-width:820px}
+.lead{font-size:17px;color:var(--muted);line-height:1.6;max-width:720px}
+.sec{margin-top:56px}
+.sechead{display:flex;align-items:baseline;gap:14px;margin-bottom:18px}
+.sechead .num{font-size:13px;font-weight:800;color:var(--cyan);letter-spacing:.08em}
+.sechead h2{font-size:24px;font-weight:800;letter-spacing:-.01em}
+.sec p{font-size:16px;color:var(--muted);line-height:1.7;max-width:720px;margin:0 0 16px}
+.sec p code,.sec li code{font-family:'SF Mono',Menlo,Consolas,monospace;font-size:14px;background:#0c1c30;color:var(--cyan2);padding:2px 7px;border-radius:6px;border:1px solid rgba(124,220,245,.18)}
+.sec li{font-size:16px;color:var(--muted);line-height:1.7;margin:0 0 12px;max-width:720px}
+.sec ol{padding-left:22px}
+.sec strong{color:var(--ink);font-weight:700}
+.sec a{color:var(--cyan2);text-decoration:underline}
+figure{margin:20px 0}
+figure img{width:100%;border-radius:14px;display:block;border:1px solid rgba(124,220,245,.14)}
+figcaption{font-size:12.5px;color:var(--faint);margin-top:8px;line-height:1.5}
+.tm{background:#08111f;border:1px solid rgba(124,220,245,.28);border-radius:14px;padding:18px 18px 14px;margin:8px 0 18px;max-width:760px}
+.filebox{font-family:'SF Mono',Menlo,Consolas,monospace;font-size:13.5px;color:#bfeaf6;background:#050b14;border-radius:10px;padding:14px;min-height:96px;line-height:1.7;white-space:pre-wrap;border:1px solid rgba(124,220,245,.12)}
+.walktitle{font-size:15px;font-weight:800;color:var(--cyan2);margin-bottom:6px}
+.walkdesc{font-size:14.5px;color:var(--muted);line-height:1.6}
+.btnrow{display:flex;gap:14px;margin-top:30px;flex-wrap:wrap}
+.btn{font-size:15px;font-weight:800;color:var(--on);background:var(--cyan);padding:14px 26px;border-radius:12px;text-decoration:none}
+.btn:hover{background:var(--cyan2)}
+.btn.ghost{background:#12263f;color:var(--cyan2);border:1px solid rgba(124,220,245,.28)}
+.f{margin-top:30px;font-size:12.5px;color:var(--faint);line-height:1.6}
+@media(max-width:560px){.hero{padding:40px 0 24px}}
+.demo{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:22px;margin-top:14px}
+.posb{font-size:13.5px;font-weight:800;color:var(--on);background:var(--cyan);border:none;border-radius:10px;padding:11px 16px;cursor:pointer;font-family:inherit;margin:4px 8px 4px 0}
+.posb:hover{background:var(--cyan2)}
+.resetb{font-size:13.5px;font-weight:800;color:var(--cyan2);background:#12263f;border:1px solid rgba(124,220,245,.28);border-radius:10px;padding:11px 16px;cursor:pointer;font-family:inherit;margin:4px 8px 4px 0}
+.resetb:hover{background:#16304f}
+.buildstatus{margin-top:12px;font-size:14px;color:var(--cyan2);min-height:22px;line-height:1.5}
+.qinrow{display:flex;gap:10px;align-items:center;margin-top:10px}
+.qlab{font-size:13px;font-weight:800;color:var(--cyan);white-space:nowrap;width:230px}
+.qin{flex:1;font-size:14px;padding:11px 12px;background:#050b14;color:var(--ink);border:1px solid rgba(124,220,245,.28);border-radius:10px;font-family:inherit;min-width:0}
+.qin:focus{outline:2px solid var(--cyan2);outline-offset:2px}
+@media(max-width:640px){.qinrow{flex-direction:column;align-items:stretch}.qlab{width:auto}}
+
+.backbtn{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border:1px solid rgba(124,220,245,.25);border-radius:8px;color:var(--cyan2);font-size:16px;text-decoration:none;flex:none}.backbtn:hover{background:rgba(124,220,245,.08)}.burger{display:none;cursor:pointer;padding:8px 6px;border:1px solid rgba(124,220,245,.25);border-radius:8px;flex:none}.burger span{display:block;width:20px;height:2px;background:var(--cyan2);margin:3px 0;border-radius:2px}#nv{display:none}@media(max-width:560px){.topnav .in{flex-wrap:wrap}.burger{display:block}.topnav nav{display:none;flex-direction:column;align-items:stretch;width:100%;margin-top:12px;padding:6px;background:var(--panel);border:1px solid var(--line);border-radius:10px}.topnav nav a{display:block;margin:0;padding:10px 12px;border-radius:8px;font-size:15px}}#nv:checked ~ nav{display:flex}</style>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon.ico" sizes="32x32"><link rel="apple-touch-icon" href="/apple-touch-icon.png"></head>
+
+<body>
+<div class='topnav'><div class='in'><a class='backbtn' href='#' aria-label='Go back' onclick='if(document.referrer&&document.referrer.indexOf("techclout")>-1){history.back()}else{location.href="../index.html"};return false'>&larr;</a><a class='brand' href='/index.html'><img class='brandlogo' src='/img/logo_dark_header.png' alt='TechClout' style='height:min(30px,6vw);width:auto;display:block'></a><input type='checkbox' id='nv'><label class='burger' for='nv' aria-label='Open menu'><span></span><span></span><span></span><span></span></label><nav><a href='../courses.html'>Courses</a><a href='../library.html'>Library</a></nav></div></div>
+
+<div class='hero'><div class='wrap'>
+<p class='k'>Lesson 35 lecture note · AI Engineering · FixMyHome</p>
+<h1 class='title'>Before transformers: the bucket and the flashlight</h1>
+<p class='lead'>Lesson 34 weighed the old machines against the belt. Today we step back to before the transformer, when models read one word at a time and forgot. A runner with a leaky memory bucket carries the sentence away and arrives with its start gone. Two fixes built the modern machine: the interpreter's desk carried meaning across, and a flashlight trick called attention let the writer look back at the words that mattered. The flashlight became the transformer, and the build prints the neighbourhoods of two housing words.</p>
+</div></div>
+<div class='main'>
+<div class='sec'>
+<div class='sechead'><span class='num'>01</span><h2>One word at a time: the runner</h2></div>
+<figure><img src='note_imgs/l35_teaser.png' alt="A canvas bucket slung on a stand with a slow leak dripping onto a dark workbench, a trail of glistening drops leading back across the bench, a flashlight beam sweeping down the bench ahead" loading='lazy'>
+<figcaption>The runner and the leaky bucket: the sentence goes in, the start leaks out. · AI-generated illustration · The TechClout AI course</figcaption></figure>
+<p>The first machines that read text ran like the runner: word by word, left to right, carrying a running summary of everything so far in a single bucket of memory. Read the start of a complaint and the bucket still holds most of it; by the end of a long one, the early words have faded. The bucket is what a recurrent network actually is: one summary, updated at every word.</p><p>The screen's words are the flashlight became the transformer, and this lesson walks the path backwards to see why the flashlight was needed at all. Nothing in the transformer arrived by accident; every piece answers a failure the runner had. Start with the leak.</p>
+</div>
+<div class='sec'>
+<div class='sechead'><span class='num'>02</span><h2>The leak: why the start is lost</h2></div>
+<figure><img src='note_imgs/l35_glasses.png' alt="A row of six small drinking glasses on a dark workbench, each holding less water than the one before, the last nearly empty, a canvas bucket dripping slowly above the first" loading='lazy'>
+<figcaption>Beat one: memory fades with distance; by the end the bucket is nearly empty. · AI-generated illustration · The TechClout AI course</figcaption></figure>
+<p>The leak is arithmetic, not drama. Each new word rewrites the summary a little, and the small errors compound, so by word thirty, word three has been overwritten thirty times. The row of glasses is the honest picture: each step forward, the bucket holds a little less of the beginning, and the end of a long sentence arrives almost alone.</p><p>This is why the pre-transformer machines struggled at exactly the things FixMyHome cares about: a complaint that names the landlord in line one and the deadline in line twelve. The machine could not hold both in the bucket at once, so it chose, and choosing wrong was common.</p>
+</div>
+<div class='sec'>
+<div class='sechead'><span class='num'>03</span><h2>The interpreter's desk: seq2seq</h2></div>
+<figure><img src='note_imgs/l35_desks.png' alt="Two small wooden desks facing each other in a dim workshop, a tall stack of pages on the left desk and a shorter growing stack of notes on the right, a single taut string stretched between them with one small clip at its middle" loading='lazy'>
+<figcaption>Beat two: the interpreter reads the whole source, then writes from one carried thought. · AI-generated illustration · The TechClout AI course</figcaption></figure>
+<p>The first fix split the reading from the writing. One model, the encoder, read the whole sentence and compressed it into a single thought. A second model, the decoder, took that thought and wrote the output word by word: a translation, a summary, a reply. Two desks facing each other, the string between them carrying one bundle of meaning.</p><p>It worked, and it was the breakthrough that made machine translation real. But the bundle was still a bucket: one fixed-size thought for a sentence of any length, and long sentences suffered most, because a paragraph squeezed into one point loses its edges first.</p>
+</div>
+<div class='sec'>
+<div class='sechead'><span class='num'>04</span><h2>The flashlight: attention</h2></div>
+<figure><img src='note_imgs/l35_torch.png' alt="A hand holding a flashlight steady, its warm beam lighting one single line of a large printed page laid flat on a dark workbench, the rest of the page in shadow" loading='lazy'>
+<figcaption>Attention: while writing each word, the beam lights the source words being used. · AI-generated illustration · The TechClout AI course</figcaption></figure>
+<p>The second fix was small and enormous: while the decoder writes each word, let it look back at the source and light up the words it is using. That look-back is attention, and the flashlight is its honest picture. Writing landlord, the beam rests on the sentence's first line; writing Friday, it rests on the date. The bundle stays as a backup, but the writing is driven by the spotlight.</p><p>Attention gave the decoder a direct wire to every source word, so nothing faded with distance. The start of a long complaint and the end stood equally reachable. The machines built on this stopped forgetting, and once you see the shape, the next step is almost forced.</p>
+</div>
+<div class='sec'>
+<div class='sechead'><span class='num'>05</span><h2>The spotlight becomes the transformer</h2></div>
+<figure><img src='note_imgs/l35_wide.png' alt="A broad warm beam of light sweeping across a dark workbench, lighting a wide grid of small blank wooden cards laid out in neat rows, every card in the cone lit evenly" loading='lazy'>
+<figcaption>Beat three: the beam widens until every word sees every word at once. · AI-generated illustration · The TechClout AI course</figcaption></figure>
+<p>The final move was to drop the bucket entirely. If looking back while writing works, why not have every word look at every other word from the start? The beam widens until it lights the whole grid at once. That machine, where every token attends to every token and nothing rides in a leaky summary, is the transformer you took apart in lessons 27 to 32.</p><p>So the history lands where the course already is: self-attention in lesson 28, the tower in lesson 30, the three families in lesson 31. The transformer is not a mystery bolted onto language; it is a direct answer to a bucket that leaked. Hold the two pictures, runner and spotlight, and the whole architecture reads as an argument about memory.</p>
+</div>
+<div class='sec'>
+<div class='sechead'><span class='num'>06</span><h2>The build: two neighbourhoods</h2></div>
+<figure><img src='note_imgs/l35_build.png' alt="A person's hands at an open laptop in a dim workshop, one hand on the keys and the other holding a pencil over a printed page listing words in a neat column with three words circled" loading='lazy'>
+<figcaption>Two housing words, two lists of ten: the meaning map at work. · AI-generated illustration · The TechClout AI course</figcaption></figure>
+<p>The spine's build touches the meaning map from lesson 33 with your own hands. In the notebook, load a small word2vec-style neighbourhood, print the ten nearest words to two housing seeds, damp and mould, and write which neighbourhood surprises you. The circled list beside the laptop is the shape of the answer before you read yours.</p><p>Give the build thirty to forty-five minutes. The deliverable is two printed lists and one honest sentence: which neighbourhood surprised you, and the why. You are not training anything; you are reading the geometry that somebody else's training left behind, which is exactly how you will read a deployed model later.</p>
+</div>
+<div class='sec'>
+<div class='sechead'><span class='num'>07</span><h2>Build 35: the neighbourhood card</h2></div>
+<div class='tm'><div class='walktitle'>The spine's build step, verbatim</div>
+<div class='filebox'><pre>load a small word2vec-style
+neighbourhood in the notebook, print
+the ten nearest words to two housing
+seeds (damp, mould), and write which
+neighbourhood surprises you.
+(30-45 minutes)</pre></div></div>
+<p>Two seeds, two printed lists, one surprise. The card below holds the record: the seeds you used, the ten neighbours each returned, and the one-line why.</p>
+
+<div class='demo'>
+<div class='walktitle'>The neighbourhood card, playable</div>
+<div class='walkdesc'>Enter the two seeds you used, the ten nearest words each returned, which neighbourhood surprised you, and your one-line why. Press build and the card is formatted, dated and ready to pin. The worked example shows the shape; yours should carry your own printed lists.</div>
+<div class='qinrow'><span class='qlab'>the two seeds</span><input id='sd' class='qin' placeholder="the two seeds you used, comma-separated"></div>
+<div class='qinrow'><span class='qlab'>damp neighbours</span><input id='n1' class='qin' placeholder="damp's ten nearest words"></div>
+<div class='qinrow'><span class='qlab'>mould neighbours</span><input id='n2' class='qin' placeholder="mould's ten nearest words"></div>
+<div class='qinrow'><span class='qlab'>the surprise</span><input id='sp' class='qin' placeholder="which neighbourhood surprised you, and how"></div>
+<div class='qinrow'><span class='qlab'>why one line</span><input id='wy' class='qin' placeholder="your one-line why"></div>
+<button class='posb' onclick='buildNote()'>BUILD THE NEIGHBOURHOOD CARD</button>
+<button class='resetb' onclick='fillExample()'>SHOW A WORKED CARD</button>
+<div class='filebox' id='notebox'><pre>the card waits for the two seeds, both lists of ten, the surprise and the why, then press build</pre></div>
+<div class='buildstatus' id='notestatus'></div>
+</div>
+
+<p>If both lists come back near-identical, the seeds were too close: pick two words further apart and print again before logging a tie. If a neighbour looks plainly wrong, keep it and name it in the why; honest geometry beats tidy geometry.</p>
+</div>
+<div class='sec'>
+<div class='sechead'><span class='num'>08</span><h2>Where this lands</h2></div>
+<figure><img src='note_imgs/l36_teaser.png' alt="A printed worksheet covered with small green tick marks beside a page hidden behind frosted glass that blurs its contents, and a plain card divided by two lines into three empty bands, a steel ruler resting beside it" loading='lazy'>
+<figcaption>Next lesson: shades need rubrics. · AI-generated illustration · The TechClout AI course</figcaption></figure>
+<p>You can now walk the road to the transformer in one lesson: the runner and its leak, the interpreter's desk, the flashlight of attention, and the widening that became the machine you already took apart. Lesson 36 changes the subject entirely: the testing problem. A maths worksheet ticks green; an essay melts into fog; and a rubric is the ruler that turns shades into gradable bands.</p><p>Pin the neighbourhood card. Then open lesson 36, because the logged answers you are keeping are about to meet the tool that grades them.</p>
+</div>
+<div class='btnrow'><a class='btn' href='../ai-engineering.html'>Back to the course</a></div>
+</div>
+<script>
+var MO = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+function esc(s){
+ return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+}
+function dateline(){
+ var d = new Date();
+ return d.getDate() + ' ' + MO[d.getMonth()] + ' ' + d.getFullYear();
+}
+function buildNote(){
+ var f = ['sd','n1','n2','sp','wy'].map(function(id){ return document.getElementById(id).value.trim(); });
+ if (f.some(function(v){ return !v; })){
+  document.getElementById('notestatus').textContent = 'all five fields need an answer: the two seeds, both lists of ten, the surprise and the why';
+  return;
+ }
+ var t = 'PROJECT CARD · NEIGHBOURHOOD SHEET · ' + dateline() + '\n';
+ t += '  the seeds ....... ' + esc(f[0]) + '\n';
+ t += '  damp neighbours . ' + esc(f[1]) + '\n';
+ t += '  mould neighbours  ' + esc(f[2]) + '\n';
+ t += '  the surprise .... ' + esc(f[3]) + '\n';
+ t += '  why one line .... ' + esc(f[4]) + '\n';
+ t += '  the map was already there · neighbours make it visible';
+ document.getElementById('notebox').innerHTML = '<pre>' + t + '</pre>';
+ document.getElementById('notestatus').textContent = 'card built: pin it beside the scorecard; the neighbourhoods show the meaning map working';
+}
+function fillExample(){
+ document.getElementById('sd').value = "damp, mould";
+ document.getElementById('n1').value = "damp's ten: moisture, condensation, humidity, wet, mildew, leakage, dampness, stains, ventilation, plaster";
+ document.getElementById('n2').value = "mould's ten: mildew, damp, fungus, spores, grout, bathroom, black, humidity, wallpaper, cleaning";
+ document.getElementById('sp').value = "the surprise: ventilation and plaster sitting inside damp's list, not building words";
+ document.getElementById('wy').value = "the training text met damp beside repair jobs, not beside construction, so the model learned the housing voice";
+ document.getElementById('notestatus').textContent = "this is the shape of a finished card, not yours: replace all five fields with your own seeds and lists";
+}
+</script>
+<script>
+/* tutor dashboard door (3 Nov 2026) */
+(function(){var n=document.querySelector('.topnav nav');if(!n)return;fetch('/api/me',{cache:'no-store'}).then(function(r){return r.json()}).then(function(m){if(m&&m.ok&&m.is_admin&&!n.querySelector('.dashlink')){var a=document.createElement('a');a.href='/admin';a.className='dashlink';a.textContent='Dashboard';n.appendChild(a)}}).catch(function(){})})();
+</script></body>
+</html>

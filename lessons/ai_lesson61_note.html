@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang='en'>
+<head>
+<meta charset='utf-8'>
+<meta name='viewport' content='width=device-width, initial-scale=1'>
+<meta name='description' content="Lesson 61 of the TechClout AI Engineering course: the levers. A smaller model, caching, batching, quantisation and routing can move the numbers on the card. Pull one, measure again, and log the before and after against the gold set to prove quality held. The build turns on prompt caching and reruns the lesson 60 measurements.">
+<title>The levers · TechClout</title>
+<style>
+:root{--bg:#0a1626;--panel:#0f2033;--ink:#f4fbff;--muted:#9dbdd4;--faint:#6d93ab;--cyan:#2cc3ea;--cyan2:#7fdcf5;--line:rgba(124,220,245,.16);--on:#0b1b31}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font-family:-apple-system,'Segoe UI','Trebuchet MS',Verdana,sans-serif;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+.topnav{position:sticky;top:0;z-index:10;background:rgba(10,22,38,.94);border-bottom:1px solid rgba(124,220,245,.12)}
+.topnav .in{max-width:1080px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;padding:18px 24px}
+.brand{font-weight:800;font-size:17px;color:var(--ink);text-decoration:none;letter-spacing:.02em}
+.brand i{display:inline-block;width:10px;height:10px;border-radius:3px;background:var(--cyan);margin-right:9px}
+.topnav nav a{color:var(--muted);font-size:14px;font-weight:600;text-decoration:none;margin-left:24px}
+.topnav nav a:hover{color:var(--cyan2)}
+a:focus-visible{outline:2px solid var(--cyan2);outline-offset:3px;border-radius:6px}
+.hero{padding:56px 0 34px}
+.main{max-width:900px;margin:0 auto;padding:0 24px 70px}
+.k{font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--cyan)}
+h1.title{font-size:clamp(26px,4.4vw,38px);line-height:1.15;font-weight:800;letter-spacing:-.02em;margin:12px 0 22px;max-width:820px}
+.lead{font-size:17px;color:var(--muted);line-height:1.6;max-width:720px}
+.sec{margin-top:56px}
+.sechead{display:flex;align-items:baseline;gap:14px;margin-bottom:18px}
+.sechead .num{font-size:13px;font-weight:800;color:var(--cyan);letter-spacing:.08em}
+.sechead h2{font-size:24px;font-weight:800;letter-spacing:-.01em}
+.sec p{font-size:16px;color:var(--muted);line-height:1.7;max-width:720px;margin:0 0 16px}
+.sec p code,.sec li code{font-family:'SF Mono',Menlo,Consolas,monospace;font-size:14px;background:#0c1c30;color:var(--cyan2);padding:2px 7px;border-radius:6px;border:1px solid rgba(124,220,245,.18)}
+.sec li{font-size:16px;color:var(--muted);line-height:1.7;margin:0 0 12px;max-width:720px}
+.sec ol{padding-left:22px}
+.sec strong{color:var(--ink);font-weight:700}
+.sec a{color:var(--cyan2);text-decoration:underline}
+figure{margin:20px 0}
+figure img{width:100%;border-radius:14px;display:block;border:1px solid rgba(124,220,245,.14)}
+figcaption{font-size:12.5px;color:var(--faint);margin-top:8px;line-height:1.5}
+.tm{background:#08111f;border:1px solid rgba(124,220,245,.28);border-radius:14px;padding:18px 18px 14px;margin:8px 0 18px;max-width:760px}
+.filebox{font-family:'SF Mono',Menlo,Consolas,monospace;font-size:13.5px;color:#bfeaf6;background:#050b14;border-radius:10px;padding:14px;min-height:96px;line-height:1.7;white-space:pre-wrap;border:1px solid rgba(124,220,245,.12)}
+.walktitle{font-size:15px;font-weight:800;color:var(--cyan2);margin-bottom:6px}
+.walkdesc{font-size:14.5px;color:var(--muted);line-height:1.6}
+.btnrow{display:flex;gap:14px;margin-top:30px;flex-wrap:wrap}
+.btn{font-size:15px;font-weight:800;color:var(--on);background:var(--cyan);padding:14px 26px;border-radius:12px;text-decoration:none}
+.btn:hover{background:var(--cyan2)}
+.btn.ghost{background:#12263f;color:var(--cyan2);border:1px solid rgba(124,220,245,.28)}
+.f{margin-top:30px;font-size:12.5px;color:var(--faint);line-height:1.6}
+@media(max-width:560px){.hero{padding:40px 0 24px}}
+.demo{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:22px;margin-top:14px}
+.posb{font-size:13.5px;font-weight:800;color:var(--on);background:var(--cyan);border:none;border-radius:10px;padding:11px 16px;cursor:pointer;font-family:inherit;margin:4px 8px 4px 0}
+.posb:hover{background:var(--cyan2)}
+.resetb{font-size:13.5px;font-weight:800;color:var(--cyan2);background:#12263f;border:1px solid rgba(124,220,245,.28);border-radius:10px;padding:11px 16px;cursor:pointer;font-family:inherit;margin:4px 8px 4px 0}
+.resetb:hover{background:#16304f}
+.buildstatus{margin-top:12px;font-size:14px;color:var(--cyan2);min-height:22px;line-height:1.5}
+.qinrow{display:flex;gap:10px;align-items:center;margin-top:10px}
+.qlab{font-size:13px;font-weight:800;color:var(--cyan);white-space:nowrap;width:230px}
+.qin{flex:1;font-size:14px;padding:11px 12px;background:#050b14;color:var(--ink);border:1px solid rgba(124,220,245,.28);border-radius:10px;font-family:inherit;min-width:0}
+.qin:focus{outline:2px solid var(--cyan2);outline-offset:2px}
+@media(max-width:640px){.qinrow{flex-direction:column;align-items:stretch}.qlab{width:auto}}
+</style>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon.ico" sizes="32x32"><link rel="apple-touch-icon" href="/apple-touch-icon.png"></head>
+<div class='topnav'><div class='in'><a class='brand' href='/index.html'><img class='brandlogo' src='/img/logo_dark_header.png' alt='TechClout' style='height:min(30px,6vw);width:auto;display:block'></a><nav><a href='../courses.html'>Courses</a><a href='../library.html'>Library</a></nav></div></div>
+<div class='hero'><div class='wrap'>
+<p class='k'>Lesson 61 lecture note · AI Engineering · FixMyHome</p>
+<h1 class='title'>The levers</h1>
+<p class='lead'>Lesson 61 takes the numbers card from lesson 60 and tries to beat it. Five levers can move the wait, the crowd and the meter: a smaller model, caching, batching, quantisation and routing. The rule that keeps them honest: pull one, measure again.</p>
+</div></div>
+<div class='main'>
+<div class='sec'>
+<div class='sechead'><span class='num'>01</span><h2>Five pulls on one panel</h2></div>
+<figure><img src='note_imgs/l61_teaser.png' alt="A brass control panel on a dark wooden desk with five plain levers standing in a row, one hand mid-pull on the middle lever, a small round meter dial with blurred markings beside the levers, a red indicator lamp unlit" loading='lazy'>
+<figcaption>Five levers, one pull at a time, and the meter read again after each. · AI-generated illustration · The TechClout AI course</figcaption></figure>
+<p>The numbers card holds two numbers to beat: the wait and the meter's coin count. Five levers can move them. A smaller model. Caching. Batching. Quantisation. Routing.</p>
+<p>The spine's picture is a brass control panel with a hand mid-pull on one lever and the meter dial beside it, and its words on screen are the lesson's rule: pull one, measure again. Two pulls at once tells you nothing about which one worked.</p>
+</div>
+<div class='sec'>
+<div class='sechead'><span class='num'>02</span><h2>A smaller model</h2></div>
+<figure><img src='note_imgs/l61_smaller.png' alt="Two solid brass blocks on a dark wooden workbench, one large and heavy, one much smaller, a hand placing the smaller block into the working slot of a small brass machine while the large block waits unused at the desk edge" loading='lazy'>
+<figcaption>The swap: the sprinter takes the slot, the giant waits by the desk edge. · AI-generated illustration · The TechClout AI course</figcaption></figure>
+<p>Lesson 26 cast the models: the giant, the mid and the sprinter, hired by the job. Swapping the giant for the sprinter is the cheapest lever in seconds and coins, and the most dangerous in quality.</p>
+<p>That danger is why the gold set exists. Twenty coins decide whether the smaller model still passes the behaviours, and the swap that drops a coin goes back out the door.</p>
+</div>
+<div class='sec'>
+<div class='sechead'><span class='num'>03</span><h2>Caching: don't pay twice</h2></div>
+<figure><img src='note_imgs/l61_cache.png' alt="A wooden card-file drawer pulled half open on a dark wooden desk, neat rows of cream index cards inside, a hand lifting one card out while a short stack of identical copied cards waits on the desktop above" loading='lazy'>
+<figcaption>The answer is kept and lifted out, not worked out again. · AI-generated illustration · The TechClout AI course</figcaption></figure>
+<p>Every run of FixMyHome re-reads the same standing material: the system prompt, the five reports, the rules. Prompt caching keeps what every run repeats. It is read once, kept warm, and the meter charges only the part that changed.</p>
+<p>The spine calls caching the cheap first pull, and the build starts there. Nothing is swapped, nothing is retrained; the same model simply stops paying twice for the same reading.</p>
+</div>
+<div class='sec'>
+<div class='sechead'><span class='num'>04</span><h2>Batching, quantisation, routing</h2></div>
+<figure><img src='note_imgs/l61_batch.png' alt="A small brass tray carrying a neat stack of cream envelopes held by one hand above a dark wooden desk, moving toward a brass letterbox slot on a small cabinet" loading='lazy'>
+<figcaption>One trip carries many: batching buys throughput and can spend waiting time. · AI-generated illustration · The TechClout AI course</figcaption></figure>
+<p>Batching carries many runs in one trip: throughput climbs, and each individual wait can climb with it. Whether that trade is right is exactly what the numbers card is for.</p>
+<p>Quantisation stores the model's weights coarsely instead of precisely: the model gets smaller and faster, and the gold set must pass the slight quality cost. Routing sends easy runs to the sprinter and hard runs to the giant, so each job pays for the model it actually needs.</p>
+</div>
+<div class='sec'>
+<div class='sechead'><span class='num'>05</span><h2>The build: pull one, measure again</h2></div>
+<figure><img src='note_imgs/l61_build.png' alt="A hand writing on a blank sheet of gridded paper on a dark wooden desk, the sheet divided into two columns by a single hand-drawn pencil line, a vintage brass stopwatch lying face down beside the sheet and a stack of brass coins at the desk edge" loading='lazy'>
+<figcaption>Before in one column, after in the other, quality proved in the log. · AI-generated illustration · The TechClout AI course</figcaption></figure>
+<p>The spine's build applies one lever (prompt caching is the cheap first pull), reruns the L60 measurements, and logs the before and after against the gold set to prove quality held.</p>
+<p>One lever, one rerun, one line in the log. The worked example below shows the shape of a finished log; yours should carry your own pulls and your own numbers from the stopwatch and the meter.</p>
+</div>
+<div class='sec'>
+<div class='sechead'><span class='num'>06</span><h2>Build 61: the lever log</h2></div>
+
+<div class='tm'><div class='walktitle'>The spine's build step, verbatim</div>
+<div class='filebox'><pre>apply one lever (prompt caching is
+the cheap first pull), rerun the
+L60 measurements, and log the
+before and after against the gold
+set to prove quality held.
+(45 minutes)</pre></div></div>
+<p>One panel, one pull, two columns. The card below holds the record: the lever, the before, the after, the gold set and the verdict.</p>
+
+<div class='demo'>
+<div class='walktitle'>The lever log, playable</div>
+<div class='walkdesc'>Enter the lever, the before, the after, the gold set and the verdict. Press build and the log is formatted, dated and ready to file. The worked example shows one measured pull; yours should carry your own lever and your own numbers.</div>
+<div class='qinrow'><span class='qlab'>the lever</span><input id='ea' class='qin' placeholder="which lever you pulled, and what it changed"></div>
+<div class='qinrow'><span class='qlab'>the before</span><input id='eb' class='qin' placeholder="the numbers to beat, straight off the L60 card"></div>
+<div class='qinrow'><span class='qlab'>the after</span><input id='ec' class='qin' placeholder="the same measurements taken again"></div>
+<div class='qinrow'><span class='qlab'>the gold set</span><input id='ed' class='qin' placeholder="did all twenty coins still pass"></div>
+<div class='qinrow'><span class='qlab'>the verdict</span><input id='ee' class='qin' placeholder="keep the lever, or send it back"></div>
+<button class='posb' onclick='buildNote()'>BUILD THE LEVER LOG</button>
+<button class='resetb' onclick='fillExample()'>SHOW A WORKED LOG</button>
+<div class='filebox' id='notebox'><pre>the log waits for the lever, the before, the after, the gold set and the verdict, then press build</pre></div>
+<div class='buildstatus' id='notestatus'></div>
+</div>
+
+<p>One caution the log teaches: one lever at a time. Pull two at once and you cannot say which one moved the numbers or which one broke a gold coin; each pull gets its own line.</p>
+
+</div>
+<div class='sec'>
+<div class='sechead'><span class='num'>07</span><h2>Where this lands</h2></div>
+<figure><img src='note_imgs/l62_teaser.png' alt="A long row of identical small brass service bells lined up on a dark wooden counter receding into the distance, one hand ringing only the nearest bell, the rest waiting under a warm desk lamp" loading='lazy'>
+<figcaption>Next lesson: serving at scale; a row of runs, cleared together. · AI-generated illustration · The TechClout AI course</figcaption></figure>
+<p>One lever is pulled, measured and logged. Lesson 62 turns from one run to the crowd: serving at scale, with the free vLLM course's three labs alongside this lesson, and the first lab's benchmark recording throughput before and after batching.</p>
+<p>Keep the lever log open beside the numbers card, because from here every change earns its line the same way: pull, measure, weigh against the gold set, log. Then open lesson 62 and give the queue its turn.</p>
+</div>
+
+<div class='btnrow'><a class='btn' href='../ai-engineering.html'>Back to the course</a></div>
+</div>
+<script>
+var MO = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+function esc(s){
+ return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+}
+function dateline(){
+ var d = new Date();
+ return d.getDate() + ' ' + MO[d.getMonth()] + ' ' + d.getFullYear();
+}
+function buildNote(){
+ var f = ['ea','eb','ec','ed','ee'].map(function(id){ return document.getElementById(id).value.trim(); });
+ if (f.some(function(v){ return !v; })){
+  document.getElementById('notestatus').textContent = 'all five fields need an answer: the lever, the before, the after, the gold set and the verdict';
+  return;
+ }
+ var t = 'PROJECT CARD · THE LEVER LOG · ' + dateline() + '\n';
+ t += '  the lever ...... ' + esc(f[0]) + '\n';
+ t += '  the before ..... ' + esc(f[1]) + '\n';
+ t += '  the after ...... ' + esc(f[2]) + '\n';
+ t += '  the gold set ... ' + esc(f[3]) + '\n';
+ t += '  the verdict .... ' + esc(f[4]) + '\n';
+ t += '  pull one, measure again';
+ document.getElementById('notebox').innerHTML = '<pre>' + t + '</pre>';
+ document.getElementById('notestatus').textContent = 'lever logged: one pull, measured again, quality proved';
+}
+function fillExample(){
+ document.getElementById('ea').value = "the lever: prompt caching switched on, the system prompt and the five reports read once and kept";
+ document.getElementById('eb').value = "the before: 41 seconds and 6 pence per run, straight off the L60 numbers card";
+ document.getElementById('ec').value = "the after: 22 seconds and 3.5 pence per run on the same three runs";
+ document.getElementById('ed').value = "the gold set: all twenty coins still passed, quality held";
+ document.getElementById('ee').value = "the verdict: keep the lever; the numbers to beat on the card are now 22 seconds and 3.5 pence";
+ document.getElementById('notestatus').textContent = "this is the shape of a finished log, not yours: replace all five fields with your own lever and numbers";
+}
+</script>
+<script>
+/* tutor dashboard door (3 Nov 2026) */
+(function(){var n=document.querySelector('.topnav nav');if(!n)return;fetch('/api/me',{cache:'no-store'}).then(function(r){return r.json()}).then(function(m){if(m&&m.ok&&m.is_admin&&!n.querySelector('.dashlink')){var a=document.createElement('a');a.href='/admin';a.className='dashlink';a.textContent='Dashboard';n.appendChild(a)}}).catch(function(){})})();
+</script></body>
+</html>
