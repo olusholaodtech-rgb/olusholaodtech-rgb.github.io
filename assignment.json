@@ -1,0 +1,23 @@
+{
+ "date": "2026-12-06",
+ "title": "Price your home rig against an open model",
+ "what": "Pick one open model from today's edition (MedGemma 2, Inkling 2 Mini or GR00T 2), open its release notes, and write down the hardware it names: how much memory or VRAM, which GPUs, what it says about running offline. Then compare that against what you actually own and log the gap at techclout.co.uk/repos.html. This is the habit behind every 'runs locally' claim: reading the spec sheet before believing it.",
+ "learn": "Reading model spec sheets, memory versus VRAM, and why mixture-of-experts models run on laptops",
+ "repos": [
+  {
+   "n": "MedGemma 2 on the Google blog",
+   "u": "https://blog.google/technology/health/medgemma-2-healthcare-ai/",
+   "why": "Two sizes, tool calling, and the exact runners it supports."
+  },
+  {
+   "n": "Inkling 2 Mini on Hugging Face",
+   "u": "https://huggingface.co/thinkingmachines/Inkling-2-Mini",
+   "why": "The 32GB laptop model, free under Apache 2.0."
+  },
+  {
+   "n": "TechClout repos shelf",
+   "u": "https://techclout.co.uk/repos.html",
+   "why": "Model examples and the full wording of today's build."
+  }
+ ]
+}
