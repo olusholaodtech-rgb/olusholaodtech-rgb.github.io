@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TechClout · The Daily Journey (preview)</title>
+<meta name="description" content="Scroll through today's tech story like a journey. A TechClout preview.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<style>
+:root{
+  --bg:#04101f; --bg2:#061830; --ink:#eaf3fb; --dim:#9db4cc;
+  --cyan:#59d3f0; --cyan2:#8fe6f8; --amber:#ffb547;
+  --rail:rgba(234,243,251,.16);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:auto}
+body{
+  background:var(--bg); color:var(--ink);
+  font-family:Tahoma, Verdana, "Segoe UI", sans-serif;
+  -webkit-font-smoothing:antialiased; overflow-x:hidden;
+}
+::selection{background:rgba(89,211,240,.35)}
+/* ---- scroll track: tall, gives the journey its length ---- */
+#track{height:560vh; position:relative}
+#stage{position:sticky; top:0; height:100vh; overflow:hidden}
+/* ---- scene layers (depth-parallax camera) ---- */
+.scene{position:absolute; inset:-12%; will-change:transform,opacity; background-size:cover; background-position:center}
+#sceneA{background-image:url("img/journey_ch1_a.jpg"); opacity:1}
+#sceneB{background-image:url("img/journey_ch1_b.jpg"); opacity:0}
+.grade{position:absolute; inset:0; pointer-events:none;
+  background:linear-gradient(180deg, rgba(4,16,31,.72) 0%, rgba(4,16,31,.15) 34%, rgba(4,16,31,.18) 62%, rgba(4,16,31,.88) 100%);}
+.grain{position:absolute; inset:0; pointer-events:none; opacity:.05; mix-blend-mode:overlay;
+  background-image:repeating-linear-gradient(0deg, rgba(255,255,255,.5) 0 1px, transparent 1px 3px);}
+/* ---- shared type ---- */
+.eyebrow{font-size:11px; letter-spacing:.34em; text-transform:uppercase; color:var(--cyan); font-weight:bold}
+.beat{position:absolute; left:0; right:0; padding:0 7vw; opacity:0; will-change:opacity,transform}
+.beat h1,.beat h2{font-weight:normal; letter-spacing:-.01em}
+/* ---- beat 1: the door of the journey ---- */
+#b1{top:34vh; transform:translateY(-50%)}
+#b1 h1{font-size:clamp(34px,6.2vw,84px); line-height:1.04; max-width:14ch; margin:22px 0 0}
+#b1 .sub{margin-top:18px; color:var(--dim); font-size:clamp(13px,1.4vw,17px); max-width:44ch; line-height:1.65}
+#b1 .chip{display:inline-block; border:1px solid rgba(89,211,240,.4); color:var(--cyan2);
+  padding:6px 14px; border-radius:999px; font-size:11px; letter-spacing:.22em; text-transform:uppercase}
+/* ---- beat 2: the giant counting number ---- */
+#b2{top:50vh; transform:translateY(-50%); text-align:left}
+#b2 .big{font-size:clamp(96px,17vw,240px); line-height:.9; color:var(--ink); letter-spacing:-.03em;
+  font-variant-numeric:tabular-nums}
+#b2 .big small{font-size:.22em; color:var(--amber); vertical-align:.35em; letter-spacing:.2em}
+#b2 p{color:var(--dim); font-size:clamp(13px,1.4vw,17px); max-width:46ch; margin-top:14px; line-height:1.7}
+/* ---- beat 3: scene B / the human line ---- */
+#b3{bottom:14vh}
+#b3 h2{font-size:clamp(24px,3.6vw,44px); line-height:1.15; max-width:22ch}
+#b3 p{color:var(--dim); margin-top:14px; font-size:clamp(13px,1.35vw,16px); max-width:52ch; line-height:1.7}
+#b3 .src{margin-top:16px; font-size:11px; letter-spacing:.22em; text-transform:uppercase; color:var(--cyan)}
+/* ---- beat 4: end card ---- */
+#b4{top:50vh; transform:translateY(-50%); text-align:center; padding:0 8vw}
+#b4 h2{font-size:clamp(26px,4.4vw,56px); line-height:1.1}
+#b4 p{color:var(--dim); margin-top:16px; font-size:clamp(13px,1.4vw,16px)}
+#b4 a{display:inline-block; margin-top:30px; color:var(--bg); background:var(--cyan); text-decoration:none;
+  padding:14px 30px; border-radius:999px; font-size:13px; letter-spacing:.08em; font-weight:bold}
+#b4 a:hover{background:var(--cyan2)}
+#b4 .ghost{display:inline-block; margin:18px 0 0 14px; color:var(--ink); text-decoration:none; border:1px solid var(--rail);
+  padding:13px 28px; border-radius:999px; font-size:13px; letter-spacing:.08em}
+#b4 .ghost:hover{border-color:var(--cyan)}
+/* ---- journey rail: left instrument ---- */
+#rail{position:fixed; left:26px; top:50%; transform:translateY(-50%); z-index:5; display:flex; gap:14px; align-items:stretch}
+#rail .line{width:2px; background:var(--rail); border-radius:2px; position:relative; min-height:180px}
+#rail .fill{position:absolute; top:0; left:0; width:100%; height:0%; background:linear-gradient(180deg,var(--cyan),var(--cyan2)); border-radius:2px}
+#rail .lab{writing-mode:vertical-rl; transform:rotate(180deg); font-size:10px; letter-spacing:.3em; text-transform:uppercase; color:var(--dim)}
+/* ---- chapter counter: bottom-left instrument ---- */
+#counter{position:fixed; left:26px; bottom:26px; z-index:5; display:flex; align-items:baseline; gap:10px}
+#counter .n{font-size:clamp(28px,3.4vw,44px); color:var(--ink); letter-spacing:.02em}
+#counter .t{font-size:10px; letter-spacing:.3em; text-transform:uppercase; color:var(--dim)}
+/* ---- scroll hint ---- */
+#hint{position:fixed; left:50%; bottom:30px; transform:translateX(-50%); z-index:5; color:var(--dim);
+  font-size:11px; letter-spacing:.3em; text-transform:uppercase; display:flex; flex-direction:column; align-items:center; gap:10px}
+#hint .arrow{width:1px; height:34px; background:linear-gradient(180deg,transparent,var(--cyan)); animation:drop 1.8s ease-in-out infinite}
+@keyframes drop{0%,100%{opacity:.25; transform:translateY(-6px)}50%{opacity:1; transform:translateY(6px)}}
+/* ---- top bar ---- */
+#topbar{position:fixed; top:0; left:0; right:0; z-index:6; display:flex; justify-content:space-between; align-items:center;
+  padding:18px 26px; font-size:11px; letter-spacing:.24em; text-transform:uppercase}
+#topbar .brand{color:var(--ink); text-decoration:none}
+#topbar .brand span{color:var(--cyan)}
+#topbar .d{color:var(--dim)}
+/* ---- reduced motion: journey becomes a stacked read ---- */
+@media (prefers-reduced-motion: reduce){
+  #track{height:auto}
+  #stage{position:static; height:auto; display:block}
+  .scene{position:static; height:60vh; inset:auto}
+  .grade{position:absolute; inset:auto; display:none}
+  .beat{position:static; opacity:1 !important; transform:none !important; padding:34px 7vw}
+  #rail,#hint{display:none}
+}
+@media (max-width:640px){
+  #rail{left:14px}
+  #counter{left:14px; bottom:18px}
+  .beat{padding:0 8vw}
+  #b1{top:30vh}
+  #hint .arrow{height:24px}
+}
+</style>
+</head>
+<body>
+<div id="topbar">
+  <a class="brand" href="/">Tech<span>Clout</span></a>
+  <div class="d" id="journeyDate">5 Nov 2026</div>
+</div>
+
+<div id="track">
+  <div id="stage">
+    <div class="scene" id="sceneA"></div>
+    <div class="scene" id="sceneB"></div>
+    <div class="grade"></div>
+    <div class="grain"></div>
+
+    <div class="beat" id="b1">
+      <span class="chip" id="chip">Chapter 01 · AI</span>
+      <h1 id="title">AI agents found 948 ways to become admin on Linux</h1>
+      <div class="sub">Scroll slowly. You are walking into the machine room where it happened.</div>
+    </div>
+
+    <div class="beat" id="b2">
+      <div class="big"><span id="count">0</span><small>&nbsp;ways in</small></div>
+      <p>OpenAI pointed AI agents at the Linux kernel, the software at the heart of most computers and servers. The agents flagged 2,308 possible security holes, proved 1,724 were real, and wrote working attacks for 948 of them. Each one is a way for someone with limited access to take full control of a machine.</p>
+    </div>
+
+    <div class="beat" id="b3">
+      <h2>But a human still holds the keys.</h2>
+      <p>Linux teams had already closed 61 of the holes before the research wrapped, and every fix the agents wrote still needs an expert to check it. Bug-hunting that once took specialist teams weeks now runs overnight as a paid job. The machine finds the doors. People decide which ones get locked.</p>
+      <div class="src" id="src">Source · OpenAI</div>
+    </div>
+
+    <div class="beat" id="b4">
+      <h2>The journey resets tomorrow.</h2>
+      <p>A new story, a new road, every day. That is the point of coming back.</p>
+      <a href="/news.html">Today's full brief</a><a class="ghost" href="/">TechClout home</a>
+    </div>
+  </div>
+</div>
+
+<div id="rail"><div class="lab" id="raillab">948 ways in</div><div class="line"><div class="fill" id="fill"></div></div></div>
+<div id="counter"><div class="n">01</div><div class="t">Chapter</div></div>
+<div id="hint"><div class="arrow"></div>Scroll</div>
+
+<script>
+(function(){
+  var p=0, shown=0;
+  var track=document.getElementById('track'), stage=document.getElementById('stage');
+  var sA=document.getElementById('sceneA'), sB=document.getElementById('sceneB');
+  var beats={b1:document.getElementById('b1'),b2:document.getElementById('b2'),b3:document.getElementById('b3'),b4:document.getElementById('b4')};
+  var fill=document.getElementById('fill'), hint=document.getElementById('hint');
+  var count=document.getElementById('count');
+  var reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function clamp(v,a,b){return Math.max(a,Math.min(b,v))}
+  function ease(t){return t*t*(3-2*t)}
+  function fade(sv,el,i0,i1,o0,o1){
+    var vin=clamp((sv-i0)/(i1-i0),0,1), vout=clamp(1-(sv-o0)/(o1-o0),0,1);
+    var v=vin*vout;
+    el.style.opacity=v;
+    el.style.transform=(el.id==='b1'||el.id==='b2'||el.id==='b4')
+      ? 'translateY(-50%) translateY('+(1-v)*26+'px)' : 'translateY('+(1-v)*26+'px)';
+  }
+  function frame(){
+    var rect=track.getBoundingClientRect();
+    var total=track.offsetHeight-window.innerHeight;
+    p=clamp(-rect.top/total,0,1);
+    shown+= (p-shown)*0.12; if(Math.abs(p-shown)<0.0004) shown=p;
+    var s=shown;
+    // camera: scene A drifts and pulls back, hands over to scene B which flies in
+    var t1=clamp(s/0.62,0,1);
+    sA.style.transform='scale('+(1.16-0.14*ease(t1))+') translateY('+(ease(t1)*-3.5)+'%)';
+    sA.style.opacity= s<0.52 ? 1 : clamp(1-(s-0.52)/0.2,0,1);
+    var t2=clamp((s-0.5)/0.45,0,1);
+    sB.style.transform='scale('+(1.34-0.34*ease(t2))+') translateY('+((1-ease(t2))*4)+'%)';
+    sB.style.opacity=clamp((s-0.52)/0.16,0,1);
+    // text beats: each gets its own window, in then out
+    fade(s,beats.b1, -0.01, 0.0, 0.15, 0.24);
+    fade(s,beats.b2, 0.27, 0.35, 0.52, 0.60);
+    fade(s,beats.b3, 0.68, 0.76, 0.88, 0.93);
+    fade(s,beats.b4, 0.92, 0.97, 2, 3);
+    // instruments
+    fill.style.height=(s*100)+'%';
+    hint.style.opacity= s<0.02 ? 1 : 0;
+    count.textContent= Math.round(948*clamp((s-0.30)/0.16,0,1)).toLocaleString('en-GB');
+    requestAnimationFrame(frame);
+  }
+  if(!reduced){ requestAnimationFrame(frame); }
+  else{
+    fill.style.height='100%';
+  }
+  // daily drive: chapter title, chip and source come from the live news feed
+  fetch('/news.json').then(function(r){return r.json()}).then(function(n){
+    var it=(n.items||[])[0]; if(!it) return;
+    document.getElementById('title').textContent=it.h;
+    document.getElementById('chip').textContent='Chapter 01 · '+(it.cat||'AI');
+    document.getElementById('src').textContent='Source · '+(it.src||'');
+    document.getElementById('raillab').textContent=(it.h||'').split(' ').slice(0,4).join(' ').toLowerCase();
+    if(n.updated) {var d=new Date(n.updated+'T12:00:00');document.getElementById('journeyDate').textContent=d.toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'}).toUpperCase();}
+  }).catch(function(){});
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang='en'>
+<head>
+<meta charset='utf-8'>
+<meta name='viewport' content='width=device-width, initial-scale=1'>
+<meta name='description' content='Sixteen hands-on cloud engineering lessons plus the deep track.'>
+<title>Cloud Engineering · TechClout</title>
+<style>
+:root{--bg:#0a1626;--panel:#0f2033;--ink:#f4fbff;--muted:#9dbdd4;--faint:#6d93ab;--cyan:#2cc3ea;--cyan2:#7fdcf5;--line:rgba(124,220,245,.16);--on:#0b1b31}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font-family:Tahoma,'Segoe UI',Verdana,sans-serif;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+.topnav{position:sticky;top:0;z-index:10;background:rgba(10,22,38,.94);border-bottom:1px solid rgba(124,220,245,.12)}
+.topnav .in{max-width:1080px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;padding:18px 24px}
+.brand{font-weight:800;font-size:17px;color:var(--ink);text-decoration:none;letter-spacing:.02em}
+.brand i{display:inline-block;width:10px;height:10px;border-radius:3px;background:var(--cyan);margin-right:9px}
+.topnav nav a{color:var(--muted);font-size:14px;font-weight:600;text-decoration:none;margin-left:24px}
+.topnav nav a:hover{color:var(--cyan2)}
+a:focus-visible{outline:2px solid var(--cyan2);outline-offset:3px;border-radius:6px}
+.hero{padding:92px 0 68px}
+.k{font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--cyan)}
+h1{font-size:clamp(36px,6vw,56px);line-height:1.08;font-weight:800;letter-spacing:-.02em;margin:16px 0 18px;max-width:780px}
+.sub{font-size:19px;color:var(--muted);line-height:1.55;max-width:660px}
+.cta-row{display:flex;gap:14px;margin-top:36px;flex-wrap:wrap}
+.btn{font-size:15px;font-weight:800;color:var(--on);background:var(--cyan);padding:14px 26px;border-radius:12px;text-decoration:none}
+.btn:hover{background:var(--cyan2)}
+.btn.ghost{background:#12263f;color:var(--cyan2);border:1px solid rgba(124,220,245,.28)}
+.shelf{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin:26px 0 8px}
+.card{display:flex;flex-direction:column;gap:9px;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:28px 26px;text-decoration:none;color:var(--ink);transition:border-color .15s ease,transform .15s ease}
+.card:hover{border-color:rgba(124,220,245,.45);transform:translateY(-2px)}
+.card .t{font-size:18px;font-weight:700;line-height:1.3}
+.card .d{font-size:14.5px;color:var(--muted);line-height:1.55}
+.card .go{margin-top:auto;padding-top:10px;font-size:13px;font-weight:800;color:var(--cyan);letter-spacing:.02em}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.lesson{display:flex;gap:12px;align-items:baseline;background:var(--panel);border:1px solid rgba(124,220,245,.14);border-radius:12px;padding:16px 18px;text-decoration:none;color:var(--ink)}
+.lesson:hover{border-color:rgba(124,220,245,.45)}
+.lesson .n{font-size:12px;font-weight:800;color:var(--cyan);min-width:24px}
+.lesson .t{font-size:15px;font-weight:600;line-height:1.4}
+.lesson .go{margin-left:auto;font-size:12.5px;font-weight:800;color:var(--cyan2);white-space:nowrap}
+h2.sec{font-size:26px;font-weight:800;letter-spacing:-.01em;margin:64px 0 8px}
+.psec{color:var(--muted);font-size:15.5px;margin:0 0 24px;line-height:1.6;max-width:680px}
+.note{font-size:14px;color:var(--faint);margin-top:26px}
+footer{border-top:1px solid rgba(124,220,245,.12);margin-top:92px;padding:30px 0 52px;color:var(--faint);font-size:13.5px}
+footer a{color:#8fb3c9;text-decoration:none;margin-right:20px}
+footer a:hover{color:var(--cyan2)}
+@media(max-width:560px){.hero{padding:64px 0 48px}.topnav nav a{margin-left:14px;font-size:13px}}
+
+/* burger menu (3 Nov 2026) */
+.burger{display:none;cursor:pointer;padding:8px 6px;border:1px solid rgba(124,220,245,.25);border-radius:8px;flex:none}
+.burger span{display:block;width:20px;height:2px;background:var(--cyan2);margin:3px 0;border-radius:2px}
+#nv{display:none}
+@media(max-width:560px){
+.topnav .in{flex-wrap:wrap}
+.burger{display:block}
+.topnav nav{display:none;flex-direction:column;align-items:stretch;width:100%;margin-top:12px;padding:6px;background:var(--panel);border:1px solid var(--line);border-radius:10px}
+.topnav nav a{display:block;margin:0;padding:10px 12px;border-radius:8px;font-size:15px}
+.topnav nav a:hover{background:var(--on)}
+#nv:checked ~ nav{display:flex}
+}
+
+.backbtn{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border:1px solid rgba(124,220,245,.25);border-radius:8px;color:var(--cyan2);font-size:16px;text-decoration:none;flex:none}.backbtn:hover{background:rgba(124,220,245,.08)}.burger{display:none;cursor:pointer;padding:8px 6px;border:1px solid rgba(124,220,245,.25);border-radius:8px;flex:none}.burger span{display:block;width:20px;height:2px;background:var(--cyan2);margin:3px 0;border-radius:2px}#nv{display:none}@media(max-width:560px){.topnav .in{flex-wrap:wrap}.burger{display:block}.topnav nav{display:none;flex-direction:column;align-items:stretch;width:100%;margin-top:12px;padding:6px;background:var(--panel);border:1px solid var(--line);border-radius:10px}.topnav nav a{display:block;margin:0;padding:10px 12px;border-radius:8px;font-size:15px}}#nv:checked ~ nav{display:flex}.sponsor-note{font:12px/1.6 Tahoma,sans-serif;color:#9fb3c8;margin-top:10px}
+.jchip{display:inline-block;font:600 10px Tahoma,sans-serif;letter-spacing:.4px;text-transform:uppercase;color:#7fd8f0;background:rgba(44,195,234,.10);border:1px solid rgba(44,195,234,.35);border-radius:999px;padding:3px 10px;margin-top:8px}
+.pwfilm{margin:18px 0;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:#070b10}
+.pwfilm video{display:block;width:100%;height:auto}
+.jgroup{display:flex;justify-content:space-between;align-items:center;margin:16px 0 8px;font:600 11px Tahoma,sans-serif;letter-spacing:.5px;text-transform:uppercase}
+.jgroup b{color:var(--cyan)}
+.jgroup span{color:#6b7f92;font-weight:400}
+</style>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon.ico" sizes="32x32"><link rel="apple-touch-icon" href="/apple-touch-icon.png"></head>
+<body>
+<style>
+:root{--bg:#0a1626;--panel:#0f2033;--ink:#f4fbff;--muted:#9dbdd4;--faint:#6d93ab;--cyan:#2cc3ea;--cyan2:#7fdcf5;--line:rgba(124,220,245,.16);--on:#0b1b31}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font-family:Tahoma,'Segoe UI',Verdana,sans-serif;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+.topnav{position:sticky;top:0;z-index:10;background:rgba(10,22,38,.94);border-bottom:1px solid rgba(124,220,245,.12)}
+.topnav .in{max-width:1080px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;padding:18px 24px}
+.brand{font-weight:800;font-size:17px;color:var(--ink);text-decoration:none;letter-spacing:.02em}
+.brand i{display:inline-block;width:10px;height:10px;border-radius:3px;background:var(--cyan);margin-right:9px}
+.topnav nav a{color:var(--muted);font-size:14px;font-weight:600;text-decoration:none;margin-left:24px}
+.topnav nav a:hover{color:var(--cyan2)}
+a:focus-visible{outline:2px solid var(--cyan2);outline-offset:3px;border-radius:6px}
+.hero{padding:92px 0 68px}
+.k{font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--cyan)}
+h1{font-size:clamp(36px,6vw,56px);line-height:1.08;font-weight:800;letter-spacing:-.02em;margin:16px 0 18px;max-width:780px}
+.sub{font-size:19px;color:var(--muted);line-height:1.55;max-width:660px}
+.cta-row{display:flex;gap:14px;margin-top:36px;flex-wrap:wrap}
+.btn{font-size:15px;font-weight:800;color:var(--on);background:var(--cyan);padding:14px 26px;border-radius:12px;text-decoration:none}
+.btn:hover{background:var(--cyan2)}
+.btn.ghost{background:#12263f;color:var(--cyan2);border:1px solid rgba(124,220,245,.28)}
+.shelf{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin:26px 0 8px}
+.card{display:flex;flex-direction:column;gap:9px;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:28px 26px;text-decoration:none;color:var(--ink);transition:border-color .15s ease,transform .15s ease}
+.card:hover{border-color:rgba(124,220,245,.45);transform:translateY(-2px)}
+.card .t{font-size:18px;font-weight:700;line-height:1.3}
+.card .d{font-size:14.5px;color:var(--muted);line-height:1.55}
+.card .go{margin-top:auto;padding-top:10px;font-size:13px;font-weight:800;color:var(--cyan);letter-spacing:.02em}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.lesson{display:flex;gap:12px;align-items:baseline;background:var(--panel);border:1px solid rgba(124,220,245,.14);border-radius:12px;padding:16px 18px;text-decoration:none;color:var(--ink)}
+.lesson:hover{border-color:rgba(124,220,245,.45)}
+.lesson .n{font-size:12px;font-weight:800;color:var(--cyan);min-width:24px}
+.lesson .t{font-size:15px;font-weight:600;line-height:1.4}
+.lesson .go{margin-left:auto;font-size:12.5px;font-weight:800;color:var(--cyan2);white-space:nowrap}
+h2.sec{font-size:26px;font-weight:800;letter-spacing:-.01em;margin:64px 0 8px}
+.psec{color:var(--muted);font-size:15.5px;margin:0 0 24px;line-height:1.6;max-width:680px}
+.note{font-size:14px;color:var(--faint);margin-top:26px}
+footer{border-top:1px solid rgba(124,220,245,.12);margin-top:92px;padding:30px 0 52px;color:var(--faint);font-size:13.5px}
+footer a{color:#8fb3c9;text-decoration:none;margin-right:20px}
+footer a:hover{color:var(--cyan2)}
+@media(max-width:560px){.hero{padding:64px 0 48px}.topnav nav a{margin-left:14px;font-size:13px}}
+
+/* burger menu (3 Nov 2026) */
+.burger{display:none;cursor:pointer;padding:8px 6px;border:1px solid rgba(124,220,245,.25);border-radius:8px;flex:none}
+.burger span{display:block;width:20px;height:2px;background:var(--cyan2);margin:3px 0;border-radius:2px}
+#nv{display:none}
+@media(max-width:560px){
+.topnav .in{flex-wrap:wrap}
+.burger{display:block}
+.topnav nav{display:none;flex-direction:column;align-items:stretch;width:100%;margin-top:12px;padding:6px;background:var(--panel);border:1px solid var(--line);border-radius:10px}
+.topnav nav a{display:block;margin:0;padding:10px 12px;border-radius:8px;font-size:15px}
+.topnav nav a:hover{background:var(--on)}
+#nv:checked ~ nav{display:flex}
+}
+
+.backbtn{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border:1px solid rgba(124,220,245,.25);border-radius:8px;color:var(--cyan2);font-size:16px;text-decoration:none;flex:none}.backbtn:hover{background:rgba(124,220,245,.08)}.burger{display:none;cursor:pointer;padding:8px 6px;border:1px solid rgba(124,220,245,.25);border-radius:8px;flex:none}.burger span{display:block;width:20px;height:2px;background:var(--cyan2);margin:3px 0;border-radius:2px}#nv{display:none}@media(max-width:560px){.topnav .in{flex-wrap:wrap}.burger{display:block}.topnav nav{display:none;flex-direction:column;align-items:stretch;width:100%;margin-top:12px;padding:6px;background:var(--panel);border:1px solid var(--line);border-radius:10px}.topnav nav a{display:block;margin:0;padding:10px 12px;border-radius:8px;font-size:15px}}#nv:checked ~ nav{display:flex}</style>
+<style>
+.hero{padding:56px 0 8px}.hero h1{font-size:clamp(28px,5vw,40px);margin:0 0 10px;color:var(--ink)}
+.hero .sub{color:var(--muted);max-width:640px;margin:0;font-size:15px;line-height:1.6}
+.jump{margin-top:18px;display:flex;gap:10px;flex-wrap:wrap}.jump a{color:var(--cyan);text-decoration:none;font-size:14px;font-weight:600;border:1px solid var(--line);border-radius:999px;padding:6px 14px}
+.jump a:hover{background:rgba(124,220,245,.08)}
+.comp{margin-top:44px}
+.comphead{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.count{color:var(--faint);font-size:13px}
+.jobs{margin-top:16px;display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
+.job{display:block;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px 18px;text-decoration:none;transition:border-color .15s, transform .15s}
+.job:hover{border-color:rgba(124,220,245,.45);transform:translateY(-2px)}
+.jt{color:var(--ink);font-weight:600;font-size:15px;line-height:1.4;margin-bottom:6px}
+.jm{color:var(--muted);font-size:13px;line-height:1.5}
+.apply{display:inline-block;margin-top:10px;color:var(--cyan);font-size:13px;font-weight:600}
+.pitch{margin-top:22px;background:linear-gradient(180deg,rgba(44,195,234,.07),rgba(44,195,234,.02));border:1px solid var(--line);border-radius:14px;padding:22px 24px}
+.pitch h3{color:var(--cyan);font-size:16px;margin:0 0 8px}
+.pitch p{color:var(--muted);font-size:14.5px;line-height:1.7;margin:0;max-width:720px}
+.cta{margin-top:16px;display:flex;gap:12px;flex-wrap:wrap}
+.btn{background:var(--cyan);color:var(--on);font-weight:700;font-size:14px;padding:11px 20px;border-radius:10px;text-decoration:none}
+.btn:hover{filter:brightness(1.08)}
+.btn.ghost{background:transparent;color:var(--cyan);border:1px solid rgba(124,220,245,.4)}
+@media(max-width:560px){.jobs{grid-template-columns:1fr}}
+
+/* --- pathway blocks --- */
+.pathway{margin-top:22px;background:linear-gradient(180deg,rgba(44,195,234,.07),rgba(44,195,234,.02));border:1px solid var(--line);border-radius:14px;padding:22px 24px}
+.pathway h3{color:var(--cyan);font-size:16px;margin:0 0 6px}
+.pw-lead{color:var(--muted);font-size:14.5px;margin:0;max-width:760px;line-height:1.7}
+@keyframes pworbit{from{transform:rotateX(12deg) rotateY(0deg)}to{transform:rotateX(12deg) rotateY(360deg)}}
+.pw-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin-top:16px;align-items:start}
+.pw-card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+.pw-card h4{color:var(--ink);font-size:14px;margin:0 0 8px}
+.pw-card p{color:var(--muted);font-size:13.5px;line-height:1.65;margin:0}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:2px 0 10px !important}
+.chips span{font-size:12px;color:var(--cyan2);border:1px solid rgba(124,220,245,.25);border-radius:999px;padding:3px 10px}
+</style>
+<div class='topnav'><div class='in'><a class='backbtn' href='#' aria-label='Go back' onclick='if(document.referrer&&document.referrer.indexOf("techclout")>-1){history.back()}else{location.href="index.html"};return false'>&larr;</a><a class='brand' href='/index.html'><img class='brandlogo' src='/img/logo_dark_header.png' alt='TechClout' style='height:min(30px,6vw);width:auto;display:block'></a><input type='checkbox' id='nv'><label class='burger' for='nv' aria-label='Open menu'><span></span><span></span><span></span><span></span></label><nav><a href='courses.html'>Courses</a><a href='jobs.html'>Jobs</a><a href='library.html'>Library</a><a href='community.html'>Community</a><a href='pathway.html'>Pathway</a><a href='news.html'>News</a><a href='repos.html'>Repos</a></nav></div></div>
+<div class='wrap'>
+<div class='hero'>
+<h1>Job Opportunities</h1>
+<p class='sub'>Fresh roles from the job boards, matched to the three things we teach, refreshed every morning.</p>
+<div class='jump'><a href='#data'>Data</a><a href='#cloud'>Cloud</a><a href='#ai'>AI</a></div>
+</div>
+<div id='comps'><section class='comp' id='data'>
+<div class='comphead'><h2 class='sec'>Data Engineering</h2><span class='count'>4 fresh roles</span></div><p class='sponsor-note'>Jobs marked <b>Licensed sponsor</b> sit in their own group at the top of each compartment. Their employer is on the government’s register of licensed sponsors, so they can sponsor a Skilled Worker visa. Licensed does not always mean this exact role carries sponsorship, so read the advert.</p>
+<div class='jobs'><a class='job' href='https://remotive.com/remote-jobs/data/senior-data-engineer-2091137' target='_blank' rel='noopener'>
+      <div class='jt'>Senior Data Engineer</div>
+      <div class='jm'>Lemon.io &middot; LATAM, Europe, USA, Canada, APAC &middot; Remotive</div>
+      <span class='apply'>Apply &rarr;</span></a><a class='job' href='https://remoteok.com/remote-jobs/remote-data-engineer-addepto-1137714' target='_blank' rel='noopener'>
+      <div class='jt'>Data Engineer</div>
+      <div class='jm'>Addepto &middot; Remote &middot; RemoteOK</div>
+      <span class='apply'>Apply &rarr;</span></a><a class='job' href='https://weworkremotely.com/remote-jobs/growth-minded-senior-data-engineer' target='_blank' rel='noopener'>
+      <div class='jt'>Senior Data Engineer</div>
+      <div class='jm'>Growth Minded &middot; Anywhere in the World &middot; We Work Remotely</div>
+      <span class='apply'>Apply &rarr;</span></a><a class='job' href='https://weworkremotely.com/remote-jobs/zoominfo-technologies-llc-principal-data-engineer' target='_blank' rel='noopener'>
+      <div class='jt'>Principal Data Engineer</div>
+      <div class='jm'>ZoomInfo Technologies LLC &middot; Anywhere in the World &middot; We Work Remotely</div>
+      <span class='apply'>Apply &rarr;</span></a></div>
+<div class='pathway'><h3>Your pathway into these exact jobs</h3><p class='pw-lead'>These are the data engineering jobs above, not a generic list. This is the route from zero to them, in five stages. Turn it in your hands.</p><div class='pwfilm'><video autoplay muted loop playsinline preload='metadata' poster='/static/pathway/d.jpg' src='/static/pathway/d.mp4'></video></div><div class='pw-grid'><div class='pw-card'><h4>Why no university first</h4><p>A study of 943 UK data engineer job postings found 26% name no degree requirement at all. Employers check the work you can show, so you build that proof from week one here, instead of three years of lectures before you touch a real system.</p></div><div class='pw-card'><h4>The practical skills you gain</h4><p class='chips'><span>SQL</span><span>Python</span><span>Git</span><span>Docker</span><span>Postgres &amp; warehousing</span><span>dbt</span><span>Airflow</span><span>Kafka</span><span>PySpark</span><span>Cloud + Terraform</span></p><p>SQL appears in up to 94% of UK data postings, Python in 70 to 94%, dbt in 61% and Airflow in 58%. This course covers every one of them, each learned inside a real project, not a slide.</div><div class='pw-card'><h4>The certifications to apply with</h4><p class='chips'><span>AWS Certified Data Engineer - Associate</span><span>Databricks Data Engineer Associate</span><span>AWS Cloud Practitioner</span></p><p>The one to aim at first is the AWS Certified Data Engineer - Associate: it tests exactly what the jobs above ask for, and your course is built on the same cloud. Databricks Certified Data Engineer Associate is the strongest second. Starting from zero? AWS Cloud Practitioner comes first.</p></div><div class='pw-card'><h4>How TechClout learning gets you there</h4><p>You are not studying for these exams in the abstract. Every lesson note becomes a film first, so the ideas are pictures before they are questions. Every lesson ends with its own exam and every build phase ends with a gate you run, so you practise being tested from week one. You finish with practice mocks before the real thing, and the projects you built cover the exam topics in real use: when the exam asks about pipelines, you have already run one.</p></div><div class='pw-card'><h4>Where the field is heading</h4><p>The same pipelines now feed AI systems. As those systems multiply, the people who can move and vouch for the data behind them get hired first. You are learning for the jobs on this page, and for the ones they will become.</p></div><div class='pw-card'><h4>When you are ready to apply</h4><p>In a few months you stand with a portfolio on GitHub, CV and LinkedIn polished, and your certification shortlist. Then you come back to this page and apply to the jobs above.</p></div></div><div class='cta'><a class='btn' href='community.html'>Join the community</a><a class='btn ghost' href='pathway.html'>The full pathway</a></div></div></section><section class='comp' id='cloud'>
+<div class='comphead'><h2 class='sec'>Cloud Engineering</h2><span class='count'>8 fresh roles</span></div><p class='sponsor-note'>Jobs marked <b>Licensed sponsor</b> sit in their own group at the top of each compartment. Their employer is on the government’s register of licensed sponsors, so they can sponsor a Skilled Worker visa. Licensed does not always mean this exact role carries sponsorship, so read the advert.</p>
+<div class='jobs'><a class='job' href='https://remoteok.com/remote-jobs/remote-cloud-engineer-automation-smile-digital-health-1137600' target='_blank' rel='noopener'>
+      <div class='jt'>Cloud Engineer Automation</div>
+      <div class='jm'>Smile Digital Health &middot; Toronto, Ontario &middot; RemoteOK</div>
+      <span class='apply'>Apply &rarr;</span></a><a class='job' href='https://remoteok.com/remote-jobs/remote-senior-devops-engineer-lemon-io-1137557' target='_blank' rel='noopener'>
+      <div class='jt'>Senior DevOps Engineer</div>
+      <div class='jm'>Lemon.io &middot; Remote &middot; RemoteOK</div>
+      <span class='apply'>Apply &rarr;</span></a><a class='job' href='https://weworkremotely.com/remote-jobs/knack-cloud-engineer-1' target='_blank' rel='noopener'>
+      <div class='jt'>Cloud Engineer</div>
+      <div class='jm'>Knack &middot; Anywhere in the World &middot; We Work Remotely</div>
+      <span class='apply'>Apply &rarr;</span></a><a class='job' href='https://weworkremotely.com/remote-jobs/edgewater-federal-solutions-inc-full-stack-platform-engineer' target='_blank' rel='noopener'>
+      <div class='jt'>Full-Stack Platform Engineer</div>
+      <div class='jm'>Edgewater Federal Solutions, Inc. &middot; USA Only &middot; We Work Remotely</div>
+      <span class='apply'>Apply &rarr;</span></a><a class='job' href='https://weworkremotely.com/remote-jobs/halcyon-senior-backend-cloud-engineer' target='_blank' rel='noopener'>
+      <div class='jt'>Senior Backend Cloud Engineer</div>
+      <div class='jm'>Halcyon &middot; USA Only &middot; We Work Remotely</div>
+      <span class='apply'>Apply &rarr;</span></a><a class='job' href='https://weworkremotely.com/remote-jobs/smartsheet-devops-engineer-edge-and-developer-experience-remote-eligible-in-bulgaria' target='_blank' rel='noopener'>
+      <div class='jt'>DevOps Engineer, Edge and Developer Experience (Remote Eligible in Bulgaria)</div>
+      <div class='jm'>Smartsheet &middot; Anywhere in the World &middot; We Work Remotely</div>
+      <span class='apply'>Apply &rarr;</span></a><a class='job' href='https://weworkremotely.com/remote-jobs/upstart-devops-engineer-ii-cloud-platform' target='_blank' rel='noopener'>
+      <div class='jt'>DevOps Engineer II, Cloud Platform</div>
+      <div class='jm'>Upstart &middot; Anywhere in the World &middot; We Work Remotely</div>
+      <span class='apply'>Apply &rarr;</span></a><a class='job' href='https://weworkremotely.com/remote-jobs/discord-qa-devops-engineer' target='_blank' rel='noopener'>
+      <div class='jt'>QA/DevOps Engineer</div>
+      <div class='jm'>Discord &middot; Anywhere in the World &middot; We Work Remotely</div>
+      <span class='apply'>Apply &rarr;</span></a></div>
+<div class='pathway'><h3>Your pathway into these exact jobs</h3><p class='pw-lead'>The cloud engineering jobs above, met with the route that reaches them: five stages, one shipped app.</p><div class='pwfilm'><video autoplay muted loop playsinline preload='metadata' poster='/static/pathway/c.jpg' src='/static/pathway/c.mp4'></video></div><div class='pw-grid'><div class='pw-card'><h4>Why no university first</h4><p>Employers hiring cloud engineers ask one question: what have you shipped and kept running? You answer that question from lesson 13 onward here, with a real app on a real cloud, instead of paying three years for the theory first.</p></div><div class='pw-card'><h4>The practical skills you gain</h4><p class='chips'><span>Python</span><span>Linux terminal</span><span>Docker</span><span>GitHub Actions</span><span>AWS</span><span>High availability</span><span>Classes &amp; objects</span></p><p>The Deep Track stacks ten pro-skill lessons on top of the sixteen: the skills the job ads assume you already have. Every one lands inside the game, so nothing is a party trick you used once.</div><div class='pw-card'><h4>The certifications to apply with</h4><p class='chips'><span>AWS Cloud Practitioner</span><span>AWS Solutions Architect - Associate</span><span>AZ-900 to AZ-104 (Microsoft route)</span></p><p>Your course is built on AWS, so the ladder is AWS Cloud Practitioner first, then AWS Solutions Architect - Associate, the certification most cloud job ads name. When a role asks for Azure instead, the AZ-900 to AZ-104 ladder is the equal second route.</p></div><div class='pw-card'><h4>How TechClout learning gets you there</h4><p>You are not studying for these exams in the abstract. Every lesson note becomes a film first, so the ideas are pictures before they are questions. Every lesson ends with its own exam and every build phase ends with a gate you run, so you practise being tested from week one. You finish with practice mocks before the real thing, and the projects you built cover the exam topics in real use: when the exam asks about deployments, you have already shipped one.</p></div><div class='pw-card'><h4>Where the field is heading</h4><p>Everything now runs on rented computers somewhere. The people who can package a program, deploy it and keep it healthy are hired by every company that owns a server they did not buy, and AI apps only multiply that need.</p></div><div class='pw-card'><h4>When you are ready to apply</h4><p>In a few months you stand with a portfolio on GitHub, CV and LinkedIn polished, and your certification shortlist. Then you come back to this page and apply to the jobs above.</p></div></div><div class='cta'><a class='btn' href='community.html'>Join the community</a><a class='btn ghost' href='pathway.html'>The full pathway</a></div></div></section><section class='comp' id='ai'>
+<div class='comphead'><h2 class='sec'>AI Engineering</h2><span class='count'>6 fresh roles</span></div><p class='sponsor-note'>Jobs marked <b>Licensed sponsor</b> sit in their own group at the top of each compartment. Their employer is on the government’s register of licensed sponsors, so they can sponsor a Skilled Worker visa. Licensed does not always mean this exact role carries sponsorship, so read the advert.</p>
+<div class='jobs'><a class='job' href='https://remoteok.com/remote-jobs/remote-senior-agentic-ai-engineer-nda-gt-1137710' target='_blank' rel='noopener'>
+      <div class='jt'>Senior Agentic AI Engineer NDA</div>
+      <div class='jm'>GT &middot; Warsaw &middot; RemoteOK</div>
+      <span class='apply'>Apply &rarr;</span></a><a class='job' href='https://remoteok.com/remote-jobs/remote-feltsense-ai-engineer-silver-dev-1137691' target='_blank' rel='noopener'>
+      <div class='jt'>Feltsense AI Engineer</div>
+      <div class='jm'>Silver.dev &middot; Remote &middot; RemoteOK</div>
+      <span class='apply'>Apply &rarr;</span></a><a class='job' href='https://remoteok.com/remote-jobs/remote-ml-inference-engineer-terminal-bench-task-designer-vllm-sglang-tensorrt-llm-toptal-1137689' target='_blank' rel='noopener'>
+      <div class='jt'>ML Inference Engineer â Terminal-Bench Task Designer (vLLM / SGLang / TensorRT-LLM)</div>
+      <div class='jm'>Toptal &middot; Anywhere in the World &middot; RemoteOK</div>
+      <span class='apply'>Apply &rarr;</span></a><a class='job' href='https://remoteok.com/remote-jobs/remote-ai-ml-engineer-docusketch-1137619' target='_blank' rel='noopener'>
+      <div class='jt'>AI ML Engineer</div>
+      <div class='jm'>Docusketch &middot; Remote &middot; RemoteOK</div>
+      <span class='apply'>Apply &rarr;</span></a><a class='job' href='https://remoteok.com/remote-jobs/remote-senior-software-engineer-ii-applied-ai-wrapbook-1137527' target='_blank' rel='noopener'>
+      <div class='jt'>Senior Software Engineer II Applied AI</div>
+      <div class='jm'>Wrapbook &middot; Remote &middot; RemoteOK</div>
+      <span class='apply'>Apply &rarr;</span></a><a class='job' href='https://remoteok.com/remote-jobs/remote-ai-engineer-data-apis-benzinga-1137224' target='_blank' rel='noopener'>
+      <div class='jt'>AI Engineer Data APIs</div>
+      <div class='jm'>Benzinga &middot; Remote &middot; RemoteOK</div>
+      <span class='apply'>Apply &rarr;</span></a></div>
+<div class='pathway'><h3>Your pathway into these exact jobs</h3><p class='pw-lead'>The AI engineering jobs above, met with the route that reaches them: five stages, one real assistant.</p><div class='pwfilm'><video autoplay muted loop playsinline preload='metadata' poster='/static/pathway/a.jpg' src='/static/pathway/a.mp4'></video></div><div class='pw-grid'><div class='pw-card'><h4>Why no university first</h4><p>AI engineering is too young for a settled degree. The tools you would study in year one are half-obsolete by year three. Here you learn the habit that keeps you employable: rebuild, not memorise, and you do it on a real assistant from lesson one.</p></div><div class='pw-card'><h4>The practical skills you gain</h4><p class='chips'><span>Python</span><span>APIs</span><span>Git &amp; environments</span><span>Classic ML</span><span>Neural networks</span><span>PyTorch</span><span>Reinforcement learning</span><span>Model judgement</span></p><p>The maths of guessing, lines that learn, one fake neuron then layers, your own mini framework then PyTorch. Every skill lands inside FixMyHome, so you can defend each one line by line.</div><div class='pw-card'><h4>The certifications to apply with</h4><p class='chips'><span>AWS Certified AI Practitioner</span><span>AWS Machine Learning Engineer - Associate</span><span>Azure AI Engineer (AI-102)</span></p><p>The AI jobs above hire for applied skill, so aim at AWS Certified AI Practitioner first, then the Machine Learning Engineer - Associate. On the Azure side, AI Engineer Associate (AI-102) is the equal route. No exam replaces the portfolio: FixMyHome is the proof the certificates point at.</p></div><div class='pw-card'><h4>How TechClout learning gets you there</h4><p>You are not studying for these exams in the abstract. Every lesson note becomes a film first, so the ideas are pictures before they are questions. Every lesson ends with its own exam and every build phase ends with a gate you run, so you practise being tested from week one. You finish with practice mocks before the real thing, and the projects you built cover the exam topics in real use: when the exam asks about models, you have already judged one.</p></div><div class='pw-card'><h4>Where the field is heading</h4><p>Models change monthly. The engineers who last are the ones who judge a model, wire it into a real product, and know why it is wrong when it is wrong. FixMyHome teaches exactly that judgement, for the jobs of today and the ones coming behind them.</p></div><div class='pw-card'><h4>When you are ready to apply</h4><p>In a few months you stand with a portfolio on GitHub, CV and LinkedIn polished, and your certification shortlist. Then you come back to this page and apply to the jobs above.</p></div></div><div class='cta'><a class='btn' href='community.html'>Join the community</a><a class='btn ghost' href='pathway.html'>The full pathway</a></div></div></section></div>
+<footer><div><a href='courses.html'>Courses</a><a href='library.html'>Library</a><a href='community.html'>Community</a><a href='pathway.html'>Pathway</a><a href='news.html'>News</a><a href='repos.html'>Repos</a></div><div style='margin-top:10px'>&copy; 2026 TechClout &middot; Birmingham, United Kingdom</div><div style='margin-top:14px;color:var(--faint);font-size:12px;line-height:1.6'>Job listings refresh every morning from RemoteOK, We Work Remotely and Remotive. Each listing links to the original post.</div>
+</footer>
+</div>
+
+<script>
+(function(){
+var CAPS={"data":[["Join the community", "No entrance exam, no waiting for a term. You start from zero, one small step at a time."], ["Learn the way the work feels", "Every lesson note becomes a film first. You watch the work happen before you do it with your own hands."], ["Build two real systems", "data-inbox and KeyStone, sixteen build phases, every phase ends with a gate you run, not a paragraph you read."], ["Prove it in public", "Every gate you pass goes to your own GitHub. Interview packs built from your own project's tables, CV and LinkedIn."], ["Apply to the jobs above", "Certification shortlist in hand, portfolio on GitHub. You come back to this page and apply."]],"cloud":[["Join the community", "No entrance exam, no waiting for a term. You start from zero, one small step at a time."], ["Learn the way the work feels", "Every lesson note becomes a film first. You watch the work happen before you do it with your own hands."], ["Ship a real app to a real cloud", "Sixteen lessons, one game. Docker gives it a box, GitHub Actions deploys it, AWS carries it, and the fleet keeps it alive."], ["Prove it in public", "The running game and your Deep Track pro-skill lessons go to your own GitHub. What you kept alive is the proof."], ["Apply to the jobs above", "Certification shortlist in hand, portfolio on GitHub. You come back to this page and apply."]],"ai":[["Join the community", "No entrance exam, no waiting for a term. You start from zero, one small step at a time."], ["Learn the way the work feels", "Every lesson note becomes a film first. You watch the work happen before you do it with your own hands."], ["Build FixMyHome", "FixMyHome: a working AI assistant for housing repairs, built lesson by lesson from the first line of code."], ["Prove it in public", "Every working piece of FixMyHome goes to your own GitHub, so the portfolio grows as you learn."], ["Apply to the jobs above", "Certification shortlist in hand, portfolio on GitHub. You come back to this page and apply."]]};
+ var key=box.getAttribute('data-key'),caps=CAPS[key]||[];
+ var idx=-1;
+ function set(i){tiles.forEach(function(t,j){t.classList.toggle('active',i===j)});
+  if(dots)[].forEach.call(dots.children,function(b,j){b.classList.toggle('on',i===j)});
+  if(cap&&caps[i])cap.innerHTML='<strong>'+caps[i][0]+'</strong><span>'+caps[i][1]+'</span>';idx=i}
+ tiles.forEach(function(t,i){
+  if(dots){var b=document.createElement('button');b.type='button';b.setAttribute('aria-label',caps[i]?caps[i][0]:'stage');b.addEventListener('click',function(){set(i)});dots.appendChild(b)}
+  t.addEventListener('click',function(){set(i)})});
+ set(0);
+ setInterval(function(){set((idx+1)%tiles.length)},2800);
+});
+/* live job cards from jobs.json (the morning feed), static HTML stays as fallback */
+try{fetch('jobs.json',{cache:'no-store'}).then(function(r){return r.json()}).then(function(d){
+ (d.compartments||[]).forEach(function(c){
+  var sec=document.getElementById(c.key);if(!sec)return;
+  var grid=sec.querySelector('.jobs'),cnt=sec.querySelector('.count');
+  if(grid&&c.jobs&&c.jobs.length){
+   grid.innerHTML='';
+   var mk=function(j){
+    var a=document.createElement('a');a.className='job';a.href=j.url;a.target='_blank';a.rel='noopener';
+    var t=document.createElement('div');t.className='jt';t.textContent=j.title;
+    var m=document.createElement('div');m.className='jm';m.textContent=[j.company,j.location,j.source].filter(Boolean).join(' \u00b7 ');
+    var sp=document.createElement('span');sp.className='apply';sp.textContent='Apply \u2192';
+    a.appendChild(t);a.appendChild(m);if(j.sponsor){var v=document.createElement('span');v.className='jchip';v.title="This employer is on the UK government's register of licensed sponsors (Skilled Worker), so it can sponsor a visa.";v.textContent='Licensed sponsor';a.appendChild(v);}a.appendChild(sp);return a};
+   var sponsored=c.jobs.filter(function(j){return j.sponsor}),others=c.jobs.filter(function(j){return !j.sponsor});
+   function group(label,list){
+    if(!list.length)return;
+    var h=document.createElement('div');h.className='jgroup';h.innerHTML='<b>'+label+'</b><span>'+list.length+'</span>';
+    grid.appendChild(h);list.forEach(function(j){grid.appendChild(mk(j))});
+   }
+   group('Licensed sponsor roles',sponsored);
+   group('All other roles',others);
+  }
+  if(cnt&&c.jobs)cnt.textContent=c.jobs.length+' fresh roles';
+ })}).catch(function(){})}catch(e){}
+})();
+</script>
+</body></html>

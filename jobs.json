@@ -1,0 +1,198 @@
+{
+ "updated": "2026-11-15T09:04:05Z",
+ "updated_epoch": 1794733443,
+ "compartments": [
+  {
+   "key": "data",
+   "title": "Data Engineering",
+   "course": "data-engineering.html",
+   "jobs": [
+    {
+     "title": "Senior Data Engineer",
+     "company": "Lemon.io",
+     "location": "LATAM, Europe, USA, Canada, APAC",
+     "date": "2026-11-11",
+     "url": "https://remotive.com/remote-jobs/data/senior-data-engineer-2091137",
+     "source": "Remotive",
+     "sponsor": false
+    },
+    {
+     "title": "Data Engineer",
+     "company": "Addepto",
+     "location": "Remote",
+     "date": "2026-11-10T16:00:04+00:00",
+     "url": "https://remoteok.com/remote-jobs/remote-data-engineer-addepto-1137714",
+     "source": "RemoteOK",
+     "sponsor": false
+    },
+    {
+     "title": "Senior Data Engineer - Capital Markets (R13923)",
+     "company": "Oportun",
+     "location": "Anywhere in the World",
+     "date": "",
+     "url": "https://weworkremotely.com/remote-jobs/oportun-senior-data-engineer-capital-markets-r13923",
+     "source": "We Work Remotely",
+     "sponsor": false
+    },
+    {
+     "title": "Senior Data Engineer",
+     "company": "Growth Minded",
+     "location": "Anywhere in the World",
+     "date": "",
+     "url": "https://weworkremotely.com/remote-jobs/growth-minded-senior-data-engineer",
+     "source": "We Work Remotely",
+     "sponsor": true
+    },
+    {
+     "title": "Principal Data Engineer",
+     "company": "ZoomInfo Technologies LLC",
+     "location": "Anywhere in the World",
+     "date": "",
+     "url": "https://weworkremotely.com/remote-jobs/zoominfo-technologies-llc-principal-data-engineer",
+     "source": "We Work Remotely",
+     "sponsor": true
+    }
+   ]
+  },
+  {
+   "key": "cloud",
+   "title": "Cloud Engineering",
+   "course": "cloud.html",
+   "jobs": [
+    {
+     "title": "Cloud Engineer Automation",
+     "company": "Smile Digital Health",
+     "location": "Toronto, Ontario",
+     "date": "2026-10-29T16:00:03+00:00",
+     "url": "https://remoteok.com/remote-jobs/remote-cloud-engineer-automation-smile-digital-health-1137600",
+     "source": "RemoteOK",
+     "sponsor": false
+    },
+    {
+     "title": "Senior DevOps Engineer",
+     "company": "Lemon.io",
+     "location": "Remote",
+     "date": "2026-10-22T12:58:28+00:00",
+     "url": "https://remoteok.com/remote-jobs/remote-senior-devops-engineer-lemon-io-1137557",
+     "source": "RemoteOK",
+     "sponsor": false
+    },
+    {
+     "title": "Cloud Engineer",
+     "company": "Knack",
+     "location": "Anywhere in the World",
+     "date": "",
+     "url": "https://weworkremotely.com/remote-jobs/knack-cloud-engineer-1",
+     "source": "We Work Remotely",
+     "sponsor": false
+    },
+    {
+     "title": "Full-Stack Platform Engineer",
+     "company": "Edgewater Federal Solutions, Inc.",
+     "location": "USA Only",
+     "date": "",
+     "url": "https://weworkremotely.com/remote-jobs/edgewater-federal-solutions-inc-full-stack-platform-engineer",
+     "source": "We Work Remotely",
+     "sponsor": false
+    },
+    {
+     "title": "Senior Backend Cloud Engineer",
+     "company": "Halcyon",
+     "location": "USA Only",
+     "date": "",
+     "url": "https://weworkremotely.com/remote-jobs/halcyon-senior-backend-cloud-engineer",
+     "source": "We Work Remotely",
+     "sponsor": true
+    },
+    {
+     "title": "DevOps Engineer, Edge and Developer Experience (Remote Eligible in Bulgaria)",
+     "company": "Smartsheet",
+     "location": "Anywhere in the World",
+     "date": "",
+     "url": "https://weworkremotely.com/remote-jobs/smartsheet-devops-engineer-edge-and-developer-experience-remote-eligible-in-bulgaria",
+     "source": "We Work Remotely",
+     "sponsor": true
+    },
+    {
+     "title": "DevOps Engineer II, Cloud Platform",
+     "company": "Upstart",
+     "location": "Anywhere in the World",
+     "date": "",
+     "url": "https://weworkremotely.com/remote-jobs/upstart-devops-engineer-ii-cloud-platform",
+     "source": "We Work Remotely",
+     "sponsor": false
+    },
+    {
+     "title": "QA/DevOps Engineer",
+     "company": "Discord",
+     "location": "Anywhere in the World",
+     "date": "",
+     "url": "https://weworkremotely.com/remote-jobs/discord-qa-devops-engineer",
+     "source": "We Work Remotely",
+     "sponsor": false
+    }
+   ]
+  },
+  {
+   "key": "ai",
+   "title": "AI Engineering",
+   "course": "ai-engineering.html",
+   "jobs": [
+    {
+     "title": "Senior Agentic AI Engineer NDA",
+     "company": "GT",
+     "location": "Warsaw",
+     "date": "2026-11-09T16:00:13+00:00",
+     "url": "https://remoteok.com/remote-jobs/remote-senior-agentic-ai-engineer-nda-gt-1137710",
+     "source": "RemoteOK",
+     "sponsor": true
+    },
+    {
+     "title": "Feltsense AI Engineer",
+     "company": "Silver.dev",
+     "location": "Remote",
+     "date": "2026-11-05T16:00:07+00:00",
+     "url": "https://remoteok.com/remote-jobs/remote-feltsense-ai-engineer-silver-dev-1137691",
+     "source": "RemoteOK",
+     "sponsor": false
+    },
+    {
+     "title": "ML Inference Engineer \u00e2\u0080\u0093 Terminal-Bench Task Designer (vLLM / SGLang / TensorRT-LLM)",
+     "company": "Toptal",
+     "location": "Anywhere in the World",
+     "date": "2026-11-05T14:58:56+00:00",
+     "url": "https://remoteok.com/remote-jobs/remote-ml-inference-engineer-terminal-bench-task-designer-vllm-sglang-tensorrt-llm-toptal-1137689",
+     "source": "RemoteOK",
+     "sponsor": false
+    },
+    {
+     "title": "AI ML Engineer",
+     "company": "Docusketch",
+     "location": "Remote",
+     "date": "2026-11-02T10:43:35+00:00",
+     "url": "https://remoteok.com/remote-jobs/remote-ai-ml-engineer-docusketch-1137619",
+     "source": "RemoteOK",
+     "sponsor": false
+    },
+    {
+     "title": "Senior Software Engineer II Applied AI",
+     "company": "Wrapbook",
+     "location": "Remote",
+     "date": "2026-10-15T16:00:03+00:00",
+     "url": "https://remoteok.com/remote-jobs/remote-senior-software-engineer-ii-applied-ai-wrapbook-1137527",
+     "source": "RemoteOK",
+     "sponsor": false
+    },
+    {
+     "title": "AI Engineer Data APIs",
+     "company": "Benzinga",
+     "location": "Remote",
+     "date": "2026-08-30T21:00:01+00:00",
+     "url": "https://remoteok.com/remote-jobs/remote-ai-engineer-data-apis-benzinga-1137224",
+     "source": "RemoteOK",
+     "sponsor": false
+    }
+   ]
+  }
+ ]
+}

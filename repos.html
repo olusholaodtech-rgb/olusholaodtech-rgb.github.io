@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Repo Library · TechClout</title>
+<meta name="description" content="TechClout Repo Library: open-source GitHub projects worth learning from, each with what it does, the skill it teaches and a 15-minute try-it guide.">
+<style>
+:root{--bg:#0a1626;--panel:#0f2033;--ink:#f4fbff;--muted:#9dbdd4;--faint:#6d93ab;--cyan:#2cc3ea;--cyan2:#7fdcf5;--line:rgba(124,220,245,.16);--on:#0b1b31}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font-family:Tahoma,'Segoe UI',Verdana,sans-serif;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+.topnav{position:sticky;top:0;z-index:10;background:rgba(10,22,38,.94);border-bottom:1px solid rgba(124,220,245,.12)}
+.topnav .in{max-width:1080px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;padding:18px 24px}
+.brand{font-weight:800;font-size:17px;color:var(--ink);text-decoration:none;letter-spacing:.02em}
+.brand i{display:inline-block;width:10px;height:10px;border-radius:3px;background:var(--cyan);margin-right:9px}
+.topnav nav a{color:var(--muted);font-size:14px;font-weight:600;text-decoration:none;margin-left:24px}
+.topnav nav a:hover{color:var(--cyan2)}
+a:focus-visible{outline:2px solid var(--cyan2);outline-offset:3px;border-radius:6px}
+.hero{padding:92px 0 68px}
+.k{font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--cyan)}
+h1{font-size:clamp(36px,6vw,56px);line-height:1.08;font-weight:800;letter-spacing:-.02em;margin:16px 0 18px;max-width:780px}
+.sub{font-size:19px;color:var(--muted);line-height:1.55;max-width:660px}
+.cta-row{display:flex;gap:14px;margin-top:36px;flex-wrap:wrap}
+.btn{font-size:15px;font-weight:800;color:var(--on);background:var(--cyan);padding:14px 26px;border-radius:12px;text-decoration:none}
+.btn:hover{background:var(--cyan2)}
+.btn.ghost{background:#12263f;color:var(--cyan2);border:1px solid rgba(124,220,245,.28)}
+.shelf{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin:26px 0 8px}
+.card{display:flex;flex-direction:column;gap:9px;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:28px 26px;text-decoration:none;color:var(--ink);transition:border-color .15s ease,transform .15s ease}
+.card:hover{border-color:rgba(124,220,245,.45);transform:translateY(-2px)}
+.card .t{font-size:18px;font-weight:700;line-height:1.3}
+.card .d{font-size:14.5px;color:var(--muted);line-height:1.55}
+.card .go{margin-top:auto;padding-top:10px;font-size:13px;font-weight:800;color:var(--cyan);letter-spacing:.02em}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.lesson{display:flex;gap:12px;align-items:baseline;background:var(--panel);border:1px solid rgba(124,220,245,.14);border-radius:12px;padding:16px 18px;text-decoration:none;color:var(--ink)}
+.lesson:hover{border-color:rgba(124,220,245,.45)}
+.lesson .n{font-size:12px;font-weight:800;color:var(--cyan);min-width:24px}
+.lesson .t{font-size:15px;font-weight:600;line-height:1.4}
+.lesson .go{margin-left:auto;font-size:12.5px;font-weight:800;color:var(--cyan2);white-space:nowrap}
+h2.sec{font-size:26px;font-weight:800;letter-spacing:-.01em;margin:64px 0 8px}
+.psec{color:var(--muted);font-size:15.5px;margin:0 0 24px;line-height:1.6;max-width:680px}
+.note{font-size:14px;color:var(--faint);margin-top:26px}
+footer{border-top:1px solid rgba(124,220,245,.12);margin-top:92px;padding:30px 0 52px;color:var(--faint);font-size:13.5px}
+footer a{color:#8fb3c9;text-decoration:none;margin-right:20px}
+footer a:hover{color:var(--cyan2)}
+@media(max-width:560px){.hero{padding:64px 0 48px}.topnav nav a{margin-left:14px;font-size:13px}}
+
+/* Repo Library additions, in the site's own design language */
+.tools{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:30px 0 4px}
+.tools input[type=search]{flex:1 1 280px;background:var(--panel);border:1px solid var(--line);border-radius:12px;color:var(--ink);padding:13px 16px;font:inherit;font-size:15px}
+.tools input[type=search]::placeholder{color:var(--faint)}
+.tools input[type=search]:focus,.tools select:focus{outline:2px solid var(--cyan2);outline-offset:2px}
+.tools select{background:var(--panel);border:1px solid var(--line);border-radius:12px;color:var(--ink);padding:12px 14px;font:inherit;font-size:14.5px}
+.tools label{display:flex;gap:9px;align-items:center;color:var(--muted);font-size:14px;font-weight:600;cursor:pointer}
+.tools input[type=checkbox]{accent-color:var(--cyan);width:17px;height:17px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 8px}
+.chip{background:var(--panel);border:1px solid var(--line);color:var(--muted);border-radius:999px;padding:8px 15px;font:inherit;font-size:13px;font-weight:700;cursor:pointer;transition:border-color .15s ease}
+.chip:hover{border-color:rgba(124,220,245,.45);color:var(--cyan2)}
+.chip[aria-pressed=true]{background:var(--cyan);color:var(--on);border-color:var(--cyan)}
+.count{color:var(--faint);font-size:14px;margin:6px 0 18px}
+.rgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px;padding-bottom:10px}
+.rcard{display:flex;flex-direction:column;gap:10px;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:22px 22px 20px;transition:border-color .15s ease,transform .15s ease}
+.rcard:hover{border-color:rgba(124,220,245,.45);transform:translateY(-2px)}
+.rcard h2{font-size:17.5px;font-weight:700;line-height:1.3;margin:0;word-break:break-word}
+.rcard .own{color:var(--faint);font-size:13px;margin:0}
+.meta{display:flex;flex-wrap:wrap;gap:7px;font-size:12.5px;margin:0}
+.tag{background:#12263f;border:1px solid rgba(124,220,245,.18);border-radius:8px;padding:4px 10px;color:var(--muted);font-weight:600}
+.tag.lic-yes{color:var(--cyan2);border-color:rgba(124,220,245,.4)}
+.tag.lic-careful{color:#e8c06a}
+.tag.lic-no{color:#ef8a78}
+.rcard p{margin:0;font-size:14.5px;color:var(--muted);line-height:1.55}
+.rcard .open{margin-top:auto;padding-top:8px;font-size:13px;font-weight:800;color:var(--cyan);letter-spacing:.02em;text-decoration:none}
+.rcard .open:hover{color:var(--cyan2)}
+.empty{color:var(--faint);padding:40px 0}
+/* aliases so the page scripts keep their class names */
+.eyebrow{font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--cyan)}
+.hero h1{max-width:none}
+.lede{font-size:19px;color:var(--muted);line-height:1.55;max-width:660px;margin:0}
+.hero{padding:64px 0 10px}
+.back{display:inline-block;margin:34px 0 0;color:var(--faint);text-decoration:none;font-size:14px}
+.back:hover{color:var(--cyan2)}
+.narrow{max-width:780px}
+.owner{color:var(--faint);margin:0 0 14px}
+section.block{border-top:1px solid var(--line);padding:24px 0}
+section.block h2{font-size:13px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--cyan);margin:0 0 10px}
+section.block p{margin:0;color:var(--ink);line-height:1.6;font-size:15.5px}
+section.block ol{margin:0;padding-left:22px}
+section.block li{margin:0 0 10px;line-height:1.6;font-size:15px}
+code{background:#12263f;border:1px solid rgba(124,220,245,.14);border-radius:6px;padding:2px 7px;font:13.5px/1.5 ui-monospace,SFMono-Regular,Consolas,monospace;color:var(--cyan2);word-break:break-all}
+.small{color:var(--faint);font-size:14px}
+.btn{display:inline-block}
+.tagrow .tag{margin:0 8px 8px 0}
+
+/* the library script's own class names, mapped onto the site design */
+.grid{grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
+.card{padding:22px 22px 20px}
+.card h2{font-size:17.5px;font-weight:700;line-height:1.3;word-break:break-word}
+.card .owner{color:var(--faint);font-size:13px;margin:3px 0 0}
+.card .meta{margin:2px 0 0}
+.card p{margin:0;font-size:14.5px;color:var(--muted);line-height:1.55}
+.card .open{margin-top:auto;padding-top:8px;font-size:13px;font-weight:800;color:var(--cyan);letter-spacing:.02em;text-decoration:none}
+.card .open:hover{color:var(--cyan2)}
+.tag{background:#12263f;border:1px solid rgba(124,220,245,.18);border-radius:8px;padding:4px 10px;color:var(--muted);font-weight:600}
+.tag.lic-yes{color:var(--cyan2);border-color:rgba(124,220,245,.4)}
+.tag.lic-careful{color:#e8c06a}
+.tag.lic-no{color:#ef8a78}
+.empty{color:var(--faint);padding:40px 0}
+/* phone: let the nav wrap so six links never overflow the screen */
+@media(max-width:640px){
+  .topnav .in{flex-wrap:wrap;row-gap:4px;padding-top:14px;padding-bottom:14px}
+  .topnav nav{display:flex;flex-wrap:wrap;row-gap:6px}
+}
+
+/* burger menu (3 Nov 2026) */
+.burger{display:none;cursor:pointer;padding:8px 6px;border:1px solid rgba(124,220,245,.25);border-radius:8px;flex:none}
+.burger span{display:block;width:20px;height:2px;background:var(--cyan2);margin:3px 0;border-radius:2px}
+#nv{display:none}
+@media(max-width:560px){
+.topnav .in{flex-wrap:wrap}
+.burger{display:block}
+.topnav nav{display:none;flex-direction:column;align-items:stretch;width:100%;margin-top:12px;padding:6px;background:var(--panel);border:1px solid var(--line);border-radius:10px}
+.topnav nav a{display:block;margin:0;padding:10px 12px;border-radius:8px;font-size:15px}
+.topnav nav a:hover{background:var(--on)}
+#nv:checked ~ nav{display:flex}
+}
+
+.backbtn{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border:1px solid rgba(124,220,245,.25);border-radius:8px;color:var(--cyan2);font-size:16px;text-decoration:none;flex:none}.backbtn:hover{background:rgba(124,220,245,.08)}.burger{display:none;cursor:pointer;padding:8px 6px;border:1px solid rgba(124,220,245,.25);border-radius:8px;flex:none}.burger span{display:block;width:20px;height:2px;background:var(--cyan2);margin:3px 0;border-radius:2px}#nv{display:none}@media(max-width:560px){.topnav .in{flex-wrap:wrap}.burger{display:block}.topnav nav{display:none;flex-direction:column;align-items:stretch;width:100%;margin-top:12px;padding:6px;background:var(--panel);border:1px solid var(--line);border-radius:10px}.topnav nav a{display:block;margin:0;padding:10px 12px;border-radius:8px;font-size:15px}}#nv:checked ~ nav{display:flex}</style>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon.ico" sizes="32x32"><link rel="apple-touch-icon" href="/apple-touch-icon.png"></head>
+<body>
+<div class='topnav'><div class='in'><a class='backbtn' href='#' aria-label='Go back' onclick='if(document.referrer&&document.referrer.indexOf("techclout")>-1){history.back()}else{location.href="index.html"};return false'>&larr;</a><a class='brand' href='/index.html'><img class='brandlogo' src='/img/logo_dark_header.png' alt='TechClout' style='height:min(30px,6vw);width:auto;display:block'></a><input type='checkbox' id='nv'><label class='burger' for='nv' aria-label='Open menu'><span></span><span></span><span></span><span></span></label><nav><a href='courses.html'>Courses</a><a href='jobs.html'>Jobs</a><a href='library.html'>Library</a><a href='community.html'>Community</a><a href='pathway.html'>Pathway</a><a href='repos.html' aria-current='page'>Repos</a></nav></div></div>
+
+
+<main class="wrap">
+  <section class="hero">
+    <p class="eyebrow">Repo Library</p>
+    <h1>The Repo Library</h1>
+    <p class="lede">Open-source GitHub projects worth learning from. Each one comes with what it does, the skill it teaches and a 15-minute guide to try it on your own laptop.</p>
+  </section>
+
+  <div class="tools">
+    <input id="q" type="search" placeholder="Search repos, skills or tags" aria-label="Search repos">
+    <select id="sort" aria-label="Sort">
+      <option value="new">Newest first</option>
+      <option value="stars">Most stars</option>
+      <option value="az">A to Z</option>
+    </select>
+    <label><input id="safe" type="checkbox"> Safe for commercial use only</label>
+  </div>
+  <div class="chips" id="chips" role="group" aria-label="Category"></div>
+  <p class="count" id="count">Loading…</p>
+  <div class="grid" id="grid"></div>
+</main>
+
+<footer><div><a href='courses.html'>Courses</a><a href='jobs.html'>Jobs</a> <a href='library.html'>Library</a>  <a href='community.html'>Community</a> <a href='pathway.html'>Pathway</a> <a href='news.html'>News</a><a href='repos.html'>Repos</a></div><div style='margin-top:10px'>&copy; 2026 TechClout &middot; Birmingham, United Kingdom</div></footer>
+
+<script>
+(function(){
+  var all=[], cat="All";
+  var $=function(id){return document.getElementById(id)};
+  function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+  var licWord={yes:"Commercial use: yes",careful:"Commercial use: careful",no:"Commercial use: no"};
+
+  function render(){
+    var q=$("q").value.trim().toLowerCase(), safe=$("safe").checked, sort=$("sort").value;
+    var list=all.filter(function(r){
+      if(cat!=="All" && r.category!==cat) return false;
+      if(safe && r.licenceSafe!=="yes") return false;
+      if(!q) return true;
+      return [r.owner,r.name,r.whatItIs,r.skill,r.category,(r.tags||[]).join(" ")].join(" ").toLowerCase().indexOf(q)>-1;
+    });
+    list.sort(function(a,b){
+      if(sort==="stars") return (b.starsNum||0)-(a.starsNum||0);
+      if(sort==="az") return a.name.localeCompare(b.name);
+      return (b.addedOn||"").localeCompare(a.addedOn||"");
+    });
+    $("count").textContent=list.length+" of "+all.length+" repos";
+    if(!list.length){$("grid").innerHTML='<p class="empty">No repos match. Try a different word or category.</p>';return}
+    $("grid").innerHTML=list.map(function(r){
+      return '<article class="card">'+
+        '<div><h2>'+esc(r.name)+'</h2><div class="owner">'+esc(r.owner)+'</div></div>'+
+        '<div class="meta"><span class="tag">'+esc(r.category)+'</span><span class="tag">★ '+esc(r.stars||"not confirmed")+'</span>'+
+        '<span class="tag lic-'+esc(r.licenceSafe)+'">'+esc(r.licence)+' · '+esc(licWord[r.licenceSafe]||"check licence")+'</span></div>'+
+        '<p>'+esc(r.whatItIs)+'</p>'+
+        '<a class="open" href="repo.html?id='+encodeURIComponent(r.id)+'">Open →</a>'+
+      '</article>';
+    }).join("");
+  }
+
+  function chips(){
+    var cats=["All"].concat(Array.from(new Set(all.map(function(r){return r.category}))).sort());
+    $("chips").innerHTML=cats.map(function(c){return '<button class="chip" type="button" aria-pressed="'+(c===cat)+'" data-c="'+esc(c)+'">'+esc(c)+'</button>'}).join("");
+  }
+  $("chips").addEventListener("click",function(e){var b=e.target.closest(".chip");if(!b)return;cat=b.getAttribute("data-c");chips();render()});
+  ["q","sort","safe"].forEach(function(id){$(id).addEventListener("input",render)});
+
+  fetch("repos.json",{cache:"no-cache"}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(d){
+    all=d.repos||[];chips();render();
+  }).catch(function(){$("count").textContent="Could not load the Repo Library right now. Please refresh the page."});
+})();
+</script>
+<script>
+/* tutor dashboard door (3 Nov 2026) */
+(function(){var n=document.querySelector('.topnav nav');if(!n)return;fetch('/api/me',{cache:'no-store'}).then(function(r){return r.json()}).then(function(m){if(m&&m.ok&&m.is_admin&&!n.querySelector('.dashlink')){var a=document.createElement('a');a.href='/admin';a.className='dashlink';a.textContent='Dashboard';n.appendChild(a)}}).catch(function(){})})();
+</script></body>
+</html>
