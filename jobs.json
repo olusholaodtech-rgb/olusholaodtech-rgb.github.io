@@ -1,6 +1,6 @@
 {
- "updated": "2026-11-15T09:04:05Z",
- "updated_epoch": 1794733443,
+ "updated": "2026-12-07T09:03:32Z",
+ "updated_epoch": 1796634210,
  "compartments": [
   {
    "key": "data",
@@ -17,40 +17,40 @@
      "sponsor": false
     },
     {
-     "title": "Data Engineer",
-     "company": "Addepto",
-     "location": "Remote",
-     "date": "2026-11-10T16:00:04+00:00",
-     "url": "https://remoteok.com/remote-jobs/remote-data-engineer-addepto-1137714",
-     "source": "RemoteOK",
-     "sponsor": false
-    },
-    {
-     "title": "Senior Data Engineer - Capital Markets (R13923)",
-     "company": "Oportun",
-     "location": "Anywhere in the World",
+     "title": "Data Engineer II, Credit Reporting",
+     "company": "Sezzle",
+     "location": "EMEA Only",
      "date": "",
-     "url": "https://weworkremotely.com/remote-jobs/oportun-senior-data-engineer-capital-markets-r13923",
+     "url": "https://weworkremotely.com/remote-jobs/sezzle-data-engineer-ii-credit-reporting?utm_source=rss&amp;utm_medium=feed&amp;utm_campaign=remote-full-stack-programming-jobs",
      "source": "We Work Remotely",
      "sponsor": false
     },
     {
-     "title": "Senior Data Engineer",
-     "company": "Growth Minded",
-     "location": "Anywhere in the World",
+     "title": "Senior Data Engineer, Credit Reporting",
+     "company": "Sezzle",
+     "location": "EMEA Only",
      "date": "",
-     "url": "https://weworkremotely.com/remote-jobs/growth-minded-senior-data-engineer",
+     "url": "https://weworkremotely.com/remote-jobs/sezzle-senior-data-engineer-credit-reporting?utm_source=rss&amp;utm_medium=feed&amp;utm_campaign=remote-full-stack-programming-jobs",
      "source": "We Work Remotely",
-     "sponsor": true
+     "sponsor": false
     },
     {
-     "title": "Principal Data Engineer",
-     "company": "ZoomInfo Technologies LLC",
-     "location": "Anywhere in the World",
+     "title": "Data Engineer [Immediate Joining Needed]",
+     "company": "Solvative",
+     "location": "Asia Only",
      "date": "",
-     "url": "https://weworkremotely.com/remote-jobs/zoominfo-technologies-llc-principal-data-engineer",
+     "url": "https://weworkremotely.com/remote-jobs/solvative-data-engineer-immediate-joining-needed?utm_source=rss&amp;utm_medium=feed&amp;utm_campaign=remote-devops-sysadmin-jobs",
      "source": "We Work Remotely",
-     "sponsor": true
+     "sponsor": false
+    },
+    {
+     "title": "[CONTRACT] Part-Time Finance Data Analyst",
+     "company": "Docker",
+     "location": "USA Only",
+     "date": "",
+     "url": "https://weworkremotely.com/remote-jobs/docker-contract-part-time-finance-data-analyst?utm_source=rss&amp;utm_medium=feed&amp;utm_campaign=remote-devops-sysadmin-jobs",
+     "source": "We Work Remotely",
+     "sponsor": false
     }
    ]
   },
@@ -60,74 +60,110 @@
    "course": "cloud.html",
    "jobs": [
     {
-     "title": "Cloud Engineer Automation",
-     "company": "Smile Digital Health",
-     "location": "Toronto, Ontario",
-     "date": "2026-10-29T16:00:03+00:00",
-     "url": "https://remoteok.com/remote-jobs/remote-cloud-engineer-automation-smile-digital-health-1137600",
+     "title": "Site Reliability Engineer, Infrastructure Platforms (Intermediate to Staff)",
+     "company": "GitLab",
+     "location": "Canada Only",
+     "date": "2026-12-06T03:20:05+00:00",
+     "url": "https://remoteok.com/remote-jobs/remote-site-reliability-engineer-infrastructure-platforms-intermediate-to-staff-gitlab-1138641",
      "source": "RemoteOK",
      "sponsor": false
     },
     {
-     "title": "Senior DevOps Engineer",
-     "company": "Lemon.io",
-     "location": "Remote",
-     "date": "2026-10-22T12:58:28+00:00",
-     "url": "https://remoteok.com/remote-jobs/remote-senior-devops-engineer-lemon-io-1137557",
+     "title": "AI Platform Engineer",
+     "company": "Polygon Labs",
+     "location": "EMEA,  USA",
+     "date": "2026-12-06",
+     "url": "https://jobicy.com/jobs/167674-ai-platform-engineer-2",
+     "source": "Jobicy",
+     "sponsor": false
+    },
+    {
+     "title": "Principal Data Platform Engineer - SC cleared",
+     "company": "Aker Systems",
+     "location": "UK",
+     "date": "2026-12-06",
+     "url": "https://jobicy.com/jobs/167595-principal-data-platform-engineer-sc-cleared",
+     "source": "Jobicy",
+     "sponsor": true
+    },
+    {
+     "title": "Site Reliability Engineer (AWS & GCP)",
+     "company": "Miratech",
+     "location": "Canada Only",
+     "date": "2026-12-05T12:00:04+00:00",
+     "url": "https://remoteok.com/remote-jobs/remote-site-reliability-engineer-aws-gcp-miratech-1138618",
+     "source": "RemoteOK",
+     "sponsor": true
+    },
+    {
+     "title": "Lead Data Platform Engineer - SC cleared",
+     "company": "Aker Systems",
+     "location": "UK",
+     "date": "2026-12-05",
+     "url": "https://jobicy.com/jobs/167504-lead-data-platform-engineer-sc-cleared",
+     "source": "Jobicy",
+     "sponsor": true
+    },
+    {
+     "title": "Sr DevOps Engineer",
+     "company": "BeyondTrust",
+     "location": "Canada Only",
+     "date": "2026-12-04T04:40:11+00:00",
+     "url": "https://remoteok.com/remote-jobs/remote-sr-devops-engineer-beyondtrust-1138546",
      "source": "RemoteOK",
      "sponsor": false
     },
     {
-     "title": "Cloud Engineer",
-     "company": "Knack",
+     "title": "Infrastructure Engineer",
+     "company": "Maximum Technologies, Inc.",
+     "location": "Toronto",
+     "date": "2026-12-04T00:00:30+00:00",
+     "url": "https://remoteok.com/remote-jobs/remote-infrastructure-engineer-maximum-technologies-inc-1138532",
+     "source": "RemoteOK",
+     "sponsor": true
+    },
+    {
+     "title": "Senior Site Reliability Engineer",
+     "company": "Sezzle",
      "location": "Anywhere in the World",
      "date": "",
-     "url": "https://weworkremotely.com/remote-jobs/knack-cloud-engineer-1",
+     "url": "https://weworkremotely.com/remote-jobs/sezzle-senior-site-reliability-engineer-1?utm_source=rss&amp;utm_medium=feed&amp;utm_campaign=remote-devops-sysadmin-jobs",
      "source": "We Work Remotely",
      "sponsor": false
     },
     {
-     "title": "Full-Stack Platform Engineer",
-     "company": "Edgewater Federal Solutions, Inc.",
-     "location": "USA Only",
+     "title": "Senior Site Reliability Engineer",
+     "company": "Sezzle",
+     "location": "Anywhere in the World",
      "date": "",
-     "url": "https://weworkremotely.com/remote-jobs/edgewater-federal-solutions-inc-full-stack-platform-engineer",
+     "url": "https://weworkremotely.com/remote-jobs/sezzle-senior-site-reliability-engineer?utm_source=rss&amp;utm_medium=feed&amp;utm_campaign=remote-devops-sysadmin-jobs",
      "source": "We Work Remotely",
      "sponsor": false
     },
     {
-     "title": "Senior Backend Cloud Engineer",
-     "company": "Halcyon",
-     "location": "USA Only",
+     "title": "Senior Client Platform Engineer, Endpoint Platform & Automation",
+     "company": "Dropbox",
+     "location": "Anywhere in the World",
      "date": "",
-     "url": "https://weworkremotely.com/remote-jobs/halcyon-senior-backend-cloud-engineer",
+     "url": "https://weworkremotely.com/remote-jobs/dropbox-senior-client-platform-engineer-endpoint-platform-automation?utm_source=rss&amp;utm_medium=feed&amp;utm_campaign=remote-devops-sysadmin-jobs",
      "source": "We Work Remotely",
      "sponsor": true
     },
     {
-     "title": "DevOps Engineer, Edge and Developer Experience (Remote Eligible in Bulgaria)",
-     "company": "Smartsheet",
+     "title": "Principal Site Reliability Engineer",
+     "company": "Zscaler",
      "location": "Anywhere in the World",
      "date": "",
-     "url": "https://weworkremotely.com/remote-jobs/smartsheet-devops-engineer-edge-and-developer-experience-remote-eligible-in-bulgaria",
+     "url": "https://weworkremotely.com/remote-jobs/zscaler-principal-site-reliability-engineer?utm_source=rss&amp;utm_medium=feed&amp;utm_campaign=remote-devops-sysadmin-jobs",
      "source": "We Work Remotely",
      "sponsor": true
     },
     {
-     "title": "DevOps Engineer II, Cloud Platform",
-     "company": "Upstart",
+     "title": "Senior Federal Platform Engineer",
+     "company": "Keeper Security",
      "location": "Anywhere in the World",
      "date": "",
-     "url": "https://weworkremotely.com/remote-jobs/upstart-devops-engineer-ii-cloud-platform",
-     "source": "We Work Remotely",
-     "sponsor": false
-    },
-    {
-     "title": "QA/DevOps Engineer",
-     "company": "Discord",
-     "location": "Anywhere in the World",
-     "date": "",
-     "url": "https://weworkremotely.com/remote-jobs/discord-qa-devops-engineer",
+     "url": "https://weworkremotely.com/remote-jobs/keeper-security-senior-federal-platform-engineer?utm_source=rss&amp;utm_medium=feed&amp;utm_campaign=remote-devops-sysadmin-jobs",
      "source": "We Work Remotely",
      "sponsor": false
     }
@@ -139,57 +175,102 @@
    "course": "ai-engineering.html",
    "jobs": [
     {
-     "title": "Senior Agentic AI Engineer NDA",
-     "company": "GT",
-     "location": "Warsaw",
-     "date": "2026-11-09T16:00:13+00:00",
-     "url": "https://remoteok.com/remote-jobs/remote-senior-agentic-ai-engineer-nda-gt-1137710",
+     "title": "Senior Staff Machine Learning Engineer - Content Platform",
+     "company": "Spotify",
+     "location": "USA",
+     "date": "2026-12-07",
+     "url": "https://jobicy.com/jobs/159258-senior-staff-machine-learning-engineer-content-platform",
+     "source": "Jobicy",
+     "sponsor": true
+    },
+    {
+     "title": "Staff AI Engineer - Grafana AI/ML | Germany | Remote",
+     "company": "Grafana Labs",
+     "location": "Europe",
+     "date": "2026-12-06T02:40:04+00:00",
+     "url": "https://remoteok.com/remote-jobs/remote-staff-ai-engineer-grafana-ai-ml-germany-remote-grafana-labs-1138639",
      "source": "RemoteOK",
      "sponsor": true
     },
     {
-     "title": "Feltsense AI Engineer",
-     "company": "Silver.dev",
-     "location": "Remote",
-     "date": "2026-11-05T16:00:07+00:00",
-     "url": "https://remoteok.com/remote-jobs/remote-feltsense-ai-engineer-silver-dev-1137691",
+     "title": "Staff AI Engineer - Grafana AI/ML | Spain | Remote",
+     "company": "Grafana Labs",
+     "location": "Europe",
+     "date": "2026-12-06T02:20:05+00:00",
+     "url": "https://remoteok.com/remote-jobs/remote-staff-ai-engineer-grafana-ai-ml-spain-remote-grafana-labs-1138638",
+     "source": "RemoteOK",
+     "sponsor": true
+    },
+    {
+     "title": "Staff AI Engineer - Grafana AI/ML | United Kingdom | Remote",
+     "company": "Grafana Labs",
+     "location": "UK Only",
+     "date": "2026-12-06T02:00:06+00:00",
+     "url": "https://remoteok.com/remote-jobs/remote-staff-ai-engineer-grafana-ai-ml-united-kingdom-remote-grafana-labs-1138637",
+     "source": "RemoteOK",
+     "sponsor": true
+    },
+    {
+     "title": "AI/ML Engineer",
+     "company": "Melotech",
+     "location": "Germany,  UK,  USA",
+     "date": "2026-12-06",
+     "url": "https://jobicy.com/jobs/167718-ai-ml-engineer",
+     "source": "Jobicy",
+     "sponsor": false
+    },
+    {
+     "title": "Machine Learning Manager, Feed Ecosystems",
+     "company": "Reddit",
+     "location": "USA",
+     "date": "2026-12-06",
+     "url": "https://jobicy.com/jobs/159073-machine-learning-manager-feed-ecosystems",
+     "source": "Jobicy",
+     "sponsor": true
+    },
+    {
+     "title": "AI/ML Engineer - freelancer",
+     "company": "Lingaro",
+     "location": "Poland",
+     "date": "2026-12-05",
+     "url": "https://jobicy.com/jobs/167554-ai-ml-engineer-freelancer",
+     "source": "Jobicy",
+     "sponsor": true
+    },
+    {
+     "title": "Full Stack AI Engineer",
+     "company": "Enumerate",
+     "location": "LATAM",
+     "date": "2026-12-05",
+     "url": "https://jobicy.com/jobs/167549-full-stack-ai-engineer-2",
+     "source": "Jobicy",
+     "sponsor": false
+    },
+    {
+     "title": "Senior Data Scientist, Platform",
+     "company": "Coinbase",
+     "location": "US Only",
+     "date": "2026-12-04T05:00:10+00:00",
+     "url": "https://remoteok.com/remote-jobs/remote-senior-data-scientist-platform-coinbase-1138547",
      "source": "RemoteOK",
      "sponsor": false
     },
     {
-     "title": "ML Inference Engineer \u00e2\u0080\u0093 Terminal-Bench Task Designer (vLLM / SGLang / TensorRT-LLM)",
-     "company": "Toptal",
+     "title": "Staff Software Engineer, Machine Learning",
+     "company": "Ping Identity",
      "location": "Anywhere in the World",
-     "date": "2026-11-05T14:58:56+00:00",
-     "url": "https://remoteok.com/remote-jobs/remote-ml-inference-engineer-terminal-bench-task-designer-vllm-sglang-tensorrt-llm-toptal-1137689",
-     "source": "RemoteOK",
-     "sponsor": false
+     "date": "",
+     "url": "https://weworkremotely.com/remote-jobs/ping-identity-staff-software-engineer-machine-learning?utm_source=rss&amp;utm_medium=feed&amp;utm_campaign=remote-devops-sysadmin-jobs",
+     "source": "We Work Remotely",
+     "sponsor": true
     },
     {
-     "title": "AI ML Engineer",
-     "company": "Docusketch",
-     "location": "Remote",
-     "date": "2026-11-02T10:43:35+00:00",
-     "url": "https://remoteok.com/remote-jobs/remote-ai-ml-engineer-docusketch-1137619",
-     "source": "RemoteOK",
-     "sponsor": false
-    },
-    {
-     "title": "Senior Software Engineer II Applied AI",
-     "company": "Wrapbook",
-     "location": "Remote",
-     "date": "2026-10-15T16:00:03+00:00",
-     "url": "https://remoteok.com/remote-jobs/remote-senior-software-engineer-ii-applied-ai-wrapbook-1137527",
-     "source": "RemoteOK",
-     "sponsor": false
-    },
-    {
-     "title": "AI Engineer Data APIs",
-     "company": "Benzinga",
-     "location": "Remote",
-     "date": "2026-08-30T21:00:01+00:00",
-     "url": "https://remoteok.com/remote-jobs/remote-ai-engineer-data-apis-benzinga-1137224",
-     "source": "RemoteOK",
+     "title": "Healthcare Data Scientist (Remote, International)",
+     "company": "John Snow Labs",
+     "location": "UK Only",
+     "date": "",
+     "url": "https://weworkremotely.com/remote-jobs/john-snow-labs-healthcare-data-scientist-remote-international?utm_source=rss&amp;utm_medium=feed&amp;utm_campaign=remote-devops-sysadmin-jobs",
+     "source": "We Work Remotely",
      "sponsor": false
     }
    ]
