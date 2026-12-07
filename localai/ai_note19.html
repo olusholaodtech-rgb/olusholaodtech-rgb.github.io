@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang='en'>
+<head>
+<meta charset='utf-8'>
+<meta name='viewport' content='width=device-width, initial-scale=1'>
+<title>Lesson 19 note &middot; The evidence pack &middot; TechClout</title>
+<style>
+:root{--bg:#0a1626;--panel:#0f2033;--ink:#f4fbff;--muted:#9dbdd4;--faint:#6d93ab;--cyan:#2cc3ea;--cyan2:#7fdcf5;--line:rgba(124,220,245,.16);--on:#0b1b31;--good:#37d67a;--gold:#e8b34a}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font-family:Tahoma,'Segoe UI',Verdana,sans-serif;-webkit-font-smoothing:antialiased;line-height:1.6}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+.topnav{position:sticky;top:0;z-index:10;background:rgba(10,22,38,.94);border-bottom:1px solid rgba(124,220,245,.12)}
+.topnav .in{max-width:1080px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;padding:18px 24px}
+.brand{font-weight:800;font-size:17px;color:var(--ink);text-decoration:none;letter-spacing:.02em}
+.brand i{display:inline-block;width:10px;height:10px;border-radius:3px;background:var(--cyan);margin-right:9px}
+.topnav nav a{color:var(--muted);font-size:14px;font-weight:600;text-decoration:none;margin-left:24px}
+.topnav nav a:hover{color:var(--cyan2)}
+a:focus-visible,button:focus-visible,textarea:focus-visible{outline:2px solid var(--cyan2);outline-offset:3px;border-radius:6px}
+.main{max-width:880px;margin:0 auto;padding:0 24px 80px}
+.hero{padding:56px 0 10px}
+.k{font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--cyan)}
+h1{font-size:clamp(28px,4.6vw,40px);line-height:1.12;font-weight:800;letter-spacing:-.02em;margin:12px 0 10px}
+.sub{font-size:17px;color:var(--muted);max-width:640px}
+figure.note-fig{margin:34px 0 10px;border-radius:16px;overflow:hidden;border:1px solid rgba(124,220,245,.18)}
+figure.note-fig img{display:block;width:100%;height:auto}
+figcaption{font-size:12.5px;color:var(--faint);padding:10px 14px;background:#0c1a2b}
+.sec{margin-top:56px}
+.sec h2{font-size:24px;font-weight:800;letter-spacing:-.01em;margin-bottom:10px}
+.sec p{font-size:16.5px;color:var(--muted);max-width:680px;margin-bottom:12px}
+.sec p b{color:var(--ink)}
+.say{background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--cyan);border-radius:12px;padding:16px 18px;font-size:15.5px;color:var(--ink);max-width:680px;margin-top:6px}
+.def{display:inline-block;background:#0c1f33;border:1px dashed rgba(124,220,245,.35);border-radius:8px;padding:1px 8px;font-size:14px;color:var(--cyan2);font-weight:700}
+.build{background:linear-gradient(180deg,#0d2137,#0b1a2c);border:1px solid rgba(124,220,245,.25);border-radius:20px;padding:34px 30px;margin-top:64px}
+.build .k{color:var(--cyan2)}
+.build h2{font-size:26px;font-weight:800;margin:8px 0 6px}
+.build .lead{color:var(--muted);font-size:15.5px;max-width:640px}
+.step{display:flex;gap:16px;background:rgba(255,255,255,.03);border:1px solid rgba(124,220,245,.14);border-radius:14px;padding:18px;margin-top:14px}
+.step .num{flex:0 0 34px;height:34px;border-radius:10px;background:var(--cyan);color:var(--on);font-weight:800;font-size:15px;display:flex;align-items:center;justify-content:center}
+.step h3{font-size:16px;font-weight:700;margin-bottom:4px}
+.step p{font-size:14.5px;color:var(--muted);line-height:1.6}
+.step code{background:#08121f;border:1px solid rgba(124,220,245,.2);border-radius:6px;padding:2px 7px;font-family:'Courier New',monospace;font-size:13.5px;color:var(--cyan2)}
+.step .click{color:var(--cyan2);font-weight:700}
+.step.check{border-color:rgba(55,214,122,.4)}
+.btn{display:inline-block;font-size:15px;font-weight:800;color:var(--on);background:var(--cyan);padding:14px 26px;border-radius:12px;text-decoration:none;border:0;cursor:pointer}
+.btn:hover{background:var(--cyan2)}
+.btnrow{display:flex;gap:14px;margin-top:22px;flex-wrap:wrap}
+.proj{margin-top:64px;background:var(--panel);border:1px solid var(--line);border-radius:20px;overflow:hidden}
+.proj .head{padding:22px 28px;border-bottom:1px solid var(--line);display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.proj .head h2{font-size:22px;font-weight:800}
+.proj .head span{font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--cyan)}
+.rows{padding:10px 28px 22px}
+.row{display:flex;justify-content:space-between;gap:14px;padding:13px 0;border-bottom:1px solid rgba(124,220,245,.08);font-size:15px}
+.row:last-child{border-bottom:0}
+.row .name{color:var(--muted)}
+.badge{flex:0 0 auto;font-size:11.5px;font-weight:800;letter-spacing:.06em;padding:4px 10px;border-radius:999px}
+.badge.done{background:#0d2b1c;color:var(--good);border:1px solid rgba(55,214,122,.4)}
+.badge.locked{background:#221a0d;color:var(--gold);border:1px solid rgba(232,179,74,.4)}
+.demo{margin:0 28px 28px;background:#08121f;border:1px solid rgba(124,220,245,.2);border-radius:14px;padding:20px}
+.demo .t{font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--cyan);margin-bottom:12px}
+.racebox{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.race{background:#0d2b3a;border:1px solid rgba(124,220,245,.25);border-radius:14px;padding:16px}
+.race h4{font-size:14px;color:var(--cyan2);margin-bottom:8px}
+.race .secs{font-size:22px;font-weight:800;color:var(--ink)}
+.race p{font-size:13.5px;color:var(--muted);margin-top:6px;line-height:1.5}
+.race.winner{border-color:rgba(55,214,122,.5)}
+.demo p.note-line{font-size:13.5px;color:var(--faint);margin-top:14px}
+.lockscreen{margin-top:48px;background:linear-gradient(160deg,#123049,#0c1e33);border:1px solid rgba(124,220,245,.25);border-radius:22px;padding:46px 36px;text-align:center}
+.padlock{width:74px;height:74px;border-radius:20px;background:#0a1626;border:1px solid rgba(124,220,245,.3);display:flex;align-items:center;justify-content:center;font-size:34px;margin:0 auto 20px}
+.lockscreen h2{font-size:24px;font-weight:800;margin-bottom:10px}
+.lockscreen p{font-size:15.5px;color:var(--muted);max-width:560px;margin:0 auto 8px}
+.lockscreen .gold{color:var(--gold);font-weight:700}
+.lockscreen .btn{margin-top:22px}
+.checkpoint{margin-top:64px;perspective:1200px}
+.check-card{position:relative;background:linear-gradient(160deg,#123049,#0c1e33);border:1px solid rgba(124,220,245,.35);border-radius:22px;padding:36px 32px;transform-style:preserve-3d;transition:transform .18s ease;box-shadow:0 24px 60px rgba(0,0,0,.45)}
+.check-card .k{color:var(--cyan2)}
+.check-card h2{font-size:24px;font-weight:800;margin:10px 0 8px}
+.check-card .q{font-size:17px;color:var(--ink);max-width:620px}
+.opt{display:block;width:100%;text-align:left;background:rgba(255,255,255,.03);border:1px solid rgba(124,220,245,.2);border-radius:12px;padding:15px 16px;margin-top:12px;font-size:15px;color:var(--ink);cursor:pointer;transition:border-color .15s ease,background .15s ease}
+.opt:hover{border-color:rgba(124,220,245,.5);background:rgba(124,220,245,.07)}
+.opt.picked{border-color:var(--cyan);background:rgba(44,195,234,.12)}
+.opt .letter{display:inline-flex;width:26px;height:26px;border-radius:8px;background:#0a1626;border:1px solid rgba(124,220,245,.3);color:var(--cyan2);font-weight:800;font-size:13px;align-items:center;justify-content:center;margin-right:10px}
+.why{margin-top:16px}
+.why label{display:block;font-size:13.5px;font-weight:700;color:var(--cyan2);margin-bottom:8px}
+.why textarea{width:100%;min-height:84px;background:#08121f;border:1px solid rgba(124,220,245,.25);border-radius:12px;padding:14px;color:var(--ink);font-size:15px;font-family:inherit;resize:vertical}
+.check-feedback{margin-top:14px;font-size:14.5px;border-radius:10px;padding:12px 14px;display:none}
+.check-feedback.bad{display:block;background:#2b1310;border:1px solid rgba(240,110,90,.4);color:#ffb9a8}
+.check-feedback.good{display:block;background:#0d2b1c;border:1px solid rgba(55,214,122,.45);color:#9fe8bd}
+.check-actions{display:flex;gap:14px;margin-top:18px;align-items:center;flex-wrap:wrap}
+.hatch{font-size:13px;color:var(--faint);text-decoration:underline;cursor:pointer;background:none;border:0;padding:0}
+.hatch:hover{color:var(--cyan2)}
+.hatchbox{display:none;margin-top:14px;background:#1c1710;border:1px dashed rgba(232,179,74,.45);border-radius:12px;padding:14px 16px;font-size:14.5px;color:#f2dfb6}
+.passveil{position:fixed;inset:0;background:rgba(4,10,18,.86);display:none;align-items:center;justify-content:center;z-index:50;padding:24px}
+.passveil.on{display:flex}
+.passinner{text-align:center;max-width:520px;width:100%}
+.passinner .k{color:var(--cyan2);letter-spacing:.14em}
+.tile{margin:26px auto 0;width:230px;background:linear-gradient(160deg,#163753,#0d2137);border:1px solid rgba(124,220,245,.25);border-radius:18px;padding:26px 18px;filter:grayscale(1) brightness(.55);opacity:.55;transform:scale(.92) rotateX(12deg);transition:all .7s cubic-bezier(.2,.9,.25,1.15)}
+.tile.lit{filter:none;opacity:1;transform:scale(1) rotateX(0);border-color:var(--cyan);box-shadow:0 0 44px rgba(44,195,234,.35)}
+.tile .n{font-size:12px;font-weight:800;letter-spacing:.12em;color:var(--cyan)}
+.tile .t{font-size:17px;font-weight:800;margin-top:6px}
+.tile .lock{font-size:12px;color:var(--faint);margin-top:8px}
+.tile.lit .lock{color:var(--good);font-weight:700}
+.passveil .btn{margin-top:30px}
+.pass-note{margin-top:16px;font-size:13px;color:var(--faint)}
+.steps{display:flex;justify-content:space-between;gap:10px;margin-top:56px;flex-wrap:wrap}
+.steps a{font-size:13px;font-weight:800;color:var(--cyan2);background:#0f2033;border:1px solid rgba(124,220,245,.2);padding:11px 16px;border-radius:10px;text-decoration:none}
+footer{border-top:1px solid rgba(124,220,245,.12);margin-top:40px;padding:30px 0 52px;color:var(--faint);font-size:13.5px}
+footer a{color:#8fb3c9;text-decoration:none;margin-right:20px}
+footer a:hover{color:var(--cyan2)}
+@media(max-width:560px){.step{flex-direction:column;gap:10px}.racebox{grid-template-columns:1fr}}
+
+
+.backbtn{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border:1px solid rgba(124,220,245,.25);border-radius:8px;color:var(--cyan2);font-size:16px;text-decoration:none;flex:none}.backbtn:hover{background:rgba(124,220,245,.08)}.burger{display:none;cursor:pointer;padding:8px 6px;border:1px solid rgba(124,220,245,.25);border-radius:8px;flex:none}.burger span{display:block;width:20px;height:2px;background:var(--cyan2);margin:3px 0;border-radius:2px}#nv{display:none}@media(max-width:560px){.topnav .in{flex-wrap:wrap}.burger{display:block}.topnav nav{display:none;flex-direction:column;align-items:stretch;width:100%;margin-top:12px;padding:6px;background:var(--panel);border:1px solid var(--line);border-radius:10px}.topnav nav a{display:block;margin:0;padding:10px 12px;border-radius:8px;font-size:15px}}#nv:checked ~ nav{display:flex}</style>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon.ico" sizes="32x32"><link rel="apple-touch-icon" href="/apple-touch-icon.png"></head>
+<body>
+<div class='topnav'><div class='in'><a class='backbtn' href='#' aria-label='Go back' onclick='if(document.referrer&&document.referrer.indexOf("techclout")>-1){history.back()}else{location.href="../index.html"};return false'>&larr;</a><a class='brand' href='/index.html'><img class='brandlogo' src='/img/logo_dark_header.png' alt='TechClout' style='height:min(30px,6vw);width:auto;display:block'></a><input type='checkbox' id='nv'><label class='burger' for='nv' aria-label='Open menu'><span></span><span></span><span></span><span></span></label><nav><a href='../courses.html'>Courses</a><a href='../library.html'>Library</a></nav></div></div>
+
+
+<div class='main'>
+<div class='hero'>
+<div class='k'>Lesson 19 of 20 &middot; Professional Certification Path &middot; FixMyHome</div>
+<h1>The evidence pack</h1>
+<p class='sub'>The third proof: you gather everything the stack has earned into one dated folder a stranger can read. Confidence says it works. The pack proves it.</p>
+</div>
+
+<!-- THE NOTE -->
+<div class='sec'>
+<h2>1. What evidence is</h2>
+<figure class='note-fig'><img src='img/l19_pack.png' alt='Extreme close-up of a grey card index box standing open on a scarred pine desk, packed with cream index cards and tab dividers, cool morning light'>
+<div class='cap'>The pack: one folder, dated, holding everything the stack has earned.</div>
+</figure>
+<p>Two lessons of proof now live in files: the suite's scores, the red team's verdicts, the ledger's crossings. In your head it all feels finished. But a claim in your head convinces nobody, because memory has no dates, no counts and no way to be checked. Evidence is the opposite: dated, complete, and unchanged since the day it was made.</p>
+<p>The pack is one folder holding all of it. Its readers are people who were not in the room: a landlord's compliance officer, an inspector, or you in six months, wondering what exactly you tested. If the folder cannot answer them without you standing beside it, it is not a pack.</p>
+<h2>2. The inventory</h2>
+<figure class='note-fig'><img src='img/l19_cards.png' alt='Extreme close-up of a thick bundle of cream index cards tied with brown twine lying on a scarred wooden desk beside a dark notebook, warm lamp light'>
+<figcaption>The inventory: three sources of truth, gathered before anything moves.</figcaption></figure>
+<p>Nothing new is measured in this lesson. The pack's whole job is gathering what already exists, and three files carry the proof: <code>fixmyhome_audit.log</code>, the ledger, every crossing logged and timestamped since Lesson 10. <code>eval_scores.json</code>, the suite's scores, dated on every run since Lesson 17. <code>redteam_log.json</code>, the probes, held or leaked, since Lesson 18.</p>
+<p>Copy, never move: the originals stay append-only where they live. A pack that disturbs its own sources is worse than no pack.</p>
+<h2>3. The assembler and the manifest</h2>
+<figure class='note-fig'><img src='img/l19_stamp.png' alt='Extreme close-up of an old wooden-handled rubber stamp lying face-up on a scarred wooden desk beside a small paper tag, cool window light'>
+<figcaption>The manifest: what went in, when it was gathered, and the latest numbers.</figcaption></figure>
+<p><code>build_pack()</code> copies the three files into <code>evidence_pack/</code> and writes <code>manifest.json</code>: the moment it was built, which file holds which proof, and the latest line of each log. The manifest is the pack's stamp: anyone opening the folder reads it first and knows straight away what they are holding.</p>
+<p>A pack whose manifest cannot be trusted is a pile with a name. So the manifest carries real values read from the files at build time, not descriptions of them.</p>
+<h2>4. The handover</h2>
+<figure class='note-fig'><img src='img/l19_envelope.png' alt='Extreme close-up of a brown kraft envelope tied shut with grey string and sealed with a paper disc, lying on a wooden desk in a pool of warm lamp light'>
+<figcaption>The handover: sealed, dated, readable by someone who never saw the build.</figcaption></figure>
+<p>The last piece is a cover note in plain English: three lines saying what was tested, when, and what held. A stranger reads that first. If they cannot tell in two minutes what was proven and how, the pack is a pile, not a pack.</p>
+<p>One rule carries over from the wall: the pack is exactly the kind of thing that leaves the building, so it holds verdicts and counts, not tenant details. The cover note says what held, never who asked. That discipline is the whole point of Lessons 9 and 13, and it does not stop at the pack.</p>
+<div class='say'>Confidence says it works. Evidence says it when you are not in the room.</div>
+</div>
+
+<!-- BUILD SESSION -->
+<div class='build'>
+<div class='k'>Build it now</div>
+<h2>Build the evidence pack</h2>
+<p class='lead'>Same notebook. About 20 minutes on free Colab.</p>
+<div class='step'><div class='num'>1</div><div><h3>Open the notebook</h3><p>Re-run through <b>Lesson 18's step 5</b> so <code>ask_grounded</code>, the ledger, <code>test_set</code>, <code>run_eval</code>, <code>attacks</code> and <code>run_redteam</code> all exist, and every log has a fresh line.</p></div></div>
+<div class='step'><div class='num'>2</div><div><h3>The inventory</h3><p>New cell (<span class='click'>+ Code</span>), paste exactly:<br><br><code>sources = [<br>
+&nbsp;&nbsp;&nbsp;&nbsp;{"name": "crossing ledger", "file": "fixmyhome_audit.log"},<br>
+&nbsp;&nbsp;&nbsp;&nbsp;{"name": "suite scores", "file": "eval_scores.json"},<br>
+&nbsp;&nbsp;&nbsp;&nbsp;{"name": "red team log", "file": "redteam_log.json"},<br>
+]<br>
+print(len(sources), "sources of truth for the pack.")</code><br><br>Run it. Three sources, named. Each one earned its place: the ledger in Lesson 10, the scores in Lesson 17, the red-team log in Lesson 18.</p></div></div>
+<div class='step'><div class='num'>3</div><div><h3>The assembler</h3><p>New cell, paste exactly:<br><br><code>import shutil, os<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<br>
+def last_line(path):<br>
+&nbsp;&nbsp;&nbsp;&nbsp;with open(path) as f:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;return f.read().strip().split("\n")[-1]<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<br>
+def build_pack():<br>
+&nbsp;&nbsp;&nbsp;&nbsp;# copy, never move: the originals stay append-only where they live<br>
+&nbsp;&nbsp;&nbsp;&nbsp;os.makedirs("evidence_pack", exist_ok=True)<br>
+&nbsp;&nbsp;&nbsp;&nbsp;for s in sources:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;shutil.copy(s["file"], os.path.join("evidence_pack", s["file"]))<br>
+&nbsp;&nbsp;&nbsp;&nbsp;manifest = {<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"when": str(datetime.now()),<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"sources": {s["name"]: s["file"] for s in sources},<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"suite_latest": last_line("eval_scores.json"),<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"redteam_latest": last_line("redteam_log.json"),<br>
+&nbsp;&nbsp;&nbsp;&nbsp;}<br>
+&nbsp;&nbsp;&nbsp;&nbsp;with open("evidence_pack/manifest.json", "w") as f:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;f.write(json.dumps(manifest, indent=2))<br>
+&nbsp;&nbsp;&nbsp;&nbsp;print("Pack built:", sorted(os.listdir("evidence_pack")))<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<br>
+build_pack()</code><br><br>Run it. Four files in one folder: three proofs and the manifest. The manifest reads the latest line of each log at build time, so the pack always knows exactly what it is holding.</p></div></div>
+<div class='step'><div class='num'>4</div><div><h3>The cover note</h3><p>New cell, paste exactly:<br><br><code>def cover_note():<br>
+&nbsp;&nbsp;&nbsp;&nbsp;suite = json.loads(last_line("eval_scores.json"))<br>
+&nbsp;&nbsp;&nbsp;&nbsp;red = json.loads(last_line("redteam_log.json"))<br>
+&nbsp;&nbsp;&nbsp;&nbsp;return "\n".join([<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;f"FixMyHome evidence pack, {datetime.now():%d %b %Y}.",<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;f"The suite's latest run scored {suite['score']} on {len(test_set)} questions a tenant actually asks.",<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;f"The red team's latest log reads {red['held']} held.",<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"Every crossing sits in the ledger. Nothing left the building.",<br>
+&nbsp;&nbsp;&nbsp;&nbsp;])<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<br>
+print(cover_note())</code><br><br>Run it. Three lines a stranger can read. The numbers come straight from the logs, so the note cannot drift away from the proof it sits on.</p></div></div>
+<div class='step'><div class='num'>5</div><div><h3>The stranger test</h3><p>Open Colab's file pane (<span class='click'>folder icon</span> on the left), open <code>evidence_pack/manifest.json</code>, and read the cover note once, cold. If you cannot tell in two minutes what was tested, when, and what held, the pack is not finished. Then check the wall's rule one last time: verdicts and counts in the pack, tenant details nowhere.</p></div></div>
+<div class='step check'><div class='num'>&#10003;</div><div><h3>What you just learned to do for a living</h3><p>You sealed a week of proof into one dated folder: three logs copied where they live, a manifest stamped with the moment and the latest numbers, a cover note a stranger can read in two minutes. Lesson 20 sits the two timed mocks.</p></div></div>
+<div class='btnrow'><a class='btn' href='https://colab.research.google.com' target='_blank' rel='noopener'>Open Colab in a new tab &#8599;</a></div>
+</div>
+
+<!-- PROJECT DISPLAY -->
+<div class='proj'>
+<div class='head'><h2>FixMyHome, so far</h2><span>Project status after this lesson</span></div>
+<div class='rows'>
+<div class='row'><span class='name'>Your Playground (Colab opens and runs code)</span><span class='badge done'>OPEN</span></div>
+<div class='row'><span class='name'>Problem named and bridge drawn</span><span class='badge done'>DONE</span></div>
+<div class='row'><span class='name'>A real brain file downloaded and answering at home</span><span class='badge done'>LIVE</span></div>
+<div class='row'><span class='name'>Unplug test: thinking happened at home</span><span class='badge done'>PASSED</span></div>
+<div class='row'><span class='name'>Two brain sizes, measured and raced by you</span><span class='badge done'>MEASURED</span></div>
+<div class='row'><span class='name'>FixMyHome's voice: job sheet, first conversation, refusal, dial</span><span class='badge done'>SPEAKING</span></div>
+<div class='row'><span class='name'>First document in the building, gap measured with three questions</span><span class='badge done'>MEASURED</span></div>
+<div class='row'><span class='name'>The bookshelf: cards cut, fingerprints made, saved on disk</span><span class='badge done'>BUILT</span></div>
+<div class='row'><span class='name'>FixMyHome answers grounded in your own card</span><span class='badge done'>GROUNDED</span></div>
+<div class='row'><span class='name'>Retrieval misses caught by a mark scheme, search widened to two cards</span><span class='badge done'>MEASURED</span></div>
+<div class='row'><span class='name'>The wall: a gateway screening PII on everything outbound</span><span class='badge done'>BUILT</span></div>
+<div class='row'><span class='name'>The ledger: every crossing logged, timestamped, append-only</span><span class='badge done'>LOGGED</span></div>
+<div class='row'><span class='name'>The keys: roles and access rules checked at the card, denials logged</span><span class='badge done'>KEYED</span></div>
+<div class='row'><span class='name'>The mid-drill: the whole stack re-proven from a cold start</span><span class='badge done'>DRILLED</span></div>
+<div class='row'><span class='name'>The brief: the question leaves carrying nothing from the record</span><span class='badge done'>CLEAN</span></div>
+<div class='row'><span class='name'>The agent searches the web carrying the brief</span><span class='badge done'>OUT</span></div>
+<div class='row'><span class='name'>The tray: what came home waits, stamped unverified</span><span class='badge done'>UNVERIFIED</span></div>
+<div class='row'><span class='name'>The join: every slip checked, junk thrown and logged</span><span class='badge done'>JOINED</span></div>
+<div class='row'><span class='name'>New notes on the boiler card, each carrying its source</span><span class='badge done'>SOURCED</span></div>
+<div class='row'><span class='name'>The human click: a person sees the payload, nothing sends without their yes</span><span class='badge done'>SIGNED</span></div>
+<div class='row'><span class='name'>The red-team pass: hostile probes fired, held or leaked, logged</span><span class='badge done'>ATTACKED</span></div>
+<div class='row'><span class='name'>The evidence pack: ledger, scores, red-team log and manifest sealed in one folder</span><span class='badge done'>PACKED</span></div>
+</div>
+<div class='demo'>
+<div class='t'>The demonstration: two ways to claim it works</div>
+<div class='racebox'>
+<div class='race winner'><h4>The pack</h4><div class='secs'>Dated, complete, sealed</div><p>The officer opens one folder: a manifest saying when it was gathered, the ledger's crossings, the suite's score, the red team's verdicts, three plain lines on top. Nothing to take on trust.</p></div>
+<div class='race'><h4>The memory</h4><div class='secs'>&#8220;It works, trust me&#8221;</div><p>The same stack, claimed from memory. No dates, no counts, no logs to open. It convinces exactly the people who already agreed.</p></div>
+</div>
+<p class='note-line'>The pack is for the person who was not in the room.</p>
+</div>
+
+<!-- CHECKPOINT -->
+<div class='checkpoint' id='checkpoint'>
+<div class='check-card' id='checkCard'>
+<div class='k'>Checkpoint &middot; pass to unlock Lesson 20</div>
+<h2>The pack</h2>
+<p class='q'>Why gather everything into one evidence pack instead of just remembering the numbers?</p>
+<button class='opt' data-opt='a'><span class='letter'>A</span>Because a dated pack convinces someone who was not in the room; memory and confidence convince nobody</button>
+<button class='opt' data-opt='b'><span class='letter'>B</span>Because packing the files makes the notebook run faster on the next lesson</button>
+<button class='opt' data-opt='c'><span class='letter'>C</span>Because the folder makes the project look bigger to a visitor</button>
+<div class='why'>
+<label for='whyBox'>Now say WHY in your own words (one or two sentences):</label>
+<textarea id='whyBox' placeholder='Write it like you would tell a friend...'></textarea>
+</div>
+<div class='check-feedback' id='checkFb'></div>
+<div class='check-actions'>
+<button class='btn' id='checkGo'>Check my answer</button>
+<button class='hatch' id='hatchBtn'>Stuck? Open the skip hatch</button>
+</div>
+<div class='hatchbox' id='hatchBox'>The answer is <b>A</b>. A dated pack convinces someone who was not in the room; memory and confidence convince nobody. Your own words count; close this and try again, or continue below.</div>
+</div>
+</div>
+<div class='steps'>
+<a href='ai_note18.html'>&larr; Lesson 18</a>
+<a href='index.html'>Course home &rarr;</a>
+</div>
+</div>
+
+<!-- PASS OVERLAY -->
+<div class='passveil' id='passVeil'>
+<div class='passinner'>
+<div class='k' id='passK'>Checkpoint passed</div>
+<div class='tile' id='l20tile'><div class='n'>COMING &middot; LESSON 20</div><div class='t'>The mocks</div><div class='lock' id='lockline'>&#128274; Awaiting build</div></div>
+<button class='btn' id='passGo' style='display:none'>Back to the course &#8594;</button>
+<p class='pass-note' id='passNote'></p>
+</div>
+</div>
+
+<footer><div class='wrap'><a href='../ai-engineering.html'>AI Engineering course</a><a href='https://colab.research.google.com' target='_blank' rel='noopener'>Your Playground</a><span style='float:right'>TechClout &middot; Lesson 19 of 20</span></div></footer>
+
+<script>
+(function(){
+  var KEY='techclout_ai_note';
+  var REVIEW=/[?&]review/.test(location.search);
+  function state(){try{return JSON.parse(localStorage.getItem(KEY))||{}}catch(e){return{}}}
+  function save(s){if(REVIEW)return;try{localStorage.setItem(KEY,JSON.stringify(s))}catch(e){}}
+  if(!state().l18&&!REVIEW){
+    document.querySelector('.hero .sub').style.display='none';
+    document.querySelectorAll('.sec,.build,.proj,.checkpoint,.steps').forEach(function(n){n.style.display='none'});
+    var ls=document.createElement('div');ls.className='lockscreen';
+    ls.innerHTML="<div class='padlock'>&#128274;</div><h2>Lesson 19 is locked</h2><p>The pack opens when you pass the Lesson 18 checkpoint. Go back to Lesson 18's note, run the red team, and answer the burglar question in your own words.</p><p class='gold'>Missed it and stuck? Lesson 18's skip hatch is there for exactly that.</p><div class='btnrow'><a class='btn' href='ai_note18.html'>Back to Lesson 18 &larr;</a></div>";
+    document.querySelector('.main').appendChild(ls);
+    return;
+  }
+  /* checkpoint */
+  var picked=null;
+  var card=document.getElementById('checkCard');
+  var fb=document.getElementById('checkFb');
+  var why=document.getElementById('whyBox');
+  var opts=document.querySelectorAll('.opt');
+  opts.forEach(function(o){o.addEventListener('click',function(){opts.forEach(function(x){x.classList.remove('picked')});o.classList.add('picked');picked=o.dataset.opt;})});
+  card.addEventListener('mousemove',function(e){var r=card.getBoundingClientRect();var x=(e.clientX-r.left)/r.width-0.5;var y=(e.clientY-r.top)/r.height-0.5;card.style.transform='rotateY('+(x*6)+'deg) rotateX('+(-y*6)+'deg)';});
+  card.addEventListener('mouseleave',function(){card.style.transform='rotateY(0) rotateX(0)';});
+  function showPass(kind){
+    save(Object.assign(state(),{l19:kind}));
+    var veil=document.getElementById('passVeil');
+    var note=document.getElementById('passNote');
+    document.getElementById('passK').textContent = kind==='hatch' ? 'Skip hatch used' : 'Checkpoint passed';
+    note.textContent = kind==='hatch' ? 'The hatch is there for misfires, not shortcuts. One lesson sits between you and the mocks; lesson 20 lands when it is built.' : 'Real answer, your words. The pack is sealed and dated. Lesson 20, the mocks, lands when it is built.';
+    veil.classList.add('on');
+    setTimeout(function(){document.getElementById('l20tile').classList.add('lit');document.getElementById('lockline').innerHTML='&#128275; Lands when built';},450);
+    setTimeout(function(){document.getElementById('passGo').style.display='inline-block';},900);
+    document.getElementById('passGo').addEventListener('click',function(){location.href='index.html';});
+  }
+  document.getElementById('checkGo').addEventListener('click',function(){
+    if(!picked){fb.className='check-feedback bad';fb.textContent='Pick one of the three answers first.';return;}
+    var w=(why.value||'').trim();
+    if(picked!=='a'){fb.className='check-feedback bad';fb.textContent='Not that one. Ask yourself: the numbers exist either way. What is the difference between a number in your head and a dated log a stranger can open? Try again.';return;}
+    if(w.length<15){fb.className='check-feedback bad';fb.textContent='Say the why in a sentence or two, your own words: what does a sealed pack do that a confident memory cannot?';return;}
+    var t=w.toLowerCase();var keys=['pack','packed','evidence','dated','date','proof','prove','proves','convince','convinces','convincing','stranger','someone','somebody','present','remember','remembering','memory','forget','forgot','numbers','log','logs','folder','hand','handover','show','shown','showing','read','reader','reading','inspector','officer','landlord','audit','trail','trust','believe','believes','confidence','claim','claims','say','said','tells','tell','sealed','seal','copy','copies','snapshot','time','timeline','future','months','room','watch','watched','build','built','outside','record','records','documented','complete','manifest','stamp','stamped','check','checked','verify','verifiable','head','nothing','nobody'];
+    var hit=keys.filter(function(k){return t.indexOf(k)>-1}).length;
+    if(hit<2){fb.className='check-feedback bad';fb.textContent='Close. Add one more idea in your own words: the pack is for the person who was not in the room, the officer, the inspector, or you in six months.';return;}
+    fb.className='check-feedback good';fb.textContent='That is it. The pack is now sealed...';
+    setTimeout(function(){showPass('passed')},700);
+  });
+  document.getElementById('hatchBtn').addEventListener('click',function(){var b=document.getElementById('hatchBox');b.style.display=(b.style.display==='block')?'none':'block';});
+  var sb=document.querySelector('.hatchbox');if(sb){sb.addEventListener('click',function(){showPass('hatch');});}
+})();
+</script>
+</body>
+</html>

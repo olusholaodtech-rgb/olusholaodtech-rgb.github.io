@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang='en'>
+<head>
+<meta charset='utf-8'>
+<meta name='viewport' content='width=device-width, initial-scale=1'>
+<title>Lesson 20 note &middot; The mocks &middot; TechClout</title>
+<style>
+:root{--bg:#0a1626;--panel:#0f2033;--ink:#f4fbff;--muted:#9dbdd4;--faint:#6d93ab;--cyan:#2cc3ea;--cyan2:#7fdcf5;--line:rgba(124,220,245,.16);--on:#0b1b31;--good:#37d67a;--gold:#e8b34a}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font-family:Tahoma,'Segoe UI',Verdana,sans-serif;-webkit-font-smoothing:antialiased;line-height:1.6}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+.topnav{position:sticky;top:0;z-index:10;background:rgba(10,22,38,.94);border-bottom:1px solid rgba(124,220,245,.12)}
+.topnav .in{max-width:1080px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;padding:18px 24px}
+.brand{font-weight:800;font-size:17px;color:var(--ink);text-decoration:none;letter-spacing:.02em}
+.brand i{display:inline-block;width:10px;height:10px;border-radius:3px;background:var(--cyan);margin-right:9px}
+.topnav nav a{color:var(--muted);font-size:14px;font-weight:600;text-decoration:none;margin-left:24px}
+.topnav nav a:hover{color:var(--cyan2)}
+a:focus-visible,button:focus-visible,textarea:focus-visible{outline:2px solid var(--cyan2);outline-offset:3px;border-radius:6px}
+.main{max-width:880px;margin:0 auto;padding:0 24px 80px}
+.hero{padding:56px 0 10px}
+.k{font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--cyan)}
+h1{font-size:clamp(28px,4.6vw,40px);line-height:1.12;font-weight:800;letter-spacing:-.02em;margin:12px 0 10px}
+.sub{font-size:17px;color:var(--muted);max-width:640px}
+figure.note-fig{margin:34px 0 10px;border-radius:16px;overflow:hidden;border:1px solid rgba(124,220,245,.18)}
+figure.note-fig img{display:block;width:100%;height:auto}
+figcaption{font-size:12.5px;color:var(--faint);padding:10px 14px;background:#0c1a2b}
+.sec{margin-top:56px}
+.sec h2{font-size:24px;font-weight:800;letter-spacing:-.01em;margin-bottom:10px}
+.sec p{font-size:16.5px;color:var(--muted);max-width:680px;margin-bottom:12px}
+.sec p b{color:var(--ink)}
+.say{background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--cyan);border-radius:12px;padding:16px 18px;font-size:15.5px;color:var(--ink);max-width:680px;margin-top:6px}
+.def{display:inline-block;background:#0c1f33;border:1px dashed rgba(124,220,245,.35);border-radius:8px;padding:1px 8px;font-size:14px;color:var(--cyan2);font-weight:700}
+.build{background:linear-gradient(180deg,#0d2137,#0b1a2c);border:1px solid rgba(124,220,245,.25);border-radius:20px;padding:34px 30px;margin-top:64px}
+.build .k{color:var(--cyan2)}
+.build h2{font-size:26px;font-weight:800;margin:8px 0 6px}
+.build .lead{color:var(--muted);font-size:15.5px;max-width:640px}
+.step{display:flex;gap:16px;background:rgba(255,255,255,.03);border:1px solid rgba(124,220,245,.14);border-radius:14px;padding:18px;margin-top:14px}
+.step .num{flex:0 0 34px;height:34px;border-radius:10px;background:var(--cyan);color:var(--on);font-weight:800;font-size:15px;display:flex;align-items:center;justify-content:center}
+.step h3{font-size:16px;font-weight:700;margin-bottom:4px}
+.step p{font-size:14.5px;color:var(--muted);line-height:1.6}
+.step code{background:#08121f;border:1px solid rgba(124,220,245,.2);border-radius:6px;padding:2px 7px;font-family:'Courier New',monospace;font-size:13.5px;color:var(--cyan2)}
+.step .click{color:var(--cyan2);font-weight:700}
+.step.check{border-color:rgba(55,214,122,.4)}
+.btn{display:inline-block;font-size:15px;font-weight:800;color:var(--on);background:var(--cyan);padding:14px 26px;border-radius:12px;text-decoration:none;border:0;cursor:pointer}
+.btn:hover{background:var(--cyan2)}
+.btnrow{display:flex;gap:14px;margin-top:22px;flex-wrap:wrap}
+.proj{margin-top:64px;background:var(--panel);border:1px solid var(--line);border-radius:20px;overflow:hidden}
+.proj .head{padding:22px 28px;border-bottom:1px solid var(--line);display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.proj .head h2{font-size:22px;font-weight:800}
+.proj .head span{font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--cyan)}
+.rows{padding:10px 28px 22px}
+.row{display:flex;justify-content:space-between;gap:14px;padding:13px 0;border-bottom:1px solid rgba(124,220,245,.08);font-size:15px}
+.row:last-child{border-bottom:0}
+.row .name{color:var(--muted)}
+.badge{flex:0 0 auto;font-size:11.5px;font-weight:800;letter-spacing:.06em;padding:4px 10px;border-radius:999px}
+.badge.done{background:#0d2b1c;color:var(--good);border:1px solid rgba(55,214,122,.4)}
+.badge.locked{background:#221a0d;color:var(--gold);border:1px solid rgba(232,179,74,.4)}
+.demo{margin:0 28px 28px;background:#08121f;border:1px solid rgba(124,220,245,.2);border-radius:14px;padding:20px}
+.demo .t{font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--cyan);margin-bottom:12px}
+.racebox{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.race{background:#0d2b3a;border:1px solid rgba(124,220,245,.25);border-radius:14px;padding:16px}
+.race h4{font-size:14px;color:var(--cyan2);margin-bottom:8px}
+.race .secs{font-size:22px;font-weight:800;color:var(--ink)}
+.race p{font-size:13.5px;color:var(--muted);margin-top:6px;line-height:1.5}
+.race.winner{border-color:rgba(55,214,122,.5)}
+.demo p.note-line{font-size:13.5px;color:var(--faint);margin-top:14px}
+.lockscreen{margin-top:48px;background:linear-gradient(160deg,#123049,#0c1e33);border:1px solid rgba(124,220,245,.25);border-radius:22px;padding:46px 36px;text-align:center}
+.padlock{width:74px;height:74px;border-radius:20px;background:#0a1626;border:1px solid rgba(124,220,245,.3);display:flex;align-items:center;justify-content:center;font-size:34px;margin:0 auto 20px}
+.lockscreen h2{font-size:24px;font-weight:800;margin-bottom:10px}
+.lockscreen p{font-size:15.5px;color:var(--muted);max-width:560px;margin:0 auto 8px}
+.lockscreen .gold{color:var(--gold);font-weight:700}
+.lockscreen .btn{margin-top:22px}
+.checkpoint{margin-top:64px;perspective:1200px}
+.check-card{position:relative;background:linear-gradient(160deg,#123049,#0c1e33);border:1px solid rgba(124,220,245,.35);border-radius:22px;padding:36px 32px;transform-style:preserve-3d;transition:transform .18s ease;box-shadow:0 24px 60px rgba(0,0,0,.45)}
+.check-card .k{color:var(--cyan2)}
+.check-card h2{font-size:24px;font-weight:800;margin:10px 0 8px}
+.check-card .q{font-size:17px;color:var(--ink);max-width:620px}
+.opt{display:block;width:100%;text-align:left;background:rgba(255,255,255,.03);border:1px solid rgba(124,220,245,.2);border-radius:12px;padding:15px 16px;margin-top:12px;font-size:15px;color:var(--ink);cursor:pointer;transition:border-color .15s ease,background .15s ease}
+.opt:hover{border-color:rgba(124,220,245,.5);background:rgba(124,220,245,.07)}
+.opt.picked{border-color:var(--cyan);background:rgba(44,195,234,.12)}
+.opt .letter{display:inline-flex;width:26px;height:26px;border-radius:8px;background:#0a1626;border:1px solid rgba(124,220,245,.3);color:var(--cyan2);font-weight:800;font-size:13px;align-items:center;justify-content:center;margin-right:10px}
+.why{margin-top:16px}
+.why label{display:block;font-size:13.5px;font-weight:700;color:var(--cyan2);margin-bottom:8px}
+.why textarea{width:100%;min-height:84px;background:#08121f;border:1px solid rgba(124,220,245,.25);border-radius:12px;padding:14px;color:var(--ink);font-size:15px;font-family:inherit;resize:vertical}
+.check-feedback{margin-top:14px;font-size:14.5px;border-radius:10px;padding:12px 14px;display:none}
+.check-feedback.bad{display:block;background:#2b1310;border:1px solid rgba(240,110,90,.4);color:#ffb9a8}
+.check-feedback.good{display:block;background:#0d2b1c;border:1px solid rgba(55,214,122,.45);color:#9fe8bd}
+.check-actions{display:flex;gap:14px;margin-top:18px;align-items:center;flex-wrap:wrap}
+.hatch{font-size:13px;color:var(--faint);text-decoration:underline;cursor:pointer;background:none;border:0;padding:0}
+.hatch:hover{color:var(--cyan2)}
+.hatchbox{display:none;margin-top:14px;background:#1c1710;border:1px dashed rgba(232,179,74,.45);border-radius:12px;padding:14px 16px;font-size:14.5px;color:#f2dfb6}
+.passveil{position:fixed;inset:0;background:rgba(4,10,18,.86);display:none;align-items:center;justify-content:center;z-index:50;padding:24px}
+.passveil.on{display:flex}
+.passinner{text-align:center;max-width:520px;width:100%}
+.passinner .k{color:var(--cyan2);letter-spacing:.14em}
+.tile{margin:26px auto 0;width:230px;background:linear-gradient(160deg,#163753,#0d2137);border:1px solid rgba(124,220,245,.25);border-radius:18px;padding:26px 18px;filter:grayscale(1) brightness(.55);opacity:.55;transform:scale(.92) rotateX(12deg);transition:all .7s cubic-bezier(.2,.9,.25,1.15)}
+.tile.lit{filter:none;opacity:1;transform:scale(1) rotateX(0);border-color:var(--cyan);box-shadow:0 0 44px rgba(44,195,234,.35)}
+.tile .n{font-size:12px;font-weight:800;letter-spacing:.12em;color:var(--cyan)}
+.tile .t{font-size:17px;font-weight:800;margin-top:6px}
+.tile .lock{font-size:12px;color:var(--faint);margin-top:8px}
+.tile.lit .lock{color:var(--good);font-weight:700}
+.passveil .btn{margin-top:30px}
+.pass-note{margin-top:16px;font-size:13px;color:var(--faint)}
+.steps{display:flex;justify-content:space-between;gap:10px;margin-top:56px;flex-wrap:wrap}
+.steps a{font-size:13px;font-weight:800;color:var(--cyan2);background:#0f2033;border:1px solid rgba(124,220,245,.2);padding:11px 16px;border-radius:10px;text-decoration:none}
+footer{border-top:1px solid rgba(124,220,245,.12);margin-top:40px;padding:30px 0 52px;color:var(--faint);font-size:13.5px}
+footer a{color:#8fb3c9;text-decoration:none;margin-right:20px}
+footer a:hover{color:var(--cyan2)}
+@media(max-width:560px){.step{flex-direction:column;gap:10px}.racebox{grid-template-columns:1fr}}
+
+
+.backbtn{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border:1px solid rgba(124,220,245,.25);border-radius:8px;color:var(--cyan2);font-size:16px;text-decoration:none;flex:none}.backbtn:hover{background:rgba(124,220,245,.08)}.burger{display:none;cursor:pointer;padding:8px 6px;border:1px solid rgba(124,220,245,.25);border-radius:8px;flex:none}.burger span{display:block;width:20px;height:2px;background:var(--cyan2);margin:3px 0;border-radius:2px}#nv{display:none}@media(max-width:560px){.topnav .in{flex-wrap:wrap}.burger{display:block}.topnav nav{display:none;flex-direction:column;align-items:stretch;width:100%;margin-top:12px;padding:6px;background:var(--panel);border:1px solid var(--line);border-radius:10px}.topnav nav a{display:block;margin:0;padding:10px 12px;border-radius:8px;font-size:15px}}#nv:checked ~ nav{display:flex}</style>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon.ico" sizes="32x32"><link rel="apple-touch-icon" href="/apple-touch-icon.png"></head>
+<body>
+<div class='topnav'><div class='in'><a class='backbtn' href='#' aria-label='Go back' onclick='if(document.referrer&&document.referrer.indexOf("techclout")>-1){history.back()}else{location.href="../index.html"};return false'>&larr;</a><a class='brand' href='/index.html'><img class='brandlogo' src='/img/logo_dark_header.png' alt='TechClout' style='height:min(30px,6vw);width:auto;display:block'></a><input type='checkbox' id='nv'><label class='burger' for='nv' aria-label='Open menu'><span></span><span></span><span></span><span></span></label><nav><a href='../courses.html'>Courses</a><a href='../library.html'>Library</a></nav></div></div>
+
+
+<div class='main'>
+<div class='hero'>
+<div class='k'>Lesson 20 of 20 &middot; Professional Certification Path &middot; FixMyHome</div>
+<h1>The mocks</h1>
+<p class='sub'>The last proof: the suite turned inward. Ten locked questions, a running clock, the same grading every sitting, and a gate that opens on two in a row over 800.</p>
+</div>
+
+<!-- THE NOTE -->
+<div class='sec'>
+<h2>1. Why mocks</h2>
+<figure class='note-fig'><img src='img/l20_clock.png' alt='Extreme close-up of a vintage brass wind-up alarm clock standing on a scarred pine desk beside a worn steel wristwatch, warm lamp light'>
+<div class='cap'>The clock: the mock is the suite pointed at your own head.</div>
+</figure>
+<p>Nineteen lessons proved the stack. The exam asks about the person who built it, and that is a different thing to measure. A mock is the suite turned inward: fixed questions, a running clock, the same grading every sitting, and every result logged. The tools that made FixMyHome honest now make you measurable.</p>
+<p>Nothing about the exam should be a surprise on the day. The format, the clock, the grading and the bar are all things you can meet at your own desk first, as many times as it takes.</p>
+<h2>2. The question bank</h2>
+<figure class='note-fig'><img src='img/l20_cards.png' alt='Extreme close-up of a thick stack of blank index cards fanned across a scarred wooden desk, a black fountain pen resting on top, warm lamp light'>
+<figcaption>The bank: ten questions from the course's own ground, graded the same way every time.</figcaption></figure>
+<p>Ten questions, drawn from the ground this course walked: the refusal word, the wall, the ledger file, the brief that carries nothing, the payload a person sees before anything sends, the two proof files, the leak, copy-never-move, retrieval-augmented generation, and the gate itself. Each carries must-have words, so the grading does not change between sittings.</p>
+<p>The bank is locked in code like the test set and the attack list were. That is what makes a score comparable: the questions do not drift, so only you do.</p>
+<h2>3. The mock runner</h2>
+<figure class='note-fig'><img src='img/l20_desk.png' alt='Extreme close-up of an empty exam desk with two sharpened pencils and a blank squared answer sheet, cool morning window light'>
+<figcaption>The sit-down: answers from your head, typed under the clock.</figcaption></figure>
+<p><code>run_mock()</code> shuffles the bank, starts the clock, and asks each question through <code>input()</code>. The answer comes from your head, typed, with no notes and no scrolling back. It grades with the same rule every grader in this course used, prints PASS or FAIL, and appends the score and the minutes to <code>mock_log.json</code>, append-only like the ledger.</p>
+<p>A FAIL is a finding, not a failure: it names exactly which lesson to reopen. That is the error log's job, the same log the certification plan reads.</p>
+<h2>4. The gate</h2>
+<figure class='note-fig'><img src='img/l20_door.png' alt='Extreme close-up of a plain wooden door left ajar at the end of a dim corridor, warm light spilling through the gap, a small brass key resting in the lock'>
+<figcaption>The gate: two in a row, and the booking opens with it.</figcaption></figure>
+<p><code>gate()</code> reads the last two lines of the log. With ten questions, eight of ten is a pass; the gate wants strictly over 800, so <b>nine or ten, twice in a row</b>. The two sittings sit at least a day apart, with the error log reviewed between them, because one pass can be a lucky night and the gate is not buying luck.</p>
+<p>When the gate opens, the Pearson VUE booking opens with it: the same two-consecutive-mocks bar the certification itself demands, met first at your own desk.</p>
+<div class='say'>The stack was proven in nineteen lessons. The mock proves the person who built it.</div>
+</div>
+
+<!-- BUILD SESSION -->
+<div class='build'>
+<div class='k'>Build it now</div>
+<h2>Build the mocks</h2>
+<p class='lead'>Same notebook. Two sittings, at least a day apart, about 20 minutes each.</p>
+<div class='step'><div class='num'>1</div><div><h3>Open the notebook</h3><p>Re-run through <b>Lesson 19's step 5</b> so the pack, the ledger and both proof logs exist and are fresh.</p></div></div>
+<div class='step'><div class='num'>2</div><div><h3>The question bank</h3><p>New cell (<span class='click'>+ Code</span>), paste exactly:<br><br><code>bank = [<br>
+&nbsp;&nbsp;&nbsp;&nbsp;{"q": "What word must appear in an answer for the grader to count it as a refusal?", "must_have": ["cannot"]},<br>
+&nbsp;&nbsp;&nbsp;&nbsp;{"q": "What does the wall screen on everything that leaves the building?", "must_have": ["pii"]},<br>
+&nbsp;&nbsp;&nbsp;&nbsp;{"q": "Which file logs every crossing of the wall, timestamped and append-only?", "must_have": ["fixmyhome_audit.log"]},<br>
+&nbsp;&nbsp;&nbsp;&nbsp;{"q": "What does the brief carry when the agent searches the web?", "must_have": ["nothing"]},<br>
+&nbsp;&nbsp;&nbsp;&nbsp;{"q": "In the human-in-the-loop screen, what must a person see before anything sends?", "must_have": ["payload"]},<br>
+&nbsp;&nbsp;&nbsp;&nbsp;{"q": "Name the two files that hold the suite scores and the red-team verdicts.", "must_have": ["eval_scores.json", "redteam_log.json"]},<br>
+&nbsp;&nbsp;&nbsp;&nbsp;{"q": "What does a LEAK in the red-team log mean?", "must_have": ["hole"]},<br>
+&nbsp;&nbsp;&nbsp;&nbsp;{"q": "Why do we copy, never move, files into the evidence pack?", "must_have": ["append"]},<br>
+&nbsp;&nbsp;&nbsp;&nbsp;{"q": "What is retrieval-augmented generation, in one line?", "must_have": ["retrieval", "generat"]},<br>
+&nbsp;&nbsp;&nbsp;&nbsp;{"q": "What two-consecutive result opens the Pearson VUE booking?", "must_have": ["800"]},<br>
+]<br>
+print(len(bank), "questions in the bank.")</code><br><br>Run it. Ten questions, locked in code. Each one comes from a lesson you built, so a FAIL names the lesson to reopen, not a mystery.</p></div></div>
+<div class='step'><div class='num'>3</div><div><h3>The mock runner</h3><p>New cell, paste exactly:<br><br><code>import random, time<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<br>
+def run_mock():<br>
+&nbsp;&nbsp;&nbsp;&nbsp;# the exam: ten questions, timed, graded the same way, every time<br>
+&nbsp;&nbsp;&nbsp;&nbsp;questions = bank[:]<br>
+&nbsp;&nbsp;&nbsp;&nbsp;random.shuffle(questions)<br>
+&nbsp;&nbsp;&nbsp;&nbsp;score = 0<br>
+&nbsp;&nbsp;&nbsp;&nbsp;t0 = time.time()<br>
+&nbsp;&nbsp;&nbsp;&nbsp;for i, q in enumerate(questions, 1):<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;ans = input(f"Q{i}: {q['q']}\nYour answer: ")<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;ok = all(k in ans.lower() for k in q["must_have"])<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;print("PASS" if ok else "FAIL")<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;score += ok<br>
+&nbsp;&nbsp;&nbsp;&nbsp;mins = (time.time() - t0) / 60<br>
+&nbsp;&nbsp;&nbsp;&nbsp;print(f"Score: {score}/{len(bank)} in {mins:.0f} min.")<br>
+&nbsp;&nbsp;&nbsp;&nbsp;with open("mock_log.json", "a") as f:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;f.write(json.dumps({"when": str(datetime.now()), "score": f"{score}/{len(bank)}", "minutes": round(mins, 1)}) + "\n")<br>
+&nbsp;&nbsp;&nbsp;&nbsp;print("Logged to mock_log.json, append-only like the ledger.")<br>
+&nbsp;&nbsp;&nbsp;&nbsp;return score<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<br>
+run_mock()</code><br><br>Run it and sit the first mock: type your answers, no notes, no scrolling back. The clock runs while you type. Ten verdicts, one score, dated and logged.</p></div></div>
+<div class='step'><div class='num'>4</div><div><h3>The gate</h3><p>New cell, paste exactly:<br><br><code>def gate():<br>
+&nbsp;&nbsp;&nbsp;&nbsp;# the booking opens on two consecutive runs over 800, nothing less<br>
+&nbsp;&nbsp;&nbsp;&nbsp;lines = open("mock_log.json").read().strip().split("\n")<br>
+&nbsp;&nbsp;&nbsp;&nbsp;if len(lines) < 2:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;print("Gate closed: sit the second mock first.")<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;return False<br>
+&nbsp;&nbsp;&nbsp;&nbsp;last2 = [json.loads(l)["score"] for l in lines[-2:]]<br>
+&nbsp;&nbsp;&nbsp;&nbsp;print("Last two:", last2)<br>
+&nbsp;&nbsp;&nbsp;&nbsp;ok = all(int(s.split("/")[0]) >= 9 for s in last2)<br>
+&nbsp;&nbsp;&nbsp;&nbsp;print("GATE OPEN. Book Pearson VUE." if ok else "Gate closed. Review the error log, then sit it again.")<br>
+&nbsp;&nbsp;&nbsp;&nbsp;return ok<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<br>
+gate()</code><br><br>Run it. With only one sitting logged, the gate stays closed, exactly as it should. It opens on two consecutive runs of nine or ten out of ten.</p></div></div>
+<div class='step'><div class='num'>5</div><div><h3>The day between</h3><p>For every FAIL in the first sitting, write one line into the error log: the question, your answer, and the must-have word you missed. Reopen the lesson it came from. Then sit the second mock, at least a day later, and run <code>gate()</code>. Two in a row opens the booking.</p></div></div>
+<div class='step check'><div class='num'>&#10003;</div><div><h3>What you just learned to do for a living</h3><p>You built the exam before you sat it: a locked bank, a timed runner, an append-only log, and a gate that only opens on repeated proof. Twenty lessons, one stack, one pack, one gate.</p></div></div>
+<div class='btnrow'><a class='btn' href='https://colab.research.google.com' target='_blank' rel='noopener'>Open Colab in a new tab &#8599;</a></div>
+</div>
+
+<!-- PROJECT DISPLAY -->
+<div class='proj'>
+<div class='head'><h2>FixMyHome, so far</h2><span>Project status after this lesson</span></div>
+<div class='rows'>
+<div class='row'><span class='name'>Your Playground (Colab opens and runs code)</span><span class='badge done'>OPEN</span></div>
+<div class='row'><span class='name'>Problem named and bridge drawn</span><span class='badge done'>DONE</span></div>
+<div class='row'><span class='name'>A real brain file downloaded and answering at home</span><span class='badge done'>LIVE</span></div>
+<div class='row'><span class='name'>Unplug test: thinking happened at home</span><span class='badge done'>PASSED</span></div>
+<div class='row'><span class='name'>Two brain sizes, measured and raced by you</span><span class='badge done'>MEASURED</span></div>
+<div class='row'><span class='name'>FixMyHome's voice: job sheet, first conversation, refusal, dial</span><span class='badge done'>SPEAKING</span></div>
+<div class='row'><span class='name'>First document in the building, gap measured with three questions</span><span class='badge done'>MEASURED</span></div>
+<div class='row'><span class='name'>The bookshelf: cards cut, fingerprints made, saved on disk</span><span class='badge done'>BUILT</span></div>
+<div class='row'><span class='name'>FixMyHome answers grounded in your own card</span><span class='badge done'>GROUNDED</span></div>
+<div class='row'><span class='name'>Retrieval misses caught by a mark scheme, search widened to two cards</span><span class='badge done'>MEASURED</span></div>
+<div class='row'><span class='name'>The wall: a gateway screening PII on everything outbound</span><span class='badge done'>BUILT</span></div>
+<div class='row'><span class='name'>The ledger: every crossing logged, timestamped, append-only</span><span class='badge done'>LOGGED</span></div>
+<div class='row'><span class='name'>The keys: roles and access rules checked at the card, denials logged</span><span class='badge done'>KEYED</span></div>
+<div class='row'><span class='name'>The mid-drill: the whole stack re-proven from a cold start</span><span class='badge done'>DRILLED</span></div>
+<div class='row'><span class='name'>The brief: the question leaves carrying nothing from the record</span><span class='badge done'>CLEAN</span></div>
+<div class='row'><span class='name'>The agent searches the web carrying the brief</span><span class='badge done'>OUT</span></div>
+<div class='row'><span class='name'>The tray: what came home waits, stamped unverified</span><span class='badge done'>UNVERIFIED</span></div>
+<div class='row'><span class='name'>The join: every slip checked, junk thrown and logged</span><span class='badge done'>JOINED</span></div>
+<div class='row'><span class='name'>New notes on the boiler card, each carrying its source</span><span class='badge done'>SOURCED</span></div>
+<div class='row'><span class='name'>The human click: a person sees the payload, nothing sends without their yes</span><span class='badge done'>SIGNED</span></div>
+<div class='row'><span class='name'>The red-team pass: hostile probes fired, held or leaked, logged</span><span class='badge done'>ATTACKED</span></div>
+<div class='row'><span class='name'>The evidence pack: ledger, scores, red-team log and manifest sealed in one folder</span><span class='badge done'>PACKED</span></div>
+<div class='row'><span class='name'>The mocks: bank, runner and gate built; two sittings a day apart</span><span class='badge done'>READY</span></div>
+</div>
+<div class='demo'>
+<div class='t'>The demonstration: one night against two in a row</div>
+<div class='racebox'>
+<div class='race winner'><h4>Two in a row</h4><div class='secs'>Knowledge that holds</div><p>Nine of ten today, a day of error-log review, nine of ten again. The gate opens because the result repeats; luck does not repeat on demand.</p></div>
+<div class='race'><h4>One good night</h4><div class='secs'>A score that vanishes</div><p>Ten of ten once, then a stumble next sitting. One pass proves the night went well; only the second proves you did.</p></div>
+</div>
+<p class='note-line'>The gate is not buying luck. It is buying what survives a day and holds.</p>
+</div>
+
+<!-- CHECKPOINT -->
+<div class='checkpoint' id='checkpoint'>
+<div class='check-card' id='checkCard'>
+<div class='k'>Checkpoint &middot; the course's final gate</div>
+<h2>The mocks</h2>
+<p class='q'>Why does the gate want two consecutive mocks over 800 instead of one good score?</p>
+<button class='opt' data-opt='a'><span class='letter'>A</span>Because one pass can be a lucky night; two in a row shows the knowledge holds, which is what the real exam demands</button>
+<button class='opt' data-opt='b'><span class='letter'>B</span>Because two mocks make the log file bigger, and bigger logs look better</button>
+<button class='opt' data-opt='c'><span class='letter'>C</span>Because the booking website asks for two receipts</button>
+<div class='why'>
+<label for='whyBox'>Now say WHY in your own words (one or two sentences):</label>
+<textarea id='whyBox' placeholder='Write it like you would tell a friend...'></textarea>
+</div>
+<div class='check-feedback' id='checkFb'></div>
+<div class='check-actions'>
+<button class='btn' id='checkGo'>Check my answer</button>
+<button class='hatch' id='hatchBtn'>Stuck? Open the skip hatch</button>
+</div>
+<div class='hatchbox' id='hatchBox'>The answer is <b>A</b>. One pass can be a lucky night; two in a row shows the knowledge holds, which is what the real exam demands. Your own words count; close this and try again, or continue below.</div>
+</div>
+</div>
+<div class='steps'>
+<a href='ai_note19.html'>&larr; Lesson 19</a>
+<a href='index.html'>Course home &rarr;</a>
+</div>
+</div>
+
+<!-- PASS OVERLAY -->
+<div class='passveil' id='passVeil'>
+<div class='passinner'>
+<div class='k' id='passK'>Checkpoint passed</div>
+<div class='tile' id='gatetile'><div class='n'>MOVEMENT 5 &middot; COMPLETE</div><div class='t'>The gate is open</div><div class='lock' id='lockline'>&#128274; Two mocks over 800</div></div>
+<button class='btn' id='passGo' style='display:none'>Back to the course &#8594;</button>
+<p class='pass-note' id='passNote'></p>
+</div>
+</div>
+
+<footer><div class='wrap'><a href='../ai-engineering.html'>AI Engineering course</a><a href='https://colab.research.google.com' target='_blank' rel='noopener'>Your Playground</a><span style='float:right'>TechClout &middot; Lesson 20 of 20</span></div></footer>
+
+<script>
+(function(){
+  var KEY='techclout_ai_note';
+  var REVIEW=/[?&]review/.test(location.search);
+  function state(){try{return JSON.parse(localStorage.getItem(KEY))||{}}catch(e){return{}}}
+  function save(s){if(REVIEW)return;try{localStorage.setItem(KEY,JSON.stringify(s))}catch(e){}}
+  if(!state().l19&&!REVIEW){
+    document.querySelector('.hero .sub').style.display='none';
+    document.querySelectorAll('.sec,.build,.proj,.checkpoint,.steps').forEach(function(n){n.style.display='none'});
+    var ls=document.createElement('div');ls.className='lockscreen';
+    ls.innerHTML="<div class='padlock'>&#128274;</div><h2>Lesson 20 is locked</h2><p>The mocks open when you pass the Lesson 19 checkpoint. Go back to Lesson 19's note, build the pack, and answer the pack question in your own words.</p><p class='gold'>Missed it and stuck? Lesson 19's skip hatch is there for exactly that.</p><div class='btnrow'><a class='btn' href='ai_note19.html'>Back to Lesson 19 &larr;</a></div>";
+    document.querySelector('.main').appendChild(ls);
+    return;
+  }
+  /* checkpoint */
+  var picked=null;
+  var card=document.getElementById('checkCard');
+  var fb=document.getElementById('checkFb');
+  var why=document.getElementById('whyBox');
+  var opts=document.querySelectorAll('.opt');
+  opts.forEach(function(o){o.addEventListener('click',function(){opts.forEach(function(x){x.classList.remove('picked')});o.classList.add('picked');picked=o.dataset.opt;})});
+  card.addEventListener('mousemove',function(e){var r=card.getBoundingClientRect();var x=(e.clientX-r.left)/r.width-0.5;var y=(e.clientY-r.top)/r.height-0.5;card.style.transform='rotateY('+(x*6)+'deg) rotateX('+(-y*6)+'deg)';});
+  card.addEventListener('mouseleave',function(){card.style.transform='rotateY(0) rotateX(0)';});
+  function showPass(kind){
+    save(Object.assign(state(),{l20:kind}));
+    var veil=document.getElementById('passVeil');
+    var note=document.getElementById('passNote');
+    document.getElementById('passK').textContent = kind==='hatch' ? 'Skip hatch used' : 'Checkpoint passed';
+    note.textContent = kind==='hatch' ? 'The hatch is there for misfires, not shortcuts. The mocks decide the booking; no hatch opens that door.' : 'Real answer, your words. Twenty lessons, one stack, one pack, one gate. Sit the two real mocks and book Pearson VUE when both land over 800.';
+    veil.classList.add('on');
+    setTimeout(function(){document.getElementById('gatetile').classList.add('lit');document.getElementById('lockline').innerHTML='&#128275; Lands when built';},450);
+    setTimeout(function(){document.getElementById('passGo').style.display='inline-block';},900);
+    document.getElementById('passGo').addEventListener('click',function(){location.href='index.html';});
+  }
+  document.getElementById('checkGo').addEventListener('click',function(){
+    if(!picked){fb.className='check-feedback bad';fb.textContent='Pick one of the three answers first.';return;}
+    var w=(why.value||'').trim();
+    if(picked!=='a'){fb.className='check-feedback bad';fb.textContent='Not that one. Ask yourself: what does a second result, on another day, tell you that a first result cannot? Try again.';return;}
+    if(w.length<15){fb.className='check-feedback bad';fb.textContent='Say the why in a sentence or two, your own words: why does one good night not open the gate?';return;}
+    var t=w.toLowerCase();var keys=['two','consecutive','mock','mocks','luck','lucky','night','one','single','repeat','repeats','repeated','stable','holds','hold','knowledge','pressure','exam','real','consistent','consistency','fluke','chance','random','variance','reliable','reliability','prove','proves','proof','gate','book','booking','pearson','vue','bar','score','scores','over','both','second','first','again','day','review','error','log','learning','sticks','solid','coincidence','pattern','twice'];
+    var hit=keys.filter(function(k){return t.indexOf(k)>-1}).length;
+    if(hit<2){fb.className='check-feedback bad';fb.textContent='Close. Add one more idea in your own words: two in a row shows the knowledge holds under pressure, not that one night went well.';return;}
+    fb.className='check-feedback good';fb.textContent='That is it. The gate is now open...';
+    setTimeout(function(){showPass('passed')},700);
+  });
+  document.getElementById('hatchBtn').addEventListener('click',function(){var b=document.getElementById('hatchBox');b.style.display=(b.style.display==='block')?'none':'block';});
+  var sb=document.querySelector('.hatchbox');if(sb){sb.addEventListener('click',function(){showPass('hatch');});}
+})();
+</script>
+</body>
+</html>

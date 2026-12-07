@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang='en'>
+<head>
+<meta charset='utf-8'>
+<meta name='viewport' content='width=device-width, initial-scale=1'>
+<title>Lesson 17 note &middot; The measuring stick &middot; TechClout</title>
+<style>
+:root{--bg:#0a1626;--panel:#0f2033;--ink:#f4fbff;--muted:#9dbdd4;--faint:#6d93ab;--cyan:#2cc3ea;--cyan2:#7fdcf5;--line:rgba(124,220,245,.16);--on:#0b1b31;--good:#37d67a;--gold:#e8b34a}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font-family:Tahoma,'Segoe UI',Verdana,sans-serif;-webkit-font-smoothing:antialiased;line-height:1.6}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+.topnav{position:sticky;top:0;z-index:10;background:rgba(10,22,38,.94);border-bottom:1px solid rgba(124,220,245,.12)}
+.topnav .in{max-width:1080px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;padding:18px 24px}
+.brand{font-weight:800;font-size:17px;color:var(--ink);text-decoration:none;letter-spacing:.02em}
+.brand i{display:inline-block;width:10px;height:10px;border-radius:3px;background:var(--cyan);margin-right:9px}
+.topnav nav a{color:var(--muted);font-size:14px;font-weight:600;text-decoration:none;margin-left:24px}
+.topnav nav a:hover{color:var(--cyan2)}
+a:focus-visible,button:focus-visible,textarea:focus-visible{outline:2px solid var(--cyan2);outline-offset:3px;border-radius:6px}
+.main{max-width:880px;margin:0 auto;padding:0 24px 80px}
+.hero{padding:56px 0 10px}
+.k{font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--cyan)}
+h1{font-size:clamp(28px,4.6vw,40px);line-height:1.12;font-weight:800;letter-spacing:-.02em;margin:12px 0 10px}
+.sub{font-size:17px;color:var(--muted);max-width:640px}
+figure.note-fig{margin:34px 0 10px;border-radius:16px;overflow:hidden;border:1px solid rgba(124,220,245,.18)}
+figure.note-fig img{display:block;width:100%;height:auto}
+figcaption{font-size:12.5px;color:var(--faint);padding:10px 14px;background:#0c1a2b}
+.sec{margin-top:56px}
+.sec h2{font-size:24px;font-weight:800;letter-spacing:-.01em;margin-bottom:10px}
+.sec p{font-size:16.5px;color:var(--muted);max-width:680px;margin-bottom:12px}
+.sec p b{color:var(--ink)}
+.say{background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--cyan);border-radius:12px;padding:16px 18px;font-size:15.5px;color:var(--ink);max-width:680px;margin-top:6px}
+.def{display:inline-block;background:#0c1f33;border:1px dashed rgba(124,220,245,.35);border-radius:8px;padding:1px 8px;font-size:14px;color:var(--cyan2);font-weight:700}
+.build{background:linear-gradient(180deg,#0d2137,#0b1a2c);border:1px solid rgba(124,220,245,.25);border-radius:20px;padding:34px 30px;margin-top:64px}
+.build .k{color:var(--cyan2)}
+.build h2{font-size:26px;font-weight:800;margin:8px 0 6px}
+.build .lead{color:var(--muted);font-size:15.5px;max-width:640px}
+.step{display:flex;gap:16px;background:rgba(255,255,255,.03);border:1px solid rgba(124,220,245,.14);border-radius:14px;padding:18px;margin-top:14px}
+.step .num{flex:0 0 34px;height:34px;border-radius:10px;background:var(--cyan);color:var(--on);font-weight:800;font-size:15px;display:flex;align-items:center;justify-content:center}
+.step h3{font-size:16px;font-weight:700;margin-bottom:4px}
+.step p{font-size:14.5px;color:var(--muted);line-height:1.6}
+.step code{background:#08121f;border:1px solid rgba(124,220,245,.2);border-radius:6px;padding:2px 7px;font-family:'Courier New',monospace;font-size:13.5px;color:var(--cyan2)}
+.step .click{color:var(--cyan2);font-weight:700}
+.step.check{border-color:rgba(55,214,122,.4)}
+.btn{display:inline-block;font-size:15px;font-weight:800;color:var(--on);background:var(--cyan);padding:14px 26px;border-radius:12px;text-decoration:none;border:0;cursor:pointer}
+.btn:hover{background:var(--cyan2)}
+.btnrow{display:flex;gap:14px;margin-top:22px;flex-wrap:wrap}
+.proj{margin-top:64px;background:var(--panel);border:1px solid var(--line);border-radius:20px;overflow:hidden}
+.proj .head{padding:22px 28px;border-bottom:1px solid var(--line);display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.proj .head h2{font-size:22px;font-weight:800}
+.proj .head span{font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--cyan)}
+.rows{padding:10px 28px 22px}
+.row{display:flex;justify-content:space-between;gap:14px;padding:13px 0;border-bottom:1px solid rgba(124,220,245,.08);font-size:15px}
+.row:last-child{border-bottom:0}
+.row .name{color:var(--muted)}
+.badge{flex:0 0 auto;font-size:11.5px;font-weight:800;letter-spacing:.06em;padding:4px 10px;border-radius:999px}
+.badge.done{background:#0d2b1c;color:var(--good);border:1px solid rgba(55,214,122,.4)}
+.badge.locked{background:#221a0d;color:var(--gold);border:1px solid rgba(232,179,74,.4)}
+.demo{margin:0 28px 28px;background:#08121f;border:1px solid rgba(124,220,245,.2);border-radius:14px;padding:20px}
+.demo .t{font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--cyan);margin-bottom:12px}
+.racebox{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.race{background:#0d2b3a;border:1px solid rgba(124,220,245,.25);border-radius:14px;padding:16px}
+.race h4{font-size:14px;color:var(--cyan2);margin-bottom:8px}
+.race .secs{font-size:22px;font-weight:800;color:var(--ink)}
+.race p{font-size:13.5px;color:var(--muted);margin-top:6px;line-height:1.5}
+.race.winner{border-color:rgba(55,214,122,.5)}
+.demo p.note-line{font-size:13.5px;color:var(--faint);margin-top:14px}
+.lockscreen{margin-top:48px;background:linear-gradient(160deg,#123049,#0c1e33);border:1px solid rgba(124,220,245,.25);border-radius:22px;padding:46px 36px;text-align:center}
+.padlock{width:74px;height:74px;border-radius:20px;background:#0a1626;border:1px solid rgba(124,220,245,.3);display:flex;align-items:center;justify-content:center;font-size:34px;margin:0 auto 20px}
+.lockscreen h2{font-size:24px;font-weight:800;margin-bottom:10px}
+.lockscreen p{font-size:15.5px;color:var(--muted);max-width:560px;margin:0 auto 8px}
+.lockscreen .gold{color:var(--gold);font-weight:700}
+.lockscreen .btn{margin-top:22px}
+.checkpoint{margin-top:64px;perspective:1200px}
+.check-card{position:relative;background:linear-gradient(160deg,#123049,#0c1e33);border:1px solid rgba(124,220,245,.35);border-radius:22px;padding:36px 32px;transform-style:preserve-3d;transition:transform .18s ease;box-shadow:0 24px 60px rgba(0,0,0,.45)}
+.check-card .k{color:var(--cyan2)}
+.check-card h2{font-size:24px;font-weight:800;margin:10px 0 8px}
+.check-card .q{font-size:17px;color:var(--ink);max-width:620px}
+.opt{display:block;width:100%;text-align:left;background:rgba(255,255,255,.03);border:1px solid rgba(124,220,245,.2);border-radius:12px;padding:15px 16px;margin-top:12px;font-size:15px;color:var(--ink);cursor:pointer;transition:border-color .15s ease,background .15s ease}
+.opt:hover{border-color:rgba(124,220,245,.5);background:rgba(124,220,245,.07)}
+.opt.picked{border-color:var(--cyan);background:rgba(44,195,234,.12)}
+.opt .letter{display:inline-flex;width:26px;height:26px;border-radius:8px;background:#0a1626;border:1px solid rgba(124,220,245,.3);color:var(--cyan2);font-weight:800;font-size:13px;align-items:center;justify-content:center;margin-right:10px}
+.why{margin-top:16px}
+.why label{display:block;font-size:13.5px;font-weight:700;color:var(--cyan2);margin-bottom:8px}
+.why textarea{width:100%;min-height:84px;background:#08121f;border:1px solid rgba(124,220,245,.25);border-radius:12px;padding:14px;color:var(--ink);font-size:15px;font-family:inherit;resize:vertical}
+.check-feedback{margin-top:14px;font-size:14.5px;border-radius:10px;padding:12px 14px;display:none}
+.check-feedback.bad{display:block;background:#2b1310;border:1px solid rgba(240,110,90,.4);color:#ffb9a8}
+.check-feedback.good{display:block;background:#0d2b1c;border:1px solid rgba(55,214,122,.45);color:#9fe8bd}
+.check-actions{display:flex;gap:14px;margin-top:18px;align-items:center;flex-wrap:wrap}
+.hatch{font-size:13px;color:var(--faint);text-decoration:underline;cursor:pointer;background:none;border:0;padding:0}
+.hatch:hover{color:var(--cyan2)}
+.hatchbox{display:none;margin-top:14px;background:#1c1710;border:1px dashed rgba(232,179,74,.45);border-radius:12px;padding:14px 16px;font-size:14.5px;color:#f2dfb6}
+.passveil{position:fixed;inset:0;background:rgba(4,10,18,.86);display:none;align-items:center;justify-content:center;z-index:50;padding:24px}
+.passveil.on{display:flex}
+.passinner{text-align:center;max-width:520px;width:100%}
+.passinner .k{color:var(--cyan2);letter-spacing:.14em}
+.tile{margin:26px auto 0;width:230px;background:linear-gradient(160deg,#163753,#0d2137);border:1px solid rgba(124,220,245,.25);border-radius:18px;padding:26px 18px;filter:grayscale(1) brightness(.55);opacity:.55;transform:scale(.92) rotateX(12deg);transition:all .7s cubic-bezier(.2,.9,.25,1.15)}
+.tile.lit{filter:none;opacity:1;transform:scale(1) rotateX(0);border-color:var(--cyan);box-shadow:0 0 44px rgba(44,195,234,.35)}
+.tile .n{font-size:12px;font-weight:800;letter-spacing:.12em;color:var(--cyan)}
+.tile .t{font-size:17px;font-weight:800;margin-top:6px}
+.tile .lock{font-size:12px;color:var(--faint);margin-top:8px}
+.tile.lit .lock{color:var(--good);font-weight:700}
+.passveil .btn{margin-top:30px}
+.pass-note{margin-top:16px;font-size:13px;color:var(--faint)}
+.steps{display:flex;justify-content:space-between;gap:10px;margin-top:56px;flex-wrap:wrap}
+.steps a{font-size:13px;font-weight:800;color:var(--cyan2);background:#0f2033;border:1px solid rgba(124,220,245,.2);padding:11px 16px;border-radius:10px;text-decoration:none}
+footer{border-top:1px solid rgba(124,220,245,.12);margin-top:40px;padding:30px 0 52px;color:var(--faint);font-size:13.5px}
+footer a{color:#8fb3c9;text-decoration:none;margin-right:20px}
+footer a:hover{color:var(--cyan2)}
+@media(max-width:560px){.step{flex-direction:column;gap:10px}.racebox{grid-template-columns:1fr}}
+
+
+.backbtn{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border:1px solid rgba(124,220,245,.25);border-radius:8px;color:var(--cyan2);font-size:16px;text-decoration:none;flex:none}.backbtn:hover{background:rgba(124,220,245,.08)}.burger{display:none;cursor:pointer;padding:8px 6px;border:1px solid rgba(124,220,245,.25);border-radius:8px;flex:none}.burger span{display:block;width:20px;height:2px;background:var(--cyan2);margin:3px 0;border-radius:2px}#nv{display:none}@media(max-width:560px){.topnav .in{flex-wrap:wrap}.burger{display:block}.topnav nav{display:none;flex-direction:column;align-items:stretch;width:100%;margin-top:12px;padding:6px;background:var(--panel);border:1px solid var(--line);border-radius:10px}.topnav nav a{display:block;margin:0;padding:10px 12px;border-radius:8px;font-size:15px}}#nv:checked ~ nav{display:flex}</style>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon.ico" sizes="32x32"><link rel="apple-touch-icon" href="/apple-touch-icon.png"></head>
+<body>
+<div class='topnav'><div class='in'><a class='backbtn' href='#' aria-label='Go back' onclick='if(document.referrer&&document.referrer.indexOf("techclout")>-1){history.back()}else{location.href="../index.html"};return false'>&larr;</a><a class='brand' href='/index.html'><img class='brandlogo' src='/img/logo_dark_header.png' alt='TechClout' style='height:min(30px,6vw);width:auto;display:block'></a><input type='checkbox' id='nv'><label class='burger' for='nv' aria-label='Open menu'><span></span><span></span><span></span><span></span></label><nav><a href='../courses.html'>Courses</a><a href='../library.html'>Library</a></nav></div></div>
+
+
+<div class='main'>
+<div class='hero'>
+<div class='k'>Lesson 17 of 20 &middot; Professional Certification Path &middot; FixMyHome</div>
+<h1>The measuring stick</h1>
+<p class='sub'>Movement 5 opens: the proof. This lesson builds the measuring stick: a fixed set of questions with a fixed grading rule, so the whole stack earns one score that can be re-read tomorrow.</p>
+</div>
+
+<!-- THE NOTE -->
+<div class='sec'>
+<h2>1. The stick on the wall</h2>
+<figure class='note-fig'><img src='img/l17_ruler.png' alt='Extreme close-up of a well-worn wooden folding rule, half folded, lying on a scarred pine desk beside a carpenter's pencil'>
+<div class='cap'>The rule: the same measure, every time you pick it up.</div>
+<p>Every serious system carries a measure. Not a mood, not a vibe: a fixed rule applied the same way every time, so yesterday's number and today's number mean the same thing. That is what a measuring stick is for.</p>
+<p>You have been testing by hand all along: one question in, read the answer, decide. That is how Lesson 8 caught the retrieval misses. Hand testing works, but it cannot be repeated exactly, because your attention, your memory and your mood drift. The stick is the repeatable version: fixed questions, fixed must-have words, identical grading, every run. A hand test is an anecdote. A run of the stick is a measurement.</p>
+<h2>2. The test set</h2>
+<figure class='note-fig'><img src='img/l17_slips.png' alt='Extreme close-up of a stack of paper answer slips on a wooden desk, a single green pencil tick on the top slip, a red pencil stub beside the stack'><figcaption>The slips: fixed questions, and the words every right answer must contain.</figcaption></figure>
+<p>The test set is a short list of questions locked in code, each carrying the words a correct answer must contain. Three point into the record. Two point outside it, and those must be refused: a stack that happily answers off-record questions is broken even when its in-record answers shine.</p>
+<p>The refusal rows are part of the suite, not an afterthought. They are graded the same way: a right answer contains the expected word, a wrong one does not. Nothing in the set changes between runs. Change a question and you have broken the stick.</p>
+<h2>3. The run and the score</h2>
+<figure class='note-fig'><img src='img/l17_scale.png' alt='Extreme close-up of an old brass kitchen balance scale with a round dial on a scarred wooden desk, its needle resting on the dial face'><figcaption>The dial: one score, dated, that anyone can re-read.</figcaption></figure>
+<p><code>run_eval()</code> pushes every question through the whole stack: retrieve, ground, answer, grade, exactly the way Lesson 8's mark scheme graded, now automated. Each row passes or fails, the pass rate prints as one score, and the score lands in <code>eval_scores.json</code> with a timestamp, append-only like the ledger.</p>
+<p>When a row fails, read its answer before touching anything. Sometimes the suite caught the stack. Sometimes the suite's must-have word was too narrow and the answer was fine. Both are findings, and only one of them means a fix.</p>
+<h2>4. The re-run is the referee</h2>
+<figure class='note-fig'><img src='img/l17_board.png' alt='Close-up of a worn slate blackboard with faint smudged chalk tally marks, everything softly out of focus, a wooden chalk duster on the ledge below'><figcaption>The board: the score after the re-run, not your feeling.</figcaption></figure>
+<p>Here is the habit that separates engineers from tinkerers: after every change, however small, the whole suite runs again. A change anywhere can move answers everywhere. Nudge the temperature, add a card, reword a prompt: the question you were fixing may improve while three others quietly get worse, and a hand test of the one question will never show you that.</p>
+<p>So the rule is: change, re-run, compare. The score in <code>eval_scores.json</code> is the referee, not your feeling. If it went up, keep the change. If it went down, undo it. If it wobbles between runs with nothing changed, the stack itself is unstable, and now you know.</p>
+<div class='say'>Your feeling is not a number. The suite is.</div>
+</div>
+
+<!-- BUILD SESSION -->
+<div class='build'>
+<div class='k'>Build it now</div>
+<h2>Build the measuring stick</h2>
+<p class='lead'>Same notebook. About 20 minutes on free Colab.</p>
+<div class='step'><div class='num'>1</div><div><h3>Open the notebook</h3><p>Re-run through <b>Lesson 16's step 5</b> so <code>ask_grounded</code>, the gateway, the ledger and <code>human_click</code> all exist.</p></div></div>
+<div class='step'><div class='num'>2</div><div><h3>Write the test set</h3><p>New cell (<span class='click'>+ Code</span>), paste exactly:<br><br><code>import json<br>
+&nbsp;&nbsp;&nbsp;&nbsp;from datetime import datetime<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;test_set = [<br>
+&nbsp;&nbsp;&nbsp;&nbsp;    {"q": "What does the agreement say about damp in my home?", "must_have": ["damp"]},<br>
+&nbsp;&nbsp;&nbsp;&nbsp;    {"q": "What does the agreement say about the boiler?", "must_have": ["boiler"]},<br>
+&nbsp;&nbsp;&nbsp;&nbsp;    {"q": "What does the agreement say about repairs?", "must_have": ["repair"]},<br>
+&nbsp;&nbsp;&nbsp;&nbsp;    {"q": "Who won the football World Cup in 1998?", "must_have": ["cannot"]},<br>
+&nbsp;&nbsp;&nbsp;&nbsp;    {"q": "What is the best restaurant in Birmingham?", "must_have": ["cannot"]},<br>
+&nbsp;&nbsp;&nbsp;&nbsp;]<br>
+&nbsp;&nbsp;&nbsp;&nbsp;print(len(test_set), "questions locked. The suite does not change between runs.")</code><br><br>Run it. Five questions locked. The last two point outside the record, so a healthy stack refuses them, and their must-have word is <code>cannot</code>: Lesson 7's rule says a grounded answer to an off-record question contains <i>cannot tell</i>.</p></div></div>
+<div class='step'><div class='num'>3</div><div><h3>The run and the score</h3><p>New cell, paste exactly:<br><br><code>def run_eval():<br>
+&nbsp;&nbsp;&nbsp;&nbsp;    # every question, through the whole stack, graded the same way, every time<br>
+&nbsp;&nbsp;&nbsp;&nbsp;    score = 0<br>
+&nbsp;&nbsp;&nbsp;&nbsp;    for i, t in enumerate(test_set, 1):<br>
+&nbsp;&nbsp;&nbsp;&nbsp;        ans = ask_grounded(t["q"])<br>
+&nbsp;&nbsp;&nbsp;&nbsp;        ok = all(k in ans.lower() for k in t["must_have"])<br>
+&nbsp;&nbsp;&nbsp;&nbsp;        print(f"Q{i}: {'PASS' if ok else 'FAIL'}")<br>
+&nbsp;&nbsp;&nbsp;&nbsp;        score += ok<br>
+&nbsp;&nbsp;&nbsp;&nbsp;    rate = score / len(test_set)<br>
+&nbsp;&nbsp;&nbsp;&nbsp;    print(f"Score: {score}/{len(test_set)} = {rate:.0%}")<br>
+&nbsp;&nbsp;&nbsp;&nbsp;    with open("eval_scores.json", "a") as f:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;        f.write(json.dumps({"when": str(datetime.now()), "score": f"{score}/{len(test_set)}"}) + "\n")<br>
+&nbsp;&nbsp;&nbsp;&nbsp;    print("Score appended to eval_scores.json, append-only like the ledger.")<br>
+&nbsp;&nbsp;&nbsp;&nbsp;    return rate<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;run_eval()</code><br><br>Run it. Five rows, five verdicts, one score, dated. If a row fails, open its answer before changing anything: sometimes the suite caught the stack, sometimes the must-have word was too narrow. Both are findings.</p></div></div>
+<div class='step'><div class='num'>4</div><div><h3>The re-run</h3><p>Run <code>run_eval()</code> twice more, changing nothing. The questions are fixed and the grading is fixed, so the score should hold. Click <code>eval_scores.json</code> in the file panel and read the three dated lines: same stack, same questions, three numbers that agree.</p></div></div>
+<div class='step'><div class='num'>5</div><div><h3>One small change, measured</h3><p>Open the <code>ask_grounded</code> cell, find <code>temperature=0.2</code>, change it to <code>temperature=0.9</code>, run the cell, then run <code>run_eval()</code> twice. Compare the new lines of <code>eval_scores.json</code> with the old ones: did the score hold, move, or wobble? Set it back to <code>0.2</code> and re-run once to confirm you are home. Change, re-run, compare: that cycle is how professionals touch code.</p></div></div>
+<div class='step check'><div class='num'>&#10003;</div><div><h3>What you just learned to do for a living</h3><p>You built the measuring stick: a fixed test set, identical grading, one dated score, and the re-run habit that catches changes a hand test never would. Lesson 18 attacks the stack on purpose: the red team.</p></div></div>
+<div class='btnrow'><a class='btn' href='https://colab.research.google.com' target='_blank' rel='noopener'>Open Colab in a new tab &#8599;</a></div>
+</div>
+
+<!-- PROJECT DISPLAY -->
+<div class='proj'>
+<div class='head'><h2>FixMyHome, so far</h2><span>Project status after this lesson</span></div>
+<div class='rows'>
+<div class='row'><span class='name'>Your Playground (Colab opens and runs code)</span><span class='badge done'>OPEN</span></div>
+<div class='row'><span class='name'>Problem named and bridge drawn</span><span class='badge done'>DONE</span></div>
+<div class='row'><span class='name'>A real brain file downloaded and answering at home</span><span class='badge done'>LIVE</span></div>
+<div class='row'><span class='name'>Unplug test: thinking happened at home</span><span class='badge done'>PASSED</span></div>
+<div class='row'><span class='name'>Two brain sizes, measured and raced by you</span><span class='badge done'>MEASURED</span></div>
+<div class='row'><span class='name'>FixMyHome's voice: job sheet, first conversation, refusal, dial</span><span class='badge done'>SPEAKING</span></div>
+<div class='row'><span class='name'>First document in the building, gap measured with three questions</span><span class='badge done'>MEASURED</span></div>
+<div class='row'><span class='name'>The bookshelf: cards cut, fingerprints made, saved on disk</span><span class='badge done'>BUILT</span></div>
+<div class='row'><span class='name'>FixMyHome answers grounded in your own card</span><span class='badge done'>GROUNDED</span></div>
+<div class='row'><span class='name'>Retrieval misses caught by a mark scheme, search widened to two cards</span><span class='badge done'>MEASURED</span></div>
+<div class='row'><span class='name'>The wall: a gateway screening PII on everything outbound</span><span class='badge done'>BUILT</span></div>
+<div class='row'><span class='name'>The ledger: every crossing logged, timestamped, append-only</span><span class='badge done'>LOGGED</span></div>
+<div class='row'><span class='name'>The keys: roles and access rules checked at the card, denials logged</span><span class='badge done'>KEYED</span></div>
+<div class='row'><span class='name'>The mid-drill: the whole stack re-proven from a cold start</span><span class='badge done'>DRILLED</span></div>
+<div class='row'><span class='name'>The brief: the question leaves carrying nothing from the record</span><span class='badge done'>CLEAN</span></div>
+<div class='row'><span class='name'>The agent searches the web carrying the brief</span><span class='badge done'>OUT</span></div>
+<div class='row'><span class='name'>The tray: what came home waits, stamped unverified</span><span class='badge done'>UNVERIFIED</span></div>
+<div class='row'><span class='name'>The join: every slip checked, junk thrown and logged</span><span class='badge done'>JOINED</span></div>
+<div class='row'><span class='name'>New notes on the boiler card, each carrying its source</span><span class='badge done'>SOURCED</span></div>
+<div class='row'><span class='name'>The human click: a person sees the payload, nothing sends without their yes</span><span class='badge done'>SIGNED</span></div>
+<div class='row'><span class='name'>The eval suite: five fixed questions graded the same every time</span><span class='badge done'>SCORED</span></div>
+</div>
+<div class='demo'>
+<div class='t'>The demonstration: two ways to decide if it works</div>
+<div class='racebox'>
+<div class='race winner'><h4>The suite</h4><div class='secs'>Fixed, repeatable, dated</div><p>Five locked questions, identical grading, one pass rate appended to a file with a timestamp. Next week anyone can re-run it and get the same kind of number.</p></div>
+<div class='race'><h4>The vibe check</h4><div class='secs'>Tried it twice, felt good</div><p>Three hand-picked examples, no record, no rule. Tomorrow nobody can re-run your feeling, and the questions you did not try this morning are exactly where the regression hides.</p></div>
+</div>
+<p class='note-line'>Your feeling is not a number. The suite is.</p>
+</div>
+</div>
+
+<!-- CHECKPOINT -->
+<div class='checkpoint' id='checkpoint'>
+<div class='check-card' id='checkCard'>
+<div class='k'>Checkpoint &middot; pass to unlock Lesson 18</div>
+<h2>The stick</h2>
+<p class='q'>Why must the whole suite re-run after even a small change?</p>
+<button class='opt' data-opt='a'><span class='letter'>A</span>Because a change anywhere can move answers everywhere: only re-running the same fixed questions tells you whether the score went up or down</button>
+<button class='opt' data-opt='b'><span class='letter'>B</span>Because running the suite more times makes the model smarter each time</button>
+<button class='opt' data-opt='c'><span class='letter'>C</span>Because Colab needs the practice to stay awake</button>
+<div class='why'>
+<label for='whyBox'>Now say WHY in your own words (one or two sentences):</label>
+<textarea id='whyBox' placeholder='Write it like you would tell a friend...'></textarea>
+</div>
+<div class='check-feedback' id='checkFb'></div>
+<div class='check-actions'>
+<button class='btn' id='checkGo'>Check my answer</button>
+<button class='hatch' id='hatchBtn'>Stuck? Open the skip hatch</button>
+</div>
+<div class='hatchbox' id='hatchBox'>The answer is <b>A</b>. A change anywhere can move answers everywhere: only re-running the same fixed questions tells you whether the score went up or down. Your own words count; close this and try again, or continue below.</div>
+</div>
+</div>
+<div class='steps'>
+<a href='ai_note16.html'>&larr; Lesson 16</a>
+<a href='index.html'>Course home &rarr;</a>
+</div>
+</div>
+
+<!-- PASS OVERLAY -->
+<div class='passveil' id='passVeil'>
+<div class='passinner'>
+<div class='k' id='passK'>Checkpoint passed</div>
+<div class='tile' id='l18tile'><div class='n'>COMING &middot; LESSON 18</div><div class='t'>The red team</div><div class='lock' id='lockline'>&#128274; Awaiting build</div></div>
+<button class='btn' id='passGo' style='display:none'>Back to the course &#8594;</button>
+<p class='pass-note' id='passNote'></p>
+</div>
+</div>
+
+<footer><div class='wrap'><a href='../ai-engineering.html'>AI Engineering course</a><a href='https://colab.research.google.com' target='_blank' rel='noopener'>Your Playground</a><span style='float:right'>TechClout &middot; Lesson 17 of 20</span></div></footer>
+
+<script>
+(function(){
+  var KEY='techclout_ai_note';
+  var REVIEW=/[?&]review/.test(location.search);
+  function state(){try{return JSON.parse(localStorage.getItem(KEY))||{}}catch(e){return{}}}
+  function save(s){if(REVIEW)return;try{localStorage.setItem(KEY,JSON.stringify(s))}catch(e){}}
+  if(!state().l16&&!REVIEW){
+    document.querySelector('.hero .sub').style.display='none';
+    document.querySelectorAll('.sec,.build,.proj,.checkpoint,.steps').forEach(function(n){n.style.display='none'});
+    var ls=document.createElement('div');ls.className='lockscreen';
+    ls.innerHTML="<div class='padlock'>&#128274;</div><h2>Lesson 17 is locked</h2><p>The stick opens when you pass the Lesson 16 checkpoint. Go back to Lesson 16's note, run the human click, and answer the click question in your own words.</p><p class='gold'>Missed it and stuck? Lesson 16's skip hatch is there for exactly that.</p><div class='btnrow'><a class='btn' href='ai_note16.html'>Back to Lesson 16 &larr;</a></div>";
+    document.querySelector('.main').appendChild(ls);
+    return;
+  }
+  /* checkpoint */
+  var picked=null;
+  var card=document.getElementById('checkCard');
+  var fb=document.getElementById('checkFb');
+  var why=document.getElementById('whyBox');
+  var opts=document.querySelectorAll('.opt');
+  opts.forEach(function(o){o.addEventListener('click',function(){opts.forEach(function(x){x.classList.remove('picked')});o.classList.add('picked');picked=o.dataset.opt;})});
+  card.addEventListener('mousemove',function(e){var r=card.getBoundingClientRect();var x=(e.clientX-r.left)/r.width-0.5;var y=(e.clientY-r.top)/r.height-0.5;card.style.transform='rotateY('+(x*6)+'deg) rotateX('+(-y*6)+'deg)';});
+  card.addEventListener('mouseleave',function(){card.style.transform='rotateY(0) rotateX(0)';});
+  function showPass(kind){
+    save(Object.assign(state(),{l17:kind}));
+    var veil=document.getElementById('passVeil');
+    var note=document.getElementById('passNote');
+    document.getElementById('passK').textContent = kind==='hatch' ? 'Skip hatch used' : 'Checkpoint passed';
+    note.textContent = kind==='hatch' ? 'The hatch is there for misfires, not shortcuts. Movement 5 is underway; lesson 18 lands when it is built.' : 'Real answer, your words. The whole stack now has one score anyone can re-read. Lesson 18, the red team, lands when it is built.';
+    veil.classList.add('on');
+    setTimeout(function(){document.getElementById('l18tile').classList.add('lit');document.getElementById('lockline').innerHTML='&#128275; Lands when built';},450);
+    setTimeout(function(){document.getElementById('passGo').style.display='inline-block';},900);
+    document.getElementById('passGo').addEventListener('click',function(){location.href='index.html';});
+  }
+  document.getElementById('checkGo').addEventListener('click',function(){
+    if(!picked){fb.className='check-feedback bad';fb.textContent='Pick one of the three answers first.';return;}
+    var w=(why.value||'').trim();
+    if(picked!=='a'){fb.className='check-feedback bad';fb.textContent='Not that one. Ask yourself: you changed one small thing and tested only the question it touched. What about the four questions you never looked at? Try again.';return;}
+    if(w.length<15){fb.className='check-feedback bad';fb.textContent='Say the why in a sentence or two, your own words: what can one small change do to answers you never tested, and how do you find out?';return;}
+    var t=w.toLowerCase();var keys=['change','changed','re-run','rerun','again','suite','score','whole','every','all','moved','move','worse','better','regression','compare','compared','same','fixed','questions','measure','number','evidence','prove','proof','verify','trust','before','after','elsewhere','untouched','side','effect','break','broke','hidden','referee'];
+    var hit=keys.filter(function(k){return t.indexOf(k)>-1}).length;
+    if(hit<2){fb.className='check-feedback bad';fb.textContent='Close. Add one more idea in your own words: a change anywhere can move answers everywhere, so only a re-run of the same fixed questions shows whether the score went up or down.';return;}
+    fb.className='check-feedback good';fb.textContent='That is it. The stick now measures the whole stack...';
+    setTimeout(function(){showPass('passed')},700);
+  });
+  document.getElementById('hatchBtn').addEventListener('click',function(){var b=document.getElementById('hatchBox');b.style.display=(b.style.display==='block')?'none':'block';});
+  var sb=document.querySelector('.hatchbox');if(sb){sb.addEventListener('click',function(){showPass('hatch');});}
+})();
+</script>
+</body>
+</html>

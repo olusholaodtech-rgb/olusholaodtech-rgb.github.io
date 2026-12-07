@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang='en'>
+<head>
+<meta charset='utf-8'>
+<meta name='viewport' content='width=device-width, initial-scale=1'>
+<title>Lesson 1 note · The brain in the room · TechClout</title>
+<style>
+:root{--bg:#0a1626;--panel:#0f2033;--ink:#f4fbff;--muted:#9dbdd4;--faint:#6d93ab;--cyan:#2cc3ea;--cyan2:#7fdcf5;--line:rgba(124,220,245,.16);--on:#0b1b31;--good:#37d67a}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font-family:Tahoma,'Segoe UI',Verdana,sans-serif;-webkit-font-smoothing:antialiased;line-height:1.6}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+.topnav{position:sticky;top:0;z-index:10;background:rgba(10,22,38,.94);border-bottom:1px solid rgba(124,220,245,.12)}
+.topnav .in{max-width:1080px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;padding:18px 24px}
+.brand{font-weight:800;font-size:17px;color:var(--ink);text-decoration:none;letter-spacing:.02em}
+.brand i{display:inline-block;width:10px;height:10px;border-radius:3px;background:var(--cyan);margin-right:9px}
+.topnav nav a{color:var(--muted);font-size:14px;font-weight:600;text-decoration:none;margin-left:24px}
+.topnav nav a:hover{color:var(--cyan2)}
+a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid var(--cyan2);outline-offset:3px;border-radius:6px}
+.main{max-width:880px;margin:0 auto;padding:0 24px 80px}
+.hero{padding:56px 0 10px}
+.k{font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--cyan)}
+h1{font-size:clamp(28px,4.6vw,40px);line-height:1.12;font-weight:800;letter-spacing:-.02em;margin:12px 0 10px}
+.sub{font-size:17px;color:var(--muted);max-width:640px}
+figure.note-fig{margin:34px 0 10px;border-radius:16px;overflow:hidden;border:1px solid rgba(124,220,245,.18)}
+figure.note-fig img{display:block;width:100%;height:auto}
+figcaption{font-size:12.5px;color:var(--faint);padding:10px 14px;background:#0c1a2b}
+.sec{margin-top:56px}
+.sec h2{font-size:24px;font-weight:800;letter-spacing:-.01em;margin-bottom:10px}
+.sec p{font-size:16.5px;color:var(--muted);max-width:680px;margin-bottom:12px}
+.sec p b{color:var(--ink)}
+.say{background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--cyan);border-radius:12px;padding:16px 18px;font-size:15.5px;color:var(--ink);max-width:680px;margin-top:6px}
+.def{display:inline-block;background:#0c1f33;border:1px dashed rgba(124,220,245,.35);border-radius:8px;padding:1px 8px;font-size:14px;color:var(--cyan2);font-weight:700}
+.planks{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:16px 0}
+.plank{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px}
+.plank b{display:block;color:var(--cyan);font-size:14px;margin-bottom:4px}
+.plank span{font-size:13.5px;color:var(--muted);line-height:1.5}
+/* build session */
+.build{background:linear-gradient(180deg,#0d2137,#0b1a2c);border:1px solid rgba(124,220,245,.25);border-radius:20px;padding:34px 30px;margin-top:64px}
+.build .k{color:var(--cyan2)}
+.build h2{font-size:26px;font-weight:800;margin:8px 0 6px}
+.build .lead{color:var(--muted);font-size:15.5px;max-width:640px}
+.step{display:flex;gap:16px;background:rgba(255,255,255,.03);border:1px solid rgba(124,220,245,.14);border-radius:14px;padding:18px;margin-top:14px}
+.step .num{flex:0 0 34px;height:34px;border-radius:10px;background:var(--cyan);color:var(--on);font-weight:800;font-size:15px;display:flex;align-items:center;justify-content:center}
+.step h3{font-size:16px;font-weight:700;margin-bottom:4px}
+.step p{font-size:14.5px;color:var(--muted);line-height:1.6}
+.step code{background:#08121f;border:1px solid rgba(124,220,245,.2);border-radius:6px;padding:2px 7px;font-family:'Courier New',monospace;font-size:13.5px;color:var(--cyan2)}
+.step .click{color:var(--cyan2);font-weight:700}
+.step.check{border-color:rgba(55,214,122,.4)}
+.btn{display:inline-block;font-size:15px;font-weight:800;color:var(--on);background:var(--cyan);padding:14px 26px;border-radius:12px;text-decoration:none;border:0;cursor:pointer}
+.btn:hover{background:var(--cyan2)}
+.btn.ghost{background:#12263f;color:var(--cyan2);border:1px solid rgba(124,220,245,.28)}
+.btnrow{display:flex;gap:14px;margin-top:22px;flex-wrap:wrap}
+/* project display */
+.proj{margin-top:64px;background:var(--panel);border:1px solid var(--line);border-radius:20px;overflow:hidden}
+.proj .head{padding:22px 28px;border-bottom:1px solid var(--line);display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.proj .head h2{font-size:22px;font-weight:800}
+.proj .head span{font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--cyan)}
+.rows{padding:10px 28px 22px}
+.row{display:flex;justify-content:space-between;gap:14px;padding:13px 0;border-bottom:1px solid rgba(124,220,245,.08);font-size:15px}
+.row:last-child{border-bottom:0}
+.row .name{color:var(--muted)}
+.badge{flex:0 0 auto;font-size:11.5px;font-weight:800;letter-spacing:.06em;padding:4px 10px;border-radius:999px}
+.badge.done{background:#0d2b1c;color:var(--good);border:1px solid rgba(55,214,122,.4)}
+.badge.locked{background:#221a0d;color:#e8b34a;border:1px solid rgba(232,179,74,.4)}
+.demo{margin:0 28px 28px;background:#08121f;border:1px solid rgba(124,220,245,.2);border-radius:14px;padding:20px}
+.demo .t{font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--cyan);margin-bottom:12px}
+.bubble{max-width:560px;border-radius:14px;padding:13px 16px;font-size:15px;margin-bottom:12px;line-height:1.5}
+.bubble.q{background:#10263e;color:var(--ink);margin-left:auto}
+.bubble.a{background:#0d2b3a;color:var(--ink);border:1px solid rgba(124,220,245,.25)}
+.bubble .who{display:block;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--faint);margin-bottom:5px}
+.demo p.note-line{font-size:13.5px;color:var(--faint);margin-top:6px}
+/* checkpoint */
+.checkpoint{margin-top:64px;perspective:1200px}
+.check-card{position:relative;background:linear-gradient(160deg,#123049,#0c1e33);border:1px solid rgba(124,220,245,.35);border-radius:22px;padding:36px 32px;transform-style:preserve-3d;transition:transform .18s ease;box-shadow:0 24px 60px rgba(0,0,0,.45)}
+.check-card .k{color:var(--cyan2)}
+.check-card h2{font-size:24px;font-weight:800;margin:10px 0 8px}
+.check-card .q{font-size:17px;color:var(--ink);max-width:620px}
+.opt{display:block;width:100%;text-align:left;background:rgba(255,255,255,.03);border:1px solid rgba(124,220,245,.2);border-radius:12px;padding:15px 16px;margin-top:12px;font-size:15px;color:var(--ink);cursor:pointer;transition:border-color .15s ease,background .15s ease}
+.opt:hover{border-color:rgba(124,220,245,.5);background:rgba(124,220,245,.07)}
+.opt.picked{border-color:var(--cyan);background:rgba(44,195,234,.12)}
+.opt .letter{display:inline-flex;width:26px;height:26px;border-radius:8px;background:#0a1626;border:1px solid rgba(124,220,245,.3);color:var(--cyan2);font-weight:800;font-size:13px;align-items:center;justify-content:center;margin-right:10px}
+.why{margin-top:16px}
+.why label{display:block;font-size:13.5px;font-weight:700;color:var(--cyan2);margin-bottom:8px}
+.why textarea{width:100%;min-height:84px;background:#08121f;border:1px solid rgba(124,220,245,.25);border-radius:12px;padding:14px;color:var(--ink);font-size:15px;font-family:inherit;resize:vertical}
+.check-feedback{margin-top:14px;font-size:14.5px;border-radius:10px;padding:12px 14px;display:none}
+.check-feedback.bad{display:block;background:#2b1310;border:1px solid rgba(240,110,90,.4);color:#ffb9a8}
+.check-feedback.good{display:block;background:#0d2b1c;border:1px solid rgba(55,214,122,.45);color:#9fe8bd}
+.check-actions{display:flex;gap:14px;margin-top:18px;align-items:center;flex-wrap:wrap}
+.hatch{font-size:13px;color:var(--faint);text-decoration:underline;cursor:pointer;background:none;border:0;padding:0}
+.hatch:hover{color:var(--cyan2)}
+.hatchbox{display:none;margin-top:14px;background:#1c1710;border:1px dashed rgba(232,179,74,.45);border-radius:12px;padding:14px 16px;font-size:14.5px;color:#f2dfb6}
+/* pass overlay */
+.passveil{position:fixed;inset:0;background:rgba(4,10,18,.86);display:none;align-items:center;justify-content:center;z-index:50;padding:24px}
+.passveil.on{display:flex}
+.passinner{text-align:center;max-width:520px;width:100%}
+.passinner .k{color:var(--cyan2);letter-spacing:.14em}
+.tile{margin:26px auto 0;width:230px;background:linear-gradient(160deg,#163753,#0d2137);border:1px solid rgba(124,220,245,.25);border-radius:18px;padding:26px 18px;filter:grayscale(1) brightness(.55);opacity:.55;transform:scale(.92) rotateX(12deg);transition:all .7s cubic-bezier(.2,.9,.25,1.15)}
+.tile.lit{filter:none;opacity:1;transform:scale(1) rotateX(0);border-color:var(--cyan);box-shadow:0 0 44px rgba(44,195,234,.35)}
+.tile .n{font-size:12px;font-weight:800;letter-spacing:.12em;color:var(--cyan)}
+.tile .t{font-size:17px;font-weight:800;margin-top:6px}
+.tile .lock{font-size:12px;color:var(--faint);margin-top:8px}
+.tile.lit .lock{color:var(--good);font-weight:700}
+.passveil .btn{margin-top:30px}
+.pass-note{margin-top:16px;font-size:13px;color:var(--faint)}
+.steps{display:flex;justify-content:space-between;gap:10px;margin-top:56px;flex-wrap:wrap}
+.steps a{font-size:13px;font-weight:800;color:var(--cyan2);background:#0f2033;border:1px solid rgba(124,220,245,.2);padding:11px 16px;border-radius:10px;text-decoration:none}
+.steps a.off{opacity:.35;pointer-events:none}
+footer{border-top:1px solid rgba(124,220,245,.12);margin-top:40px;padding:30px 0 52px;color:var(--faint);font-size:13.5px}
+footer a{color:#8fb3c9;text-decoration:none;margin-right:20px}
+footer a:hover{color:var(--cyan2)}
+@media(max-width:560px){.step{flex-direction:column;gap:10px}}
+
+.backbtn{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border:1px solid rgba(124,220,245,.25);border-radius:8px;color:var(--cyan2);font-size:16px;text-decoration:none;flex:none}.backbtn:hover{background:rgba(124,220,245,.08)}.burger{display:none;cursor:pointer;padding:8px 6px;border:1px solid rgba(124,220,245,.25);border-radius:8px;flex:none}.burger span{display:block;width:20px;height:2px;background:var(--cyan2);margin:3px 0;border-radius:2px}#nv{display:none}@media(max-width:560px){.topnav .in{flex-wrap:wrap}.burger{display:block}.topnav nav{display:none;flex-direction:column;align-items:stretch;width:100%;margin-top:12px;padding:6px;background:var(--panel);border:1px solid var(--line);border-radius:10px}.topnav nav a{display:block;margin:0;padding:10px 12px;border-radius:8px;font-size:15px}}#nv:checked ~ nav{display:flex}</style>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon.ico" sizes="32x32"><link rel="apple-touch-icon" href="/apple-touch-icon.png"></head>
+<body>
+<div class='topnav'><div class='in'><a class='backbtn' href='#' aria-label='Go back' onclick='if(document.referrer&&document.referrer.indexOf("techclout")>-1){history.back()}else{location.href="../index.html"};return false'>&larr;</a><a class='brand' href='/index.html'><img class='brandlogo' src='/img/logo_dark_header.png' alt='TechClout' style='height:min(30px,6vw);width:auto;display:block'></a><input type='checkbox' id='nv'><label class='burger' for='nv' aria-label='Open menu'><span></span><span></span><span></span><span></span></label><nav><a href='../courses.html'>Courses</a><a href='../library.html'>Library</a></nav></div></div>
+
+
+<div class='main'>
+<div class='hero'>
+<div class='k'>Lesson 1 of 20 &middot; Professional Certification Path &middot; FixMyHome</div>
+<h1>The brain in the room</h1>
+<p class='sub'>What an AI engineer actually builds. Read the four pictures below, then build. Nothing to install.</p>
+</div>
+
+<!-- THE NOTE -->
+<div class='sec'>
+<h2>1. The gap</h2>
+<figure class='note-fig'><img src='img/beat1.png' alt='A teacher walks a school corridor beside a postcard-sized problem'><figcaption>Marked essays on a desk. A machine that could help. Something missing in between.</figcaption></figure>
+<p><b>Miss Adaeze</b> is a teacher. A hundred marked essays sit on her desk, one question on every page, and not enough hours in the day. Somewhere out there is a machine that could help her. But between that machine and her classroom, there is a gap.</p>
+<div class='say'>Before the bridge, meet why it matters. Somewhere tonight, a tenant photographs black mould climbing a bedroom wall. The photograph becomes a report. The report has a legal clock on it. <b>FixMyHome</b> is the tool we will build to run that clock. And this course teaches you every idea it needs.</div>
+</div>
+
+<div class='sec'>
+<h2>2. The brain already exists</h2>
+<figure class='note-fig'><img src='img/beat2.png' alt='Rows of glowing machines in a data centre'><figcaption>A thinking machine, already built, already waiting. The engineer does not make it.</figcaption></figure>
+<p>That gap is exactly what an AI engineer crosses. The engineer does <b>not</b> build the brain. The brain already exists: <span class='def'>model</span> = a machine that was trained (shown millions of examples until it learned patterns) somewhere far away, borrowed intelligence, waiting. The engineer builds everything around it: the bridge that carries a real problem to the model and carries the answer back.</p>
+</div>
+
+<div class='sec'>
+<h2>3. The bridge and the five planks</h2>
+<figure class='note-fig'><img src='img/beat3.png' alt='A glowing machine behind locked glass, waiting to be used'><figcaption>On one side of the river: the model. On the other: the problem. A teacher, a tenant, a shop owner, you.</figcaption></figure>
+<p>Every AI app you have ever used is these same <b>5 planks</b> in different clothes:</p>
+<div class='planks'>
+<div class='plank'><b>API</b><span>The door. How your code talks to the model and hears back.</span></div>
+<div class='plank'><b>Prompt</b><span>The words you send. How you ask so the model answers well.</span></div>
+<div class='plank'><b>Testing</b><span>Checking the answer is right before you trust it.</span></div>
+<div class='plank'><b>Retrieval</b><span>Handing the model your own papers, so it answers from them.</span></div>
+<div class='plank'><b>Deployment</b><span>Putting the finished bridge where real people can walk on it.</span></div>
+</div>
+<p>Watch what happens when the bridge is built. Miss Adaeze posts her essays across. Questions come back answered. Her stack shrinks. Hundreds of bridges already stand over the same river, each one a different app, each built by someone who started exactly where you are sitting right now.</p>
+</div>
+
+<div class='sec'>
+<h2>4. Your laptop is enough</h2>
+<figure class='note-fig'><img src='img/beat4.png' alt='A laptop on a desk, its screen glowing with an answer'><figcaption>The heavy lifting happens somewhere else. Your laptop only carries the bridge.</figcaption></figure>
+<p>Some engineers tend the model itself, and that work runs in the cloud, far away. Your laptop is enough to start, because the heavy lifting happens somewhere else. You will use a free page called <span class='def'>Colab</span>: Google's online workbench, it runs code in your browser, nothing to download or install.</p>
+<div class='say'>Before you build, one question: name one problem in your own life that a model on one side of that river could help with. Say it out loud, and hold on to it.</div>
+</div>
+
+<!-- BUILD SESSION -->
+<div class='build'>
+<div class='k'>Build it now</div>
+<h2>Your Playground opens</h2>
+<p class='lead'>Follow every click in order. Each step tells you exactly what to click and where. Takes about 5 minutes.</p>
+<div class='step'><div class='num'>1</div><div><h3>Open Colab</h3><p>Click the button below. A new tab opens to <code>colab.research.google.com</code> &mdash; Google's free online workbench. If it asks you to sign in, use any Google account (Gmail). If a "Welcome to Colab" box appears, close it with the &times;.</p></div></div>
+<div class='step'><div class='num'>2</div><div><h3>Start a new notebook</h3><p>On the blue bar at the top-left, click <span class='click'>File</span>, then <span class='click'>New notebook</span>. A fresh page appears with one empty white box in the middle. That box is called a <span class='def'>cell</span>: one cell holds one piece of code you can run.</p></div></div>
+<div class='step'><div class='num'>3</div><div><h3>Paste your first line</h3><p>Click inside the first empty cell, then paste this exact line:<br><br><code>print("FixMyHome starts here")</code><br><br>The word <code>print</code> means: show this on the screen.</p></div></div>
+<div class='step'><div class='num'>4</div><div><h3>Run it</h3><p>Hover over the cell and click the <span class='click'>round Run button</span> (&#9654;) on its left, or press <code>Shift + Enter</code>. Wait a few seconds the first time. The words <b>FixMyHome starts here</b> appear underneath. That is your Playground.</p></div></div>
+<div class='step check'><div class='num'>&#10003;</div><div><h3>Name your problem and draw your bridge</h3><p>Still in Colab, click <span class='click'>+ Code</span> for a new cell. Type one sentence naming the problem you chose out loud, like <code># My problem: I need to turn photos of house repairs into clear reports</code> (the # makes it a note, not code). Then draw your bridge on paper: model on one side, your problem on the other. Photograph or keep it. It becomes page one of your FixMyHome project book.</p></div></div>
+<div class='btnrow'><a class='btn' href='https://colab.research.google.com' target='_blank' rel='noopener'>Open Colab in a new tab &#8599;</a></div>
+<p style='margin-top:14px;font-size:13px;color:var(--faint)'>Stuck on any click? The next section shows the same thing done before your eyes, then come back and copy it.</p>
+</div>
+
+<!-- PROJECT DISPLAY -->
+<div class='proj'>
+<div class='head'><h2>FixMyHome, so far</h2><span>Project status after this lesson</span></div>
+<div class='rows'>
+<div class='row'><span class='name'>Your Playground (Colab opens and runs code)</span><span class='badge done'>OPEN</span></div>
+<div class='row'><span class='name'>First line of code run successfully</span><span class='badge done'>DONE</span></div>
+<div class='row'><span class='name'>Your problem, named in one sentence</span><span class='badge done'>LOGGED</span></div>
+<div class='row'><span class='name'>Your bridge, drawn (model &harr; problem)</span><span class='badge done'>DONE</span></div>
+<div class='row'><span class='name'>A real model answering real questions</span><span class='badge locked'>COMING &mdash; LESSON 2</span></div>
+</div>
+<div class='demo'>
+<div class='t'>The demonstration: one round trip, the exact skill this course trains</div>
+<div class='bubble q'><span class='who'>Tenant &rarr; FixMyHome</span>A tenant reports black mould on the bedroom wall and the window will not close. Is this an emergency?</div>
+<div class='bubble a'><span class='who'>FixMyHome &rarr; seconds later</span>Yes. Black mould with a window that cannot close needs action now: it can affect breathing and the home is not weather-tight. This goes to your landlord's legal clock.</div>
+<p class='note-line'>Request in, answer out. In later lessons this exact round trip runs on your own private model.</p>
+</div>
+</div>
+
+<!-- CHECKPOINT -->
+<div class='checkpoint' id='checkpoint'>
+<div class='check-card' id='checkCard'>
+<div class='k'>Checkpoint &middot; pass to unlock Lesson 2</div>
+<h2>The gate</h2>
+<p class='q'>The engineer does not build the brain. So what does the engineer actually build?</p>
+<button class='opt' data-opt='a'><span class='letter'>A</span>A newer, bigger brain with more parts than the last one</button>
+<button class='opt' data-opt='b'><span class='letter'>B</span>The bridge: everything around the model that carries a real problem to it and carries the answer back</button>
+<button class='opt' data-opt='c'><span class='letter'>C</span>The computer chips the model physically runs on</button>
+<div class='why'>
+<label for='whyBox'>Now say WHY in your own words (one or two sentences):</label>
+<textarea id='whyBox' placeholder='Write it like you would tell a friend...'></textarea>
+</div>
+<div class='check-feedback' id='checkFb'></div>
+<div class='check-actions'>
+<button class='btn' id='checkGo'>Check my answer</button>
+<button class='hatch' id='hatchBtn'>Stuck? Open the skip hatch</button>
+</div>
+<div class='hatchbox' id='hatchBox'>The answer is <b>B</b>. The brain (the model) is built once, somewhere far away, by teams with enormous computers. What an AI engineer adds is the bridge: the doorway to the model, the words you send it, the checking of what comes back, your own papers, and the finished app people use. An engineer turns a waiting brain into a working tool. Your own words count; close this and try answering again in your own sentences, or continue below.</div>
+</div>
+</div>
+
+<div class='steps'>
+<a class='off' href='#'>&larr; Previous</a>
+<a class='off' id='nextLesson' href='ai_note2.html'>Next lesson &rarr;</a>
+</div>
+</div>
+
+<!-- PASS OVERLAY -->
+<div class='passveil' id='passVeil'>
+<div class='passinner'>
+<div class='k' id='passK'>Checkpoint passed</div>
+<div class='tile' id='l2tile'><div class='n'>LESSON 2</div><div class='t'>The only Python an AI app needs</div><div class='lock' id='lockline'>&#128274; Locked</div></div>
+<button class='btn' id='passGo' style='display:none'>Go to Lesson 2 &#8594;</button>
+<p class='pass-note' id='passNote'></p>
+</div>
+</div>
+
+<footer><div class='wrap'><a href='../ai-engineering.html'>AI Engineering course</a><a href='https://colab.research.google.com' target='_blank' rel='noopener'>Your Playground</a><span style='float:right'>TechClout &middot; Lesson 1 of 20</span></div></footer>
+
+<script>
+(function(){
+  var KEY='techclout_ai_note';
+  var REVIEW=/[?&]review/.test(location.search);
+  function state(){try{return JSON.parse(localStorage.getItem(KEY))||{}}catch(e){return{}}}
+  function save(s){if(REVIEW)return;try{localStorage.setItem(KEY,JSON.stringify(s))}catch(e){}}
+  var picked=null;
+  var card=document.getElementById('checkCard');
+  var fb=document.getElementById('checkFb');
+  var why=document.getElementById('whyBox');
+  var opts=document.querySelectorAll('.opt');
+  opts.forEach(function(o){o.addEventListener('click',function(){opts.forEach(function(x){x.classList.remove('picked')});o.classList.add('picked');picked=o.dataset.opt;})});
+  card.addEventListener('mousemove',function(e){var r=card.getBoundingClientRect();var x=(e.clientX-r.left)/r.width-0.5;var y=(e.clientY-r.top)/r.height-0.5;card.style.transform='rotateY('+(x*6)+'deg) rotateX('+(-y*6)+'deg)';});
+  card.addEventListener('mouseleave',function(){card.style.transform='rotateY(0) rotateX(0)';});
+  function showPass(kind){
+    save(Object.assign(state(),{l1:kind}));
+    var veil=document.getElementById('passVeil');
+    var note=document.getElementById('passNote');
+    document.getElementById('passK').textContent = kind==='hatch' ? 'Skip hatch used' : 'Checkpoint passed';
+    note.textContent = kind==='hatch' ? 'The hatch is there for misfires, not shortcuts. Lesson 2 is open, but the gate question is worth a real try before you move on.' : 'Real answer, your words. Lesson 2 is unlocked.';
+    veil.classList.add('on');
+    setTimeout(function(){document.getElementById('l2tile').classList.add('lit');document.getElementById('lockline').innerHTML='&#128275; Unlocked';},450);
+    setTimeout(function(){document.getElementById('passGo').style.display='inline-block';},900);
+    document.getElementById('passGo').addEventListener('click',function(){location.href='ai_note2.html';});
+  }
+  document.getElementById('checkGo').addEventListener('click',function(){
+    if(!picked){fb.className='check-feedback bad';fb.textContent='Pick one of the three answers first.';return;}
+    var w=(why.value||'').trim();
+    if(picked!=='b'){fb.className='check-feedback bad';fb.textContent='Not that one. Think about who builds the brain, and who builds everything AROUND it. Try again.';return;}
+    if(w.length<15){fb.className='check-feedback bad';fb.textContent='Say the why in a sentence or two. Use your own words: what does the bridge connect?';return;}
+    var t=w.toLowerCase();var keys=['bridge','problem','model','answer','around','connect','carries','carry','back','door','tool','app','ask','send'];
+    var hit=keys.filter(function(k){return t.indexOf(k)>-1}).length;
+    if(hit<2){fb.className='check-feedback bad';fb.textContent='Close. Add one more idea in your own words: what travels across the bridge, and in which two directions?';return;}
+    fb.className='check-feedback good';fb.textContent='That is it. The brain waits; the engineer builds the bridge. Lesson 2 is unlocking...';
+    setTimeout(function(){showPass('passed')},700);
+  });
+  document.getElementById('hatchBtn').addEventListener('click',function(){var b=document.getElementById('hatchBox');b.style.display=(b.style.display==='block')?'none':'block';});
+  var sb=document.querySelector('.hatchbox');if(sb){sb.addEventListener('click',function(){showPass('hatch');});}
+  var s=state();if((s.l1||REVIEW)){document.getElementById('nextLesson').classList.remove('off');}
+})();
+</script>
+</body>
+</html>
