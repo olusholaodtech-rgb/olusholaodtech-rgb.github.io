@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Enter your code · TechClout</title>
+<style>
+:root{--bg:#0a1626;--panel:#0f2033;--ink:#f4fbff;--muted:#9dbdd4;--faint:#6d93ab;--cyan:#2cc3ea;--cyan2:#7fdcf5;--line:rgba(124,220,245,.16);--on:#0b1b31;--gold:#f5b82e;--gold2:#facc4b}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font-family:Tahoma,'Segoe UI',Verdana,sans-serif;-webkit-font-smoothing:antialiased;min-height:100vh;display:flex;align-items:center;justify-content:center}
+.wrap{max-width:460px;width:100%;padding:0 24px}
+.brand{display:flex;align-items:center;gap:9px;font-weight:800;font-size:17px;margin-bottom:22px;text-decoration:none;color:var(--ink);justify-content:center}
+.brand i{width:10px;height:10px;border-radius:3px;background:var(--cyan)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:32px 28px}
+h1{font-size:22px;font-weight:800}
+.sub{margin-top:8px;color:var(--muted);font-size:14px;line-height:1.6}
+.field{margin-top:20px}
+label{font-size:13px;font-weight:700;color:var(--muted)}
+input{margin-top:6px;width:100%;padding:13px 14px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-size:16px;letter-spacing:.06em;text-transform:uppercase}
+input:focus{outline:none;border-color:var(--cyan)}
+.btn{margin-top:18px;width:100%;padding:13px;border:none;border-radius:999px;background:linear-gradient(135deg,var(--gold),var(--gold2));color:#0b1b31;font-weight:800;font-size:15px;cursor:pointer;font-family:inherit}
+.btn:hover{filter:brightness(1.05)}
+.msg{margin-top:12px;font-size:13px;color:var(--muted);min-height:18px;text-align:center}
+.msg.err{color:#ff9d9d}
+.hint{margin-top:14px;font-size:12px;color:var(--faint);text-align:center}
+</style>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon.ico" sizes="32x32"><link rel="apple-touch-icon" href="/apple-touch-icon.png"></head>
+<body>
+<div class="wrap">
+  <a class="brand" href="/index.html"><img class="brandlogo" src="/img/logo_dark_header.png" alt="TechClout"></a>
+  <div class="card">
+    <h1>Enter your code</h1>
+    <p class="sub">The code we emailed you after you joined the community. It opens every lesson.</p>
+    <div class="field">
+      <label for="code">Learning code</label>
+      <input id="code" type="text" autocomplete="off" placeholder="TC-XXXX-XXXX">
+    </div>
+    <button class="btn" id="go" type="button">Start learning</button>
+    <p class="msg" id="msg" role="alert"></p>
+    <p class="hint">No code yet? Join the WhatsApp group from your welcome page, then tap the button there.</p>
+  </div>
+</div>
+<script>
+(async function(){
+  try{
+    const r=await fetch('/api/me',{cache:'no-store'});
+    const m=await r.json();
+    if(!m||!m.ok){location.replace('/login?next=/activate.html');return}
+    if(m.is_active||m.is_admin){location.replace('/courses.html');return}
+  }catch(_){}
+  const b=document.getElementById('go');
+  b.addEventListener('click',async function(){
+    const code=document.getElementById('code').value.trim();
+    const msg=document.getElementById('msg');
+    msg.classList.remove('err');msg.textContent='';
+    if(!code){msg.textContent='Type the code from your email.';msg.classList.add('err');return}
+    b.disabled=true;b.textContent='Checking...';
+    try{
+      const r=await fetch('/api/activate',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({code})});
+      const d=await r.json().catch(()=>({}));
+      if(r.ok&&d.ok){location.replace(d.next||'/courses.html')}
+      else{b.disabled=false;b.textContent='Start learning';msg.textContent=d.error||'That did not go through. Try again.';msg.classList.add('err')}
+    }catch(_){b.disabled=false;b.textContent='Start learning';msg.textContent='The server is not reachable right now. Try again in a moment.';msg.classList.add('err')}
+  });
+})();
+</script>
+</body>
+</html>

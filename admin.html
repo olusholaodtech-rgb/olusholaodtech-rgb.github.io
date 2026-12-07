@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Tutor dashboard · TechClout</title>
+<style>
+:root{--bg:#0a1626;--panel:#0f2033;--ink:#f4fbff;--muted:#9dbdd4;--faint:#6d93ab;--cyan:#2cc3ea;--cyan2:#7fdcf5;--line:rgba(124,220,245,.16);--on:#0b1b31}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font-family:Tahoma,'Segoe UI',Verdana,sans-serif;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+.topnav{position:sticky;top:0;z-index:10;background:rgba(10,22,38,.94);border-bottom:1px solid rgba(124,220,245,.12)}
+.topnav .in{max-width:1080px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;padding:18px 24px}
+.brand{font-weight:800;font-size:17px;color:var(--ink);text-decoration:none;letter-spacing:.02em}
+.brand i{display:inline-block;width:10px;height:10px;border-radius:3px;background:var(--cyan);margin-right:9px}
+.chip{background:var(--cyan);color:var(--on);font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;border-radius:999px;padding:5px 12px}
+a:focus-visible{outline:2px solid var(--cyan2);outline-offset:3px;border-radius:6px}
+.hero{padding:64px 0 8px}
+.k{font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--cyan)}
+h1{font-size:clamp(30px,5vw,44px);line-height:1.1;font-weight:800;letter-spacing:-.02em;margin:14px 0 12px}
+.sub{font-size:17.5px;color:var(--muted);line-height:1.55;max-width:640px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;margin:36px 0 8px}
+.tile{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:22px 24px}
+.tile .n{font-size:34px;font-weight:800;color:var(--ink);line-height:1}
+.tile .l{font-size:13px;font-weight:700;color:var(--muted);margin-top:8px;letter-spacing:.02em}
+h2.sec{font-size:24px;font-weight:800;letter-spacing:-.01em;margin:56px 0 8px}
+.psec{color:var(--muted);font-size:15px;margin:0 0 20px;line-height:1.6;max-width:680px}
+.tablewrap{background:var(--panel);border:1px solid var(--line);border-radius:16px;overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:14.5px}
+th{font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--faint);text-align:left;padding:14px 18px;border-bottom:1px solid var(--line)}
+td{padding:15px 18px;border-bottom:1px solid rgba(124,220,245,.08);color:var(--ink)}
+tr:last-child td{border-bottom:0}
+.empty{padding:34px 18px;text-align:center;color:var(--faint);font-size:14.5px}
+.btn{font:inherit;font-size:14px;font-weight:800;color:var(--on);background:var(--cyan);padding:12px 20px;border:0;border-radius:10px;cursor:pointer}
+.btn:hover{background:var(--cyan2)}
+.btn.ghost{background:#12263f;color:var(--cyan2);border:1px solid rgba(124,220,245,.28)}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin:0 0 18px}
+footer{border-top:1px solid rgba(124,220,245,.12);margin-top:80px;padding:30px 0 52px;color:var(--faint);font-size:13.5px}
+@media(max-width:560px){.hero{padding:44px 0 4px}th,td{padding:12px 8px}th{font-size:10px;letter-spacing:.05em}.hide-sm{display:none}}
+.backbtn{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border:1px solid rgba(124,220,245,.25);border-radius:8px;color:var(--cyan2);font-size:16px;text-decoration:none;flex:none}.backbtn:hover{background:rgba(124,220,245,.08)}</style>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon.ico" sizes="32x32"><link rel="apple-touch-icon" href="/apple-touch-icon.png"></head>
+<body>
+<div class="topnav"><div class="in"><a class='backbtn' href='#' aria-label='Go back' onclick='if(document.referrer&&document.referrer.indexOf("techclout")>-1){history.back()}else{location.href="index.html"};return false'>&larr;</a><a class="brand" href="/index.html"><img class="brandlogo" src="/img/logo_dark_header.png" alt="TechClout"></a><span class="chip">Tutor</span></div></div>
+
+
+<div class="wrap">
+<div class="hero">
+<div class="k">Tutor dashboard</div>
+<h1>Your classroom, at a glance.</h1>
+<p class="sub">Every student, every lesson, every exam score. Only you can open this page.</p>
+</div>
+
+<div class="tiles">
+<div class="tile"><div class="n" id="t-students">0</div><div class="l">Students</div></div>
+<div class="tile"><div class="n" id="t-active">0</div><div class="l">Active this week</div></div>
+<div class="tile"><div class="n" id="t-passes">0</div><div class="l">Exams passed</div></div>
+<div class="tile"><div class="n" id="t-codes">0</div><div class="l">Join codes unused</div></div>
+</div>
+
+<h2 class="sec">Students</h2>
+<p class="psec">Who joined, how far they have walked, and when they last came in.</p>
+<div class="tablewrap"><table>
+<thead><tr><th>Name</th><th>Email</th><th>Course</th><th>Lessons done</th><th>Last visit</th></tr></thead>
+<tbody><tr><td colspan="5" class="empty">No students yet. Your first join code will fill this row.</td></tr></tbody>
+</table></div>
+
+<h2 class="sec">Join codes</h2>
+<p class="psec">Each code works once, for one student. Mint one and hand it over.</p>
+<div class="row"><button class="btn" type="button">Mint a join code</button><button class="btn ghost" type="button">Mint a batch of 10</button></div>
+<div class="tablewrap"><table>
+<thead><tr><th>Code</th><th class="hide-sm">Given for</th><th>Status</th></tr></thead>
+<tbody><tr><td colspan="3" class="empty">No codes yet. Mint the first one when you are ready to open the door.</td></tr></tbody>
+</table></div>
+
+<h2 class="sec">Where students get stuck</h2>
+<p class="psec">The lesson most students fail their first exam on, so you know where to teach next.</p>
+<div class="tablewrap"><table>
+<thead><tr><th>Lesson</th><th>Course</th><th>First-attempt fails</th></tr></thead>
+<tbody><tr><td colspan="3" class="empty">Nothing to show yet. This fills itself as exams are taken.</td></tr></tbody>
+</table></div>
+</div>
+
+<div class="wrap"><footer><div style="margin-top:10px">&copy; 2026 TechClout &middot; Birmingham, United Kingdom</div></footer></div>
+<script>
+function esc(x){const d=document.createElement('div');d.textContent=(x==null||x==='')?'':String(x);return d.innerHTML;}
+async function loadDash(){
+ try{
+  const r=await fetch('/api/admin/summary');
+  if(!r.ok){return;}
+  const d=await r.json();
+  document.getElementById('t-students').textContent=d.totals.students;
+  document.getElementById('t-passes').textContent=d.totals.passes;
+  document.getElementById('t-codes').textContent=d.totals.codes_free;
+  const bodies=document.querySelectorAll('tbody');
+  if(d.students.length){bodies[0].innerHTML=d.students.map(s=>'<tr><td>'+esc(s.name)+'</td><td>'+esc(s.email)+'</td><td class="hide-sm">-</td><td>'+s.passed+'</td><td>'+esc((s.joined_at||'').slice(0,10))+'</td></tr>').join('');}
+  if(d.codes.length){bodies[1].innerHTML=d.codes.map(c=>{const st=c.used_by?'used':(c.active?'free':'off');const col=c.used_by?'#8aa0b5':(c.active?'#7cdcf5':'#8aa0b5');return '<tr><td style="font-family:ui-monospace,SFMono-Regular,monospace;letter-spacing:.06em">'+esc(c.code)+'</td><td class="hide-sm">'+esc(c.label)+'</td><td style="color:'+col+'">'+st+'</td></tr>';}).join('');}
+ }catch(e){}
+}
+async function mint(n){
+ const r=await fetch('/api/admin/mint',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({n:n})});
+ if(r.ok){await loadDash();}
+}
+const btns=document.querySelectorAll('.row .btn');
+if(btns[0]){btns[0].addEventListener('click',function(){mint(1);});}
+if(btns[1]){btns[1].addEventListener('click',function(){mint(10);});}
+loadDash();
+</script>
+</body>
+</html>

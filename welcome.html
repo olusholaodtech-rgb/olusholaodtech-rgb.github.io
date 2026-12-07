@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Welcome · TechClout</title>
+<style>
+:root{--bg:#0a1626;--panel:#0f2033;--ink:#f4fbff;--muted:#9dbdd4;--faint:#6d93ab;--cyan:#2cc3ea;--cyan2:#7fdcf5;--line:rgba(124,220,245,.16);--on:#0b1b31;--gold:#f5b82e;--gold2:#facc4b}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font-family:Tahoma,'Segoe UI',Verdana,sans-serif;-webkit-font-smoothing:antialiased;min-height:100vh}
+.wrap{max-width:720px;margin:0 auto;padding:0 24px;width:100%}
+.top{display:flex;align-items:center;padding:20px 0}
+.brand{font-weight:800;font-size:17px;display:flex;align-items:center;gap:9px;color:var(--ink);text-decoration:none}
+.brand i{width:10px;height:10px;border-radius:3px;background:var(--cyan)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:34px 30px;margin:20px 0 60px}
+h1{font-size:28px;font-weight:800;letter-spacing:-.01em}
+.sub{margin-top:8px;color:var(--muted);font-size:15px;line-height:1.6}
+.doors{margin-top:24px;display:grid;gap:12px}
+.door{display:flex;align-items:center;gap:14px;padding:16px 18px;border:1px solid var(--line);border-radius:12px;background:rgba(124,220,245,.04);color:var(--ink);text-decoration:none;transition:border-color .3s,background .3s}
+.door:hover{border-color:rgba(124,220,245,.45);background:rgba(124,220,245,.08)}
+.door .n{flex:none;width:28px;height:28px;border-radius:50%;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;font-family:ui-monospace,Menlo,monospace;font-size:12px;color:var(--cyan2)}
+.door .t{font-weight:700;font-size:15px}
+.door .d{color:var(--muted);font-size:13px;margin-top:2px;line-height:1.5}
+.claim{margin-top:18px;width:100%;padding:12px 16px;border-radius:999px;border:1px solid rgba(124,220,245,.35);background:rgba(124,220,245,.08);color:var(--cyan2);font-weight:700;font-size:14px;cursor:pointer;font-family:inherit}
+.claim:hover{background:rgba(124,220,245,.14)}
+.claim:disabled{opacity:.6;cursor:default}
+.cmsg{margin-top:10px;color:var(--muted);font-size:13px;min-height:18px;text-align:center}
+.start{margin-top:26px;display:block;text-align:center;background:linear-gradient(135deg,var(--gold),var(--gold2));color:#0b1b31;font-weight:800;font-size:15px;padding:14px 18px;border-radius:999px;text-decoration:none;box-shadow:0 8px 24px rgba(245,184,46,.22)}
+.start:hover{filter:brightness(1.06)}
+.foot{color:var(--faint);font-size:12px;margin-top:18px;text-align:center}
+@media(max-width:560px){.card{padding:26px 20px}h1{font-size:23px}}
+</style>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon.ico" sizes="32x32"><link rel="apple-touch-icon" href="/apple-touch-icon.png"></head>
+<body>
+<div class="wrap">
+  <div class="top"><a class="brand" href="/index.html"><img class="brandlogo" src="/img/logo_dark_header.png" alt="TechClout"></a></div>
+  <div class="card">
+    <h1 id="hello">Welcome.</h1>
+    <p class="sub">You are in. Before the lessons, open these three doors. They show you the journey and the people walking it with you.</p>
+    <div class="doors">
+      <a class="door" href="/community.html"><span class="n">1</span><span><span class="t">Read the community</span><div class="d">Who we are, how we build together, and what members earn.</div></span></a>
+      <a class="door" href="/pathway.html"><span class="n">2</span><span><span class="t">Read your pathway</span><div class="d">The road from your first lesson to real, paid work.</div></span></a>
+      <a class="door" href="https://chat.whatsapp.com/L5YV78ts8RH5VQYHJdsdoE?s=hd&p=i&mlu=4&ilr=4&iam=2" target="_blank" rel="noopener"><span class="n">3</span><span><span class="t">Join the WhatsApp group</span><div class="d">Your people, your questions, your daily push.</div></span></a>
+    </div>
+    <button class="claim" id="claim" type="button">I have joined the group &mdash; email me my code</button>
+    <p class="cmsg" id="cmsg" role="alert"></p>
+    <a class="start" href="/courses.html">Start learning</a>
+    <p class="foot">TechClout &middot; learn and earn as you build</p>
+  </div>
+</div>
+<script>
+fetch('/api/me',{cache:'no-store'}).then(r=>r.json()).then(m=>{
+  if(m&&m.ok){document.getElementById('hello').textContent='Welcome, '+m.name+'.'}
+  else{location.replace('/login?next=/welcome.html')}
+}).catch(function(){});
+</script>
+<script>
+var cb=document.getElementById('claim');
+if(cb)cb.addEventListener('click',async function(){
+  cb.disabled=true;cb.textContent='Sending...';var m=document.getElementById('cmsg');m.textContent='';
+  try{
+    var r=await fetch('/api/claim-code',{method:'POST'});
+    var d=await r.json().catch(function(){return{}});
+    if(r.ok&&d.ok){cb.textContent='Code sent';m.textContent='Check your email. Then come back here and press Start learning to enter your code.';}
+    else{cb.disabled=false;cb.textContent='I have joined the group \u2014 email me my code';m.textContent=d.error||'That did not go through. Try again in a moment.';}
+  }catch(_){cb.disabled=false;cb.textContent='I have joined the group \u2014 email me my code';m.textContent='The server is not reachable right now. Try again in a moment.';}
+});
+</script>
+</body>
+</html>
