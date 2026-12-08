@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-07T09:03:32Z",
- "updated_epoch": 1796634210,
+ "updated": "2026-12-08T09:02:19Z",
+ "updated_epoch": 1796720537,
  "compartments": [
   {
    "key": "data",
@@ -60,6 +60,15 @@
    "course": "cloud.html",
    "jobs": [
     {
+     "title": "Staff DevOps Engineer",
+     "company": "ProphetX",
+     "location": "US Only",
+     "date": "2026-12-06T14:20:09+00:00",
+     "url": "https://remoteok.com/remote-jobs/remote-staff-devops-engineer-prophetx-1138675",
+     "source": "RemoteOK",
+     "sponsor": false
+    },
+    {
      "title": "Site Reliability Engineer, Infrastructure Platforms (Intermediate to Staff)",
      "company": "GitLab",
      "location": "Canada Only",
@@ -78,15 +87,6 @@
      "sponsor": false
     },
     {
-     "title": "Principal Data Platform Engineer - SC cleared",
-     "company": "Aker Systems",
-     "location": "UK",
-     "date": "2026-12-06",
-     "url": "https://jobicy.com/jobs/167595-principal-data-platform-engineer-sc-cleared",
-     "source": "Jobicy",
-     "sponsor": true
-    },
-    {
      "title": "Site Reliability Engineer (AWS & GCP)",
      "company": "Miratech",
      "location": "Canada Only",
@@ -96,30 +96,30 @@
      "sponsor": true
     },
     {
-     "title": "Lead Data Platform Engineer - SC cleared",
-     "company": "Aker Systems",
-     "location": "UK",
-     "date": "2026-12-05",
-     "url": "https://jobicy.com/jobs/167504-lead-data-platform-engineer-sc-cleared",
-     "source": "Jobicy",
+     "title": "DevOps Engineer - AWS",
+     "company": "Intermedia",
+     "location": "Europe Only",
+     "date": "",
+     "url": "https://weworkremotely.com/remote-jobs/intermedia-devops-engineer-aws?utm_source=rss&amp;utm_medium=feed&amp;utm_campaign=remote-devops-sysadmin-jobs",
+     "source": "We Work Remotely",
      "sponsor": true
     },
     {
-     "title": "Sr DevOps Engineer",
-     "company": "BeyondTrust",
-     "location": "Canada Only",
-     "date": "2026-12-04T04:40:11+00:00",
-     "url": "https://remoteok.com/remote-jobs/remote-sr-devops-engineer-beyondtrust-1138546",
-     "source": "RemoteOK",
-     "sponsor": false
+     "title": "Sr. DevOps Engineer 2  - Unite Services",
+     "company": "Intermedia",
+     "location": "Europe Only",
+     "date": "",
+     "url": "https://weworkremotely.com/remote-jobs/intermedia-sr-devops-engineer-2-unite-services?utm_source=rss&amp;utm_medium=feed&amp;utm_campaign=remote-devops-sysadmin-jobs",
+     "source": "We Work Remotely",
+     "sponsor": true
     },
     {
-     "title": "Infrastructure Engineer",
-     "company": "Maximum Technologies, Inc.",
-     "location": "Toronto",
-     "date": "2026-12-04T00:00:30+00:00",
-     "url": "https://remoteok.com/remote-jobs/remote-infrastructure-engineer-maximum-technologies-inc-1138532",
-     "source": "RemoteOK",
+     "title": "Senior Corporate Enterprise Platform Engineer, Windows",
+     "company": "Dropbox",
+     "location": "Anywhere in the World",
+     "date": "",
+     "url": "https://weworkremotely.com/remote-jobs/dropbox-senior-corporate-enterprise-platform-engineer-windows?utm_source=rss&amp;utm_medium=feed&amp;utm_campaign=remote-devops-sysadmin-jobs",
+     "source": "We Work Remotely",
      "sponsor": true
     },
     {
@@ -175,6 +175,42 @@
    "course": "ai-engineering.html",
    "jobs": [
     {
+     "title": "Staff AI Engineer - Grafana AI/ML | Sweden | Remote",
+     "company": "Grafana Labs",
+     "location": "Europe",
+     "date": "2026-12-07T00:00:06+00:00",
+     "url": "https://remoteok.com/remote-jobs/remote-staff-ai-engineer-grafana-ai-ml-sweden-remote-grafana-labs-1138682",
+     "source": "RemoteOK",
+     "sponsor": true
+    },
+    {
+     "title": "Machine Learning Engineer 2",
+     "company": "Twilio",
+     "location": "USA",
+     "date": "2026-12-07",
+     "url": "https://jobicy.com/jobs/167933-machine-learning-engineer-2-2",
+     "source": "Jobicy",
+     "sponsor": true
+    },
+    {
+     "title": "AI Engineer, Customer Success",
+     "company": "Samsara",
+     "location": "USA",
+     "date": "2026-12-07",
+     "url": "https://jobicy.com/jobs/167872-ai-engineer-customer-success-2",
+     "source": "Jobicy",
+     "sponsor": true
+    },
+    {
+     "title": "AI Engineer",
+     "company": "Newsweek",
+     "location": "Argentina",
+     "date": "2026-12-07",
+     "url": "https://jobicy.com/jobs/167856-ai-engineer-7",
+     "source": "Jobicy",
+     "sponsor": false
+    },
+    {
      "title": "Senior Staff Machine Learning Engineer - Content Platform",
      "company": "Spotify",
      "location": "USA",
@@ -182,6 +218,15 @@
      "url": "https://jobicy.com/jobs/159258-senior-staff-machine-learning-engineer-content-platform",
      "source": "Jobicy",
      "sponsor": true
+    },
+    {
+     "title": "Data Scientist, Equity Research",
+     "company": "CFRA Research",
+     "location": "Asia",
+     "date": "2026-12-06T14:40:06+00:00",
+     "url": "https://remoteok.com/remote-jobs/remote-data-scientist-equity-research-cfra-research-1138676",
+     "source": "RemoteOK",
+     "sponsor": false
     },
     {
      "title": "Staff AI Engineer - Grafana AI/ML | Germany | Remote",
@@ -217,42 +262,6 @@
      "date": "2026-12-06",
      "url": "https://jobicy.com/jobs/167718-ai-ml-engineer",
      "source": "Jobicy",
-     "sponsor": false
-    },
-    {
-     "title": "Machine Learning Manager, Feed Ecosystems",
-     "company": "Reddit",
-     "location": "USA",
-     "date": "2026-12-06",
-     "url": "https://jobicy.com/jobs/159073-machine-learning-manager-feed-ecosystems",
-     "source": "Jobicy",
-     "sponsor": true
-    },
-    {
-     "title": "AI/ML Engineer - freelancer",
-     "company": "Lingaro",
-     "location": "Poland",
-     "date": "2026-12-05",
-     "url": "https://jobicy.com/jobs/167554-ai-ml-engineer-freelancer",
-     "source": "Jobicy",
-     "sponsor": true
-    },
-    {
-     "title": "Full Stack AI Engineer",
-     "company": "Enumerate",
-     "location": "LATAM",
-     "date": "2026-12-05",
-     "url": "https://jobicy.com/jobs/167549-full-stack-ai-engineer-2",
-     "source": "Jobicy",
-     "sponsor": false
-    },
-    {
-     "title": "Senior Data Scientist, Platform",
-     "company": "Coinbase",
-     "location": "US Only",
-     "date": "2026-12-04T05:00:10+00:00",
-     "url": "https://remoteok.com/remote-jobs/remote-senior-data-scientist-platform-coinbase-1138547",
-     "source": "RemoteOK",
      "sponsor": false
     },
     {
