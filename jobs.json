@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-08T09:02:19Z",
- "updated_epoch": 1796720537,
+ "updated": "2026-12-09T09:02:33Z",
+ "updated_epoch": 1796806950,
  "compartments": [
   {
    "key": "data",
@@ -60,6 +60,51 @@
    "course": "cloud.html",
    "jobs": [
     {
+     "title": "Lead ML/AI Platform Engineer (EU, EMEA Remote)",
+     "company": "SavvyMoney",
+     "location": "EMEA,  Europe",
+     "date": "2026-12-09",
+     "url": "https://jobicy.com/jobs/168136-lead-ml-ai-platform-engineer-eu-emea-remote",
+     "source": "Jobicy",
+     "sponsor": false
+    },
+    {
+     "title": "DevOps Engineer - Voice",
+     "company": "Intermedia",
+     "location": "UK Only",
+     "date": "2026-12-08T08:20:09+00:00",
+     "url": "https://remoteok.com/remote-jobs/remote-devops-engineer-voice-intermedia-1138759",
+     "source": "RemoteOK",
+     "sponsor": true
+    },
+    {
+     "title": "Team Lead, DevOps Engineer (Unite Services)",
+     "company": "Intermedia",
+     "location": "Europe",
+     "date": "2026-12-08T08:00:10+00:00",
+     "url": "https://remoteok.com/remote-jobs/remote-team-lead-devops-engineer-unite-services-intermedia-1138758",
+     "source": "RemoteOK",
+     "sponsor": true
+    },
+    {
+     "title": "DevOps Engineer (Deployment)",
+     "company": "Intermedia",
+     "location": "Europe",
+     "date": "2026-12-08T07:40:09+00:00",
+     "url": "https://remoteok.com/remote-jobs/remote-devops-engineer-deployment-intermedia-1138756",
+     "source": "RemoteOK",
+     "sponsor": true
+    },
+    {
+     "title": "QA Automation & DevOps Specialist",
+     "company": "Foundry for Good",
+     "location": "Philippines",
+     "date": "2026-12-08",
+     "url": "https://jobicy.com/jobs/168057-qa-automation-devops-specialist",
+     "source": "Jobicy",
+     "sponsor": true
+    },
+    {
      "title": "Staff DevOps Engineer",
      "company": "ProphetX",
      "location": "US Only",
@@ -78,21 +123,30 @@
      "sponsor": false
     },
     {
-     "title": "AI Platform Engineer",
-     "company": "Polygon Labs",
-     "location": "EMEA,  USA",
-     "date": "2026-12-06",
-     "url": "https://jobicy.com/jobs/167674-ai-platform-engineer-2",
-     "source": "Jobicy",
-     "sponsor": false
-    },
-    {
      "title": "Site Reliability Engineer (AWS & GCP)",
      "company": "Miratech",
      "location": "Canada Only",
      "date": "2026-12-05T12:00:04+00:00",
      "url": "https://remoteok.com/remote-jobs/remote-site-reliability-engineer-aws-gcp-miratech-1138618",
      "source": "RemoteOK",
+     "sponsor": true
+    },
+    {
+     "title": "Cloud DevOps Engineer",
+     "company": "AppGate Cybersecurity, Inc.",
+     "location": "USA Only",
+     "date": "",
+     "url": "https://weworkremotely.com/remote-jobs/appgate-cybersecurity-inc-cloud-devops-engineer?utm_source=rss&amp;utm_medium=feed&amp;utm_campaign=remote-devops-sysadmin-jobs",
+     "source": "We Work Remotely",
+     "sponsor": false
+    },
+    {
+     "title": "Staff Site Reliability Engineer",
+     "company": "Okta",
+     "location": "Anywhere in the World",
+     "date": "",
+     "url": "https://weworkremotely.com/remote-jobs/okta-staff-site-reliability-engineer?utm_source=rss&amp;utm_medium=feed&amp;utm_campaign=remote-devops-sysadmin-jobs",
+     "source": "We Work Remotely",
      "sponsor": true
     },
     {
@@ -112,60 +166,6 @@
      "url": "https://weworkremotely.com/remote-jobs/intermedia-sr-devops-engineer-2-unite-services?utm_source=rss&amp;utm_medium=feed&amp;utm_campaign=remote-devops-sysadmin-jobs",
      "source": "We Work Remotely",
      "sponsor": true
-    },
-    {
-     "title": "Senior Corporate Enterprise Platform Engineer, Windows",
-     "company": "Dropbox",
-     "location": "Anywhere in the World",
-     "date": "",
-     "url": "https://weworkremotely.com/remote-jobs/dropbox-senior-corporate-enterprise-platform-engineer-windows?utm_source=rss&amp;utm_medium=feed&amp;utm_campaign=remote-devops-sysadmin-jobs",
-     "source": "We Work Remotely",
-     "sponsor": true
-    },
-    {
-     "title": "Senior Site Reliability Engineer",
-     "company": "Sezzle",
-     "location": "Anywhere in the World",
-     "date": "",
-     "url": "https://weworkremotely.com/remote-jobs/sezzle-senior-site-reliability-engineer-1?utm_source=rss&amp;utm_medium=feed&amp;utm_campaign=remote-devops-sysadmin-jobs",
-     "source": "We Work Remotely",
-     "sponsor": false
-    },
-    {
-     "title": "Senior Site Reliability Engineer",
-     "company": "Sezzle",
-     "location": "Anywhere in the World",
-     "date": "",
-     "url": "https://weworkremotely.com/remote-jobs/sezzle-senior-site-reliability-engineer?utm_source=rss&amp;utm_medium=feed&amp;utm_campaign=remote-devops-sysadmin-jobs",
-     "source": "We Work Remotely",
-     "sponsor": false
-    },
-    {
-     "title": "Senior Client Platform Engineer, Endpoint Platform & Automation",
-     "company": "Dropbox",
-     "location": "Anywhere in the World",
-     "date": "",
-     "url": "https://weworkremotely.com/remote-jobs/dropbox-senior-client-platform-engineer-endpoint-platform-automation?utm_source=rss&amp;utm_medium=feed&amp;utm_campaign=remote-devops-sysadmin-jobs",
-     "source": "We Work Remotely",
-     "sponsor": true
-    },
-    {
-     "title": "Principal Site Reliability Engineer",
-     "company": "Zscaler",
-     "location": "Anywhere in the World",
-     "date": "",
-     "url": "https://weworkremotely.com/remote-jobs/zscaler-principal-site-reliability-engineer?utm_source=rss&amp;utm_medium=feed&amp;utm_campaign=remote-devops-sysadmin-jobs",
-     "source": "We Work Remotely",
-     "sponsor": true
-    },
-    {
-     "title": "Senior Federal Platform Engineer",
-     "company": "Keeper Security",
-     "location": "Anywhere in the World",
-     "date": "",
-     "url": "https://weworkremotely.com/remote-jobs/keeper-security-senior-federal-platform-engineer?utm_source=rss&amp;utm_medium=feed&amp;utm_campaign=remote-devops-sysadmin-jobs",
-     "source": "We Work Remotely",
-     "sponsor": false
     }
    ]
   },
@@ -174,6 +174,51 @@
    "title": "AI Engineering",
    "course": "ai-engineering.html",
    "jobs": [
+    {
+     "title": "Senior AI Engineer, Voice Platform",
+     "company": "ClickUp",
+     "location": "USA",
+     "date": "2026-12-09",
+     "url": "https://jobicy.com/jobs/152648-senior-ai-engineer-voice-platform",
+     "source": "Jobicy",
+     "sponsor": false
+    },
+    {
+     "title": "Senior AI Engineer - Multi-Agent Frameworks",
+     "company": "ClickUp",
+     "location": "USA",
+     "date": "2026-12-09",
+     "url": "https://jobicy.com/jobs/152627-senior-ai-engineer-multi-agent-frameworks",
+     "source": "Jobicy",
+     "sponsor": false
+    },
+    {
+     "title": "Staff AI Engineer - Multi-Agent Frameworks",
+     "company": "ClickUp",
+     "location": "USA",
+     "date": "2026-12-09",
+     "url": "https://jobicy.com/jobs/152636-staff-ai-engineer-multi-agent-frameworks",
+     "source": "Jobicy",
+     "sponsor": false
+    },
+    {
+     "title": "Carefull - Sr. AI Engineer",
+     "company": "Silver.dev",
+     "location": "Argentina",
+     "date": "2026-12-08",
+     "url": "https://jobicy.com/jobs/168105-carefull-sr-ai-engineer",
+     "source": "Jobicy",
+     "sponsor": false
+    },
+    {
+     "title": "AI Engineer \u2014 FFG AI Fellowship (Part-Time, Founding Cohort)",
+     "company": "Foundry for Good",
+     "location": "Philippines",
+     "date": "2026-12-08",
+     "url": "https://jobicy.com/jobs/168071-ai-engineer-ffg-ai-fellowship-part-time-founding-cohort",
+     "source": "Jobicy",
+     "sponsor": true
+    },
     {
      "title": "Staff AI Engineer - Grafana AI/ML | Sweden | Remote",
      "company": "Grafana Labs",
@@ -211,15 +256,6 @@
      "sponsor": false
     },
     {
-     "title": "Senior Staff Machine Learning Engineer - Content Platform",
-     "company": "Spotify",
-     "location": "USA",
-     "date": "2026-12-07",
-     "url": "https://jobicy.com/jobs/159258-senior-staff-machine-learning-engineer-content-platform",
-     "source": "Jobicy",
-     "sponsor": true
-    },
-    {
      "title": "Data Scientist, Equity Research",
      "company": "CFRA Research",
      "location": "Asia",
@@ -245,42 +281,6 @@
      "url": "https://remoteok.com/remote-jobs/remote-staff-ai-engineer-grafana-ai-ml-spain-remote-grafana-labs-1138638",
      "source": "RemoteOK",
      "sponsor": true
-    },
-    {
-     "title": "Staff AI Engineer - Grafana AI/ML | United Kingdom | Remote",
-     "company": "Grafana Labs",
-     "location": "UK Only",
-     "date": "2026-12-06T02:00:06+00:00",
-     "url": "https://remoteok.com/remote-jobs/remote-staff-ai-engineer-grafana-ai-ml-united-kingdom-remote-grafana-labs-1138637",
-     "source": "RemoteOK",
-     "sponsor": true
-    },
-    {
-     "title": "AI/ML Engineer",
-     "company": "Melotech",
-     "location": "Germany,  UK,  USA",
-     "date": "2026-12-06",
-     "url": "https://jobicy.com/jobs/167718-ai-ml-engineer",
-     "source": "Jobicy",
-     "sponsor": false
-    },
-    {
-     "title": "Staff Software Engineer, Machine Learning",
-     "company": "Ping Identity",
-     "location": "Anywhere in the World",
-     "date": "",
-     "url": "https://weworkremotely.com/remote-jobs/ping-identity-staff-software-engineer-machine-learning?utm_source=rss&amp;utm_medium=feed&amp;utm_campaign=remote-devops-sysadmin-jobs",
-     "source": "We Work Remotely",
-     "sponsor": true
-    },
-    {
-     "title": "Healthcare Data Scientist (Remote, International)",
-     "company": "John Snow Labs",
-     "location": "UK Only",
-     "date": "",
-     "url": "https://weworkremotely.com/remote-jobs/john-snow-labs-healthcare-data-scientist-remote-international?utm_source=rss&amp;utm_medium=feed&amp;utm_campaign=remote-devops-sysadmin-jobs",
-     "source": "We Work Remotely",
-     "sponsor": false
     }
    ]
   }
