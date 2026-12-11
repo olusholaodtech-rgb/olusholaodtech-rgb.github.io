@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-10T09:06:27Z",
- "updated_epoch": 1796893583,
+ "updated": "2026-12-11T09:03:11Z",
+ "updated_epoch": 1796979788,
  "compartments": [
   {
    "key": "data",
@@ -69,6 +69,24 @@
    "course": "cloud.html",
    "jobs": [
     {
+     "title": "Senior Platform Engineer, Quality Platform",
+     "company": "MaintainX",
+     "location": "Canada",
+     "date": "2026-12-11",
+     "url": "https://jobicy.com/jobs/160720-senior-platform-engineer-quality-platform",
+     "source": "Jobicy",
+     "sponsor": false
+    },
+    {
+     "title": "Senior Platform Engineer, Postgres Branching",
+     "company": "ClickHouse",
+     "location": "US Only",
+     "date": "2026-12-09T18:40:16+00:00",
+     "url": "https://remoteok.com/remote-jobs/remote-senior-platform-engineer-postgres-branching-clickhouse-1138822",
+     "source": "RemoteOK",
+     "sponsor": false
+    },
+    {
      "title": "Lead ML/AI Platform Engineer (EU, EMEA Remote)",
      "company": "SavvyMoney",
      "location": "EMEA,  Europe",
@@ -105,31 +123,13 @@
      "sponsor": true
     },
     {
-     "title": "QA Automation & DevOps Specialist",
-     "company": "Foundry for Good",
-     "location": "Philippines",
-     "date": "2026-12-08",
-     "url": "https://jobicy.com/jobs/168057-qa-automation-devops-specialist",
-     "source": "Jobicy",
-     "sponsor": true
-    },
-    {
-     "title": "Staff DevOps Engineer",
-     "company": "ProphetX",
-     "location": "US Only",
-     "date": "2026-12-06T14:20:09+00:00",
-     "url": "https://remoteok.com/remote-jobs/remote-staff-devops-engineer-prophetx-1138675",
-     "source": "RemoteOK",
-     "sponsor": false
-    },
-    {
-     "title": "Cloud Engineer",
-     "company": "Knack",
+     "title": "Senior Site Reliability Engineer",
+     "company": "Fastly",
      "location": "Anywhere in the World",
      "date": "",
-     "url": "https://weworkremotely.com/remote-jobs/knack-cloud-engineer-1?utm_source=rss&amp;utm_medium=feed&amp;utm_campaign=remote-devops-sysadmin-jobs",
+     "url": "https://weworkremotely.com/remote-jobs/fastly-senior-site-reliability-engineer?utm_source=rss&amp;utm_medium=feed&amp;utm_campaign=remote-devops-sysadmin-jobs",
      "source": "We Work Remotely",
-     "sponsor": false
+     "sponsor": true
     },
     {
      "title": "Cloud DevOps Engineer",
@@ -184,6 +184,15 @@
    "course": "ai-engineering.html",
    "jobs": [
     {
+     "title": "Machine Learning Engineer, Ops",
+     "company": "Cantina Labs",
+     "location": "Europe,  USA",
+     "date": "2026-12-11",
+     "url": "https://jobicy.com/jobs/160996-machine-learning-engineer-ops",
+     "source": "Jobicy",
+     "sponsor": false
+    },
+    {
      "title": "Sr. Staff Machine Learning Systems Engineer",
      "company": "hims &#038; hers",
      "location": "USA",
@@ -217,33 +226,6 @@
      "date": "2026-12-09",
      "url": "https://jobicy.com/jobs/152636-staff-ai-engineer-multi-agent-frameworks",
      "source": "Jobicy",
-     "sponsor": false
-    },
-    {
-     "title": "Carefull - Sr. AI Engineer",
-     "company": "Silver.dev",
-     "location": "Argentina",
-     "date": "2026-12-08",
-     "url": "https://jobicy.com/jobs/168105-carefull-sr-ai-engineer",
-     "source": "Jobicy",
-     "sponsor": false
-    },
-    {
-     "title": "AI Engineer \u2014 FFG AI Fellowship (Part-Time, Founding Cohort)",
-     "company": "Foundry for Good",
-     "location": "Philippines",
-     "date": "2026-12-08",
-     "url": "https://jobicy.com/jobs/168071-ai-engineer-ffg-ai-fellowship-part-time-founding-cohort",
-     "source": "Jobicy",
-     "sponsor": true
-    },
-    {
-     "title": "Data Scientist, Equity Research",
-     "company": "CFRA Research",
-     "location": "Asia",
-     "date": "2026-12-06T14:40:06+00:00",
-     "url": "https://remoteok.com/remote-jobs/remote-data-scientist-equity-research-cfra-research-1138676",
-     "source": "RemoteOK",
      "sponsor": false
     },
     {
