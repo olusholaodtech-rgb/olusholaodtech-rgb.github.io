@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-11T09:03:11Z",
- "updated_epoch": 1796979788,
+ "updated": "2026-12-12T09:03:01Z",
+ "updated_epoch": 1797066178,
  "compartments": [
   {
    "key": "data",
@@ -23,24 +23,6 @@
      "date": "2026-11-11",
      "url": "https://remotive.com/remote-jobs/data/senior-data-engineer-2091137",
      "source": "Remotive",
-     "sponsor": false
-    },
-    {
-     "title": "Data Engineer II, Credit Reporting",
-     "company": "Sezzle",
-     "location": "EMEA Only",
-     "date": "",
-     "url": "https://weworkremotely.com/remote-jobs/sezzle-data-engineer-ii-credit-reporting?utm_source=rss&amp;utm_medium=feed&amp;utm_campaign=remote-full-stack-programming-jobs",
-     "source": "We Work Remotely",
-     "sponsor": false
-    },
-    {
-     "title": "Senior Data Engineer, Credit Reporting",
-     "company": "Sezzle",
-     "location": "EMEA Only",
-     "date": "",
-     "url": "https://weworkremotely.com/remote-jobs/sezzle-senior-data-engineer-credit-reporting?utm_source=rss&amp;utm_medium=feed&amp;utm_campaign=remote-full-stack-programming-jobs",
-     "source": "We Work Remotely",
      "sponsor": false
     },
     {
@@ -84,15 +66,6 @@
      "date": "2026-12-09T18:40:16+00:00",
      "url": "https://remoteok.com/remote-jobs/remote-senior-platform-engineer-postgres-branching-clickhouse-1138822",
      "source": "RemoteOK",
-     "sponsor": false
-    },
-    {
-     "title": "Lead ML/AI Platform Engineer (EU, EMEA Remote)",
-     "company": "SavvyMoney",
-     "location": "EMEA,  Europe",
-     "date": "2026-12-09",
-     "url": "https://jobicy.com/jobs/168136-lead-ml-ai-platform-engineer-eu-emea-remote",
-     "source": "Jobicy",
      "sponsor": false
     },
     {
@@ -175,6 +148,15 @@
      "url": "https://weworkremotely.com/remote-jobs/dropbox-senior-corporate-enterprise-platform-engineer-windows?utm_source=rss&amp;utm_medium=feed&amp;utm_campaign=remote-devops-sysadmin-jobs",
      "source": "We Work Remotely",
      "sponsor": true
+    },
+    {
+     "title": "Senior Site Reliability Engineer",
+     "company": "Sezzle",
+     "location": "Anywhere in the World",
+     "date": "",
+     "url": "https://weworkremotely.com/remote-jobs/sezzle-senior-site-reliability-engineer-1?utm_source=rss&amp;utm_medium=feed&amp;utm_campaign=remote-devops-sysadmin-jobs",
+     "source": "We Work Remotely",
+     "sponsor": false
     }
    ]
   },
@@ -183,6 +165,24 @@
    "title": "AI Engineering",
    "course": "ai-engineering.html",
    "jobs": [
+    {
+     "title": "Full Stack AI Engineer",
+     "company": "3Y Health",
+     "location": "Argentina",
+     "date": "2026-12-12",
+     "url": "https://jobicy.com/jobs/161438-full-stack-ai-engineer",
+     "source": "Jobicy",
+     "sponsor": false
+    },
+    {
+     "title": "AI Engineer - Remote Europe",
+     "company": "Reedsy",
+     "location": "France,  Netherlands,  Poland,  Portugal,  Spain,  UK",
+     "date": "2026-12-12",
+     "url": "https://jobicy.com/jobs/161268-ai-engineer-remote-europe",
+     "source": "Jobicy",
+     "sponsor": true
+    },
     {
      "title": "Machine Learning Engineer, Ops",
      "company": "Cantina Labs",
@@ -202,30 +202,12 @@
      "sponsor": false
     },
     {
-     "title": "Senior AI Engineer, Voice Platform",
-     "company": "ClickUp",
-     "location": "USA",
-     "date": "2026-12-09",
-     "url": "https://jobicy.com/jobs/152648-senior-ai-engineer-voice-platform",
-     "source": "Jobicy",
-     "sponsor": false
-    },
-    {
-     "title": "Senior AI Engineer - Multi-Agent Frameworks",
-     "company": "ClickUp",
-     "location": "USA",
-     "date": "2026-12-09",
-     "url": "https://jobicy.com/jobs/152627-senior-ai-engineer-multi-agent-frameworks",
-     "source": "Jobicy",
-     "sponsor": false
-    },
-    {
-     "title": "Staff AI Engineer - Multi-Agent Frameworks",
-     "company": "ClickUp",
-     "location": "USA",
-     "date": "2026-12-09",
-     "url": "https://jobicy.com/jobs/152636-staff-ai-engineer-multi-agent-frameworks",
-     "source": "Jobicy",
+     "title": "AI/ML Engineer - Production AI & LLM Systems (India)",
+     "company": "Volga Partners",
+     "location": "Asia Only",
+     "date": "",
+     "url": "https://weworkremotely.com/remote-jobs/volga-partners-ai-ml-engineer-production-ai-llm-systems-india?utm_source=rss&amp;utm_medium=feed&amp;utm_campaign=remote-full-stack-programming-jobs",
+     "source": "We Work Remotely",
      "sponsor": false
     },
     {
