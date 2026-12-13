@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-12T09:03:01Z",
- "updated_epoch": 1797066178,
+ "updated": "2026-12-13T09:02:26Z",
+ "updated_epoch": 1797152545,
  "compartments": [
   {
    "key": "data",
@@ -51,11 +51,11 @@
    "course": "cloud.html",
    "jobs": [
     {
-     "title": "Senior Platform Engineer, Quality Platform",
-     "company": "MaintainX",
-     "location": "Canada",
-     "date": "2026-12-11",
-     "url": "https://jobicy.com/jobs/160720-senior-platform-engineer-quality-platform",
+     "title": "Senior Platform Engineer",
+     "company": "Caylent",
+     "location": "Mexico",
+     "date": "2026-12-13",
+     "url": "https://jobicy.com/jobs/161624-senior-platform-engineer-8",
      "source": "Jobicy",
      "sponsor": false
     },
@@ -67,33 +67,6 @@
      "url": "https://remoteok.com/remote-jobs/remote-senior-platform-engineer-postgres-branching-clickhouse-1138822",
      "source": "RemoteOK",
      "sponsor": false
-    },
-    {
-     "title": "DevOps Engineer - Voice",
-     "company": "Intermedia",
-     "location": "UK Only",
-     "date": "2026-12-08T08:20:09+00:00",
-     "url": "https://remoteok.com/remote-jobs/remote-devops-engineer-voice-intermedia-1138759",
-     "source": "RemoteOK",
-     "sponsor": true
-    },
-    {
-     "title": "Team Lead, DevOps Engineer (Unite Services)",
-     "company": "Intermedia",
-     "location": "Europe",
-     "date": "2026-12-08T08:00:10+00:00",
-     "url": "https://remoteok.com/remote-jobs/remote-team-lead-devops-engineer-unite-services-intermedia-1138758",
-     "source": "RemoteOK",
-     "sponsor": true
-    },
-    {
-     "title": "DevOps Engineer (Deployment)",
-     "company": "Intermedia",
-     "location": "Europe",
-     "date": "2026-12-08T07:40:09+00:00",
-     "url": "https://remoteok.com/remote-jobs/remote-devops-engineer-deployment-intermedia-1138756",
-     "source": "RemoteOK",
-     "sponsor": true
     },
     {
      "title": "Senior Site Reliability Engineer",
@@ -157,6 +130,33 @@
      "url": "https://weworkremotely.com/remote-jobs/sezzle-senior-site-reliability-engineer-1?utm_source=rss&amp;utm_medium=feed&amp;utm_campaign=remote-devops-sysadmin-jobs",
      "source": "We Work Remotely",
      "sponsor": false
+    },
+    {
+     "title": "Senior Site Reliability Engineer",
+     "company": "Sezzle",
+     "location": "Anywhere in the World",
+     "date": "",
+     "url": "https://weworkremotely.com/remote-jobs/sezzle-senior-site-reliability-engineer?utm_source=rss&amp;utm_medium=feed&amp;utm_campaign=remote-devops-sysadmin-jobs",
+     "source": "We Work Remotely",
+     "sponsor": false
+    },
+    {
+     "title": "Senior Client Platform Engineer, Endpoint Platform & Automation",
+     "company": "Dropbox",
+     "location": "Anywhere in the World",
+     "date": "",
+     "url": "https://weworkremotely.com/remote-jobs/dropbox-senior-client-platform-engineer-endpoint-platform-automation?utm_source=rss&amp;utm_medium=feed&amp;utm_campaign=remote-devops-sysadmin-jobs",
+     "source": "We Work Remotely",
+     "sponsor": true
+    },
+    {
+     "title": "Principal Site Reliability Engineer",
+     "company": "Zscaler",
+     "location": "Anywhere in the World",
+     "date": "",
+     "url": "https://weworkremotely.com/remote-jobs/zscaler-principal-site-reliability-engineer?utm_source=rss&amp;utm_medium=feed&amp;utm_campaign=remote-devops-sysadmin-jobs",
+     "source": "We Work Remotely",
+     "sponsor": true
     }
    ]
   },
@@ -165,6 +165,24 @@
    "title": "AI Engineering",
    "course": "ai-engineering.html",
    "jobs": [
+    {
+     "title": "Lead AI Engineer",
+     "company": "Fever",
+     "location": "Spain",
+     "date": "2026-12-13",
+     "url": "https://jobicy.com/jobs/161586-lead-ai-engineer-2",
+     "source": "Jobicy",
+     "sponsor": false
+    },
+    {
+     "title": "ML / AI Engineer",
+     "company": "Lingaro",
+     "location": "Poland",
+     "date": "2026-12-12",
+     "url": "https://jobicy.com/jobs/168612-ml-ai-engineer",
+     "source": "Jobicy",
+     "sponsor": true
+    },
     {
      "title": "Full Stack AI Engineer",
      "company": "3Y Health",
@@ -189,15 +207,6 @@
      "location": "Europe,  USA",
      "date": "2026-12-11",
      "url": "https://jobicy.com/jobs/160996-machine-learning-engineer-ops",
-     "source": "Jobicy",
-     "sponsor": false
-    },
-    {
-     "title": "Sr. Staff Machine Learning Systems Engineer",
-     "company": "hims &#038; hers",
-     "location": "USA",
-     "date": "2026-12-10",
-     "url": "https://jobicy.com/jobs/154909-sr-staff-machine-learning-systems-engineer",
      "source": "Jobicy",
      "sponsor": false
     },
