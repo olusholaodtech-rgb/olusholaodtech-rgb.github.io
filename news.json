@@ -1,7 +1,199 @@
 {
- "updated": "2026-12-07",
- "stamp": "Monday 7 December 2026 · updated through the day",
+ "updated": "2026-12-13",
+ "stamp": "Sunday 13 December 2026 · updated through the day",
  "items": [
+  {
+   "h": "A Neuralink participant fed himself at Thanksgiving",
+   "s": "Billy, a trial participant who has lived with tetraplegia for nine years, fed himself at Thanksgiving by controlling a robotic arm with his mind, his first time in nine years. The FDA cleared the first investigation of unsupervised home use of a brain-controlled arm in Neuralink's CONVOY study. Decoder changes widened the arm's controllable speed range from 20x to 67x, peak reach speed up from about 20 cm/s to about 2 m/s, and eating-cycle times fell by over 40%.",
+   "src": "chipdispatch.com",
+   "cat": "Health AI",
+   "d": "Sun 13 Dec 2026",
+   "u": "https://chipdispatch.com/articles/fda-clears-neuralink-brain-implant-to-drive-robot-arms-unsupervised"
+  },
+  {
+   "h": "OpenAI missed most of its November revenue targets",
+   "s": "The Wall Street Journal saw the November numbers: the business product ran 42% behind OpenAI's internal fourth-quarter goal, advertising fell about 20% short, and total revenue grew just 3% from October to November. The weak start of GPT-6.2 Astra did much of the damage, spending through it dropped 95% versus the previous model in its first two weeks.",
+   "src": "techcrunch.com",
+   "cat": "Money",
+   "d": "Sun 13 Dec 2026",
+   "u": "https://techcrunch.com/2026/12/12/openai-reportedly-sees-major-revenue-slowdown/"
+  },
+  {
+   "h": "Anthropic joins the Nasdaq 100 on 21 December",
+   "s": "Nasdaq confirmed after Friday's close that Anthropic enters the index before the market opens on Monday 21 December, part of the annual reconstitution. It is the first pure-play AI company on the Nasdaq 100, and CoreWeave, which joined only in June, is the one coming out. Anyone holding an index fund tracking it will own a slice of Anthropic whether they chose to or not.",
+   "src": "startupfortune.com",
+   "cat": "Money",
+   "d": "Sun 13 Dec 2026",
+   "u": "https://startupfortune.com/anthropic-joins-the-nasdaq-100-on-december-21-as-coreweave-is-dropped/"
+  },
+  {
+   "h": "Anthropic is building robots in-house, a deleted job ad suggests",
+   "s": "Anthropic pulled a $400,000-a-year robotics security researcher listing after Business Insider asked about it. The ad referenced protecting the company's own hardware and 'our in-house robot builds', and its November IPO filing names extending frontier AI into robotics and physical work as a growth strategy. OpenAI folded its robotics team into core research last month, so both frontier labs are now pointed at hardware.",
+   "src": "chipdispatch.com",
+   "cat": "Money",
+   "d": "Sun 13 Dec 2026",
+   "u": "https://chipdispatch.com/articles/anthropic-yanks-400-000-robotics-job-ad-that-spilled-its-robot-plans"
+  },
+  {
+   "h": "The humanoid robot startup backed by Eric Trump is imploding",
+   "s": "Foundation Future Industries' CEO Sankaet Pathak fired co-founder Mike LeBlanc on 25 November, after LeBlanc pressed him to repay a $4.6 million loan the startup had made to Pathak, reportedly used for a house. LeBlanc has now sued in Los Angeles, calling Pathak a serial fraudster, and the company had also missed payroll. A cautionary tale for every startup story we cover.",
+   "src": "stockanalysis.com",
+   "cat": "Money",
+   "d": "Sun 13 Dec 2026",
+   "u": "https://stockanalysis.com/news/foundation-ceo-fires-cofounder-leblanc-loan-dispute/"
+  },
+  {
+   "h": "Apple's home robot now has a target year: 2027",
+   "s": "Mark Gurman reports Apple is pushing to ship a robotic HomeView in 2027: a 9-inch screen on an arm that rotates 360 degrees, floats to face you as you move around a room, and can even join conversations. Software progress has beaten earlier expectations, a first look could come at WWDC in June, and the price could reach around $1,000.",
+   "src": "macworld.com",
+   "cat": "Robotics",
+   "d": "Sun 13 Dec 2026",
+   "u": "https://www.macworld.com/article/3309107/apple-reportedly-rushing-to-ship-its-homeview-robot-in-2027.html"
+  },
+  {
+   "h": "Humanoid robots traded punches at a SpaceX party",
+   "s": "Two Chinese-made EngineAI T800 humanoids, driven by human operators, fought in a glass cage at SpaceX's Starbase holiday party, in front of about 7,000 employees. The bouts came from REK, a robot combat league that has run T800 fights since September. The robots sell from about $25,000, which puts them within reach of serious student teams.",
+   "src": "interestingengineering.com",
+   "cat": "Robotics",
+   "d": "Sun 13 Dec 2026",
+   "u": "https://interestingengineering.com/ai-robotics/chinese-humanoid-robots-fight-at-starbase"
+  },
+  {
+   "h": "Drone delivery goes to seven more US cities in 2027",
+   "s": "Wing, Alphabet's drone arm, and DoorDash are expanding from three cities to 50 communities across 10 US metros in 2027, adding Houston, Cincinnati, Detroit, Kansas City, Orlando, Phoenix and Philadelphia. Average flight times run under four minutes, and weekly drone deliveries on DoorDash more than doubled this year.",
+   "src": "theverge.com",
+   "cat": "Robotics",
+   "d": "Sun 13 Dec 2026",
+   "u": "https://www.theverge.com/tech/1051170/wing-doordash-drone-delivery-expansion-2027-cities"
+  },
+  {
+   "h": "OpenAI ships GPT-6.3 Astra, its new flagship model",
+   "s": "Rolling out in ChatGPT and Codex for paid users, with 3x the usage of 6.2 on the same plan and API prices unchanged. Sam Altman admitted 6.2 fell flat, so this is the fix.",
+   "src": "macrumors.com",
+   "cat": "AI",
+   "d": "Sat 12 Dec 2026",
+   "u": "https://www.macrumors.com/2026/12/11/openai-gpt-6-3-astra/"
+  },
+  {
+   "h": "Claude Duet is out of its waitlist, but not for the UK yet",
+   "s": "Open in 150+ countries, running on Opus 5.5, but the UK, EEA and Switzerland are still excluded with no date given.",
+   "src": "claude.com",
+   "cat": "AI",
+   "d": "Sat 12 Dec 2026",
+   "u": "https://claude.com/changelog/claude-duet-out-of-research-preview"
+  },
+  {
+   "h": "Google's new transcription models handle 8 hours of audio and noisy phone lines",
+   "s": "Gemini Transcribe 1 and Transcribe Live 1, in 93 languages, up to 1,000 custom vocabulary terms. YouTube auto-captions are the first consumer rollout.",
+   "src": "blog.google",
+   "cat": "AI",
+   "d": "Sat 12 Dec 2026",
+   "u": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-transcribe-1/"
+  },
+  {
+   "h": "Gemini in Chrome now applies your saved skills without being asked",
+   "s": "Three updates landed 10 Dec: Gemini picks the right saved skill for the page you're on and applies it automatically, you can build a new skill just by chatting with it, and you can attach reference files like a style guide for it to draw on.",
+   "src": "blog.google",
+   "cat": "AI",
+   "d": "Sat 12 Dec 2026",
+   "u": "https://blog.google/products-and-platforms/products/chrome/gemini-chrome-skills-update/"
+  },
+  {
+   "h": "Mozilla set an AI on Firefox and found 146 bugs",
+   "s": "17 high-severity in three weeks of GPT-6 Cyber agents. Figures are OpenAI's own customer story, worth the caveat.",
+   "src": "openai.com",
+   "cat": "Security",
+   "d": "Sat 12 Dec 2026",
+   "u": "https://openai.com/business/customer-stories/mozilla-firefox-security/"
+  },
+  {
+   "h": "A 14-year Google engineer quits over the AI weapons pledge",
+   "s": "Jeff Klingner says Google broke its 2018 pledge not to build AI for autonomous weapons.",
+   "src": "techcrunch.com",
+   "cat": "Policy",
+   "d": "Sat 12 Dec 2026",
+   "u": "https://techcrunch.com/2026/12/10/google-engineer-resigns-over-reckless-pace-of-ai-development/"
+  },
+  {
+   "h": "AlphaFold Kinome maps the cell's wiring diagram",
+   "s": "Predicts which kinases switch proteins on and off; 150 million predictions free for non-commercial research.",
+   "src": "deepmind.google",
+   "cat": "Science",
+   "d": "Sat 12 Dec 2026",
+   "u": "https://deepmind.google/blog/alphafold-kinome-mapping-the-internal-wiring-of-the-cell/"
+  },
+  {
+   "h": "Zyphra open-sources a diffusion model that decodes up to 2.1x faster",
+   "s": "ZAYA1.5-8B-Diffusion under Apache 2.0, 61.1% on SWE-bench Verified, speed figures their own and unverified.",
+   "src": "glonce.com",
+   "cat": "AI",
+   "d": "Sat 12 Dec 2026",
+   "u": "https://glonce.com/zyphra-releases-zaya1-5-8b-diffusion-an-open/"
+  },
+  {
+   "h": "The UK publishes the first draft rules of the road for frontier AI",
+   "s": "The AI Security Institute published the first versions of three voluntary technical best practices for frontier AI: monitoring of high-risk internal deployments, transparency on AI R&D automation, and risk documentation for high-stakes work. They are drafts, not binding rules, built with input from Anthropic, Google DeepMind, Meta, OpenAI, METR and Guidelight, and published ahead of next week's G20 Summit in Miami.",
+   "src": "gov.uk",
+   "cat": "Policy",
+   "d": "Fri 11 Dec 2026",
+   "u": "https://www.gov.uk/government/news/uk-drives-global-conversation-on-ai-safety-as-aisi-sets-out-best-practice"
+  },
+  {
+   "h": "Getty Images loses its UK appeal against Stability AI",
+   "s": "London's Court of Appeal unanimously upheld the November 2025 ruling that largely rejected Getty's copyright case. The UK's import and distribution rules for secondary infringement apply only to tangible objects like books or CDs, and model weights, which don't store copies of the training images, are not an infringing copy. Getty kept one narrow win on its watermarks appearing in some outputs.",
+   "src": "reuters.com",
+   "cat": "Law",
+   "d": "Fri 11 Dec 2026",
+   "u": "https://www.reuters.com/world/getty-images-loses-appeal-uk-lawsuit-over-ai-image-generator-2026-12-10/"
+  },
+  {
+   "h": "OpenAI publishes how much water and power one ChatGPT query uses",
+   "s": "Its first study built from real requests and the data centres that handled them: a median of 0.33 watt-hours per query, about 15 seconds of TV, and 0.002 millilitres of onsite water, a sesame seed's worth. The average is much higher, 2.9 watt-hours, because a small share of long jobs use far more than a typical query.",
+   "src": "openai.com",
+   "cat": "Research",
+   "d": "Fri 11 Dec 2026",
+   "u": "https://openai.com/index/how-much-water-and-electricity-does-ai-use/"
+  },
+  {
+   "h": "Anthropic raises its own risk rating: automated AI research now 'uncertain'",
+   "s": "Two updates to its August Risk Report: misalignment risk stays low but has increased, and risk from automating AI research moved from low to uncertain, blamed on its newest internal model being harder to evaluate and weak industry-wide security for model weights. It has delayed pretraining of its next frontier model until January.",
+   "src": "anthropic.com",
+   "cat": "Policy",
+   "d": "Fri 11 Dec 2026",
+   "u": "https://www.anthropic.com/news/risk-report-updates"
+  },
+  {
+   "h": "Google ships Nano Banana 3, its new image model, into Gemini",
+   "s": "Live in the Gemini app, AI Studio and the Gemini API plus Google Flow, Adobe and Figma. It isolates objects onto editable layers, produces transparent backgrounds, keeps characters consistent across edits and upscales to 8K, with watermarks and C2PA credentials attached.",
+   "src": "deepmind.google",
+   "cat": "AI",
+   "d": "Fri 11 Dec 2026",
+   "u": "https://deepmind.google/models/nano-banana/nano-banana-3/"
+  },
+  {
+   "h": "Amazon is testing a stair-climbing delivery robot in Texas",
+   "s": "Small-scale tests in Austin: a boxy cargo body on four jointed legs ending in wheels, from Swiss startup Rivr, which Amazon bought in March. It carries parcels from the van to the door, then climbs back in up the van's rear stairs, with a human Safety Ambassador alongside for now.",
+   "src": "theguardian.com",
+   "cat": "Robotics",
+   "d": "Fri 11 Dec 2026",
+   "u": "https://www.theguardian.com/technology/2026/dec/09/amazon-trials-step-climbing-robot-delivery-dog-in-texas"
+  },
+  {
+   "h": "Today OpenAI turns off GPT-5 and o3 in its API",
+   "s": "The date circled for six months lands today: gpt-5, its mini and nano, gpt-5-pro, o3 and o3-pro all stop working in the API. The replacements are named: gpt-6.2-sol, gpt-6.1-terra and gpt-6-luna. Scope note: this is the API, not ChatGPT, which keeps working.",
+   "src": "developers.openai.com",
+   "cat": "AI",
+   "d": "Fri 11 Dec 2026",
+   "u": "https://developers.openai.com/api/docs/deprecations"
+  },
+  {
+   "h": "Subtle's Voicebuds, earbuds for whisper-quiet voice computing, ship for the holidays",
+   "s": "$199, picking up your whisper in noisy places and claiming up to 5x transcription accuracy against AirPods Pro 3. A year of membership is included, then $17 a month for Subtle Pro. US-only and iOS and macOS for now, and the Christmas delivery cutoff is around tomorrow.",
+   "src": "subtle.co",
+   "cat": "Gadgets",
+   "d": "Fri 11 Dec 2026",
+   "u": "https://subtle.co/voicebuds"
+  },
   {
    "h": "US tightens the rules on Nvidia chips reaching China",
    "s": "New US Commerce rules that curb Chinese firms remotely tapping advanced Nvidia compute took effect 19 November, and the pressure keeps building: Jensen Huang spent 1 December in closed-door Hill interviews about whether Nvidia broke export rules, while White House economics chief Kevin Hassett says controls will be 'tightened up' if the newest chips are confirmed in Chinese hands. The Economist calls the new controls a hard hit for China's AI industry.",
@@ -2135,6 +2327,42 @@
   }
  ],
  "tools": [
+  {
+   "n": "DeepWiki, a wiki for any GitHub repo",
+   "tag": "Coding",
+   "u": "https://deepwiki.com/",
+   "w": "Swap github.com for deepwiki.com in any public repo link and you get a wiki of the codebase with architecture diagrams and a chat that answers questions about it. Free, with a free MCP server so your assistant can read it too."
+  },
+  {
+   "n": "Nano Banana 3 in Google AI Studio",
+   "tag": "Design",
+   "u": "https://aistudio.google.com/",
+   "w": "The new image model is live to try free: layer-based editing, transparent backgrounds, consistent characters and 8K upscaling. Handy for coursework assets and social cards."
+  },
+  {
+   "n": "Qwen-SVG (Alibaba, free)",
+   "tag": "Coding",
+   "u": "https://github.com/QwenLM/Qwen-SVG/tree/main",
+   "w": "Generates whole scenes as SVG code: one plain-text file carries visuals, animation, subtitles and audio. Early days, the repo is mostly READMEs so far."
+  },
+  {
+   "n": "Wonderslide (free tier)",
+   "tag": "Design",
+   "u": "https://wonderslide.com/",
+   "w": "Upload a PowerPoint and it redesigns it, keeping your text, numbers and slide order. Free to try, paid from $12.99/month."
+  },
+  {
+   "n": "extract-taste (free, open source)",
+   "tag": "Design",
+   "u": "https://github.com/ibelick/skills/blob/main/skills/extract-taste/SKILL.md",
+   "w": "An agent skill that turns any visual reference, a site, an image or a video, into a live canvas of its design language: palette, fonts, type scale, signature moment and key elements, measured in real code rather than guessed in prose. Install with npx skills add ibelick/skills --skill extract-taste."
+  },
+  {
+   "n": "How to become a robotics engineer in 6 months",
+   "tag": "Learning",
+   "u": "https://movez.substack.com/p/how-to-become-a-robotics-engineer",
+   "w": "A full roadmap published this week: 11 free university courses, 20-plus robotics repos, a month-by-month plan from circuits to robot learning ending in a portfolio, on 10 to 15 hours a week."
+  },
   {
    "n": "NVIDIA Kumo (tabular predictions)",
    "tag": "Data",
