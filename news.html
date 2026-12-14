@@ -114,7 +114,14 @@ footer nav a{color:#c3dcec;font-size:13.5px;font-weight:700}
 footer nav a:hover{color:var(--cyan2)}
 footer .c{color:var(--faint);font-size:13px}
 .backbtn{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border:1px solid rgba(124,220,245,.25);border-radius:8px;color:var(--cyan2);font-size:16px;text-decoration:none;flex:none}.backbtn:hover{background:rgba(124,220,245,.08)}.burger{display:none;cursor:pointer;padding:8px 6px;border:1px solid rgba(124,220,245,.25);border-radius:8px;flex:none}.burger span{display:block;width:20px;height:2px;background:var(--cyan2);margin:3px 0;border-radius:2px}#nv{display:none}@media(max-width:560px){.topnav .in{flex-wrap:wrap}.burger{display:block}.topnav nav{display:none;flex-direction:column;align-items:stretch;width:100%;margin-top:12px;padding:6px;background:var(--panel);border:1px solid var(--line);border-radius:10px}.topnav nav a{display:block;margin:0;padding:10px 12px;border-radius:8px;font-size:15px}}#nv:checked ~ nav{display:flex}</style>
-<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon.ico" sizes="32x32"><link rel="apple-touch-icon" href="/apple-touch-icon.png"></head>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon.ico" sizes="32x32"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><style data-ph-nav>/* phone header (14 Dec 2026): nav wraps instead of clipping on narrow screens */
+@media(max-width:560px){
+.topnav .in{flex-wrap:wrap;padding:14px 16px;row-gap:8px}
+.topnav nav{width:100%;display:flex;flex-wrap:wrap}
+.topnav nav a{margin-left:0;margin-right:18px;font-size:13px;line-height:2.1}
+}
+</style>
+</head>
 <body>
 <div class='topnav'><div class='in'><a class='backbtn' href='#' aria-label='Go back' onclick='if(document.referrer&&document.referrer.indexOf("techclout")>-1){history.back()}else{location.href="index.html"};return false'>&larr;</a><a class='brand' href='/index.html'><img class='brandlogo' src='/img/logo_dark_header.png' alt='TechClout' style='height:min(30px,6vw);width:auto;display:block'></a><input type='checkbox' id='nv'><label class='burger' for='nv' aria-label='Open menu'><span></span><span></span><span></span><span></span></label><nav><a href='courses.html'>Courses</a><a href='jobs.html'>Jobs</a><a href='community.html'>Community</a><a href='pathway.html'>Pathway</a><a href='news.html' class='here'>News</a><a href='repos.html'>Repos</a></nav><span class='authin'><a class='signin' href='login.html'>Sign in</a><a class='reg' href='register.html'>Register</a></span></div></div>
 

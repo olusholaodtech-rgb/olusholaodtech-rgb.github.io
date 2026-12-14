@@ -50,6 +50,13 @@ footer a:hover{color:var(--cyan2)}
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon.ico" sizes="32x32">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<style data-ph-nav>/* phone header (14 Dec 2026): nav wraps instead of clipping on narrow screens */
+@media(max-width:560px){
+.topnav .in{flex-wrap:wrap;padding:14px 16px;row-gap:8px}
+.topnav nav{width:100%;display:flex;flex-wrap:wrap}
+.topnav nav a{margin-left:0;margin-right:18px;font-size:13px;line-height:2.1}
+}
+</style>
 </head>
 <body>
 <div class='topnav'><div class='in'><a class='brand' href='/index.html'><img class='brandlogo' src='/img/logo_dark_header.png' alt='TechClout' style='height:min(30px,6vw);width:auto;display:block'></a><nav><a href='courses.html'>Courses</a><a href='jobs.html'>Jobs</a><a href='community.html'>Community</a><a href='pathway.html'>Pathway</a></nav></div></div>

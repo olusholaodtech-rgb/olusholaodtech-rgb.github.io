@@ -66,7 +66,14 @@ footer a:hover{color:var(--cyan2)}
 .jgroup b{color:var(--cyan)}
 .jgroup span{color:#6b7f92;font-weight:400}
 </style>
-<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon.ico" sizes="32x32"><link rel="apple-touch-icon" href="/apple-touch-icon.png"></head>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon.ico" sizes="32x32"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><style data-ph-nav>/* phone header (14 Dec 2026): nav wraps instead of clipping on narrow screens */
+@media(max-width:560px){
+.topnav .in{flex-wrap:wrap;padding:14px 16px;row-gap:8px}
+.topnav nav{width:100%;display:flex;flex-wrap:wrap}
+.topnav nav a{margin-left:0;margin-right:18px;font-size:13px;line-height:2.1}
+}
+</style>
+</head>
 <body>
 <style>
 :root{--bg:#0a1626;--panel:#0f2033;--ink:#f4fbff;--muted:#9dbdd4;--faint:#6d93ab;--cyan:#2cc3ea;--cyan2:#7fdcf5;--line:rgba(124,220,245,.16);--on:#0b1b31}
