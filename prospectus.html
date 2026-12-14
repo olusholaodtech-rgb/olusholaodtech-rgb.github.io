@@ -76,7 +76,7 @@ footer a:hover{color:var(--cyan2)}
 @media(max-width:560px){.authin{margin-left:10px;gap:10px}.authin .signin{display:none}.authin .reg{padding:8px 14px;font-size:12px}}
 </style><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon.ico" sizes="32x32"><link rel="apple-touch-icon" href="/apple-touch-icon.png"></head>
 <body>
-<div class='topnav'><div class='in'><a class='backbtn' href='#' aria-label='Go back' onclick='if(document.referrer&&document.referrer.indexOf("techclout")>-1){history.back()}else{location.href="index.html"};return false'>&larr;</a><a class='brand' href='/index.html'><img class='brandlogo' src='/img/logo_dark_header.png' alt='TechClout' style='height:min(30px,6vw);width:auto;display:block'></a><input type='checkbox' id='nv'><label class='burger' for='nv' aria-label='Open menu'><span></span><span></span><span></span><span></span></label><nav><a href='courses.html'>Courses</a><a href='jobs.html'>Jobs</a><a href='library.html'>Library</a><a href='community.html'>Community</a><a href='pathway.html'>Pathway</a><a href='news.html'>News</a><a href='repos.html'>Repos</a></nav><span class='authin'><a class='signin' href='login.html'>Sign in</a><a class='reg' href='register.html'>Register</a></span></div></div>
+<div class='topnav'><div class='in'><a class='backbtn' href='#' aria-label='Go back' onclick='if(document.referrer&&document.referrer.indexOf("techclout")>-1){history.back()}else{location.href="index.html"};return false'>&larr;</a><a class='brand' href='/index.html'><img class='brandlogo' src='/img/logo_dark_header.png' alt='TechClout' style='height:min(30px,6vw);width:auto;display:block'></a><input type='checkbox' id='nv'><label class='burger' for='nv' aria-label='Open menu'><span></span><span></span><span></span><span></span></label><nav><a href='courses.html'>Courses</a><a href='jobs.html'>Jobs</a><a href='community.html'>Community</a><a href='pathway.html'>Pathway</a><a href='news.html'>News</a><a href='repos.html'>Repos</a></nav><span class='authin'><a class='signin' href='login.html'>Sign in</a><a class='reg' href='register.html'>Register</a></span></div></div>
 
 
 <div class='wrap'><div class='hero' style='padding-bottom:44px'>
@@ -126,7 +126,7 @@ footer a:hover{color:var(--cyan2)}
 </div>
 </div>
 
-<footer><div><a href='courses.html'>Courses</a><a href='jobs.html'>Jobs</a><a href='library.html'>Library</a><a href='community.html'>Community</a><a href='pathway.html'>Pathway</a><a href='news.html'>News</a><a href='repos.html'>Repos</a></div><div style='margin-top:10px'>&copy; 2026 TechClout &middot; Birmingham, United Kingdom</div></footer>
+<footer><div><a href='courses.html'>Courses</a><a href='jobs.html'>Jobs</a><a href='community.html'>Community</a><a href='pathway.html'>Pathway</a><a href='news.html'>News</a><a href='repos.html'>Repos</a></div><div style='margin-top:10px'>&copy; 2026 TechClout &middot; Birmingham, United Kingdom</div></footer>
 <script>
 /* tutor dashboard door (3 Nov 2026) */
 (function(){var n=document.querySelector('.topnav nav');if(!n)return;fetch('/api/me',{cache:'no-store'}).then(function(r){return r.json()}).then(function(m){if(m&&m.ok&&m.is_admin&&!n.querySelector('.dashlink')){var a=document.createElement('a');a.href='/admin';a.className='dashlink';a.textContent='Dashboard';n.appendChild(a)}}).catch(function(){})})();
