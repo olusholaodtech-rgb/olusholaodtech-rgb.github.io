@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-13T09:02:26Z",
- "updated_epoch": 1797152545,
+ "updated": "2026-12-14T09:03:02Z",
+ "updated_epoch": 1797238981,
  "compartments": [
   {
    "key": "data",
@@ -14,15 +14,6 @@
      "date": "2026-12-09T04:20:19+00:00",
      "url": "https://remoteok.com/remote-jobs/remote-solution-data-architect-veriforce-1138801",
      "source": "RemoteOK",
-     "sponsor": false
-    },
-    {
-     "title": "Senior Data Engineer",
-     "company": "Lemon.io",
-     "location": "LATAM, Europe, USA, Canada, APAC",
-     "date": "2026-11-11",
-     "url": "https://remotive.com/remote-jobs/data/senior-data-engineer-2091137",
-     "source": "Remotive",
      "sponsor": false
     },
     {
@@ -51,6 +42,15 @@
    "course": "cloud.html",
    "jobs": [
     {
+     "title": "Documentation Platform Engineer",
+     "company": "Tailscale",
+     "location": "USA",
+     "date": "2026-12-13",
+     "url": "https://jobicy.com/jobs/168800-documentation-platform-engineer",
+     "source": "Jobicy",
+     "sponsor": false
+    },
+    {
      "title": "Senior Platform Engineer",
      "company": "Caylent",
      "location": "Mexico",
@@ -67,6 +67,24 @@
      "url": "https://remoteok.com/remote-jobs/remote-senior-platform-engineer-postgres-branching-clickhouse-1138822",
      "source": "RemoteOK",
      "sponsor": false
+    },
+    {
+     "title": "Principal Software Engineer, DevOps",
+     "company": "Legion",
+     "location": "Anywhere in the World",
+     "date": "",
+     "url": "https://weworkremotely.com/remote-jobs/legion-principal-software-engineer-devops?utm_source=rss&amp;utm_medium=feed&amp;utm_campaign=remote-full-stack-programming-jobs",
+     "source": "We Work Remotely",
+     "sponsor": true
+    },
+    {
+     "title": "Senior Atlassian Cloud Engineer, Confluence & AI Enablement",
+     "company": "Dropbox",
+     "location": "Anywhere in the World",
+     "date": "",
+     "url": "https://weworkremotely.com/remote-jobs/dropbox-senior-atlassian-cloud-engineer-confluence-ai-enablement?utm_source=rss&amp;utm_medium=feed&amp;utm_campaign=remote-devops-sysadmin-jobs",
+     "source": "We Work Remotely",
+     "sponsor": true
     },
     {
      "title": "Senior Site Reliability Engineer",
@@ -130,33 +148,6 @@
      "url": "https://weworkremotely.com/remote-jobs/sezzle-senior-site-reliability-engineer-1?utm_source=rss&amp;utm_medium=feed&amp;utm_campaign=remote-devops-sysadmin-jobs",
      "source": "We Work Remotely",
      "sponsor": false
-    },
-    {
-     "title": "Senior Site Reliability Engineer",
-     "company": "Sezzle",
-     "location": "Anywhere in the World",
-     "date": "",
-     "url": "https://weworkremotely.com/remote-jobs/sezzle-senior-site-reliability-engineer?utm_source=rss&amp;utm_medium=feed&amp;utm_campaign=remote-devops-sysadmin-jobs",
-     "source": "We Work Remotely",
-     "sponsor": false
-    },
-    {
-     "title": "Senior Client Platform Engineer, Endpoint Platform & Automation",
-     "company": "Dropbox",
-     "location": "Anywhere in the World",
-     "date": "",
-     "url": "https://weworkremotely.com/remote-jobs/dropbox-senior-client-platform-engineer-endpoint-platform-automation?utm_source=rss&amp;utm_medium=feed&amp;utm_campaign=remote-devops-sysadmin-jobs",
-     "source": "We Work Remotely",
-     "sponsor": true
-    },
-    {
-     "title": "Principal Site Reliability Engineer",
-     "company": "Zscaler",
-     "location": "Anywhere in the World",
-     "date": "",
-     "url": "https://weworkremotely.com/remote-jobs/zscaler-principal-site-reliability-engineer?utm_source=rss&amp;utm_medium=feed&amp;utm_campaign=remote-devops-sysadmin-jobs",
-     "source": "We Work Remotely",
-     "sponsor": true
     }
    ]
   },
@@ -165,6 +156,33 @@
    "title": "AI Engineering",
    "course": "ai-engineering.html",
    "jobs": [
+    {
+     "title": "AI/ML Engineer \u2014 Generative AI Mission Systems",
+     "company": "Rackner",
+     "location": "USA",
+     "date": "2026-12-14",
+     "url": "https://jobicy.com/jobs/161917-ai-ml-engineer-generative-ai-mission-systems",
+     "source": "Jobicy",
+     "sponsor": false
+    },
+    {
+     "title": "Binance Accelerator Program - Applied AI Application Engineer",
+     "company": "Binance",
+     "location": "APAC",
+     "date": "2026-12-14",
+     "url": "https://jobicy.com/jobs/153014-binance-accelerator-program-applied-ai-application-engineer",
+     "source": "Jobicy",
+     "sponsor": true
+    },
+    {
+     "title": "Senior Software Engineer - Machine Learning (Remote US)",
+     "company": "Legion Intelligence",
+     "location": "USA",
+     "date": "2026-12-13",
+     "url": "https://jobicy.com/jobs/168805-senior-software-engineer-machine-learning-remote-us",
+     "source": "Jobicy",
+     "sponsor": false
+    },
     {
      "title": "Lead AI Engineer",
      "company": "Fever",
@@ -182,33 +200,6 @@
      "url": "https://jobicy.com/jobs/168612-ml-ai-engineer",
      "source": "Jobicy",
      "sponsor": true
-    },
-    {
-     "title": "Full Stack AI Engineer",
-     "company": "3Y Health",
-     "location": "Argentina",
-     "date": "2026-12-12",
-     "url": "https://jobicy.com/jobs/161438-full-stack-ai-engineer",
-     "source": "Jobicy",
-     "sponsor": false
-    },
-    {
-     "title": "AI Engineer - Remote Europe",
-     "company": "Reedsy",
-     "location": "France,  Netherlands,  Poland,  Portugal,  Spain,  UK",
-     "date": "2026-12-12",
-     "url": "https://jobicy.com/jobs/161268-ai-engineer-remote-europe",
-     "source": "Jobicy",
-     "sponsor": true
-    },
-    {
-     "title": "Machine Learning Engineer, Ops",
-     "company": "Cantina Labs",
-     "location": "Europe,  USA",
-     "date": "2026-12-11",
-     "url": "https://jobicy.com/jobs/160996-machine-learning-engineer-ops",
-     "source": "Jobicy",
-     "sponsor": false
     },
     {
      "title": "AI/ML Engineer - Production AI & LLM Systems (India)",
