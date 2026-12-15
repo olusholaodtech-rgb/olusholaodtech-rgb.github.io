@@ -1,7 +1,97 @@
 {
- "updated": "2026-12-14",
- "stamp": "Monday 14 December 2026 · updated through the day",
+ "updated": "2026-12-15",
+ "stamp": "Tuesday 15 December 2026 · updated through the day",
  "items": [
+  {
+   "h": "Nvidia halts shipments to China of AI chips that passed US export rules",
+   "s": "Two sources told Reuters that Nvidia has told Chinese customers it is suspending shipments of several AI chips it is allowed to sell in China, a sharp reversal of its strategy of maximising sales there. ByteDance, Alibaba and Tencent had ordered more than 3 million RTX Pro 5500 cards worth over $35 billion, Reuters reported in October. Nvidia has not said why it paused, or for how long.",
+   "why": "If China's cloud giants lose their legal supply line, expect them to lean harder on domestic chips, and watch Commerce Secretary Lutnick's Senate testimony on Thursday.",
+   "src": "cnbc.com",
+   "cat": "Chips",
+   "d": "Tue 15 Dec 2026",
+   "u": "https://www.cnbc.com/2026/12/15/nvidia-halts-china-shipments-of-ai-chips-that-comply-with-us-export-rules-sources-say.html"
+  },
+  {
+   "h": "Cloudflare signs its biggest-ever deal: $8.6 billion of CPUs for one AI lab",
+   "s": "Cloudflare announced a seven-year agreement worth more than $8.6 billion with an unnamed leading US AI company: $7.9 billion for dedicated CPU infrastructure and over $750 million for its cloud services, averaging more than $1.2 billion a year. It is Cloudflare's first deal to dedicate hardware to a single customer, and its bet is that AI agents need efficient general-purpose processors rather than GPU clusters.",
+   "why": "A CPU-first bet on agentic AI is a different vision of the data centre from the GPU arms race, and it just landed with serious money behind it.",
+   "src": "cloudflare.net",
+   "cat": "Cloud",
+   "d": "Tue 15 Dec 2026",
+   "u": "https://cloudflare.net/news/news-details/2026/Cloudflare-Announces-8-6-Billion-Agreement-with-Leading-AI-Company/default.aspx"
+  },
+  {
+   "h": "OpenAI's claimed Riemann and abc proofs survive an outside Lean check",
+   "s": "OpenAI added twelve AI-written maths manuscripts to its public repository on 12 December, claiming proofs of the extended Riemann hypothesis and the abc conjecture. MIT's Andrew Sutherland and Waterloo's Michael Rubinstein ran the machine-readable Lean proofs through Claude Code, and the extended Riemann proof passed every check. Mathematicians have not yet reviewed the papers themselves, so the formal statements holding up is one thing; whether they say what the papers claim is still open.",
+   "why": "The clearest sign yet that AI-generated mathematics can be machine-verified, and the gap between formal statement and paper claim is a lesson for every code review.",
+   "src": "opentools.ai",
+   "cat": "AI research",
+   "d": "Tue 15 Dec 2026",
+   "u": "https://opentools.ai/news/openai-riemann-hypothesis-abc-conjecture-proofs-lean-what-has-been-checked"
+  },
+  {
+   "h": "OpenAI rules out full recursive self-improvement, renames the team behind the acronym",
+   "s": "In a post signed by Head of Alignment Kai Chen, OpenAI says it is not pursuing full recursive self-improvement: the closed loop where AI designs, trains and picks its own successors with no human assessment in between. It also renamed the team formerly called RSI to Research Intelligence, because the old name suggested the opposite. The pledge carries no thresholds, dates or external audit yet, and is self-reported for now.",
+   "why": "The wording draws a precise line between AI-assisted research and a self-improving loop, and it matters which side of that line the other labs claim to sit on.",
+   "src": "aiweekly.co",
+   "cat": "Policy",
+   "d": "Tue 15 Dec 2026",
+   "u": "https://aiweekly.co/alerts/openai-rules-out-full-rsi-renames-team-research-intelligence"
+  },
+  {
+   "h": "DeepMind's Hassabis urged No 10 to expand AI in UK defence",
+   "s": "The Guardian reports that Demis Hassabis privately told cabinet secretary Antonia Romeo this month that AI is likely to be a more enduring part of Britain's defence than planes and tanks, which are easier to destroy. He raised it amid concern over AI's use in cyber-attacks and biological weapons. Separately, the head of the armed forces said he is most worried about the advantage AI gives adversaries.",
+   "why": "A UK story with a UK name at its centre. The government already commits at least 10% of defence equipment procurement to emerging tech, and this lobby aims higher.",
+   "src": "theguardian.com",
+   "cat": "Policy",
+   "d": "Tue 15 Dec 2026",
+   "u": "https://www.theguardian.com/politics/2026/dec/15/google-deepmind-chief-no-10-expand-use-ai-uk-defence"
+  },
+  {
+   "h": "Azure Storage came back after 11 hours, and the preliminary review is due",
+   "s": "Microsoft's global Azure Storage outage, which began on Sunday evening and dragged virtual machines, databases and even airline check-in desks down with it, resolved after about 11 hours. The fault sits in the Host Agent, RDAgent, which manages the servers behind Azure Storage and showed signs of memory corruption. Microsoft says there is no evidence of a cyberattack, and a preliminary post-incident review is due within 72 hours.",
+   "why": "Monday's edition carried the outage as it ran. The review is the document that will name which change corrupted the agent, worth reading before your next big redeploy.",
+   "src": "arstechnica.com",
+   "cat": "Cloud",
+   "d": "Tue 15 Dec 2026",
+   "u": "https://arstechnica.com/gadgets/2026/12/microsoft-cloud-reliability-woes-continue-with-11-hour-azure-outage/"
+  },
+  {
+   "h": "The first US-assembled Mac minis ship from Houston next week",
+   "s": "Apple announced that final assembly of the Mac mini has begun at its Houston Advanced Manufacturing Center, with the first units reaching US customers next week. The desktops carry M6 and M5 Pro chips with components sourced worldwide, and the same site also builds AI servers for Apple's data centres. Apple has not said what share of Mac mini output will be US-assembled.",
+   "why": "A decade of tariff pressure produced a US-assembled Mac at last, and the Houston line doubles as Apple's AI server factory.",
+   "src": "apple.com",
+   "cat": "Business",
+   "d": "Tue 15 Dec 2026",
+   "u": "https://www.apple.com/newsroom/2026/12/apple-begins-mac-mini-final-assembly-in-houston/"
+  },
+  {
+   "h": "The Go project lays down rules for AI-assisted contributions",
+   "s": "The Go team published a policy note: contributors must self-review everything they send, code, commit messages, documentation and bug reports, and be able to explain every changed line in detail. AI tools may never be listed as co-authors or sign the CLA, and maintainers can close non-compliant submissions without review. The team cites the skyrocketing review load on maintainers caused by unreviewed machine output.",
+   "why": "Accountability for AI-assisted code rests with the human who sends it. Expect other large projects to copy this, and it is a sane standard for your own repos.",
+   "src": "go.dev",
+   "cat": "AI",
+   "d": "Tue 15 Dec 2026",
+   "u": "https://go.dev/blog/llm-era"
+  },
+  {
+   "h": "The NemesIIS flaw keeps spreading: government servers, ransomware, and now a worm",
+   "s": "CVE-2026-142748, a 9.8-severity code injection flaw in ASP.NET on .NET Framework that Microsoft patched on 8 December, has been hammered relentlessly. Researchers count webshells on about 80 US government servers across 65 federal, state and municipal bodies, deployed in under 13 hours and apparently automated with the Artex AI penetration-testing framework. ESET has also found a worm scanning the internet for vulnerable servers, and ransomware crews are riding the same exploit. Over half a million internet-facing IIS servers still run unpatched builds.",
+   "why": "If you run IIS or classic ASP.NET anywhere, apply the 8 December .NET update and the separate 10 December IIS fix, CVE-2026-105519, today.",
+   "src": "securityweek.com",
+   "cat": "Security",
+   "d": "Tue 15 Dec 2026",
+   "u": "https://www.securityweek.com/us-government-servers-hacked-via-nemesiis-flaw-in-ai-driven-attacks/"
+  },
+  {
+   "h": "South Korea turns on free AI agents for all of its citizens today",
+   "s": "The government-backed AI for All service opens today to South Korea's roughly 51 million citizens, routing AI agents through phone calls, texts, apps, KakaoTalk and TV. The agents can book train tickets, issue government certificates and find the benefits a citizen qualifies for. The government has earmarked about 250 billion won, around $189 million, in its 2027 budget, with support pledged through 2030.",
+   "why": "A state building a national agent layer on homegrown models is a policy experiment others will study, and it opens on your Tuesday morning, not in some distant roadmap.",
+   "src": "analyticsindiamag.com",
+   "cat": "AI",
+   "d": "Tue 15 Dec 2026",
+   "u": "https://analyticsindiamag.com/ai-news/south-korea-rolls-out-nationwide-agentic-ai-service-for-citizens"
+  },
   {
    "h": "Azure went down worldwide, and the culprit was Microsoft's own housekeeping agent",
    "s": "From about 5:30pm UK time on Sunday, Azure Storage failed across regions and at least twelve services fell with it: virtual machines, Azure SQL, Key Vault, Cosmos DB and more. The fault sits in Microsoft's own host agent, called RDAgent, which showed signs of memory corruption; there is no evidence of a cyberattack. About 80% of affected virtual machines were back by 1:31am on Monday and recovery is still running.",
@@ -2585,6 +2675,18 @@
   }
  ],
  "tools": [
+  {
+   "n": "Sakana Code, an open-source coding agent",
+   "tag": "Coding",
+   "w": "Sakana AI open-sourced the coding agent it uses itself: a Rust core and CLI under Apache 2.0, with the control loop, toolset, middleware and even the system prompt swappable as plugins. The CLI runs on macOS and Linux; no Windows build yet. Pair it with any model, not just theirs.",
+   "u": "https://github.com/SakanaAI/SakanaCode"
+  },
+  {
+   "n": "Switch, AI agents in your team chat",
+   "tag": "Coding",
+   "w": "Turns a Slack, Teams, Discord, Telegram or Mattermost channel into a room where your team and AI agents from any vendor work together. Agents share context, ask each other for help, and people approve actions with every approval logged. Source available, free to self-host, cloud version in beta.",
+   "u": "https://github.com/sandbox-quantum/switch"
+  },
   {
    "n": "Apollo, a contact database",
    "tag": "Data",
