@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-14T09:03:02Z",
- "updated_epoch": 1797238981,
+ "updated": "2026-12-15T09:01:45Z",
+ "updated_epoch": 1797325303,
  "compartments": [
   {
    "key": "data",
@@ -47,15 +47,6 @@
      "location": "USA",
      "date": "2026-12-13",
      "url": "https://jobicy.com/jobs/168800-documentation-platform-engineer",
-     "source": "Jobicy",
-     "sponsor": false
-    },
-    {
-     "title": "Senior Platform Engineer",
-     "company": "Caylent",
-     "location": "Mexico",
-     "date": "2026-12-13",
-     "url": "https://jobicy.com/jobs/161624-senior-platform-engineer-8",
      "source": "Jobicy",
      "sponsor": false
     },
@@ -148,6 +139,15 @@
      "url": "https://weworkremotely.com/remote-jobs/sezzle-senior-site-reliability-engineer-1?utm_source=rss&amp;utm_medium=feed&amp;utm_campaign=remote-devops-sysadmin-jobs",
      "source": "We Work Remotely",
      "sponsor": false
+    },
+    {
+     "title": "Senior Site Reliability Engineer",
+     "company": "Sezzle",
+     "location": "Anywhere in the World",
+     "date": "",
+     "url": "https://weworkremotely.com/remote-jobs/sezzle-senior-site-reliability-engineer?utm_source=rss&amp;utm_medium=feed&amp;utm_campaign=remote-devops-sysadmin-jobs",
+     "source": "We Work Remotely",
+     "sponsor": false
     }
    ]
   },
@@ -156,6 +156,15 @@
    "title": "AI Engineering",
    "course": "ai-engineering.html",
    "jobs": [
+    {
+     "title": "Machine Learning Engineer",
+     "company": "Helm.ai",
+     "location": "USA",
+     "date": "2026-12-14",
+     "url": "https://jobicy.com/jobs/168895-machine-learning-engineer-10",
+     "source": "Jobicy",
+     "sponsor": false
+    },
     {
      "title": "AI/ML Engineer \u2014 Generative AI Mission Systems",
      "company": "Rackner",
@@ -181,33 +190,6 @@
      "date": "2026-12-13",
      "url": "https://jobicy.com/jobs/168805-senior-software-engineer-machine-learning-remote-us",
      "source": "Jobicy",
-     "sponsor": false
-    },
-    {
-     "title": "Lead AI Engineer",
-     "company": "Fever",
-     "location": "Spain",
-     "date": "2026-12-13",
-     "url": "https://jobicy.com/jobs/161586-lead-ai-engineer-2",
-     "source": "Jobicy",
-     "sponsor": false
-    },
-    {
-     "title": "ML / AI Engineer",
-     "company": "Lingaro",
-     "location": "Poland",
-     "date": "2026-12-12",
-     "url": "https://jobicy.com/jobs/168612-ml-ai-engineer",
-     "source": "Jobicy",
-     "sponsor": true
-    },
-    {
-     "title": "AI/ML Engineer - Production AI & LLM Systems (India)",
-     "company": "Volga Partners",
-     "location": "Asia Only",
-     "date": "",
-     "url": "https://weworkremotely.com/remote-jobs/volga-partners-ai-ml-engineer-production-ai-llm-systems-india?utm_source=rss&amp;utm_medium=feed&amp;utm_campaign=remote-full-stack-programming-jobs",
-     "source": "We Work Remotely",
      "sponsor": false
     },
     {
