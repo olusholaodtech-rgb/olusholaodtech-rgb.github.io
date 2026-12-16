@@ -1,21 +1,12 @@
 {
- "updated": "2026-12-15T09:01:45Z",
- "updated_epoch": 1797325303,
+ "updated": "2026-12-16T09:03:22Z",
+ "updated_epoch": 1797411801,
  "compartments": [
   {
    "key": "data",
    "title": "Data Engineering",
    "course": "data-engineering.html",
    "jobs": [
-    {
-     "title": "Solution Data Architect",
-     "company": "Veriforce",
-     "location": "UK Only",
-     "date": "2026-12-09T04:20:19+00:00",
-     "url": "https://remoteok.com/remote-jobs/remote-solution-data-architect-veriforce-1138801",
-     "source": "RemoteOK",
-     "sponsor": false
-    },
     {
      "title": "Data Engineer [Immediate Joining Needed]",
      "company": "Solvative",
@@ -42,20 +33,20 @@
    "course": "cloud.html",
    "jobs": [
     {
-     "title": "Documentation Platform Engineer",
-     "company": "Tailscale",
-     "location": "USA",
-     "date": "2026-12-13",
-     "url": "https://jobicy.com/jobs/168800-documentation-platform-engineer",
+     "title": "AI Platform Engineer",
+     "company": "Supabase",
+     "location": "Anywhere",
+     "date": "2026-12-16",
+     "url": "https://jobicy.com/jobs/155385-ai-platform-engineer",
      "source": "Jobicy",
      "sponsor": false
     },
     {
-     "title": "Senior Platform Engineer, Postgres Branching",
-     "company": "ClickHouse",
-     "location": "US Only",
-     "date": "2026-12-09T18:40:16+00:00",
-     "url": "https://remoteok.com/remote-jobs/remote-senior-platform-engineer-postgres-branching-clickhouse-1138822",
+     "title": "Platform Engineer",
+     "company": "Kagi",
+     "location": "Remote",
+     "date": "2026-12-14T15:17:14+00:00",
+     "url": "https://remoteok.com/remote-jobs/remote-platform-engineer-kagi-1138937",
      "source": "RemoteOK",
      "sponsor": false
     },
@@ -157,6 +148,15 @@
    "course": "ai-engineering.html",
    "jobs": [
     {
+     "title": "Fuse - AI Engineer, People Operations",
+     "company": "Silver.dev",
+     "location": "LATAM",
+     "date": "2026-12-15",
+     "url": "https://jobicy.com/jobs/169229-fuse-ai-engineer-people-operations",
+     "source": "Jobicy",
+     "sponsor": false
+    },
+    {
      "title": "Machine Learning Engineer",
      "company": "Helm.ai",
      "location": "USA",
@@ -184,15 +184,6 @@
      "sponsor": true
     },
     {
-     "title": "Senior Software Engineer - Machine Learning (Remote US)",
-     "company": "Legion Intelligence",
-     "location": "USA",
-     "date": "2026-12-13",
-     "url": "https://jobicy.com/jobs/168805-senior-software-engineer-machine-learning-remote-us",
-     "source": "Jobicy",
-     "sponsor": false
-    },
-    {
      "title": "Senior Data Scientist",
      "company": "Veriforce",
      "location": "USA Only",
@@ -200,15 +191,6 @@
      "url": "https://weworkremotely.com/remote-jobs/veriforce-senior-data-scientist?utm_source=rss&amp;utm_medium=feed&amp;utm_campaign=remote-devops-sysadmin-jobs",
      "source": "We Work Remotely",
      "sponsor": false
-    },
-    {
-     "title": "Senior Machine Learning Systems Engineer",
-     "company": "Reddit",
-     "location": "Anywhere in the World",
-     "date": "",
-     "url": "https://weworkremotely.com/remote-jobs/reddit-senior-machine-learning-systems-engineer?utm_source=rss&amp;utm_medium=feed&amp;utm_campaign=remote-devops-sysadmin-jobs",
-     "source": "We Work Remotely",
-     "sponsor": true
     },
     {
      "title": "Healthcare Data Scientist (Remote, International)",
