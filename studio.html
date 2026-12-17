@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Clout Studio</title>
+<style>
+:root{
+  --navy:#0B2545; --sky:#3E92CC; --sky-soft:#EAF3FA; --ink:#1B2733;
+  --muted:#5C6B7A; --line:#DCE4EC; --paper:#FAFAF8; --card:#FFFFFF;
+  --good:#1E7F4F; --warn:#B3541E;
+}
+*{box-sizing:border-box; margin:0; padding:0}
+html{-webkit-text-size-adjust:100%}
+body{
+  font-family:Tahoma, Verdana, "Segoe UI", sans-serif;
+  background:var(--paper); color:var(--ink);
+  line-height:1.55; min-height:100vh;
+}
+.wrap{max-width:760px; margin:0 auto; padding:0 18px 60px}
+.top{
+  display:flex; align-items:baseline; justify-content:space-between;
+  padding:22px 0 6px;
+}
+.wordmark{font-size:22px; font-weight:700; letter-spacing:.2px; color:var(--navy)}
+.wordmark span{color:var(--sky)}
+.tag{font-size:11px; color:var(--muted); letter-spacing:.6px; text-transform:uppercase}
+.rule{height:3px; background:linear-gradient(90deg,var(--navy),var(--sky)); border-radius:2px; margin-bottom:26px}
+.card{
+  background:var(--card); border:1px solid var(--line); border-radius:14px;
+  padding:18px; margin-bottom:18px;
+  box-shadow:0 1px 2px rgba(11,37,69,.05);
+}
+.card h2{font-size:13px; letter-spacing:.8px; text-transform:uppercase; color:var(--muted); font-weight:700; margin-bottom:12px}
+textarea{
+  width:100%; min-height:96px; resize:vertical;
+  font-family:inherit; font-size:15px; color:var(--ink);
+  border:1px solid var(--line); border-radius:10px; padding:12px 14px;
+  background:#FDFDFC;
+}
+textarea:focus{outline:2px solid var(--sky); outline-offset:1px; border-color:var(--sky)}
+.row{display:flex; flex-wrap:wrap; gap:8px; margin-top:12px; align-items:center}
+.lbl{font-size:12px; color:var(--muted); width:100%; letter-spacing:.4px}
+.chip{
+  font-family:inherit; font-size:13px; padding:7px 13px; border-radius:999px;
+  border:1px solid var(--line); background:#fff; color:var(--ink); cursor:pointer;
+}
+.chip.on{background:var(--navy); border-color:var(--navy); color:#fff}
+select,input[type=text]{
+  font-family:inherit; font-size:14px; padding:8px 12px;
+  border:1px solid var(--line); border-radius:10px; background:#fff; color:var(--ink); max-width:100%;
+}
+.go{
+  width:100%; margin-top:16px; padding:14px; font-family:inherit;
+  font-size:16px; font-weight:700; color:#fff; background:var(--navy);
+  border:none; border-radius:12px; cursor:pointer; letter-spacing:.3px;
+}
+.go:disabled{opacity:.45; cursor:default}
+.go.live{background:var(--sky)}
+.ghost{
+  font-family:inherit; font-size:13px; padding:8px 14px; border-radius:10px;
+  border:1px solid var(--line); background:#fff; color:var(--navy); cursor:pointer;
+}
+.ghost:disabled{opacity:.4; cursor:default}
+.result{margin-top:0}
+.shot{position:relative; border-radius:12px; overflow:hidden; background:var(--sky-soft); border:1px solid var(--line)}
+.shot img{display:block; width:100%; height:auto}
+.shot .load{
+  position:absolute; inset:0; display:flex; align-items:center; justify-content:center;
+  font-size:13px; color:var(--muted); background:
+    linear-gradient(100deg, var(--sky-soft) 40%, #f5fafd 50%, var(--sky-soft) 60%);
+  background-size:200% 100%; animation:sweep 1.4s infinite linear;
+}
+@keyframes sweep{to{background-position:-200% 0}}
+.acts{display:flex; gap:8px; margin-top:10px; flex-wrap:wrap}
+.note{font-size:12.5px; color:var(--muted); margin-top:8px}
+.note.bad{color:var(--warn)}
+.note.ok{color:var(--good)}
+.strip{display:flex; gap:10px; overflow-x:auto; padding-bottom:6px}
+.strip .cell{flex:0 0 240px}
+.strip .cell .shot img{aspect-ratio:16/9; object-fit:cover}
+.grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(150px,1fr)); gap:10px}
+.grid .shot{cursor:pointer}
+.grid .cap{font-size:11.5px; color:var(--muted); margin-top:5px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
+.list{list-style:none}
+.list li{
+  padding:10px 2px; border-bottom:1px solid var(--line); font-size:14px;
+}
+.list li:last-child{border-bottom:none}
+.list button{margin-right:10px}
+.mini{font-size:12px; color:var(--muted)}
+.foot{
+  margin-top:34px; padding-top:14px; border-top:1px solid var(--line);
+  font-size:12px; color:var(--muted); display:flex; justify-content:space-between; flex-wrap:wrap; gap:6px;
+}
+.seed{font-size:11px; color:var(--muted); font-variant-numeric:tabular-nums}
+details{margin-top:10px}
+summary{cursor:pointer; font-size:13px; color:var(--navy); font-weight:700}
+.hide{display:none}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <div class="wordmark">Clout <span>Studio</span></div>
+    <div class="tag">Working build</div>
+  </div>
+  <div class="rule"></div>
+
+  <div class="card" id="make">
+    <h2>Make a picture</h2>
+    <textarea id="prompt" placeholder="Describe the picture in plain words. What is in it, where, what light."></textarea>
+    <div class="row"><span class="lbl">Style</span></div>
+    <div class="row" id="styles"></div>
+    <div class="row"><span class="lbl">Shape</span></div>
+    <div class="row" id="shapes"></div>
+    <div class="row"><span class="lbl">Character</span>
+      <select id="char"><option value="">None</option></select>
+      <button class="ghost" id="charAdd">New character</button>
+    </div>
+    <div id="charForm" class="hide">
+      <div class="row">
+        <input type="text" id="charName" placeholder="Name" style="flex:1 1 120px">
+        <input type="text" id="charDesc" placeholder="Look: age, skin, hair, clothes. Short." style="flex:3 1 240px">
+        <button class="ghost" id="charSave">Save</button>
+      </div>
+      <div class="note">Keeps the look in words so every picture matches. Picture-level matching comes with the next engine.</div>
+    </div>
+    <details>
+      <summary>Beat strip: one story, several frames</summary>
+      <textarea id="beats" class="hide" style="margin-top:10px" placeholder="One line per frame. The same characters and style carry across every frame."></textarea>
+      <button class="ghost" id="beatsToggle" style="margin-top:10px">Show beat lines</button>
+      <div class="note">Turns each line into its own frame, all in the same style. Good for the six-beat stories.</div>
+    </details>
+    <button class="go" id="go" disabled>Make picture</button>
+    <div class="note" id="status"></div>
+  </div>
+
+  <div class="card" id="resultCard">
+    <h2>Result</h2>
+    <div id="result"></div>
+  </div>
+
+  <div class="card" id="stripCard">
+    <h2>Beat strip</h2>
+    <div class="strip" id="strip"></div>
+    <div class="note hide" id="stripEmpty">No strip yet. Write the beat lines inside the maker above.</div>
+  </div>
+
+  <div class="card">
+    <h2>Saved pictures</h2>
+    <div class="grid" id="gallery"></div>
+    <div class="note" id="galEmpty">Nothing saved yet.</div>
+  </div>
+
+  <div class="card">
+    <h2>Prompt shelf</h2>
+    <ul class="list" id="shelf"></ul>
+  </div>
+
+  <div class="foot">
+    <div>Working build, 17 December 2026. Engine: free open model.</div>
+    <div>Spent so far: <b>&pound;0.00</b></div>
+  </div>
+</div>
+
+<script>
+(function(){
+"use strict";
+var $=function(id){return document.getElementById(id)};
+var STYLES=[
+  ["None",""],["Cinematic","cinematic film still, dramatic warm light, shallow depth of field, 35mm"],
+  ["Portrait","natural portrait photograph, soft window light, plain background"],
+  ["Product","clean product photograph, studio lighting, seamless light background"],
+  ["Story frame","soft 3D storybook render, warm gentle light, clean shapes, no text"],
+  ["Illustration","flat vector illustration, bold shapes, calm palette, no text"],
+  ["Watercolour","loose watercolour painting, soft edges, paper texture"]
+];
+var SHAPES=[["Square 1:1",1024,1024],["Wide 16:9",1280,720],["Tall 9:16",720,1280],["Classic 4:3",1024,768],["Portrait 3:4",768,1024]];
+var SHELF=[
+  "A sunlit reading corner with a wooden chair, a stack of picture books and a mug of tea",
+  "Wide shot of a quiet market street at golden hour, warm light on the stalls",
+  "A closed laptop on a tidy desk beside a glass of water, morning light through blinds",
+  "A friendly primary school classroom corner, low shelves, soft daylight, no people",
+  "A single ripe mango on a plain pale background, studio product light",
+  "A calm night sky over a low horizon, deep blue with a scatter of stars",
+  "A cup of jollof-spiced stew on a rustic wooden table, steam rising, warm tones",
+  "A minimal poster layout: deep navy field, one thin sky-blue diagonal line, no text"
+];
+var styleOn=0, shapeOn=1, busy=false, queue=[], queueTotal=0;
+
+function pick(list, box, onPick){
+  list.forEach(function(item,i){
+    var b=document.createElement("button");
+    b.className="chip"+(i===1?" on":"");
+    b.textContent=item[0];
+    b.onclick=function(){
+      box.querySelectorAll(".chip").forEach(function(x){x.classList.remove("on")});
+      b.classList.add("on"); onPick(i);
+      if($("prompt").value.trim()) $("go").disabled=false;
+    };
+    box.appendChild(b);
+  });
+}
+pick(STYLES,$("styles"),function(i){styleOn=i});
+pick(SHAPES,$("shapes"),function(i){shapeOn=i});
+
+$("prompt").addEventListener("input",function(){
+  var has=$("prompt").value.trim().length>0 || $("beats").value.trim().length>0;
+  $("go").disabled=!has || busy;
+});
+$("beats").addEventListener("input",function(){
+  var has=$("prompt").value.trim().length>0 || $("beats").value.trim().length>0;
+  $("go").disabled=!has || busy;
+});
+
+var chars=[]; try{chars=JSON.parse(localStorage.getItem("cs_chars")||"[]")}catch(e){}
+function fillChars(){
+  var sel=$("char"); sel.innerHTML='<option value="">None</option>';
+  chars.forEach(function(c,i){
+    var o=document.createElement("option"); o.value=i; o.textContent=c.name; sel.appendChild(o);
+  });
+}
+fillChars();
+$("charAdd").onclick=function(){ $("charForm").classList.toggle("hide") };
+$("charSave").onclick=function(){
+  var n=$("charName").value.trim(), d=$("charDesc").value.trim();
+  if(!n||!d){ $("status").textContent="A character needs a name and a look."; $("status").className="note bad"; return }
+  chars.push({name:n,desc:d}); localStorage.setItem("cs_chars",JSON.stringify(chars));
+  $("charName").value=""; $("charDesc").value=""; $("charForm").classList.add("hide");
+  fillChars(); $("char").value=chars.length-1;
+  $("status").textContent="Saved. It stays on this device.";
+  $("status").className="note ok";
+};
+
+$("beatsToggle").onclick=function(){
+  var b=$("beats"); b.classList.toggle("hide");
+  $("beatsToggle").textContent=b.classList.contains("hide")?"Show beat lines":"Hide beat lines";
+};
+
+function composePrompt(){
+  var p=$("prompt").value.trim();
+  if(STYLES[styleOn][1]) p+=". Style: "+STYLES[styleOn][1];
+  var ci=$("char").value;
+  if(ci!==""){ var c=chars[+ci]; if(c) p+=". Character "+c.name+": "+c.desc+". Keep the same face, hair and clothes as described."; }
+  return p;
+}
+function engineUrl(p,w,h,seed){
+  return "https://image.pollinations.ai/prompt/"+encodeURIComponent(p)+"?width="+w+"&height="+h+"&seed="+seed+"&nologo=true&model=flux";
+}
+function makeShot(job){
+  var cell=document.createElement("div"); cell.className="cell";
+  var shot=document.createElement("div"); shot.className="shot";
+  var load=document.createElement("div"); load.className="load"; load.textContent="Painting\u2026";
+  var img=document.createElement("img"); img.alt=job.prompt.slice(0,80);
+  shot.appendChild(load); shot.appendChild(img); cell.appendChild(shot);
+  img.onload=function(){ load.remove(); wire(cell,job,img) };
+  img.onerror=function(){
+    load.textContent="The engine did not answer. Try again in a moment."; load.style.animation="none";
+  };
+  img.src=engineUrl(job.prompt,job.w,job.h,job.seed);
+  return cell;
+}
+function wire(cell,job,img){
+  var acts=document.createElement("div"); acts.className="acts";
+  var bSave=document.createElement("button"); bSave.className="ghost"; bSave.textContent="Save";
+  var bOpen=document.createElement("button"); bOpen.className="ghost"; bOpen.textContent="Open full size";
+  var bAgain=document.createElement("button"); bAgain.className="ghost"; bAgain.textContent="Again, new seed";
+  acts.appendChild(bSave); acts.appendChild(bOpen); acts.appendChild(bAgain);
+  var sd=document.createElement("div"); sd.className="seed"; sd.textContent="seed "+job.seed;
+  cell.appendChild(acts); cell.appendChild(sd);
+  bOpen.onclick=function(){ window.open(img.src,"_blank") };
+  bAgain.onclick=function(){
+    job.seed=Math.floor(Math.random()*1e9);
+    var fresh=makeShot(job);
+    cell.parentNode.replaceChild(fresh,cell);
+  };
+  bSave.onclick=function(){
+    var g=[]; try{g=JSON.parse(localStorage.getItem("cs_gallery")||"[]")}catch(e){}
+    g.unshift({prompt:job.prompt,w:job.w,h:job.h,seed:job.seed,ts:Date.now()});
+    if(g.length>60) g.length=60;
+    localStorage.setItem("cs_gallery",JSON.stringify(g)); drawGallery();
+    bSave.textContent="Saved"; bSave.disabled=true;
+  };
+}
+function runOne(job, mount){
+  var cell=makeShot(job); mount.appendChild(cell);
+}
+function nextInQueue(){
+  if(!queue.length){ busy=false; $("go").disabled=!$("prompt").value.trim() && !$("beats").value.trim(); $("status").textContent="Done."; $("status").className="note ok"; return }
+  var job=queue.shift();
+  $("status").textContent="Picture "+(queueTotal-queue.length)+" of "+queueTotal+"\u2026";
+  runOne(job, job.mount);
+  setTimeout(nextInQueue, 1200);
+}
+$("go").onclick=function(){
+  if(busy) return;
+  var base=composePrompt();
+  var beatLines=$("beats").classList.contains("hide")?[]:$("beats").value.split("\n").map(function(s){return s.trim()}).filter(Boolean);
+  var sh=SHAPES[shapeOn];
+  busy=true; $("go").disabled=true; queue=[]; queueTotal=0;
+  $("result").innerHTML=""; $("strip").innerHTML="";
+  if(beatLines.length){
+    var i=0;
+    beatLines.forEach(function(line){
+      var job={prompt:base+". Frame: "+line, w:sh[1], h:sh[2], seed:Math.floor(Math.random()*1e9), mount:$("strip")};
+      queue.push(job);
+    });
+  } else {
+    queue.push({prompt:base, w:sh[1], h:sh[2], seed:Math.floor(Math.random()*1e9), mount:$("result")});
+  }
+  queueTotal=queue.length;
+  if(beatLines.length){ $("stripEmpty").classList.add("hide") }
+  nextInQueue();
+};
+
+var gal=[]; try{gal=JSON.parse(localStorage.getItem("cs_gallery")||"[]")}catch(e){}
+function drawGallery(){
+  var g=$("gallery"); g.innerHTML="";
+  $("galEmpty").classList.toggle("hide", gal.length>0);
+  gal.forEach(function(item){
+    var cell=document.createElement("div");
+    var shot=document.createElement("div"); shot.className="shot";
+    var img=document.createElement("img"); img.loading="lazy"; img.alt=item.prompt.slice(0,60);
+    img.src=engineUrl(item.prompt,item.w,item.h,item.seed);
+    shot.appendChild(img);
+    var cap=document.createElement("div"); cap.className="cap"; cap.textContent=item.prompt;
+    cell.appendChild(shot); cell.appendChild(cap); g.appendChild(cell);
+    shot.onclick=function(){
+      $("prompt").value=item.prompt.replace(/\. Style: .*$/,"").replace(/\. Character .*$/,"");
+      $("go").disabled=false;
+      window.scrollTo({top:0,behavior:"smooth"});
+    };
+  });
+}
+drawGallery();
+
+var shelf=$("shelf");
+SHELF.forEach(function(p){
+  var li=document.createElement("li");
+  var b=document.createElement("button"); b.className="ghost"; b.textContent="Use";
+  b.onclick=function(){ $("prompt").value=p; $("go").disabled=false; window.scrollTo({top:0,behavior:"smooth"}) };
+  li.appendChild(b); li.appendChild(document.createTextNode(p));
+  shelf.appendChild(li);
+});
+})();
+</script>
+</body>
+</html>
