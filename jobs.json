@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-16T09:03:22Z",
- "updated_epoch": 1797411801,
+ "updated": "2026-12-17T09:02:27Z",
+ "updated_epoch": 1797498145,
  "compartments": [
   {
    "key": "data",
@@ -148,6 +148,24 @@
    "course": "ai-engineering.html",
    "jobs": [
     {
+     "title": "Senior AI Engineer (GTM)",
+     "company": "Paddle",
+     "location": "Canada,  UK",
+     "date": "2026-12-17",
+     "url": "https://jobicy.com/jobs/155963-senior-ai-engineer-gtm",
+     "source": "Jobicy",
+     "sponsor": true
+    },
+    {
+     "title": "Backend Engineer (Python),AI Engineering: Agent Foundations",
+     "company": "GitLab",
+     "location": "Canada,  Poland,  UK",
+     "date": "2026-12-17",
+     "url": "https://jobicy.com/jobs/155430-backend-engineer-pythonai-engineering-agent-foundations",
+     "source": "Jobicy",
+     "sponsor": false
+    },
+    {
      "title": "Fuse - AI Engineer, People Operations",
      "company": "Silver.dev",
      "location": "LATAM",
@@ -155,33 +173,6 @@
      "url": "https://jobicy.com/jobs/169229-fuse-ai-engineer-people-operations",
      "source": "Jobicy",
      "sponsor": false
-    },
-    {
-     "title": "Machine Learning Engineer",
-     "company": "Helm.ai",
-     "location": "USA",
-     "date": "2026-12-14",
-     "url": "https://jobicy.com/jobs/168895-machine-learning-engineer-10",
-     "source": "Jobicy",
-     "sponsor": false
-    },
-    {
-     "title": "AI/ML Engineer \u2014 Generative AI Mission Systems",
-     "company": "Rackner",
-     "location": "USA",
-     "date": "2026-12-14",
-     "url": "https://jobicy.com/jobs/161917-ai-ml-engineer-generative-ai-mission-systems",
-     "source": "Jobicy",
-     "sponsor": false
-    },
-    {
-     "title": "Binance Accelerator Program - Applied AI Application Engineer",
-     "company": "Binance",
-     "location": "APAC",
-     "date": "2026-12-14",
-     "url": "https://jobicy.com/jobs/153014-binance-accelerator-program-applied-ai-application-engineer",
-     "source": "Jobicy",
-     "sponsor": true
     },
     {
      "title": "Senior Data Scientist",
