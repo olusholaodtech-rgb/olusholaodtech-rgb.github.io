@@ -47,7 +47,7 @@ textarea:focus{outline:2px solid var(--sky); outline-offset:1px; border-color:va
   border:1px solid var(--line); background:#fff; color:var(--ink); cursor:pointer;
 }
 .chip.on{background:var(--navy); border-color:var(--navy); color:#fff}
-select,input[type=text]{
+select,input[type=text],input[type=password]{
   font-family:inherit; font-size:14px; padding:8px 12px;
   border:1px solid var(--line); border-radius:10px; background:#fff; color:var(--ink); max-width:100%;
 }
@@ -142,6 +142,31 @@ summary{cursor:pointer; font-size:13px; color:var(--navy); font-weight:700}
     <div id="result"></div>
   </div>
 
+  <div class="card" id="clipCard">
+    <h2>Make a clip</h2>
+    <textarea id="vPrompt" placeholder="Describe the shot in plain words. What the camera sees and how it moves."></textarea>
+    <div class="row"><span class="lbl">Length</span>
+      <select id="vDur"><option value="5">5 seconds</option><option value="8">8 seconds</option><option value="10">10 seconds</option></select>
+      <span class="lbl">Shape</span>
+      <select id="vShape"><option value="16:9">Wide</option><option value="9:16">Tall</option><option value="1:1">Square</option></select>
+      <span class="lbl">Sharpness</span>
+      <select id="vRes"><option value="480p">480p</option><option value="720p" selected>720p</option><option value="1080p">1080p</option></select>
+    </div>
+    <div class="row"><span class="lbl">Engine</span>
+      <select id="vModel"><option value="google/veo-3.1-fast">Veo fast (Google)</option><option value="meta/muse-video-2">Muse Video 2 (Meta)</option><option value="kwaivgi/kling-v4.0-flash">Kling 4 flash</option></select>
+      <button class="ghost" id="vUseImg">Animate the last picture</button>
+    </div>
+    <details id="vKeyWrap">
+      <summary>Engine key</summary>
+      <div class="row"><input type="password" id="vKey" placeholder="Paste the Pollinations key" style="flex:1 1 200px"><button class="ghost" id="vKeySave">Save</button></div>
+      <div class="note">The key stays on this device only. It never goes into the site files.</div>
+    </details>
+    <button class="go" id="vGo" disabled>Make clip</button>
+    <div class="note" id="vStatus"></div>
+    <div class="result" id="vResult"></div>
+    <ul class="list" id="vList"></ul>
+  </div>
+
   <div class="card" id="stripCard">
     <h2>Beat strip</h2>
     <div class="strip" id="strip"></div>
@@ -160,7 +185,7 @@ summary{cursor:pointer; font-size:13px; color:var(--navy); font-weight:700}
   </div>
 
   <div class="foot">
-    <div>Working build, 17 December 2026. Engine: free open model.</div>
+    <div>Working build, 18 December 2026. Engine: free open model.</div>
     <div>Spent so far: <b>&pound;0.00</b></div>
   </div>
 </div>
@@ -344,6 +369,99 @@ SHELF.forEach(function(p){
   li.appendChild(b); li.appendChild(document.createTextNode(p));
   shelf.appendChild(li);
 });
+})();
+</script>
+
+<script>
+(function(){
+"use strict";
+var $=function(id){return document.getElementById(id)};
+var KEY="clout_vidkey";
+var clips=[];
+try{clips=JSON.parse(localStorage.getItem("clout_clips")||"[]")}catch(e){}
+$("vKey").value=localStorage.getItem(KEY)||"";
+if($("vKey").value){$("vKeyWrap").setAttribute("open","open");}
+function saveKey(){
+  var v=$("vKey").value.trim();
+  localStorage.setItem(KEY,v);
+  vNote(v?"Key saved on this device.":"Key cleared.");
+}
+$("vKeySave").onclick=saveKey;
+function vNote(t,bad){var n=$("vStatus");n.textContent=t;n.className="note"+(bad?" bad":(t?" ok":""));}
+$("vPrompt").addEventListener("input",function(){$("vGo").disabled=!this.value.trim()||!$("vKey").value.trim();});
+$("vKey").addEventListener("input",function(){$("vGo").disabled=!$("vPrompt").value.trim()||!this.value.trim();});
+$("vGo").disabled=true;
+
+function drawClips(){
+  var ul=$("vList");ul.innerHTML="";
+  clips.forEach(function(c){
+    var li=document.createElement("li");
+    var a=document.createElement("a");a.href=c.url;a.target="_blank";a.rel="noopener";
+    a.textContent="Open clip";
+    li.appendChild(a);
+    li.appendChild(document.createTextNode("  "+c.secs+"s, "+c.when+" — "+c.prompt.slice(0,70)));
+    ul.appendChild(li);
+  });
+}
+drawClips();
+
+$("vUseImg").onclick=function(){
+  var img=document.querySelector("#result img");
+  if(!img||!img.src){vNote("No picture to animate yet. Make one above first.",true);return;}
+  $("vUseImg").dataset.img=img.src;
+  vNote("Will start from the last picture you made.");
+};
+
+$("vGo").onclick=function(){
+  var key=$("vKey").value.trim();
+  var p=$("vPrompt").value.trim();
+  if(!key){vNote("Add your engine key under Engine key first.",true);return;}
+  if(!p){vNote("Write what the clip should show first.",true);return;}
+  var url="https://gen.pollinations.ai/video/"+encodeURIComponent(p)
+    +"?model="+encodeURIComponent($("vModel").value)
+    +"&duration="+$("vDur").value
+    +"&aspectRatio="+encodeURIComponent($("vShape").value)
+    +"&resolution="+$("vRes").value;
+  if($("vUseImg").dataset.img){url+="&image="+encodeURIComponent($("vUseImg").dataset.img);}
+  vNote("Making the clip. This can take a minute or two. Nothing to do but wait.");
+  $("vGo").disabled=true;
+  var ctrl=new AbortController();var to=setTimeout(function(){ctrl.abort()},300000);
+  fetch(url,{headers:{Authorization:"Bearer "+key},signal:ctrl.signal}).then(function(r){
+    clearTimeout(to);
+    if(!r.ok){
+      return r.text().then(function(t){
+        var m="The engine said no ("+r.status+").";
+        if(r.status===401)m="The key did not work. Check it under Engine key.";
+        if(r.status===402)m="The key has no credit for this engine. Top up at enter.pollinations.ai.";
+        try{var j=JSON.parse(t); if(j&&j.error&&j.error.message)m+=" "+j.error.message;}catch(e){}
+        vNote(m,true);$("vGo").disabled=false;
+      });
+    }
+    var link=r.headers.get("Link")||"";
+    var m2=link.match(/<([^>]+)>/);
+    var stored=m2?m2[1]:"";
+    return r.blob().then(function(b){
+      var obj=URL.createObjectURL(b);
+      var box=$("vResult");box.innerHTML="";
+      var vid=document.createElement("video");
+      vid.controls=true;vid.style.width="100%";vid.style.borderRadius="12px";vid.src=obj;
+      box.appendChild(vid);
+      var acts=document.createElement("div");acts.className="acts";
+      var dl=document.createElement("a");dl.className="ghost";dl.textContent="Download clip";
+      dl.href=obj;dl.download="clip.mp4";
+      acts.appendChild(dl);
+      if(stored){var op=document.createElement("a");op.className="ghost";op.textContent="Copy stored link";op.href=stored;op.target="_blank";op.rel="noopener";acts.appendChild(op);}
+      box.appendChild(acts);
+      if(stored){clips.unshift({url:stored,prompt:p,secs:$("vDur").value,when:new Date().toLocaleString()});clips=clips.slice(0,12);localStorage.setItem("clout_clips",JSON.stringify(clips));drawClips();}
+      vNote("Clip ready.");
+      $("vGo").disabled=false;
+    });
+  }).catch(function(e){
+    clearTimeout(to);
+    vNote(e.name==="AbortError"?"Timed out after five minutes. Try a shorter clip or a faster engine.":"Could not reach the engine. Check the connection and try again.",true);
+    $("vGo").disabled=false;
+  });
+};
 })();
 </script>
 </body>
