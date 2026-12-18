@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-17T09:02:27Z",
- "updated_epoch": 1797498145,
+ "updated": "2026-12-18T09:03:00Z",
+ "updated_epoch": 1797584577,
  "compartments": [
   {
    "key": "data",
@@ -148,6 +148,15 @@
    "course": "ai-engineering.html",
    "jobs": [
     {
+     "title": "Staff Machine Learning Engineer, Ads Foundational Representations",
+     "company": "Reddit",
+     "location": "Netherlands,  UK",
+     "date": "2026-12-18",
+     "url": "https://jobicy.com/jobs/162990-staff-machine-learning-engineer-ads-foundational-representations-2",
+     "source": "Jobicy",
+     "sponsor": true
+    },
+    {
      "title": "Senior AI Engineer (GTM)",
      "company": "Paddle",
      "location": "Canada,  UK",
@@ -166,13 +175,13 @@
      "sponsor": false
     },
     {
-     "title": "Fuse - AI Engineer, People Operations",
-     "company": "Silver.dev",
-     "location": "LATAM",
-     "date": "2026-12-15",
-     "url": "https://jobicy.com/jobs/169229-fuse-ai-engineer-people-operations",
-     "source": "Jobicy",
-     "sponsor": false
+     "title": "Machine Learning Engineer, Assistance Engineering",
+     "company": "Airbnb",
+     "location": "Anywhere in the World",
+     "date": "",
+     "url": "https://weworkremotely.com/remote-jobs/airbnb-machine-learning-engineer-assistance-engineering?utm_source=rss&amp;utm_medium=feed&amp;utm_campaign=remote-full-stack-programming-jobs",
+     "source": "We Work Remotely",
+     "sponsor": true
     },
     {
      "title": "Senior Data Scientist",
