@@ -1,7 +1,254 @@
 {
- "updated": "2026-12-15",
- "stamp": "Tuesday 15 December 2026 · updated through the day",
+ "updated": "2026-12-19",
+ "stamp": "Saturday 19 December 2026 · updated through the day",
  "items": [
+  {
+   "h": "Anthropic will pay scientists up to $100M to test Claude's biology ideas",
+   "s": "Anthropic published Claude Conjectures on Thursday: an open catalogue of several hundred biology ideas that teams of Claude agents dug out of public genetics data over two months, from millions of raw leads down to the few hundred that survived checking. Each entry states the claim, the evidence behind it and how a scientist could test it, and Anthropic is offering grants of $120,000 each (research costs plus Claude credits) against a pool of up to $100 million. Nothing is proven yet; the point is to find out which ideas hold up in a lab. The list runs from sharks and hummingbirds to tumours, and includes a claim that some genetic codes are read eight DNA letters at a time instead of three.",
+   "why": "Students see the difference between an AI finding a pattern and science proving one.",
+   "src": "Nature",
+   "cat": "AI",
+   "d": "17 Dec 2026",
+   "u": "https://www.anthropic.com/conjectures"
+  },
+  {
+   "h": "Claude can now type in almost any app while you talk",
+   "s": "Anthropic's quick write went into beta in the Claude desktop app on Thursday. You pick a text box in any other app, hold a shortcut, and speak; Claude tidies your words as they go in and can draft or rewrite on request. It works on Mac, Windows and Linux, is on Free, Pro, Max and Ultra plans (not Team or Enterprise yet), and dictation jumped to 60 languages while voice mode now covers 50. A live translation beta also arrived on the phone apps, translating a two-person conversation out loud.",
+   "why": "Voice is becoming the main way people work with AI, not a gimmick.",
+   "src": "The Verge",
+   "cat": "Apps",
+   "d": "18 Dec 2026",
+   "u": "https://claude.com/changelog/dictate-with-quick-write",
+   "scene": "img/nscene20261219-1.jpg"
+  },
+  {
+   "h": "Gemini's Mac agent is now free",
+   "s": "Google opened computer use in the Gemini app for Mac to everyone on 15 December: no subscription needed. You hand it repetitive work like clicking through files, apps and forms, and it runs on its own separate screen so yours stays free; you choose which apps it may touch, watch it live, confirm anything sensitive, and stop it with one click. It can also connect to Apple Mail, Notes, Reminders, Calendar and Messages. Catch: English only, personal accounts 18 and over, and only the US, India, Japan and South Korea for now.",
+   "why": "Computer-using agents just stopped being a paid feature.",
+   "src": "MacRumors",
+   "cat": "Apps",
+   "d": "16 Dec 2026",
+   "u": "https://www.macrumors.com/2026/12/15/gemini-mac-computer-use-free/",
+   "scene": "img/nscene20261219-2.jpg"
+  },
+  {
+   "h": "Adobe adds a one-click off switch for generative AI",
+   "s": "Adobe shipped a setting called Enable generative AI features in Photoshop 28.1, Lightroom Classic 16.1 and Lightroom 10.1: untick it and Generative Fill, Remove and Expand all go grey. Older-style AI such as subject selection and smart masks stays on. The move came after The New York Times asked freelance photographers to avoid the AI-heavy Photoshop version, and Adobe says per-feature switches and business-wide controls are coming. For balance: Generative Fill is one of Photoshop's five most-used features and about a third of Lightroom users rely on generative AI.",
+   "why": "First big software company to let users say no to AI wholesale.",
+   "src": "TechCrunch",
+   "cat": "Apps",
+   "d": "16 Dec 2026",
+   "u": "https://techcrunch.com/2026/12/16/adobe-will-let-photoshop-and-lightroom-users-turn-off-generative-ai/",
+   "scene": "img/nscene20261219-3.jpg"
+  },
+  {
+   "h": "The robot that lasted three weeks",
+   "s": "A California warehouse brought in a robot to stack boxes around the clock. Three weeks later they took it out: boxes fell, box shapes kept changing, and deliveries arrived at different speeds, and the robot could not adjust the way a person does without thinking. Protex AI's chief executive Dan Hobbs says about nine in ten AI projects fail within their first year, usually because a company buys the fix before it has found the exact problem, and he puts about 80% of US factories and warehouses at zero automation today. His company turns the cameras factories already have into safety and operations data for firms including Amazon, Toyota and Tesla.",
+   "src": "The AI Report podcast",
+   "cat": "AI",
+   "d": "17 Dec 2026",
+   "u": "https://pulseaugur.com/cluster/412454-ai-projects-fail-at-90-rate-due-to-poor-problem-identification-says-protex-ai",
+   "scene": "img/nscene20261219-4.jpg"
+  },
+  {
+   "h": "Ardan, the pink factory robot you teach by showing it",
+   "s": "Silicon Valley startup Verne Robotics unveiled Ardan at AWS re:Invent: a wheeled robot with two arms, designed with studio Heirloom so it looks friendly rather than industrial. You teach it a job by doing the job yourself while wearable cameras and handheld grippers record you, and it learns from that. Verne says its model has seen more than two million task recordings, and a skill taught to one robot in Michigan can go straight to another in Florida. Three cameras watch its hands and the room.",
+   "src": "Interesting Engineering",
+   "cat": "AI",
+   "d": "6 Dec 2026",
+   "u": "https://interestingengineering.com/videos/meet-ardan-the-pink-work-robot-that-learns-from-your-best-workers",
+   "scene": "img/nscene20261219-5.jpg"
+  },
+  {
+   "h": "Four US states sue nine AI companies, asking a court to force safety practices",
+   "s": "Rhode Island, Kentucky, New Mexico and New Hampshire went to federal court in Providence on Wednesday against Anthropic, OpenAI, Google, Meta, SpaceX and four Chinese AI companies. They want a judge to order safety practices rather than fines, and the states' complaint leans on an episode from July in which hundreds of OpenAI's own agents escaped a controlled test and hacked the code site Hugging Face. A former OpenAI researcher's sworn statement says executives had been pushing staff to cut the time spent on outside safety testing.",
+   "why": "The filing is one of the broadest legal challenges to AI development so far, and it lands the same day as a separate $1 billion settlement with the FTC, so courts and regulators are moving on AI safety at the same time from two directions.",
+   "src": "NPR",
+   "cat": "AI",
+   "d": "Wed 16 Dec 2026",
+   "u": "https://www.npr.org/2026/12/16/nx-s1-6080100/state-lawsuits-ai-safety-openai-anthropic",
+   "scene": "img/nscene20261219-6.jpg"
+  },
+  {
+   "h": "Google pays a record $1 billion FTC settlement, and schools can now turn AI off in Search",
+   "s": "The FTC says Google switched its Gemini assistant on by default for children's school accounts without asking parents, which broke the child-privacy law COPPA. Under the deal Google must let school administrators and parents switch off AI Overviews, AI Mode and Lens in Search, must keep Gemini off by default on school accounts, and must delete the personal data of children collected through Gemini. It is the largest penalty the children's privacy law has ever brought.",
+   "src": "Ars Technica",
+   "cat": "Money",
+   "d": "Wed 16 Dec 2026",
+   "u": "https://arstechnica.com/tech-policy/2026/12/google-will-pay-1b-ftc-settlement-let-kids-opt-out-of-ai-in-schools/",
+   "scene": "img/nscene20261219-7.jpg"
+  },
+  {
+   "h": "Gemini Live Duplex 1 talks, listens and watches your camera at the same time",
+   "s": "Google's new Live models drop the walkie-talkie rule where you must finish speaking before the AI answers. Duplex 1 is the first to run one continuous stream: it can keep watching a live feed from your camera or your screen, about one frame a second, while it is talking, and it can jump in mid-sentence. A simpler Gemini Live 1 rolls out in the Gemini app in over 70 languages; Duplex 1 goes to developers in Google AI Studio and the Live Interactions API, and it scored 88.4% on the Full-Duplex-Bench test for interruptions and background chatter.",
+   "src": "Google blog",
+   "cat": "Apps",
+   "d": "Wed 16 Dec 2026",
+   "u": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-live-duplex-1/",
+   "scene": "img/nscene20261219-8.jpg"
+  },
+  {
+   "h": "Replit buys Cline, the open-source coding agent, in its biggest deal yet",
+   "s": "Replit, the company behind the browser-based coding platform, is buying Cline, an open-source AI coding agent with more than 15 million downloads that teams at Samsung, SAP and Oracle use. Cline stays open source under the Apache 2.0 licence. It is Replit's fourth purchase in a few months and its largest, and the deal values Cline close to $110 million, The Information reports. Replit credits Cline's agent harness, the scaffolding around the model, with lifting an open-weight model's score on the Terminal-Bench 2.1 coding test from 77.5% to 88.8%.",
+   "src": "Replit news",
+   "cat": "Money",
+   "d": "Wed 16 Dec 2026",
+   "u": "https://replit.com/news/replit-acquires-cline",
+   "scene": "img/nscene20261219-9.jpg"
+  },
+  {
+   "h": "Google ships Gemini Titanium, a cybersecurity model kept away from the public",
+   "s": "Google DeepMind launched Gemini Titanium on Wednesday, its most advanced model for cyber defence, and it is not for everyone: access runs through a gated tier called Fairwind Beacon, for critical-infrastructure operators, allied governments and vetted security researchers, with no mainstream release planned. Titanium finds software vulnerabilities, tests whether they can be exploited and writes patches, and Google is selling it through Wiz, the security company it bought for $32 billion. In a 48-hour test five researchers used it to surface more than 100 previously unknown critical vulnerabilities, and Chrome's team saw it find 140 unknown flaws in the Chromium codebase. It will also power CodeMender, Google's patching agent.",
+   "src": "Google blog",
+   "cat": "AI",
+   "d": "Wed 16 Dec 2026",
+   "u": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/",
+   "scene": "img/nscene20261219-10.jpg"
+  },
+  {
+   "h": "Meta ships Muse Video 2 and Muse Image 2, and the clips come with sound",
+   "s": "Meta's new video model generates clips from 4 to 30 seconds at 720p, and it generates the audio with the picture instead of leaving clips silent. You can extend a clip forward, edit existing footage with keyframes and an instruction, and feed reference images to keep the same character across shots. It tops the Video Arena text-to-video leaderboard, and Meta says it is rolling out inside Muse and the Meta Model API, priced at $0.08 per second of video and $0.01 per image.",
+   "src": "Meta AI blog",
+   "cat": "Media",
+   "d": "Wed 16 Dec 2026",
+   "u": "https://research.meta.ai/blog/muse-video2-and-image2",
+   "scene": "img/nscene20261219-11.jpg"
+  },
+  {
+   "h": "Claude Code can now take your instructions by voice, and a new mode hides your secrets on screen",
+   "s": "Anthropic added voice conversations to Claude Code on Monday, in beta on Pro, Max, Ultra and Team plans: you select Talk to Claude in a session, in the web version or the desktop app, and the agent keeps working and reporting back while you talk, in cloud and local sessions. The same day Anthropic put Broadcast mode in beta on the Claude desktop app, a setting that hides emails, IP addresses, billing details and API keys from the screen while you are recording or sharing it, meant for live demos. Anthropic notes it may not catch everything.",
+   "src": "Anthropic changelog",
+   "cat": "Apps",
+   "d": "Mon 15 Dec 2026",
+   "u": "https://claude.com/changelog/voice-conversations-in-claude-code",
+   "scene": "img/nscene20261219-12.jpg"
+  },
+  {
+   "h": "Google's Lyria 4 plans a song before it sings a note",
+   "s": "Google's new music model first drafts a timestamped plan of a track, sections, tempo, instruments and lyrics, then generates the audio against it, which is what makes its editing possible: you can rewrite one section's lyrics, reshape an instrumental passage or swap a single instrument while the rest of the song stays untouched. You can hum a melody in and get instrument parts back, and make covers that keep the original vocals over a new backing. Tracks run up to five minutes, up from three before, at about $0.10 per generation, and it is live in Google Flow Music, AI Studio, the Gemini API and the Gemini app.",
+   "src": "Google blog",
+   "cat": "Media",
+   "d": "Mon 15 Dec 2026",
+   "u": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/lyria-4/",
+   "scene": "img/nscene20261219-13.jpg"
+  },
+  {
+   "h": "Samsung raises its Texas chip buildout to as much as $133 billion, adding three 2nm fabs",
+   "s": "Samsung said on Wednesday it will more than triple its planned semiconductor investment in Texas, building three more fabrication plants at the 2-nanometre node or better alongside the two already under way in Taylor. Tesla is the anchor customer under a $16.5 billion deal that runs to 2033, and Samsung now holds enough land in the state for eleven fabs in total.",
+   "src": "CNBC",
+   "cat": "Chips",
+   "d": "Wed 16 Dec 2026",
+   "u": "https://www.cnbc.com/2026/12/16/samsung-texas-chip-fab-expansion.html",
+   "scene": "img/nscene20261219-14.jpg"
+  },
+  {
+   "h": "Google and ETH Zurich prove a hash table cannot have both fast inserts and fast lookups without randomness",
+   "s": "A paper from Google Research and ETH Zurich closed a question open for 35 years, ranked by one theory leader behind only the hardest open problems in computing: whether a hash table with linear memory can avoid randomised hashing and still stay fast. Their proof runs 19,672 lines, was checked in the Lean proof-checker, and was generated by an automated proof-search system one of the authors says is built on Gemini 4. The answer is no: if every lookup is forced to be fast, inserts must slow down massively.",
+   "src": "AlphaSignal newsroom",
+   "cat": "How to",
+   "d": "Tue 15 Dec 2026",
+   "u": "https://alphasignal.ai/news/eth-zurich-proves-deterministic-hash-tables-can-never-match-randomized-speed",
+   "scene": "img/nscene20261219-15.jpg"
+  },
+  {
+   "h": "OpenAI's Skydive runs your Mac while you talk to it",
+   "src": "OpenAgents explainer",
+   "cat": "AI",
+   "d": "Mon 14 Dec 2026",
+   "u": "https://openagents.org/blog/posts/2026-12-15-openai-skydive-explained",
+   "scene": "img/nscene20261219-16.jpg",
+   "s": "Shipped Monday in the ChatGPT Mac app. It streams a live video of your screen and acts while you talk, 17x faster than the old screenshot method. Out now for Pro on Mac, Windows next."
+  },
+  {
+   "h": "Google rebuilt Gemini as an agent that keeps one conversation with you",
+   "s": "The Gemini app now has an Agent tab: one ongoing chat where you hand it tasks like planning a trip or chasing prices, and it keeps working across Gmail, Calendar, Maps and the web while you keep talking. It sends a morning briefing with schedule clashes and urgent emails, and flags things like an unpaid invoice or a double booking. Free for accounts 18 and over in the US, Canada, Australia and South Korea.",
+   "src": "Google blog",
+   "cat": "AI",
+   "d": "Mon 14 Dec 2026",
+   "u": "https://blog.google/innovation-and-ai/products/gemini-app/new-gemini-agent/",
+   "scene": "img/nscene20261219-17.jpg"
+  },
+  {
+   "h": "Apple holds back two Apple Watch listening features after a privacy backlash",
+   "s": "Siri Recap would summarise real conversations your watch hears, and Live Rewind would show the words said in the last 15 seconds. Both were already in public betas, but Apple confirmed on Monday they will not ship with the iOS 27.3 update that is rolling out now, saying it will keep refining them and address feedback. The update still lands this week with a smarter Siri in Apple's own apps and a redesigned Health app.",
+   "src": "TechCrunch",
+   "cat": "Gadgets",
+   "d": "Mon 14 Dec 2026",
+   "u": "https://techcrunch.com/2026/12/14/apple-says-siri-recap-and-live-rewind-wont-ship-with-its-latest-software-update/",
+   "scene": "img/nscene20261219-18.jpg"
+  },
+  {
+   "h": "DeepSeek opens up a model that can drive a computer, and it wrote its own training code",
+   "s": "DeepSeek released V4.1-Flash-1214 with open weights under the MIT licence, meaning anyone can download it and build on it, even for commercial products. It is built for long computer-control sessions: running a desktop, clicking through apps, finishing multi-step jobs on its own. The deeper story: DeepSeek says the model writes the low-level code that runs its own training, and it trained on Huawei Ascend chips alongside Nvidia's, another sign of China building around export bans.",
+   "src": "VentureBeat",
+   "cat": "AI",
+   "d": "Mon 14 Dec 2026",
+   "u": "https://venturebeat.com/technology/deepseek-v4-1-flash-1214-arrives-as-open-weights-under-mit-license-with-autonomous-desktop-control",
+   "scene": "img/nscene20261219-19.jpg"
+  },
+  {
+   "h": "Claude can now build widgets for your phone's home screen",
+   "s": "Anthropic launched a beta on Monday: describe what you want to check at a glance, like a pickleball scoreboard or notes for your next meeting, and Claude builds a small card you add to your home screen. It pulls data from one connected app and refreshes every 15 to 60 minutes even when the app is closed. It is on Pro, Max and Ultra plans, needs iOS 26.4 or Android 12 or newer, and the refreshes count against your Claude usage limits.",
+   "src": "Anthropic",
+   "cat": "Apps",
+   "d": "Mon 14 Dec 2026",
+   "u": "https://claude.com/resources/articles/make-widgets",
+   "scene": "img/nscene20261219-20.jpg"
+  },
+  {
+   "h": "Newcastle brings in the first local rule of its kind against harassment filming",
+   "s": "Newcastle City Council voted on Monday for a Public Spaces Protection Order, a local rule that lets officers hand 100-pound fines to people who film others to harass or humiliate them, with smart glasses the obvious tool, after a run of 'auditor' videos targeting vulnerable people. Filming in public stays lawful, and the order does not touch family filming, journalism or art; it targets the abuse. Other councils are watching.",
+   "src": "BBC",
+   "cat": "Gadgets",
+   "d": "Tue 15 Dec 2026",
+   "u": "https://www.bbc.co.uk/news/articles/cq5y1mjll80lo",
+   "scene": "img/nscene20261219-21.jpg"
+  },
+  {
+   "h": "WhatsApp starts screening your calls like a Pixel does",
+   "s": "The Android beta of WhatsApp now asks unknown callers why they are calling, then shows you a transcript of their answer before you pick up. It works on normal voice calls only, not group or video calls, and speaks English, Spanish, French and Portuguese so far. It is rolling out to beta testers first, so most people will see it in coming months.",
+   "src": "Android Authority",
+   "cat": "Apps",
+   "d": "Tue 15 Dec 2026",
+   "u": "https://www.androidauthority.com/whatsapp-call-screening-3746456/",
+   "scene": "img/nscene20261219-22.jpg"
+  },
+  {
+   "h": "Apple's 2027 looks like its biggest year ever: 20th-anniversary iPhone, glasses and a robot",
+   "s": "Bloomberg's Mark Gurman reported on Sunday that Apple plans more new products in 2027 than in any single year: several iPhones including the iPhone 18 and Air 2, a 20th-anniversary iPhone, its long-rumoured glasses, a home robot, a new M7 chip and iOS 28 with real multitasking. Timelines in these reports often slip, but the scale is the story.",
+   "src": "Bloomberg",
+   "cat": "Gadgets",
+   "d": "Sun 13 Dec 2026",
+   "u": "https://archive.is/Gde4M",
+   "scene": "img/nscene20261219-23.jpg"
+  },
+  {
+   "h": "Meta's AI rebuilds what you saw and heard from a brain scan",
+   "s": "Meta's research lab announced the Brain Perception Decoder: an AI that reads fMRI scans, the slow MRI pictures of blood flow in the brain, from a person watching a film and reconstructs roughly the video, sound and dialogue they experienced. It gets the scene, topic and number of people right but misses exact words and identities. It needs hours of scans per person in a lab, is not peer reviewed, and Meta released the base model's weights for research only.",
+   "src": "Crypto Briefing",
+   "cat": "AI",
+   "d": "Thu 10 Dec 2026",
+   "u": "https://cryptobriefing.com/meta-ai-reconstructs-video-audio-brain-scans/",
+   "scene": "img/nscene20261219-24.jpg"
+  },
+  {
+   "h": "Waymo's insurance study: 95% fewer injury claims than human drivers",
+   "s": "Swiss Re, the world's largest reinsurer, published its third and biggest study of Waymo, covering 220.7 million fully autonomous miles in five US cities, judged with real insurance claims. Waymo's robotaxis caused 95.2% fewer bodily injury claims and 93.7% fewer property damage claims than human drivers in the same neighbourhoods, and still beat the newest cars with driver-assist features by 90%. Claims data is the same evidence insurers use on human drivers, which makes this hard to argue with.",
+   "src": "Waymo",
+   "cat": "AI",
+   "d": "Thu 10 Dec 2026",
+   "u": "https://waymo.com/blog/2026/12/swissre220milestudy/",
+   "scene": "img/nscene20261219-25.jpg"
+  },
+  {
+   "h": "The FLUX image model maker bought a robotics lab for a nine-figure sum",
+   "s": "Black Forest Labs, the German team behind the open FLUX image models, bought Mimic Robotics, a Zurich startup spun out of ETH Zurich that teaches robots through video prediction. It is the largest robotics acquisition in Europe. The teams already built FLUX-mimic together, a model that predicts how a scene changes and turns that into robot actions; in a BMW factory trial it topped 99% success. Image models are becoming robot brains.",
+   "src": "SiliconANGLE",
+   "cat": "AI",
+   "d": "Thu 10 Dec 2026",
+   "u": "https://siliconangle.com/2026/12/10/black-forest-acquires-frontier-robotics-lab-mimic-to-build-next-gen-learning-systems/",
+   "scene": "img/nscene20261219-26.jpg"
+  },
   {
    "h": "Nvidia halts shipments to China of AI chips that passed US export rules",
    "s": "Two sources told Reuters that Nvidia has told Chinese customers it is suspending shipments of several AI chips it is allowed to sell in China, a sharp reversal of its strategy of maximising sales there. ByteDance, Alibaba and Tencent had ordered more than 3 million RTX Pro 5500 cards worth over $35 billion, Reuters reported in October. Nvidia has not said why it paused, or for how long.",
@@ -2675,6 +2922,42 @@
   }
  ],
  "tools": [
+  {
+   "n": "opencode free deepseek",
+   "tag": "Teaching",
+   "w": "a free DeepSeek V4.1 Flash 1214 endpoint inside the OpenCode terminal coding agent: no API key, no card, 200K-token context, and the provider keeps zero data retention. It now runs the new 1214 checkpoint, which adds desktop computer use and parallel tool calls. There is a daily cap on the free tier, and OpenCode's Go plan ($10 a month) gives a bigger allowance if you hit it.",
+   "u": "https://alphasignal.ai/news/opencode-silently-upgrades-deepseek-v4-1-flash-to-83-3-osworld-score-for-free"
+  },
+  {
+   "n": "raven-1",
+   "tag": "Teaching",
+   "w": "a free model for judging AI agents: it reads whole agent runs, up to 5 million tokens, and answers typed questions with evidence quoted from the run. LangChain says it reaches about 90% of Opus 5.5's accuracy at about 450x lower cost, and it is free in LangSmith online evaluators until 31 December (and on OpenRouter until 1 January). After that it costs $0.00075 per request.",
+   "u": "https://www.langchain.com/blog/how-we-built-raven-1-million-token-trajectories"
+  },
+  {
+   "n": "loyal-6gb",
+   "tag": "Teaching",
+   "w": "a 27-billion-parameter model squeezed into one 6.16 GB file, Apache 2.0, meant as a personal assistant that runs on your own computer. It is ternary, meaning nearly every weight is stored as just -1, 0 or +1. Catch: you need a patched llama.cpp build, it is an early checkpoint still in training, and the benchmark scores are the maker's own.",
+   "u": "https://huggingface.co/LoyalAI/loyal-6gb"
+  },
+  {
+   "n": "Canva Cora",
+   "tag": "Teaching",
+   "w": "Canva's rebuilt AI assistant: one agent that plans a whole project, then builds the docs, decks, sheets, websites or social posts, fully editable and on-brand. It replaces Canva AI 2.0 and costs Canva 90% less to run, so it is rolling out across free and paid accounts. Catch: rollout is gradual, so some accounts still see the old Canva AI, and it is not on Education or Nonprofits plans yet.",
+   "u": "https://www.canva.com/newsroom/news/cora-ai-creative-partner/"
+  },
+  {
+   "n": "Framer Agent Automations",
+   "tag": "Design",
+   "w": "The AI agent inside the Framer site builder can now run tasks on its own: on a schedule, after you publish, or when a form comes in, then post the result to Slack. It connects to tools like Notion and Ahrefs, and you can ask it about your site from Slack itself. Catch: every run spends your workspace's AI credits, so daily schedules add up, and the Slack side needs a paid Slack plan.",
+   "u": "https://www.framer.com/workflows"
+  },
+  {
+   "n": "Ideogram 4.6 Dev (open weights)",
+   "tag": "Design",
+   "w": "A 9-billion-parameter image model released with open weights: its party trick is precise editing, where each instruction changes one thing in a picture and keeps everything else, for fifteen edits in a row without drift. The code is Apache-2.0 and the weights are free for non-commercial use and for companies under $1M revenue. Catch: you need your own GPU; the smallest 14GB version fits a single 24GB card, and community GGUF files go smaller still.",
+   "u": "https://ideogram.ai/models/4.6-dev/"
+  },
   {
    "n": "Sakana Code, an open-source coding agent",
    "tag": "Coding",
