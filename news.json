@@ -1,7 +1,36 @@
 {
- "updated": "2026-12-19",
- "stamp": "Saturday 19 December 2026 · updated through the day",
+ "updated": "2026-12-20",
+ "stamp": "Sunday 20 December 2026 · updated through the day",
  "items": [
+  {
+   "h": "Europe hits TikTok with a record €1.91B fine over addictive design",
+   "s": "The European Commission on Wednesday fined TikTok €1.91 billion (about $2.04 billion), the largest penalty ever issued under the EU's Digital Services Act, for ignoring the harm its addictive design does to wellbeing, especially young people. TikTok, which has 189 million EU users, must now change the design itself: disable key addictive features such as infinite scroll, add real screen-time breaks, and stop minors using the service at night. TikTok says it strongly disagrees and will appeal. The Commission's scientists studied the app's design for months before the decision.",
+   "why": "Regulators are now policing how apps are engineered, not just what they host.",
+   "src": "European Commission",
+   "cat": "Apps",
+   "d": "17 Dec 2026",
+   "u": "https://ec.europa.eu/commission/presscorner/detail/en/ip_26_2854"
+  },
+  {
+   "h": "OpenAI's voice model now sees: GPT-Live-1.2 adds live video",
+   "s": "OpenAI launched GPT-Live-1.2 on Thursday, a voice model that can listen, speak and see at the same time: point your phone's camera at something or share your screen mid-conversation and it follows along in real time, giving step-by-step guidance. It is now the default voice model for paying ChatGPT users (a smaller version, Quip, serves free tiers), it runs in Codex, and developers can call it through the API. Early testers report about 20% better answer reliability and far fewer made-up answers than version 1.1, and OpenAI added 15 new voices for 41 options across 11 languages.",
+   "why": "Voice assistants just stopped being blind.",
+   "src": "MacRumors",
+   "cat": "AI",
+   "d": "18 Dec 2026",
+   "u": "https://openai.com/index/introducing-gpt-live-1-2/",
+   "scene": "img/nscene20261220-2.jpg"
+  },
+  {
+   "h": "Microsoft puts OpenAI's newest flagship in Word, Excel and PowerPoint",
+   "s": "GPT-6.3 Astra, OpenAI's flagship model for coding and professional work that launched earlier this month, is now selectable inside Microsoft 365 Copilot: Cowork, Word, Excel, PowerPoint and Copilot Studio, with Copilot Chat following. Copilot grounds Astra in a company's own files, meetings and chats. The catch for employers: Astra is billed by usage, admins control who gets it and how much it can spend, and Microsoft says every model in Copilot is safety-reviewed, including a cyber-risk check for Astra.",
+   "why": "Big companies now choose between rival labs' models inside the same office apps.",
+   "src": "Microsoft",
+   "cat": "Apps",
+   "d": "18 Dec 2026",
+   "u": "https://techcommunity.microsoft.com/blog/microsoft-copilot-blog/available-today-openais-gpt-6-3-astra-in-microsoft-copilot/4583376",
+   "scene": "img/nscene20261220-3.jpg"
+  },
   {
    "h": "Anthropic will pay scientists up to $100M to test Claude's biology ideas",
    "s": "Anthropic published Claude Conjectures on Thursday: an open catalogue of several hundred biology ideas that teams of Claude agents dug out of public genetics data over two months, from millions of raw leads down to the few hundred that survived checking. Each entry states the claim, the evidence behind it and how a scientist could test it, and Anthropic is offering grants of $120,000 each (research costs plus Claude credits) against a pool of up to $100 million. Nothing is proven yet; the point is to find out which ideas hold up in a lab. The list runs from sharks and hummingbirds to tumours, and includes a claim that some genetic codes are read eight DNA letters at a time instead of three.",
@@ -436,7 +465,8 @@
    "src": "cnbc.com",
    "cat": "Security",
    "d": "Tue 8 Dec 2026",
-   "u": "https://www.cnbc.com/2026/12/06/nsa-ai-restrictions-cryptography.html"
+   "u": "https://www.cnbc.com/2026/12/06/nsa-ai-restrictions-cryptography.html",
+   "scene": "img/nscene20261220-4.jpg"
   },
   {
    "h": "Four tech giants want AI agents to work together",
@@ -444,7 +474,8 @@
    "src": "interoperable-context.org",
    "cat": "AI",
    "d": "Tue 8 Dec 2026",
-   "u": "https://interoperable-context.org/en/letter"
+   "u": "https://interoperable-context.org/en/letter",
+   "scene": "img/nscene20261220-5.jpg"
   },
   {
    "h": "An old Nvidia-China deal is back in the spotlight",
@@ -452,7 +483,8 @@
    "src": "techcrunch.com",
    "cat": "Chips",
    "d": "Tue 8 Dec 2026",
-   "u": "https://techcrunch.com/2026/12/07/nvidias-secret-deal-with-beijing-regulators-helped-chinese-ai-labs-catch-up/"
+   "u": "https://techcrunch.com/2026/12/07/nvidias-secret-deal-with-beijing-regulators-helped-chinese-ai-labs-catch-up/",
+   "scene": "img/nscene20261220-6.jpg"
   },
   {
    "h": "Tesla and SpaceX called off their merger",
@@ -460,7 +492,8 @@
    "src": "techcrunch.com",
    "cat": "Money",
    "d": "Tue 8 Dec 2026",
-   "u": "https://techcrunch.com/2026/12/07/tesla-spacex-call-off-merger-over-disagreements-on-valuation/"
+   "u": "https://techcrunch.com/2026/12/07/tesla-spacex-call-off-merger-over-disagreements-on-valuation/",
+   "scene": "img/nscene20261220-7.jpg"
   },
   {
    "h": "US prosecutors got a playbook for judging AI compliance",
@@ -468,7 +501,8 @@
    "src": "justice.gov",
    "cat": "Law",
    "d": "Tue 8 Dec 2026",
-   "u": "https://www.justice.gov/opa/pr/department-justice-super-intelligence-task-force-issues-guidance-corporate-compliance"
+   "u": "https://www.justice.gov/opa/pr/department-justice-super-intelligence-task-force-issues-guidance-corporate-compliance",
+   "scene": "img/nscene20261220-8.jpg"
   },
   {
    "h": "Meta's Muse agent is now live across the EU",
@@ -476,7 +510,8 @@
    "src": "testingcatalog.com",
    "cat": "Apps",
    "d": "Tue 8 Dec 2026",
-   "u": "https://www.testingcatalog.com/muse-ai-agent-from-meta-is-now-available-in-the-eu/"
+   "u": "https://www.testingcatalog.com/muse-ai-agent-from-meta-is-now-available-in-the-eu/",
+   "scene": "img/nscene20261220-9.jpg"
   },
   {
    "h": "Hollywood's first big AI box office test",
@@ -484,7 +519,8 @@
    "src": "therundown.ai",
    "cat": "Media",
    "d": "Tue 8 Dec 2026",
-   "u": "https://www.therundown.ai/news/gods-dont-give-gifts-ai-film-audience-test"
+   "u": "https://www.therundown.ai/news/gods-dont-give-gifts-ai-film-audience-test",
+   "scene": "img/nscene20261220-10.jpg"
   },
   {
    "h": "Anthropic banned Claude from breaking encryption",
@@ -492,7 +528,8 @@
    "src": "claude.com",
    "cat": "Security",
    "d": "Wed 9 Dec 2026",
-   "u": "https://claude.com/changelog/cyber-safeguards-cryptanalysis"
+   "u": "https://claude.com/changelog/cyber-safeguards-cryptanalysis",
+   "scene": "img/nscene20261220-11.jpg"
   },
   {
    "h": "Shaq interviewed an AI avatar on Instagram",
@@ -500,7 +537,8 @@
    "src": "therundown.ai",
    "cat": "AI",
    "d": "Wed 9 Dec 2026",
-   "u": "https://www.therundown.ai/news/emma-ai-avatar-shaq-video-chat"
+   "u": "https://www.therundown.ai/news/emma-ai-avatar-shaq-video-chat",
+   "scene": "img/nscene20261220-12.jpg"
   },
   {
    "h": "Blue Origin raised more than $10 billion",
@@ -508,7 +546,8 @@
    "src": "techcrunch.com",
    "cat": "Money",
    "d": "Wed 9 Dec 2026",
-   "u": "https://techcrunch.com/2026/12/07/bezos-blue-origin-raises-10b-from-a-whos-who-of-silicon-valley-and-wall-street/"
+   "u": "https://techcrunch.com/2026/12/07/bezos-blue-origin-raises-10b-from-a-whos-who-of-silicon-valley-and-wall-street/",
+   "scene": "img/nscene20261220-13.jpg"
   },
   {
    "h": "A weight loss drug beat the best one on the market",
@@ -516,7 +555,8 @@
    "src": "cnbc.com",
    "cat": "Health AI",
    "d": "Wed 9 Dec 2026",
-   "u": "https://www.cnbc.com/2026/12/07/eli-lilly-retatrutide-zepbound-trial.html"
+   "u": "https://www.cnbc.com/2026/12/07/eli-lilly-retatrutide-zepbound-trial.html",
+   "scene": "img/nscene20261220-14.jpg"
   },
   {
    "h": "Hackers shut down the State Department's payment system",
@@ -524,7 +564,8 @@
    "src": "cnbc.com",
    "cat": "Security",
    "d": "Wed 9 Dec 2026",
-   "u": "https://www.cnbc.com/2026/12/08/state-department-cybersecurity-hack.html"
+   "u": "https://www.cnbc.com/2026/12/08/state-department-cybersecurity-hack.html",
+   "scene": "img/nscene20261220-15.jpg"
   },
   {
    "h": "China tested a space weapon no one else has",
@@ -532,7 +573,8 @@
    "src": "arstechnica.com",
    "cat": "Science",
    "d": "Wed 9 Dec 2026",
-   "u": "https://arstechnica.com/space/2026/12/chinas-military-conducted-the-first-ever-test-of-a-new-kind-of-space-weapon/"
+   "u": "https://arstechnica.com/space/2026/12/chinas-military-conducted-the-first-ever-test-of-a-new-kind-of-space-weapon/",
+   "scene": "img/nscene20261220-16.jpg"
   },
   {
    "h": "An AI found a dwarf planet in five hours",
@@ -540,7 +582,8 @@
    "src": "space.com",
    "cat": "Science",
    "d": "Thu 10 Dec 2026",
-   "u": "https://www.space.com/astronomy/dwarf-planets/claude-ai-discovered-a-possible-dwarf-planet-hiding-in-public-data-in-just-5-hours"
+   "u": "https://www.space.com/astronomy/dwarf-planets/claude-ai-discovered-a-possible-dwarf-planet-hiding-in-public-data-in-just-5-hours",
+   "scene": "img/nscene20261220-17.jpg"
   },
   {
    "h": "The gap between open and closed AI models is shrinking",
@@ -548,7 +591,8 @@
    "src": "cryptopolitan.com",
    "cat": "AI",
    "d": "Thu 10 Dec 2026",
-   "u": "https://www.cryptopolitan.com/kimi-and-claude-fail-aisis-hardest-cyber-test-as-defence-bills-mount/"
+   "u": "https://www.cryptopolitan.com/kimi-and-claude-fail-aisis-hardest-cyber-test-as-defence-bills-mount/",
+   "scene": "img/nscene20261220-18.jpg"
   },
   {
    "h": "The Nvidia chip smuggling case got bigger",
@@ -556,7 +600,8 @@
    "src": "bbc.com",
    "cat": "Chips",
    "d": "Thu 10 Dec 2026",
-   "u": "https://www.bbc.com/news/articles/cm3wg2131z7yo"
+   "u": "https://www.bbc.com/news/articles/cm3wg2131z7yo",
+   "scene": "img/nscene20261220-19.jpg"
   },
   {
    "h": "Microsoft wants legal limits on the most dangerous AI",
@@ -564,7 +609,8 @@
    "src": "blogs.microsoft.com",
    "cat": "Policy",
    "d": "Thu 10 Dec 2026",
-   "u": "https://blogs.microsoft.com/blog/2026/12/08/ai-safety-cant-wait/"
+   "u": "https://blogs.microsoft.com/blog/2026/12/08/ai-safety-cant-wait/",
+   "scene": "img/nscene20261220-20.jpg"
   },
   {
    "h": "The US trade deficit hit a 19-month high, and AI is why",
@@ -572,7 +618,8 @@
    "src": "qz.com",
    "cat": "Money",
    "d": "Thu 10 Dec 2026",
-   "u": "https://qz.com/us-trade-deficit-october-ai-imports-record-120826"
+   "u": "https://qz.com/us-trade-deficit-october-ai-imports-record-120826",
+   "scene": "img/nscene20261220-21.jpg"
   },
   {
    "h": "A Polish AI startup is now worth $2 billion",
@@ -580,7 +627,8 @@
    "src": "therecursive.com",
    "cat": "AI",
    "d": "Thu 10 Dec 2026",
-   "u": "https://www.therecursive.com/warsaw-based-viktor-raises-100m-series-b-at-a-2b-valuation-ten-months-after-launch/"
+   "u": "https://www.therecursive.com/warsaw-based-viktor-raises-100m-series-b-at-a-2b-valuation-ten-months-after-launch/",
+   "scene": "img/nscene20261220-22.jpg"
   },
   {
    "h": "AI songs are on Spotify with no label",
@@ -588,7 +636,8 @@
    "src": "aimusicpreneur.com",
    "cat": "Media",
    "d": "Thu 10 Dec 2026",
-   "u": "https://www.aimusicpreneur.com/ai-music-news/guardian-unlabelled-ai-music-five-streaming-platforms-leaked-study-december-2026/"
+   "u": "https://www.aimusicpreneur.com/ai-music-news/guardian-unlabelled-ai-music-five-streaming-platforms-leaked-study-december-2026/",
+   "scene": "img/nscene20261220-23.jpg"
   },
   {
    "h": "A Neuralink participant fed himself at Thanksgiving",
@@ -596,7 +645,8 @@
    "src": "chipdispatch.com",
    "cat": "Health AI",
    "d": "Sun 13 Dec 2026",
-   "u": "https://chipdispatch.com/articles/fda-clears-neuralink-brain-implant-to-drive-robot-arms-unsupervised"
+   "u": "https://chipdispatch.com/articles/fda-clears-neuralink-brain-implant-to-drive-robot-arms-unsupervised",
+   "scene": "img/nscene20261220-24.jpg"
   },
   {
    "h": "OpenAI missed most of its November revenue targets",
@@ -604,7 +654,8 @@
    "src": "techcrunch.com",
    "cat": "Money",
    "d": "Sun 13 Dec 2026",
-   "u": "https://techcrunch.com/2026/12/12/openai-reportedly-sees-major-revenue-slowdown/"
+   "u": "https://techcrunch.com/2026/12/12/openai-reportedly-sees-major-revenue-slowdown/",
+   "scene": "img/nscene20261220-25.jpg"
   },
   {
    "h": "Anthropic joins the Nasdaq 100 on 21 December",
@@ -612,7 +663,8 @@
    "src": "startupfortune.com",
    "cat": "Money",
    "d": "Sun 13 Dec 2026",
-   "u": "https://startupfortune.com/anthropic-joins-the-nasdaq-100-on-december-21-as-coreweave-is-dropped/"
+   "u": "https://startupfortune.com/anthropic-joins-the-nasdaq-100-on-december-21-as-coreweave-is-dropped/",
+   "scene": "img/nscene20261220-26.jpg"
   },
   {
    "h": "Anthropic is building robots in-house, a deleted job ad suggests",
@@ -620,7 +672,8 @@
    "src": "chipdispatch.com",
    "cat": "Money",
    "d": "Sun 13 Dec 2026",
-   "u": "https://chipdispatch.com/articles/anthropic-yanks-400-000-robotics-job-ad-that-spilled-its-robot-plans"
+   "u": "https://chipdispatch.com/articles/anthropic-yanks-400-000-robotics-job-ad-that-spilled-its-robot-plans",
+   "scene": "img/nscene20261220-27.jpg"
   },
   {
    "h": "The humanoid robot startup backed by Eric Trump is imploding",
@@ -628,7 +681,8 @@
    "src": "stockanalysis.com",
    "cat": "Money",
    "d": "Sun 13 Dec 2026",
-   "u": "https://stockanalysis.com/news/foundation-ceo-fires-cofounder-leblanc-loan-dispute/"
+   "u": "https://stockanalysis.com/news/foundation-ceo-fires-cofounder-leblanc-loan-dispute/",
+   "scene": "img/nscene20261220-28.jpg"
   },
   {
    "h": "Apple's home robot now has a target year: 2027",
@@ -636,7 +690,8 @@
    "src": "macworld.com",
    "cat": "Robotics",
    "d": "Sun 13 Dec 2026",
-   "u": "https://www.macworld.com/article/3309107/apple-reportedly-rushing-to-ship-its-homeview-robot-in-2027.html"
+   "u": "https://www.macworld.com/article/3309107/apple-reportedly-rushing-to-ship-its-homeview-robot-in-2027.html",
+   "scene": "img/nscene20261220-29.jpg"
   },
   {
    "h": "Humanoid robots traded punches at a SpaceX party",
@@ -644,7 +699,8 @@
    "src": "interestingengineering.com",
    "cat": "Robotics",
    "d": "Sun 13 Dec 2026",
-   "u": "https://interestingengineering.com/ai-robotics/chinese-humanoid-robots-fight-at-starbase"
+   "u": "https://interestingengineering.com/ai-robotics/chinese-humanoid-robots-fight-at-starbase",
+   "scene": "img/nscene20261220-30.jpg"
   },
   {
    "h": "Drone delivery goes to seven more US cities in 2027",
@@ -652,7 +708,8 @@
    "src": "theverge.com",
    "cat": "Robotics",
    "d": "Sun 13 Dec 2026",
-   "u": "https://www.theverge.com/tech/1051170/wing-doordash-drone-delivery-expansion-2027-cities"
+   "u": "https://www.theverge.com/tech/1051170/wing-doordash-drone-delivery-expansion-2027-cities",
+   "scene": "img/nscene20261220-31.jpg"
   },
   {
    "h": "OpenAI ships GPT-6.3 Astra, its new flagship model",
@@ -731,7 +788,8 @@
    "src": "gov.uk",
    "cat": "Policy",
    "d": "Fri 11 Dec 2026",
-   "u": "https://www.gov.uk/government/news/uk-drives-global-conversation-on-ai-safety-as-aisi-sets-out-best-practice"
+   "u": "https://www.gov.uk/government/news/uk-drives-global-conversation-on-ai-safety-as-aisi-sets-out-best-practice",
+   "scene": "img/nscene20261220-32.jpg"
   },
   {
    "h": "Getty Images loses its UK appeal against Stability AI",
@@ -739,7 +797,8 @@
    "src": "reuters.com",
    "cat": "Law",
    "d": "Fri 11 Dec 2026",
-   "u": "https://www.reuters.com/world/getty-images-loses-appeal-uk-lawsuit-over-ai-image-generator-2026-12-10/"
+   "u": "https://www.reuters.com/world/getty-images-loses-appeal-uk-lawsuit-over-ai-image-generator-2026-12-10/",
+   "scene": "img/nscene20261220-33.jpg"
   },
   {
    "h": "OpenAI publishes how much water and power one ChatGPT query uses",
@@ -747,7 +806,8 @@
    "src": "openai.com",
    "cat": "Research",
    "d": "Fri 11 Dec 2026",
-   "u": "https://openai.com/index/how-much-water-and-electricity-does-ai-use/"
+   "u": "https://openai.com/index/how-much-water-and-electricity-does-ai-use/",
+   "scene": "img/nscene20261220-34.jpg"
   },
   {
    "h": "Anthropic raises its own risk rating: automated AI research now 'uncertain'",
@@ -755,7 +815,8 @@
    "src": "anthropic.com",
    "cat": "Policy",
    "d": "Fri 11 Dec 2026",
-   "u": "https://www.anthropic.com/news/risk-report-updates"
+   "u": "https://www.anthropic.com/news/risk-report-updates",
+   "scene": "img/nscene20261220-35.jpg"
   },
   {
    "h": "Google ships Nano Banana 3, its new image model, into Gemini",
@@ -763,7 +824,8 @@
    "src": "deepmind.google",
    "cat": "AI",
    "d": "Fri 11 Dec 2026",
-   "u": "https://deepmind.google/models/nano-banana/nano-banana-3/"
+   "u": "https://deepmind.google/models/nano-banana/nano-banana-3/",
+   "scene": "img/nscene20261220-36.jpg"
   },
   {
    "h": "Amazon is testing a stair-climbing delivery robot in Texas",
@@ -771,7 +833,8 @@
    "src": "theguardian.com",
    "cat": "Robotics",
    "d": "Fri 11 Dec 2026",
-   "u": "https://www.theguardian.com/technology/2026/dec/09/amazon-trials-step-climbing-robot-delivery-dog-in-texas"
+   "u": "https://www.theguardian.com/technology/2026/dec/09/amazon-trials-step-climbing-robot-delivery-dog-in-texas",
+   "scene": "img/nscene20261220-37.jpg"
   },
   {
    "h": "Today OpenAI turns off GPT-5 and o3 in its API",
@@ -779,7 +842,8 @@
    "src": "developers.openai.com",
    "cat": "AI",
    "d": "Fri 11 Dec 2026",
-   "u": "https://developers.openai.com/api/docs/deprecations"
+   "u": "https://developers.openai.com/api/docs/deprecations",
+   "scene": "img/nscene20261220-38.jpg"
   },
   {
    "h": "Subtle's Voicebuds, earbuds for whisper-quiet voice computing, ship for the holidays",
@@ -787,7 +851,8 @@
    "src": "subtle.co",
    "cat": "Gadgets",
    "d": "Fri 11 Dec 2026",
-   "u": "https://subtle.co/voicebuds"
+   "u": "https://subtle.co/voicebuds",
+   "scene": "img/nscene20261220-39.jpg"
   },
   {
    "h": "US tightens the rules on Nvidia chips reaching China",
