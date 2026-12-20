@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-19T09:05:45Z",
- "updated_epoch": 1797671142,
+ "updated": "2026-12-20T09:02:54Z",
+ "updated_epoch": 1797757373,
  "compartments": [
   {
    "key": "data",
@@ -157,6 +157,15 @@
    "course": "ai-engineering.html",
    "jobs": [
     {
+     "title": "Applied AI Engineer",
+     "company": "BJAK",
+     "location": "Austria",
+     "date": "2026-12-20",
+     "url": "https://jobicy.com/jobs/163236-applied-ai-engineer-4",
+     "source": "Jobicy",
+     "sponsor": false
+    },
+    {
      "title": "Applied AI Engineer - AI Finance Agent",
      "company": "BJAK",
      "location": "Netherlands",
@@ -184,13 +193,22 @@
      "sponsor": true
     },
     {
-     "title": "Staff Machine Learning Engineer, Ads Foundational Representations",
-     "company": "Reddit",
-     "location": "Netherlands,  UK",
-     "date": "2026-12-18",
-     "url": "https://jobicy.com/jobs/162990-staff-machine-learning-engineer-ads-foundational-representations-2",
-     "source": "Jobicy",
+     "title": "Senior Data Scientist, People Analytics & Research",
+     "company": "Airbnb",
+     "location": "Anywhere in the World",
+     "date": "",
+     "url": "https://weworkremotely.com/remote-jobs/airbnb-senior-data-scientist-people-analytics-research?utm_source=rss&amp;utm_medium=feed&amp;utm_campaign=remote-full-stack-programming-jobs",
+     "source": "We Work Remotely",
      "sponsor": true
+    },
+    {
+     "title": "Staff Software Engineer, AI Engineering",
+     "company": "Tebra",
+     "location": "Anywhere in the World",
+     "date": "",
+     "url": "https://weworkremotely.com/remote-jobs/tebra-staff-software-engineer-ai-engineering?utm_source=rss&amp;utm_medium=feed&amp;utm_campaign=remote-back-end-programming-jobs",
+     "source": "We Work Remotely",
+     "sponsor": false
     },
     {
      "title": "Senior Data Scientist, Model Risk Management (R14365)",
@@ -211,13 +229,13 @@
      "sponsor": false
     },
     {
-     "title": "Machine Learning Engineer, Assistance Engineering",
-     "company": "Airbnb",
-     "location": "Anywhere in the World",
+     "title": "LLM Engineer \u2014 Post-Training (Remote - Turkey)",
+     "company": "EverAI",
+     "location": "EMEA Only",
      "date": "",
-     "url": "https://weworkremotely.com/remote-jobs/airbnb-machine-learning-engineer-assistance-engineering?utm_source=rss&amp;utm_medium=feed&amp;utm_campaign=remote-full-stack-programming-jobs",
+     "url": "https://weworkremotely.com/remote-jobs/everai-llm-engineer-post-training-remote-turkey?utm_source=rss&amp;utm_medium=feed&amp;utm_campaign=remote-devops-sysadmin-jobs",
      "source": "We Work Remotely",
-     "sponsor": true
+     "sponsor": false
     },
     {
      "title": "Senior Data Scientist",
