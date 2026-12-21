@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-20T09:02:54Z",
- "updated_epoch": 1797757373,
+ "updated": "2026-12-21T09:03:30Z",
+ "updated_epoch": 1797843808,
  "compartments": [
   {
    "key": "data",
@@ -8,12 +8,12 @@
    "course": "data-engineering.html",
    "jobs": [
     {
-     "title": "Senior Software Engineer, Data Pipeline",
-     "company": "Bloomreach",
-     "location": "Europe",
-     "date": "2026-12-19",
-     "url": "https://jobicy.com/jobs/155730-senior-software-engineer-data-pipeline",
-     "source": "Jobicy",
+     "title": "Data Engineer",
+     "company": "Oddball",
+     "location": "USA Only",
+     "date": "",
+     "url": "https://weworkremotely.com/remote-jobs/oddball-data-engineer?utm_source=rss&amp;utm_medium=feed&amp;utm_campaign=remote-full-stack-programming-jobs",
+     "source": "We Work Remotely",
      "sponsor": true
     },
     {
@@ -41,6 +41,15 @@
    "title": "Cloud Engineering",
    "course": "cloud.html",
    "jobs": [
+    {
+     "title": "Azure Cloud Engineer I",
+     "company": "Rackspace",
+     "location": "Asia",
+     "date": "2026-12-19T11:20:07+00:00",
+     "url": "https://remoteok.com/remote-jobs/remote-azure-cloud-engineer-i-rackspace-1139280",
+     "source": "RemoteOK",
+     "sponsor": true
+    },
     {
      "title": "Senior Atlassian Cloud Engineer, Confluence & AI Enablement",
      "company": "Dropbox",
@@ -139,15 +148,6 @@
      "url": "https://weworkremotely.com/remote-jobs/zscaler-principal-site-reliability-engineer?utm_source=rss&amp;utm_medium=feed&amp;utm_campaign=remote-devops-sysadmin-jobs",
      "source": "We Work Remotely",
      "sponsor": true
-    },
-    {
-     "title": "Senior Atlassian Cloud Engineer, Jira Service Management",
-     "company": "Dropbox",
-     "location": "Anywhere in the World",
-     "date": "",
-     "url": "https://weworkremotely.com/remote-jobs/dropbox-senior-atlassian-cloud-engineer-jira-service-management?utm_source=rss&amp;utm_medium=feed&amp;utm_campaign=remote-devops-sysadmin-jobs",
-     "source": "We Work Remotely",
-     "sponsor": true
     }
    ]
   },
@@ -156,6 +156,24 @@
    "title": "AI Engineering",
    "course": "ai-engineering.html",
    "jobs": [
+    {
+     "title": "Backend Engineer (Ruby), AI Engineering: AI Catalog",
+     "company": "GitLab",
+     "location": "UK",
+     "date": "2026-12-21",
+     "url": "https://jobicy.com/jobs/163519-backend-engineer-ruby-ai-engineering-ai-catalog",
+     "source": "Jobicy",
+     "sponsor": false
+    },
+    {
+     "title": "AI Engineer",
+     "company": "Ent",
+     "location": "Canada,  USA",
+     "date": "2026-12-20",
+     "url": "https://jobicy.com/jobs/170186-ai-engineer-8",
+     "source": "Jobicy",
+     "sponsor": true
+    },
     {
      "title": "Applied AI Engineer",
      "company": "BJAK",
@@ -175,56 +193,29 @@
      "sponsor": false
     },
     {
-     "title": "Machine Learning Engineer (Governance ML Platform)",
-     "company": "EDB",
-     "location": "EMEA",
-     "date": "2026-12-19",
-     "url": "https://jobicy.com/jobs/155746-machine-learning-engineer-governance-ml-platform",
-     "source": "Jobicy",
-     "sponsor": false
-    },
-    {
-     "title": "Senior Software Engineer, AI Engineer (Brazil)",
-     "company": "TRM Labs",
-     "location": "Brazil",
-     "date": "2026-12-19",
-     "url": "https://jobicy.com/jobs/155662-senior-software-engineer-ai-engineer-brazil",
-     "source": "Jobicy",
-     "sponsor": true
-    },
-    {
-     "title": "Senior Data Scientist, People Analytics & Research",
-     "company": "Airbnb",
+     "title": "Applied AI Value Consultant",
+     "company": "Celonis",
      "location": "Anywhere in the World",
      "date": "",
-     "url": "https://weworkremotely.com/remote-jobs/airbnb-senior-data-scientist-people-analytics-research?utm_source=rss&amp;utm_medium=feed&amp;utm_campaign=remote-full-stack-programming-jobs",
+     "url": "https://weworkremotely.com/remote-jobs/celonis-applied-ai-value-consultant?utm_source=rss&amp;utm_medium=feed&amp;utm_campaign=remote-full-stack-programming-jobs",
      "source": "We Work Remotely",
      "sponsor": true
     },
     {
-     "title": "Staff Software Engineer, AI Engineering",
-     "company": "Tebra",
+     "title": "Machine Learning Engineer",
+     "company": "Ritual",
      "location": "Anywhere in the World",
      "date": "",
-     "url": "https://weworkremotely.com/remote-jobs/tebra-staff-software-engineer-ai-engineering?utm_source=rss&amp;utm_medium=feed&amp;utm_campaign=remote-back-end-programming-jobs",
+     "url": "https://weworkremotely.com/remote-jobs/ritual-machine-learning-engineer?utm_source=rss&amp;utm_medium=feed&amp;utm_campaign=remote-full-stack-programming-jobs",
      "source": "We Work Remotely",
      "sponsor": false
     },
     {
-     "title": "Senior Data Scientist, Model Risk Management (R14365)",
-     "company": "Oportun",
-     "location": "Asia Only",
+     "title": "Backend Engineer (Ruby), AI Engineering: AI Catalog",
+     "company": "GitLab",
+     "location": "Anywhere in the World",
      "date": "",
-     "url": "https://weworkremotely.com/remote-jobs/oportun-senior-data-scientist-model-risk-management-r14365?utm_source=rss&amp;utm_medium=feed&amp;utm_campaign=remote-full-stack-programming-jobs",
-     "source": "We Work Remotely",
-     "sponsor": false
-    },
-    {
-     "title": "Senior Data Scientist (R14369)",
-     "company": "Oportun",
-     "location": "Asia Only",
-     "date": "",
-     "url": "https://weworkremotely.com/remote-jobs/oportun-senior-data-scientist-r14369?utm_source=rss&amp;utm_medium=feed&amp;utm_campaign=remote-full-stack-programming-jobs",
+     "url": "https://weworkremotely.com/remote-jobs/gitlab-backend-engineer-ruby-ai-engineering-ai-catalog?utm_source=rss&amp;utm_medium=feed&amp;utm_campaign=remote-back-end-programming-jobs",
      "source": "We Work Remotely",
      "sponsor": false
     },
