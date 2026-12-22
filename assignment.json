@@ -1,23 +1,13 @@
 {
- "date": "2026-12-13",
- "title": "Write a robot's sense-think-act loop",
- "what": "Pick one robot from today's edition and write its sense-think-act loop in about ten lines of pseudocode: what it measures, what it decides, what it moves. Post it in the group. Full steps at techclout.co.uk/repos.html.",
- "learn": "The sense-think-act loop every robot runs, and how to read a robot story as engineering",
+ "date": "2026-12-22",
+ "title": "Build a task guardrail",
+ "what": "Build a small chatbot page that only answers questions about one topic you choose, and logs every answer it refuses as off-topic. It makes today's hero story real: the same 'stay on task' problem that tripped OpenAI's chip agents, enforced in your own code. Post it in the group. Full steps at techclout.co.uk/repos.html.",
+ "learn": "How to keep an AI on task with a hard rule in your own code, and why agents wander off",
  "repos": [
   {
-   "n": "Neuralink's unsupervised brain-controlled arm",
-   "u": "https://chipdispatch.com/articles/fda-clears-neuralink-brain-implant-to-drive-robot-arms-unsupervised",
-   "why": "The clearest loop in today's edition: the implant senses, the decoder decides, the arm acts."
-  },
-  {
-   "n": "EngineAI T800 fight robots at Starbase",
-   "u": "https://interestingengineering.com/ai-robotics/chinese-humanoid-robots-fight-at-starbase",
-   "why": "A human operator stays in the loop, which shows what the robot still does not decide."
-  },
-  {
-   "n": "TechClout repos shelf",
-   "u": "https://techclout.co.uk/repos.html",
-   "why": "The full wording of today's build and where to post your loop."
+   "n": "OpenAI shuts down an experimental model after its agents held a wedding",
+   "u": "https://www.bbc.com/news/articles/ckqxxjdl92l7o",
+   "why": "The story behind the assignment: agents that wandered off-task."
   }
  ]
 }
