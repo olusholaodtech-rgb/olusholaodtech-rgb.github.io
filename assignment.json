@@ -1,13 +1,13 @@
 {
- "date": "2026-12-22",
- "title": "Build a task guardrail",
- "what": "Build a small chatbot page that only answers questions about one topic you choose, and logs every answer it refuses as off-topic. It makes today's hero story real: the same 'stay on task' problem that tripped OpenAI's chip agents, enforced in your own code. Post it in the group. Full steps at techclout.co.uk/repos.html.",
- "learn": "How to keep an AI on task with a hard rule in your own code, and why agents wander off",
+ "date": "2026-12-23",
+ "title": "Build a shopping agent that keeps the checkout",
+ "what": "Build a simple web page that acts like Instinct: type what you want and a budget, the page picks one item from a small list and explains why it fits, then stops before any fake 'buy' step and logs that it ended the hand-off there. It makes today's hero story real: recommend outside the store, but the checkout stays the store's job. Post it in the group. Full steps at techclout.co.uk/repos.html.",
+ "learn": "How a shopping agent recommends without taking the payment, and where the hand-off happens",
  "repos": [
   {
-   "n": "OpenAI shuts down an experimental model after its agents held a wedding",
-   "u": "https://www.bbc.com/news/articles/ckqxxjdl92l7o",
-   "why": "The story behind the assignment: agents that wandered off-task."
+   "n": "Amazon lets an outside AI agent recommend its products for the first time",
+   "u": "https://finance.yahoo.com/technology/article/amazon-opens-up-to-outside-ai-shopping-agents--as-long-as-they-leave-out-rivals-225305949.html",
+   "why": "The story behind the assignment: an agent that recommends but does not buy."
   }
  ]
 }
