@@ -1,13 +1,13 @@
 {
- "date": "2026-12-23",
- "title": "Build a shopping agent that keeps the checkout",
- "what": "Build a simple web page that acts like Instinct: type what you want and a budget, the page picks one item from a small list and explains why it fits, then stops before any fake 'buy' step and logs that it ended the hand-off there. It makes today's hero story real: recommend outside the store, but the checkout stays the store's job. Post it in the group. Full steps at techclout.co.uk/repos.html.",
- "learn": "How a shopping agent recommends without taking the payment, and where the hand-off happens",
+ "date": "2026-12-24",
+ "title": "Build a training loop you can watch",
+ "what": "Build a small web page where a bot tries a simple task over and over, say sorting coloured blocks into the right box, and gets it wrong a lot at first. Every 10 attempts the page records the results, adjusts the bot's rule and pushes the update, and a chart shows the success rate climbing. It makes The Loop real: trial and error, shared results, and an update every five minutes instead of every ten attempts. Post it in the group. Full steps at techclout.co.uk/repos.html.",
+ "learn": "How reinforcement learning improves from recorded attempts, and why one update reaches a whole fleet",
  "repos": [
   {
-   "n": "Amazon lets an outside AI agent recommend its products for the first time",
-   "u": "https://finance.yahoo.com/technology/article/amazon-opens-up-to-outside-ai-shopping-agents--as-long-as-they-leave-out-rivals-225305949.html",
-   "why": "The story behind the assignment: an agent that recommends but does not buy."
+   "n": "Figure puts 400 humanoid robots in one building to learn dishwashing by trial and error",
+   "u": "https://www.humanoidsdaily.com/news/figure-the-loop-400-robots-real-world-reinforcement-learning",
+   "why": "The story behind the assignment: trial and error, shared results, one update pushed to all 400 robots."
   }
  ]
 }

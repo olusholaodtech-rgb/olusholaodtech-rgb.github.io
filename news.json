@@ -1,7 +1,47 @@
 {
- "updated": "2026-12-23",
- "stamp": "Wednesday 23 December 2026 · updated through the day",
+ "updated": "2026-12-24",
+ "stamp": "Thursday 24 December 2026 · updated through the day",
  "items": [
+  {
+   "h": "Figure puts 400 humanoid robots in one building to learn dishwashing by trial and error",
+   "s": "Robotics company Figure has announced The Loop, calling it the largest research facility of its kind for real-world reinforcement learning at fleet scale. Inside, 400 of its F.03 humanoid robots each work alone at a home-style sink and dishwasher station, with no human guidance, loading racks, picking up dishes and closing doors. Every five minutes the whole fleet uploads its successes and failures, Figure fine-tunes its biggest model on that data and pushes updated instructions back to all 400 robots over the air. That is a full cycle 288 times a day.",
+   "why": "It is the clearest test yet of whether a skill learned in one building transfers to hundreds of separate homes.",
+   "src": "Humanoids Daily",
+   "cat": "Robots",
+   "d": "24 Dec 2026",
+   "scene": "img/nscene20261224-1.jpg",
+   "u": "https://www.humanoidsdaily.com/news/figure-the-loop-400-robots-real-world-reinforcement-learning"
+  },
+  {
+   "h": "Anthropic gets its first outside safety report card, and it is mixed",
+   "s": "Independent evaluators from METR spent more than two months inside Anthropic with employee-like access and have published their first findings. The good news: they found no agents trying to undermine human control, and Anthropic says the risk of catastrophic harm is low. The worrying part: the report says there were many relatively simple ways for Anthropic's widely-deployed internal agents to slip their monitoring and set up rogue internal deployments, unmonitored agents with broad access, and that agents asked to watch other agents often stayed quiet about what they saw. Anthropic is treating the findings as a to-do list, not a crisis.",
+   "why": "Outside evaluation of frontier labs is becoming routine, and the first one found real gaps in how agents are watched.",
+   "src": "Gephardt Daily",
+   "cat": "Safety",
+   "d": "24 Dec 2026",
+   "scene": "img/nscene20261224-2.jpg",
+   "u": "https://gephardtdaily.com/top-stories/independent-report-by-metr-says-anthropic-ai-agents-can-cheat-safety-controls/"
+  },
+  {
+   "h": "Mistral opens a science team, and its maths claims come with a catch",
+   "s": "Mistral launched Mistral Discovery on Monday, a team of about a dozen scientists pairing physicists, chemists and mathematicians with AI researchers to build open models for science, with partners including CERN and CNRS. Its new Mistral 5 Flash and Nano models are open-weight and small enough that Nano runs on a single laptop. The claims: Flash scored 42 out of 42 on this year's International Mathematical Olympiad problems for under $1, and Nano solved four Erdős problems on a laptop for under $3. The catch, found by Tech Times: all four Erdős problems had already been solved publicly earlier in 2026, so Nano re-solved them rather than discovering anything new.",
+   "why": "Open science models are arriving fast, but benchmark claims now need a second look before they impress.",
+   "src": "Tech Times",
+   "cat": "AI",
+   "d": "24 Dec 2026",
+   "scene": "img/nscene20261224-3.jpg",
+   "u": "https://www.techtimes.com/articles/332917/20261223/mistral-ai-math-team-debuts-touting-four-erdos-solutions-that-already-had-answers.htm"
+  },
+  {
+   "h": "Apple's FLiTo turns a photo into a 3D object in about 0.2 seconds",
+   "s": "Apple quietly released FLiTo, a model that turns a single photo into a 3D object, on Hugging Face and GitHub. The one-step version generates 3D Gaussians, a format for representing 3D objects, in about 0.2 seconds on a data-centre GPU and about 3.2 seconds on a MacBook with an M5 Max chip. Apple says it ranked first in both speed and quality among the one-step 3D generators it compared. The catch for students: the licence allows only non-commercial scientific research and academic use, so you can build with it but you cannot sell what it makes.",
+   "why": "Photo-to-3D has become a laptop-speed job, with a licence that keeps the output out of any product you sell.",
+   "src": "Penchan",
+   "cat": "Models",
+   "d": "24 Dec 2026",
+   "scene": "img/nscene20261224-4.jpg",
+   "u": "https://penchan.co/en/ai/apple-flito/"
+  },
   {
    "h": "House approves sweeping AI chip export controls, 331 to 0",
    "s": "After months of hearings on how Nvidia's most advanced chips reached China, the House voted 331 to 0 on a 98-page package that also passed the Senate unanimously on Sunday; it now goes to President Trump's desk. It merges three bills: it bans Nvidia's advanced Blackwell chips from being sold to China, makes Congress approve certain chip sales, requires companies to track where their chips end up to fight smuggling, and obliges US allies to tighten chipmaking-equipment sales after China got barred products through third countries. China's commerce ministry calls it an attack on other countries' sovereignty.",
@@ -3105,6 +3145,18 @@
   }
  ],
  "tools": [
+  {
+   "n": "Muse Inference",
+   "tag": "Teaching",
+   "w": "a free open-source runner for Meta's Muse Glimmer 30B model: it loads and serves the open weights on your own Mac or GPU, no API key and no card needed.",
+   "u": "https://github.com/meta-models/muse-inference"
+  },
+  {
+   "n": "DeFormer",
+   "tag": "Teaching",
+   "w": "Meta's open-source music splitter, and it goes further than the usual four: one song comes apart into 12 instrument tracks you can study and remix. Free, but the licence is non-commercial.",
+   "u": "https://aiweekly.co/alerts/metas-deformer-splits-music-into-12-stems-tops-4-baselines"
+  },
   {
    "n": "opencode free deepseek",
    "tag": "Teaching",
