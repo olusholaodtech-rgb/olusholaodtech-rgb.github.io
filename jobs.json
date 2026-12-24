@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-23T09:03:43Z",
- "updated_epoch": 1798016620,
+ "updated": "2026-12-24T09:03:14Z",
+ "updated_epoch": 1798102990,
  "compartments": [
   {
    "key": "data",
@@ -8,13 +8,22 @@
    "course": "data-engineering.html",
    "jobs": [
     {
+     "title": "Data Engineering Intern",
+     "company": "ANGI",
+     "location": "USA",
+     "date": "2026-12-23",
+     "url": "https://jobicy.com/jobs/170963-data-engineering-intern-2",
+     "source": "Jobicy",
+     "sponsor": false
+    },
+    {
      "title": "Senior Data Engineer",
-     "company": "Oddball",
+     "company": "LiveKit",
      "location": "USA Only",
      "date": "",
-     "url": "https://weworkremotely.com/remote-jobs/oddball-senior-data-engineer?utm_source=rss&amp;utm_medium=feed&amp;utm_campaign=remote-full-stack-programming-jobs",
+     "url": "https://weworkremotely.com/remote-jobs/livekit-senior-data-engineer?utm_source=rss&amp;utm_medium=feed&amp;utm_campaign=remote-devops-sysadmin-jobs",
      "source": "We Work Remotely",
-     "sponsor": true
+     "sponsor": false
     },
     {
      "title": "Senior Manager, Data Engineering",
@@ -42,6 +51,15 @@
    "course": "cloud.html",
    "jobs": [
     {
+     "title": "Data Platform Engineer, Digital Operations",
+     "company": "BETA Technologies",
+     "location": "USA",
+     "date": "2026-12-24",
+     "url": "https://jobicy.com/jobs/170991-data-platform-engineer-digital-operations",
+     "source": "Jobicy",
+     "sponsor": true
+    },
+    {
      "title": "DevOps Engineer (Remote Opportunity)",
      "company": "Mind Computing",
      "location": "US Only",
@@ -49,15 +67,6 @@
      "url": "https://remoteok.com/remote-jobs/remote-devops-engineer-remote-opportunity-mind-computing-1139382",
      "source": "RemoteOK",
      "sponsor": false
-    },
-    {
-     "title": "Azure Cloud Engineer I",
-     "company": "Rackspace",
-     "location": "Asia",
-     "date": "2026-12-19T11:20:07+00:00",
-     "url": "https://remoteok.com/remote-jobs/remote-azure-cloud-engineer-i-rackspace-1139280",
-     "source": "RemoteOK",
-     "sponsor": true
     },
     {
      "title": "DevOps Engineer (Observability)",
@@ -157,6 +166,33 @@
    "course": "ai-engineering.html",
    "jobs": [
     {
+     "title": "Senior Data Scientist, Marketing Analytics (copy)",
+     "company": "TTEC Digital",
+     "location": "US Only",
+     "date": "2026-12-23T00:00:22+00:00",
+     "url": "https://remoteok.com/remote-jobs/remote-senior-data-scientist-marketing-analytics-copy-ttec-digital-1139439",
+     "source": "RemoteOK",
+     "sponsor": false
+    },
+    {
+     "title": "Sr. AI Engineer",
+     "company": "6sense",
+     "location": "USA",
+     "date": "2026-12-23",
+     "url": "https://jobicy.com/jobs/170950-sr-ai-engineer",
+     "source": "Jobicy",
+     "sponsor": true
+    },
+    {
+     "title": "Senior Data Scientist, Go-To-Market Strategy & Transformation",
+     "company": "Red Hat",
+     "location": "US Only",
+     "date": "2026-12-22T19:00:21+00:00",
+     "url": "https://remoteok.com/remote-jobs/remote-senior-data-scientist-go-to-market-strategy-transformation-red-hat-1139424",
+     "source": "RemoteOK",
+     "sponsor": true
+    },
+    {
      "title": "Sr. Data Scientist II, Applied AI/ML (Remote)",
      "company": "CrowdStrike",
      "location": "US Only",
@@ -234,33 +270,6 @@
      "location": "Sweden",
      "date": "2026-12-21",
      "url": "https://jobicy.com/jobs/170276-staff-ai-engineer-grafana-ai-ml-sweden-remote-2",
-     "source": "Jobicy",
-     "sponsor": true
-    },
-    {
-     "title": "Staff AI Engineer, Grafana AI/ML | Spain | Remote",
-     "company": "Grafana Labs",
-     "location": "Spain",
-     "date": "2026-12-21",
-     "url": "https://jobicy.com/jobs/170274-staff-ai-engineer-grafana-ai-ml-spain-remote-2",
-     "source": "Jobicy",
-     "sponsor": true
-    },
-    {
-     "title": "LLM Engineer \u2014 Post-Training (Remote - Turkey)",
-     "company": "EverAI",
-     "location": "T\u00fcrkiye",
-     "date": "2026-12-21",
-     "url": "https://jobicy.com/jobs/170273-llm-engineer-post-training-remote-turkey",
-     "source": "Jobicy",
-     "sponsor": false
-    },
-    {
-     "title": "Staff AI Engineer, Grafana AI/ML | Ireland | Remote",
-     "company": "Grafana Labs",
-     "location": "Ireland",
-     "date": "2026-12-21",
-     "url": "https://jobicy.com/jobs/170272-staff-ai-engineer-grafana-ai-ml-ireland-remote-2",
      "source": "Jobicy",
      "sponsor": true
     }
