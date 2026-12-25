@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-24T09:03:14Z",
- "updated_epoch": 1798102990,
+ "updated": "2026-12-25T09:03:41Z",
+ "updated_epoch": 1798189418,
  "compartments": [
   {
    "key": "data",
@@ -26,15 +26,6 @@
      "sponsor": false
     },
     {
-     "title": "Senior Manager, Data Engineering",
-     "company": "TTEC Digital",
-     "location": "USA Only",
-     "date": "",
-     "url": "https://weworkremotely.com/remote-jobs/ttec-digital-senior-manager-data-engineering?utm_source=rss&amp;utm_medium=feed&amp;utm_campaign=remote-devops-sysadmin-jobs",
-     "source": "We Work Remotely",
-     "sponsor": false
-    },
-    {
      "title": "[CONTRACT] Part-Time Finance Data Analyst",
      "company": "Docker",
      "location": "USA Only",
@@ -50,6 +41,15 @@
    "title": "Cloud Engineering",
    "course": "cloud.html",
    "jobs": [
+    {
+     "title": "Senior Software Engineer (Platform Engineer), Cloud Governance",
+     "company": "VTEX",
+     "location": "Brazil",
+     "date": "2026-12-24",
+     "url": "https://jobicy.com/jobs/171236-senior-software-engineer-platform-engineer-cloud-governance-2",
+     "source": "Jobicy",
+     "sponsor": true
+    },
     {
      "title": "Data Platform Engineer, Digital Operations",
      "company": "BETA Technologies",
@@ -67,15 +67,6 @@
      "url": "https://remoteok.com/remote-jobs/remote-devops-engineer-remote-opportunity-mind-computing-1139382",
      "source": "RemoteOK",
      "sponsor": false
-    },
-    {
-     "title": "DevOps Engineer (Observability)",
-     "company": "Twilio",
-     "location": "Anywhere in the World",
-     "date": "",
-     "url": "https://weworkremotely.com/remote-jobs/twilio-devops-engineer-observability?utm_source=rss&amp;utm_medium=feed&amp;utm_campaign=remote-full-stack-programming-jobs",
-     "source": "We Work Remotely",
-     "sponsor": true
     },
     {
      "title": "Staff Site Reliability Engineer",
@@ -166,11 +157,11 @@
    "course": "ai-engineering.html",
    "jobs": [
     {
-     "title": "Senior Data Scientist, Marketing Analytics (copy)",
-     "company": "TTEC Digital",
-     "location": "US Only",
-     "date": "2026-12-23T00:00:22+00:00",
-     "url": "https://remoteok.com/remote-jobs/remote-senior-data-scientist-marketing-analytics-copy-ttec-digital-1139439",
+     "title": "AI/ML Engineer",
+     "company": "Solvative",
+     "location": "Asia",
+     "date": "2026-12-24T08:20:20+00:00",
+     "url": "https://remoteok.com/remote-jobs/remote-ai-ml-engineer-solvative-1139508",
      "source": "RemoteOK",
      "sponsor": false
     },
@@ -202,76 +193,31 @@
      "sponsor": true
     },
     {
-     "title": "Senior AI Engineer - Talent",
-     "company": "TRM Labs",
-     "location": "Brazil,  USA",
-     "date": "2026-12-22",
-     "url": "https://jobicy.com/jobs/170403-senior-ai-engineer-talent",
-     "source": "Jobicy",
-     "sponsor": true
-    },
-    {
-     "title": "Engineering Manager, Machine Learning \u2013 LiDAR Perception",
-     "company": "Torc Robotics",
-     "location": "USA",
-     "date": "2026-12-22",
-     "url": "https://jobicy.com/jobs/170378-engineering-manager-machine-learning-lidar-perception",
-     "source": "Jobicy",
+     "title": "LLM Engineer \u2014 Post-Training (Remote - Turkey)",
+     "company": "EverAI",
+     "location": "EMEA Only",
+     "date": "",
+     "url": "https://weworkremotely.com/remote-jobs/everai-llm-engineer-post-training-remote-turkey?utm_source=rss&amp;utm_medium=feed&amp;utm_campaign=remote-devops-sysadmin-jobs",
+     "source": "We Work Remotely",
      "sponsor": false
     },
     {
-     "title": "Machine Learning Engineer, Perception",
-     "company": "Path Robotics",
-     "location": "USA",
-     "date": "2026-12-22",
-     "url": "https://jobicy.com/jobs/163627-machine-learning-engineer-perception",
-     "source": "Jobicy",
+     "title": "Senior Data Scientist",
+     "company": "Veriforce",
+     "location": "USA Only",
+     "date": "",
+     "url": "https://weworkremotely.com/remote-jobs/veriforce-senior-data-scientist?utm_source=rss&amp;utm_medium=feed&amp;utm_campaign=remote-devops-sysadmin-jobs",
+     "source": "We Work Remotely",
      "sponsor": false
     },
     {
-     "title": "Applied AI Engineer",
-     "company": "Future PLC",
-     "location": "USA",
-     "date": "2026-12-22",
-     "url": "https://jobicy.com/jobs/156098-applied-ai-engineer-2",
-     "source": "Jobicy",
-     "sponsor": true
-    },
-    {
-     "title": "Manager, Machine Learning Engineering",
-     "company": "Tala",
-     "location": "USA",
-     "date": "2026-12-22",
-     "url": "https://jobicy.com/jobs/156097-manager-machine-learning-engineering",
-     "source": "Jobicy",
-     "sponsor": true
-    },
-    {
-     "title": "Sr. Machine Learning Scientist (R14403)",
-     "company": "Oportun",
-     "location": "Asia",
-     "date": "2026-12-21T00:20:07+00:00",
-     "url": "https://remoteok.com/remote-jobs/remote-sr-machine-learning-scientist-r14403-oportun-1139344",
-     "source": "RemoteOK",
+     "title": "Healthcare Data Scientist (Remote, International)",
+     "company": "John Snow Labs",
+     "location": "UK Only",
+     "date": "",
+     "url": "https://weworkremotely.com/remote-jobs/john-snow-labs-healthcare-data-scientist-remote-international?utm_source=rss&amp;utm_medium=feed&amp;utm_campaign=remote-devops-sysadmin-jobs",
+     "source": "We Work Remotely",
      "sponsor": false
-    },
-    {
-     "title": "Staff AI Engineer, Grafana AI/ML | United Kingdom | Remote",
-     "company": "Grafana Labs",
-     "location": "UK",
-     "date": "2026-12-21",
-     "url": "https://jobicy.com/jobs/170277-staff-ai-engineer-grafana-ai-ml-united-kingdom-remote-2",
-     "source": "Jobicy",
-     "sponsor": true
-    },
-    {
-     "title": "Staff AI Engineer, Grafana AI/ML | Sweden | Remote",
-     "company": "Grafana Labs",
-     "location": "Sweden",
-     "date": "2026-12-21",
-     "url": "https://jobicy.com/jobs/170276-staff-ai-engineer-grafana-ai-ml-sweden-remote-2",
-     "source": "Jobicy",
-     "sponsor": true
     }
    ]
   }
